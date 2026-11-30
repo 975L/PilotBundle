@@ -1,5 +1,20 @@
 # Changelog
 
+## v1.15.0
+
+Tiles and comments dragged by a long press, finished cards greyed
+
+- A tile is dragged at the finger by a long press anywhere on it, its handle removed (30/11/2026)
+- A comment is dragged onto the steps by a long press anywhere on its line, the open card scrolling near its edges (30/11/2026)
+- A long press copies a line once lifted where it was, a line held then moved being dragged instead (30/11/2026)
+- A swipe leaves the open card where it is while a line is held or dragged (30/11/2026)
+- Requires `c975l/core-bundle` ^1.107 (30/11/2026)
+- A card kept open with every step ticked keeps its solid top border, on a greyed background (30/11/2026)
+- A step's or a feedback's tools go down a line together on the right on a narrow screen, the robot no longer left alone under the line (30/11/2026)
+- A step is added in a group of the card or a new one by the Group field beside it, `pilot_add_steps` taking a `group` (30/11/2026)
+- A card laid from a template shows a lock on its tile, its result link left to its page (30/11/2026)
+- The guided project of the steps names the Group field beside the one adding a step (30/11/2026)
+
 ## v1.14.1
 
 References numbered, named to an agent by their number

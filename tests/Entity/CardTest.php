@@ -669,6 +669,16 @@ class CardTest extends TestCase
         $this->assertArrayNotHasKey('g', $card->getChecklist()[3]);
     }
 
+    // A step added in a group joins its last step, a new name starting a group at the end, none leaving it out
+    public function testAddStepInGroup(): void
+    {
+        $card = new Card($this->project, 'item-1')->setChecklist([['t' => 'a', 'g' => 'Book'], ['t' => 'b'], ['t' => 'feedback-1', 'feedback' => true]]);
+        $card->addStep('c', 'Book')->addStep('d', ' Shop ')->addStep('e', '');
+        $this->assertSame(['a', 'c', 'b', 'd', 'e'], array_column(array_values($card->getSteps()), 't'));
+        $this->assertSame(['Book', 'Book', null, 'Shop', null], array_map(static fn (array $step): ?string => $step['g'] ?? null, array_values($card->getSteps())));
+        $this->assertSame('feedback-1', $card->getChecklist()[5]['t']);
+    }
+
     // A feedback made the last step, its screenshots kept and why the machine left it open dropped; refused on a card following a checklist template
     public function testFeedbackToStep(): void
     {

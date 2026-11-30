@@ -218,22 +218,23 @@ class PilotTools
         return ['url' => $this->url($found)];
     }
 
-    // Steps added after the card's last one, before its feedback, empty ones left aside; a done card opens again, a card following a checklist template refused
+    // Steps added after the card's last one, before its feedback, in the group named if any, empty ones left aside; a done card opens again, a card following a checklist template refused
     /**
      * @param int          $card  id of the card
      * @param list<string> $steps texts of the steps, in their order
+     * @param ?string      $group name of the group they go in, one of the card's or a new one, empty for none
      *
-     * @return array{steps: list<array{index: int, text: string, done: bool}>}
+     * @return array{steps: list<array{index: int, text: string, done: bool, number?: int, group?: string, due?: string}>}
      */
-    public function addSteps(int $card, array $steps): array
+    public function addSteps(int $card, array $steps, ?string $group = null): array
     {
         $found = $this->served($card, PilotAccess::EDIT);
         if (!$found->takesStepsByHand()) {
             throw new ToolCallException('The card follows a checklist template: add the steps to its template.');
         }
-        $this->flow(static function () use ($found, $steps): void {
+        $this->flow(static function () use ($found, $steps, $group): void {
             foreach ($steps as $step) {
-                $found->addStep((string) $step);
+                $found->addStep((string) $step, $group);
             }
         });
         $this->entityManager->flush();

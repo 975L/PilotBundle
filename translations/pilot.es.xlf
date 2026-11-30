@@ -268,11 +268,11 @@
             </trans-unit>
             <trans-unit id="_D0Y6Dk">
                 <source>description.guided_step_pilot_steps_step</source>
-                <target>Una línea por paso; un paso puede nombrar una acción de máquina, lanzada con su botón, y los valores que pide, con un clic en su texto; ninguna acción sale de otro sitio. En una tarjeta que sigue una plantilla, los pasos vienen de la plantilla.</target>
+                <target>Una línea por paso, colocada en un grupo de la tarjeta o uno nuevo con el campo Grupo a su lado; un paso puede nombrar una acción de máquina, lanzada con su botón, y los valores que pide, con un clic en su texto; ninguna acción sale de otro sitio. En una tarjeta que sigue una plantilla, los pasos vienen de la plantilla.</target>
             </trans-unit>
             <trans-unit id="ko9pEDa">
                 <source>description.guided_step_pilot_steps_tostep</source>
-                <target>Un comentario arrastrado por su asa sobre los pasos se convierte en el último de ellos, con sus capturas.</target>
+                <target>Un comentario arrastrado por su asa, o con una pulsación larga del dedo, sobre los pasos se convierte en el último de ellos, con sus capturas.</target>
             </trans-unit>
             <trans-unit id="IIwzwob">
                 <source>description.guided_step_pilot_template_done</source>

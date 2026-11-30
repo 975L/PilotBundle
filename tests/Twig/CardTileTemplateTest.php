@@ -49,7 +49,7 @@ class CardTileTemplateTest extends TestCase
         $html = $this->render(false, null, ['t' => 'step-2', 'due' => '2026-12-01']);
         $this->assertStringContainsString('Next step-2', $html);
         $this->assertStringContainsString('pilot-card-step-due" title="step-2"', $html);
-        foreach (['pilot-schedule', 'pilot-duplicate', 'pilot-card-markdown', 'pilot-card-print', 'data-pilot-card-handle'] as $tool) {
+        foreach (['pilot-schedule', 'pilot-duplicate', 'pilot-card-markdown', 'pilot-card-print', 'data-pilot-card-drag-target="card"'] as $tool) {
             $this->assertStringContainsString($tool, $html);
         }
         $this->assertStringNotContainsString('pilot-card-kept', $html);
@@ -57,6 +57,8 @@ class CardTileTemplateTest extends TestCase
         $html = $this->render(false, null, null, true);
         $this->assertStringContainsString('pilot-card-kept', $html);
         $this->assertStringContainsString('pilot-card-from-template', $html);
+        $this->assertStringContainsString('pilot-icon-lock', $html);
+        $this->assertStringNotContainsString('https://example.com/result', $html);
     }
 
     // The tile rendered alone, routes, tokens, dates and numbers stubbed, with its outlook offer when given
@@ -96,7 +98,7 @@ class CardTileTemplateTest extends TestCase
             'checklist' => [['t' => 'step-1'], ['t' => 'step-2']],
             'feedback' => [],
             'waitingOn' => null,
-            'resultUrl' => null,
+            'resultUrl' => $kept ? 'https://example.com/result' : null,
             'status' => ['value' => 'ready', 'label' => 'status.ready'],
             'project' => ['id' => 1, 'slug' => 'catalog', 'name' => 'Catalog'],
         ]]);

@@ -718,8 +718,7 @@ a.pilot-list-item:hover {
 }
 
 .pilot-card-kept {
-  border-top-style: dashed;
-  background-color: var(--pilot-surface);
+  background-color: color-mix(in srgb, var(--pilot-text) 10%, var(--pilot-surface));
 }
 
 .pilot-card-kept-tag {
@@ -967,6 +966,21 @@ a.pilot-list-item:hover {
   align-items: center;
 }
 
+.pilot-step-tools {
+  gap: 0.5rem;
+  margin-inline-start: auto;
+}
+
+.pilot-step-tools > * {
+  display: flex;
+  align-items: center;
+}
+
+.pilot-step-add-group {
+  flex: 0 1 8rem;
+  min-width: 0;
+}
+
 .pilot-step-line .pilot-btn {
   min-height: 1.375rem;
   padding-block: 0;
@@ -1035,6 +1049,11 @@ a.pilot-list-item:hover {
   -webkit-touch-callout: none;
 }
 
+@media (pointer: coarse) {
+  [data-pilot-hold-copy] {
+    user-select: none;
+  }
+}
 .pilot-step-group {
   margin-top: 0.75rem;
 }
@@ -1319,23 +1338,17 @@ a.pilot-badge:hover {
   margin-top: auto;
 }
 
-.pilot-card-handle {
-  display: none;
+@media (pointer: coarse) {
+  .ui-sort-zone-hold {
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+}
+.ui-sort-held {
+  box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.25);
+  transform: scale(1.02);
 }
 
-@media (pointer: coarse) {
-  .pilot-card-handle {
-    position: absolute;
-    top: 0.5rem;
-    right: 0.25rem;
-    display: flex;
-    padding: 0.25rem;
-    color: var(--pilot-faint);
-  }
-  .pilot-card:has(> .pilot-card-handle) .pilot-card-open {
-    padding-inline-end: 1.25rem;
-  }
-}
 .ui-sort-zone-touch {
   touch-action: none;
 }

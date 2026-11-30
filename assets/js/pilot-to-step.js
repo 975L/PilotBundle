@@ -8,7 +8,7 @@
 import { Controller } from "@hotwired/stimulus";
 import { addSortGesture } from "@c975l/ui-bundle/pointer-sort.js";
 
-// Makes a feedback a step by dragging it by its handle onto the card's steps, with the mouse or the finger: the steps lit while it is over them, its form sent on the drop
+// Makes a feedback a step by dragging it onto the card's steps, by its handle with the mouse, anywhere on the line with a finger held still on it: the steps lit while it is over them, its form sent on the drop
 export default class extends Controller {
     static targets = ["steps", "line", "form"];
 
@@ -16,13 +16,15 @@ export default class extends Controller {
         const handle = line.querySelector("[data-pilot-to-step-handle]");
         if (!handle) return;
 
-        addSortGesture(handle, {
+        const gesture = {
             item: line,
             onStart: () => line.classList.add("pilot-faded"),
             onMove: (_line, x, y) => this.over(x, y),
             onDrop: () => this.drop(line),
             onCancel: () => this.reset(line),
-        });
+        };
+        addSortGesture(handle, gesture);
+        addSortGesture(line, { ...gesture, hold: true, mouse: false, ignore: "input, textarea, button, a, .pilot-step-tools" });
     }
 
     // The steps lit while the pointer is over them

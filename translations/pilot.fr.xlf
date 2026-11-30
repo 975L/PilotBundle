@@ -268,11 +268,11 @@
             </trans-unit>
             <trans-unit id="_D0Y6Dk">
                 <source>description.guided_step_pilot_steps_step</source>
-                <target>Une ligne par étape ; une étape peut nommer une action de machine, lancée par son bouton, et les valeurs qu'elle demande, en cliquant sur son texte ; aucune action ne part d'ailleurs. Sur une carte qui suit un modèle, les étapes viennent du modèle.</target>
+                <target>Une ligne par étape, rangée dans un groupe de la carte ou un nouveau par le champ Groupe à côté ; une étape peut nommer une action de machine, lancée par son bouton, et les valeurs qu'elle demande, en cliquant sur son texte ; aucune action ne part d'ailleurs. Sur une carte qui suit un modèle, les étapes viennent du modèle.</target>
             </trans-unit>
             <trans-unit id="ko9pEDa">
                 <source>description.guided_step_pilot_steps_tostep</source>
-                <target>Un commentaire glissé par sa poignée sur les étapes devient la dernière d'entre elles, ses captures gardées.</target>
+                <target>Un commentaire glissé par sa poignée, ou par un appui long du doigt, sur les étapes devient la dernière d'entre elles, ses captures gardées.</target>
             </trans-unit>
             <trans-unit id="IIwzwob">
                 <source>description.guided_step_pilot_template_done</source>

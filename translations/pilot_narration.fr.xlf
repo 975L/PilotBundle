@@ -224,11 +224,11 @@
             </trans-unit>
             <trans-unit id="OnobQL.">
                 <source>narration.guided_step_pilot_steps_step</source>
-                <target>Ajoutez une étape en une ligne, sous les autres. Sur une carte qui suit un modèle, les étapes viennent du modèle.</target>
+                <target>Ajoutez une étape en une ligne, sous les autres ; le champ Groupe à côté la range dans un groupe de la carte ou en crée un. Sur une carte qui suit un modèle, les étapes viennent du modèle.</target>
             </trans-unit>
             <trans-unit id="nrMTtwM">
                 <source>narration.guided_step_pilot_steps_tostep</source>
-                <target>Glissez un commentaire par sa poignée sur les étapes : il devient la dernière.</target>
+                <target>Glissez un commentaire par sa poignée, ou par un appui long du doigt, sur les étapes : il devient la dernière.</target>
             </trans-unit>
             <trans-unit id="LBeYwZu">
                 <source>narration.guided_step_pilot_template_done</source>

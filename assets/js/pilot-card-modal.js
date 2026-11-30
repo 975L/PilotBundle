@@ -37,7 +37,7 @@ export default class extends Controller {
         this.onArrow = (event) => this.arrowed(event);
         document.addEventListener("keydown", this.onArrow);
         this.dialogTarget.addEventListener("submit", (event) => this.submit(event));
-        // A line being added (data-pilot-refocus) is sent when focus leaves it, as a field edited in place is saved; a press inside its own form (its picture button) keeps it
+        // A line being added (data-pilot-refocus) is sent when focus leaves its form, as a field edited in place is saved; a press inside its own form (its group, its picture button) keeps it
         this.dialogTarget.addEventListener("pointerdown", (event) => { this.pressed = event.target; }, true);
         this.dialogTarget.addEventListener("focusout", (event) => this.leave(event));
         window.addEventListener("popstate", this.onPopState);
@@ -166,7 +166,8 @@ export default class extends Controller {
         const form = field.form;
         const pressed = this.pressed;
         this.pressed = null;
-        if (!field.matches?.("[data-pilot-refocus]") || !form.isConnected || form === this.sending || "" === field.value.trim()) return;
+        const line = form?.querySelector("[data-pilot-refocus]");
+        if (!line || !form.isConnected || form === this.sending || "" === line.value.trim()) return;
         if (form.contains(event.relatedTarget) || form.contains(pressed)) return;
 
         form.requestSubmit();
@@ -241,10 +242,16 @@ export default class extends Controller {
         this.swipe = 1 === event.touches.length && !event.target.closest("input, textarea, select, [contenteditable], .pilot-sort-handle, pre, table") ? { x: start.clientX, y: start.clientY } : null;
     }
 
-    // The card follows a finger moving clearly sideways, held back where no card is beside
+    // The card follows a finger moving clearly sideways, held back where no card is beside; a line held to be dragged (pointer-sort.js) is no swipe
     dragged(event) {
         const start = this.swipe;
         if (!start || 1 !== event.touches.length) return;
+        if (event.target.closest(".ui-sort-held, .ui-dragging")) {
+            this.swipe = null;
+            this.slide(0);
+
+            return;
+        }
 
         const dx = event.touches[0].clientX - start.x;
         const dy = event.touches[0].clientY - start.y;

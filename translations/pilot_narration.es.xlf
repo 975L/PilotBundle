@@ -224,11 +224,11 @@
             </trans-unit>
             <trans-unit id="OnobQL.">
                 <source>narration.guided_step_pilot_steps_step</source>
-                <target>Añada un paso en una línea, bajo los demás. En una tarjeta que sigue una plantilla, los pasos vienen de la plantilla.</target>
+                <target>Añada un paso en una línea, bajo los demás; el campo Grupo a su lado lo coloca en un grupo de la tarjeta o crea uno nuevo. En una tarjeta que sigue una plantilla, los pasos vienen de la plantilla.</target>
             </trans-unit>
             <trans-unit id="nrMTtwM">
                 <source>narration.guided_step_pilot_steps_tostep</source>
-                <target>Arrastre un comentario por su asa sobre los pasos: se convierte en el último.</target>
+                <target>Arrastre un comentario por su asa, o con una pulsación larga del dedo, sobre los pasos: se convierte en el último.</target>
             </trans-unit>
             <trans-unit id="LBeYwZu">
                 <source>narration.guided_step_pilot_template_done</source>

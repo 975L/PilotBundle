@@ -24,7 +24,10 @@
         </form>
         {% if step.r is defined and not (step.done ?? false) %}<span class="pilot-block pilot-small pilot-danger-text pilot-feedback-reason">{{ step.r }}</span>{% endif %}
     </span>
-    {% include '@c975LPilot/pilot/_line_images.html.twig' %}
-    {% include '@c975LPilot/pilot/_line_delete.html.twig' with {running: false} %}
-    {% include '@c975LPilot/pilot/_ai_share.html.twig' with {ai_image: (step.img ?? [])|map(name => url('pilot_feedback_image', {name: name}))|join(' '), ai_context: 'pilot-ai-brief-' ~ card.id} %}
+    {# Its tools held together, going down a line as one when the width runs short #}
+    <div class="pilot-step-tools">
+        {% include '@c975LPilot/pilot/_line_images.html.twig' %}
+        {% include '@c975LPilot/pilot/_line_delete.html.twig' with {running: false} %}
+        {% include '@c975LPilot/pilot/_ai_share.html.twig' with {ai_image: (step.img ?? [])|map(name => url('pilot_feedback_image', {name: name}))|join(' '), ai_context: 'pilot-ai-brief-' ~ card.id} %}
+    </div>
 </li>

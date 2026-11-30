@@ -234,9 +234,12 @@
         </div>
         {# A card following a checklist template takes its steps from it alone, none added by hand #}
         {% if can.edit and card.takesStepsByHand %}
-        <form method="post" action="{{ path('pilot_card_gesture', {id: card.id, gesture: 'stepadd'}) }}" class="pilot-mb pilot-step-add">
+        <form method="post" action="{{ path('pilot_card_gesture', {id: card.id, gesture: 'stepadd'}) }}" class="pilot-mb pilot-row pilot-row-nowrap pilot-step-add">
             <input type="hidden" name="_token" value="{{ token }}">
-            <input name="text" maxlength="{{ constant('c975L\\PilotBundle\\Entity\\Card::LINE_LENGTH') }}" placeholder="{{ 'label.step_add'|trans({}, 'pilot') }}" aria-label="{{ 'label.step_add'|trans({}, 'pilot') }}" required data-pilot-refocus>
+            <input name="text" maxlength="{{ constant('c975L\\PilotBundle\\Entity\\Card::LINE_LENGTH') }}" placeholder="{{ 'label.step_add'|trans({}, 'pilot') }}" aria-label="{{ 'label.step_add'|trans({}, 'pilot') }}" class="pilot-grow" required data-pilot-refocus>
+            {# The group it goes in, one of the card's or a new one typed, none when left empty #}
+            <input name="group" maxlength="100" list="pilot-step-groups-{{ card.id }}" class="pilot-step-add-group" placeholder="{{ 'label.step_group'|trans({}, 'pilot') }}" aria-label="{{ 'label.step_group'|trans({}, 'pilot') }}" title="{{ 'label.info_step_group'|trans({}, 'pilot') }}">
+            <button class="pilot-btn pilot-btn-icon pilot-fixed" title="{{ 'label.step_add'|trans({}, 'pilot') }}" aria-label="{{ 'label.step_add'|trans({}, 'pilot') }}">{{ pilot_icon('plus') }}</button>
         </form>
         {% endif %}
         {% endif %}

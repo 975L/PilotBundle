@@ -3,6 +3,36 @@
         "date": "2026-11-30",
         "description": [
             {
+                "en": "Pilot: a card laid from a template shows a lock on its tile.",
+                "fr": "Pilot : une carte issue d'un modèle montre un cadenas sur sa tuile.",
+                "es": "Pilot: una tarjeta creada a partir de una plantilla muestra un candado en su mosaico."
+            }
+        ]
+    },
+    {
+        "date": "2026-11-30",
+        "description": [
+            {
+                "en": "Pilot: a step is added straight into a group of the card, or into a new one, by the Group field beside it.",
+                "fr": "Pilot : une étape s'ajoute directement dans un groupe de la carte, ou dans un nouveau, par le champ Groupe à côté.",
+                "es": "Pilot: un paso se añade directamente en un grupo de la tarjeta, o en uno nuevo, con el campo Grupo a su lado."
+            }
+        ]
+    },
+    {
+        "date": "2026-11-30",
+        "description": [
+            {
+                "en": "Pilot: on a phone, a tile or a comment is dragged anywhere on it once a finger held still lifts it, the open card scrolling near its edges; held then lifted, a comment is copied.",
+                "fr": "Pilot : sur téléphone, une tuile ou un commentaire se glisse de n'importe où une fois soulevé par un appui long du doigt, la carte ouverte défilant près de ses bords ; appuyé puis relâché, un commentaire est copié.",
+                "es": "Pilot: en el teléfono, una ficha o un comentario se arrastra desde cualquier punto una vez levantado por una pulsación larga del dedo, la tarjeta abierta desplazándose cerca de sus bordes; pulsado y soltado, un comentario se copia."
+            }
+        ]
+    },
+    {
+        "date": "2026-11-30",
+        "description": [
+            {
                 "en": "Pilot: a reference shows its number, on its tile and at the top of its page where a click copies it, to name it to an agent.",
                 "fr": "Pilot : une référence montre son numéro, sur sa tuile et en haut de sa page où un clic le copie, pour la désigner à un agent.",
                 "es": "Pilot: una referencia muestra su número, en su mosaico y arriba de su página, donde un clic lo copia, para designarla ante un agente."

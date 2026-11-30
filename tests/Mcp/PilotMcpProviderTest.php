@@ -287,6 +287,7 @@ class PilotMcpProviderTest extends TestCase
     {
         $id = $this->card->getId();
         $this->assertSame(['step-1', 'step-2', 'step-3'], array_column($this->tool('pilot_add_steps', ['card' => $id, 'steps' => ['step-3', ' ']])['steps'], 'text'));
+        $this->assertSame('Book', $this->tool('pilot_add_steps', ['card' => $id, 'steps' => ['step-4'], 'group' => 'Book'])['steps'][3]['group'] ?? null);
         $this->assertSame(['status' => 'done'], $this->tool('pilot_close_card', ['card' => $id]));
         $this->assertSame(['status' => 'ready'], $this->tool('pilot_close_card', ['card' => $id, 'done' => false]));
     }

@@ -498,8 +498,8 @@ class Card implements \Stringable
         return $this->reorderSteps([...$steps, $index]);
     }
 
-    // Adds a step after the last one, before the feedback, an empty text adding nothing, a full checklist refusing it; a done card opens again
-    public function addStep(string $text): static
+    // Adds a step after the last one, before the feedback, in the group named if any (joining its last step, or starting it), an empty text adding nothing, a full checklist refusing it; a done card opens again
+    public function addStep(string $text, ?string $group = null): static
     {
         $text = self::line($text);
         if ('' === $text) {
@@ -512,6 +512,9 @@ class Card implements \Stringable
             if (null !== $run->getStep() && $run->getStep() >= $at) {
                 $run->moveToStep($run->getStep() + 1);
             }
+        }
+        if (null !== $group) {
+            $this->setStepGroup($at, $group);
         }
 
         return $this->settle()->reopen();

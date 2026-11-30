@@ -268,11 +268,11 @@
             </trans-unit>
             <trans-unit id="_D0Y6Dk">
                 <source>description.guided_step_pilot_steps_step</source>
-                <target>One line per step; a step can name a machine action, launched by its button, and the values it asks, by a click on its text; no action leaves from anywhere else. On a card following a template, the steps come from the template.</target>
+                <target>One line per step, put in a group of the card or a new one by the Group field beside it; a step can name a machine action, launched by its button, and the values it asks, by a click on its text; no action leaves from anywhere else. On a card following a template, the steps come from the template.</target>
             </trans-unit>
             <trans-unit id="ko9pEDa">
                 <source>description.guided_step_pilot_steps_tostep</source>
-                <target>A comment dragged by its handle onto the steps becomes the last of them, its screenshots kept.</target>
+                <target>A comment dragged by its handle, or held still under a finger then moved, onto the steps becomes the last of them, its screenshots kept.</target>
             </trans-unit>
             <trans-unit id="IIwzwob">
                 <source>description.guided_step_pilot_template_done</source>

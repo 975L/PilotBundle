@@ -1,4 +1,4 @@
-{# A card as a tile in the project's colour, opened by a click anywhere on it, dragged with the mouse (a finger by its handle) to another day, to the backlog or onto another space (on a space's page only while it has no date): title, number, a mark when laid from a template, another when every step is ticked while it stays open, project (left out on the project's own page), date coloured by its nearness, steps ticked (in the credits outlook, the steps that could spend a credit), feedback still open, status, the next action, the tools of its page and its done box; on a tint of that colour while open, a grey background once done. The rest is on its page #}
+{# A card as a tile in the project's colour, opened by a click anywhere on it, dragged with the mouse (a finger held still on it) to another day, to the backlog or onto another space (on a space's page only while it has no date): title, number, a lock when laid from a template, another when every step is ticked while it stays open, project (left out on the project's own page), date coloured by its nearness, steps ticked (in the credits outlook, the steps that could spend a credit), feedback still open, status, the next action, the tools of its page and its done box; on a tint of that colour while open, a grey background once done. The rest is on its page #}
 {% import '@c975LPilot/pilot/_due.html.twig' as due %}
 {# The step it comes up for when one is dated sooner than the card, else its first open one #}
 {% set dated = card.datedStep %}
@@ -10,8 +10,6 @@
     {% if card.sheet %}
         {% if card.image %}<img src="{{ path('pilot_card_image', {id: card.id}) }}" alt="{{ card.title }}" class="pilot-sheet-image" loading="lazy" draggable="false">{% else %}<div class="pilot-sheet-image pilot-sheet-initial">{{ card.title|first|upper }}</div>{% endif %}
     {% endif %}
-    {# The handle a finger drags the tile by, shown on a touch screen only, the tile itself scrolling the page #}
-    {% if not card.done and (project is not defined or not card.due) %}<span class="pilot-card-handle pilot-card-gesture" data-pilot-card-handle aria-hidden="true">{{ pilot_icon('grip-vertical', 'pilot-icon-sm') }}</span>{% endif %}
     <div class="pilot-box-body pilot-stack pilot-grow">
         <a href="{{ pilot_card_path(card) }}" draggable="false" data-pilot-dialog="card-{{ card.id }}" class="pilot-strong pilot-plain pilot-stretched pilot-card-open">{{ card.title }}</a>
         {% if card.sheet %}
@@ -32,7 +30,7 @@
             {# Its number, to name the card to an agent without opening it #}
             <span class="pilot-muted">{{ 'label.card_number_short'|trans({'%id%': card.id}, 'pilot') }}</span>
             {# Laid from a template, its steps kept by it; every step ticked while it stays open, a reference kept for what comes next #}
-            {% if card.fromTemplate %}<span class="pilot-muted pilot-card-from-template" title="{{ 'label.card_from_template'|trans({}, 'pilot') }}">{{ pilot_icon('list-ol') }}</span>{% endif %}
+            {% if card.fromTemplate %}<span class="pilot-card-from-template" title="{{ 'label.card_from_template'|trans({}, 'pilot') }}">{{ pilot_icon('lock') }}</span>{% endif %}
             {% if card.keptOpen %}<span class="pilot-tag pilot-card-kept-tag" title="{{ 'label.info_card_kept_open'|trans({}, 'pilot') }}">{{ pilot_icon('check') }}{{ 'label.card_kept_open'|trans({}, 'pilot') }}</span>{% endif %}
             {# Its space's badge, above the link opening the card, leads to that space #}
             {% if project is not defined %}<a href="{{ path('pilot_project', {slug: card.project.slug}) }}" draggable="false" class="pilot-tag pilot-badge pilot-card-gesture pilot-color-{{ card.project.slug }}">{{ card.project.name }}</a>{% endif %}
@@ -46,7 +44,6 @@
             {# The state only when it says more than « to do »: running, done, failed #}
             {% if card.status.value != 'ready' %}<span class="pilot-tag{{ card.status.value == 'running' ? ' pilot-tag-info' : (card.status.value == 'failed' ? ' pilot-tag-danger' : '') }}">{{ card.status.label|trans }}</span>{% endif %}
             {% if card.waitingOn %}<span class="pilot-tag pilot-tag-info">{{ 'label.waiting_on'|trans({'%who%': card.waitingOn}, 'pilot') }}</span>{% endif %}
-            {% if card.resultUrl %}<a href="{{ card.resultUrl }}" target="_blank" rel="noopener noreferrer" class="pilot-card-gesture" title="{{ 'label.card_result'|trans({}, 'pilot') }}" aria-label="{{ 'label.card_result'|trans({}, 'pilot') }}">{{ pilot_icon('arrow-up-right-from-square') }}</a>{% endif %}
             {# The tools of its page, then done or back to do, a gesture its role does not allow refused when sent #}
             <span class="pilot-row pilot-row-tight pilot-push pilot-card-tools">
                 {% include '@c975LPilot/pilot/_card_tools.html.twig' %}

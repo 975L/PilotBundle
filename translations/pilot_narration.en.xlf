@@ -224,11 +224,11 @@
             </trans-unit>
             <trans-unit id="OnobQL.">
                 <source>narration.guided_step_pilot_steps_step</source>
-                <target>Add a step in one line, under the others. On a card following a template, the steps come from the template.</target>
+                <target>Add a step in one line, under the others; the Group field beside it puts it in a group of the card or starts a new one. On a card following a template, the steps come from the template.</target>
             </trans-unit>
             <trans-unit id="nrMTtwM">
                 <source>narration.guided_step_pilot_steps_tostep</source>
-                <target>Drag a comment by its handle onto the steps: it becomes the last one.</target>
+                <target>Drag a comment by its handle, or by a long press of the finger, onto the steps: it becomes the last one.</target>
             </trans-unit>
             <trans-unit id="LBeYwZu">
                 <source>narration.guided_step_pilot_template_done</source>
