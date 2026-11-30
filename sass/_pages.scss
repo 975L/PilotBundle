@@ -15,6 +15,13 @@
     text-decoration: none;
 }
 
+// The bundle's mark before its name, as wide as its drawing
+.pilot-brand .pilot-icon-pilot-logo {
+    width: 1.75em;
+    height: 1.25em;
+    vertical-align: -.3em;
+}
+
 .pilot-nav-heading {
     display: flex;
     align-items: center;
@@ -109,6 +116,16 @@
     background-color: color-mix(in srgb, var(--pilot-text) 18%, var(--pilot-surface));
 }
 
+// Every step ticked while it stays open: a dashed top in its colour, the reference it holds told apart from what is still to do
+.pilot-card-kept {
+    border-top-style: dashed;
+    background-color: var(--pilot-surface);
+}
+
+.pilot-card-kept-tag {
+    color: var(--pilot-success);
+}
+
 .pilot-card .pilot-card-gesture {
     position: relative;
     z-index: 2;
@@ -181,6 +198,19 @@
     box-shadow: 0 1rem 3rem rgba(0, 0, 0, .3);
     background: var(--pilot-surface);
     color: var(--pilot-text);
+    // Shifted sideways by a swipe, the card following the finger then sliding out as the next one slides in; the page never scrolls sideways under it
+    transform: translateX(var(--pilot-swipe, 0));
+    transition: transform .2s ease;
+    touch-action: pan-y pinch-zoom;
+}
+
+// A screenshot shown full size keeps every gesture of the finger, zoom and pan
+.pilot-dialog.pilot-zoom {
+    touch-action: auto;
+}
+
+.pilot-dialog.pilot-swiping {
+    transition: none;
 }
 
 .pilot-dialog-body {
@@ -353,6 +383,72 @@
 
 .pilot-step-line form {
     margin: 0;
+}
+
+// A step or a feedback edited: its text over the whole width, each of its fields on a line of its own under it, so nothing beside it overlaps them
+.pilot-step-body .pilot-inline-form:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+}
+
+.pilot-step-field {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .5rem;
+}
+
+.pilot-step-field > input, .pilot-step-field > select {
+    flex: 1 1 10rem;
+    min-width: 0;
+}
+
+.pilot-step-machine {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+}
+
+// The parameters asked only once a machine action is chosen
+.pilot-step-machine:has(select option[value=""]:checked) .pilot-step-params {
+    display: none;
+}
+
+// A line's number, faint until pointed at
+.pilot-line-number {
+    color: var(--pilot-faint);
+    font-size: .75rem;
+}
+
+.pilot-line-number:hover {
+    color: var(--pilot-muted);
+}
+
+.pilot-step-body:has(> .pilot-inline-form:not([hidden])) .pilot-line-number {
+    display: none;
+}
+
+// A step's day, its icon alone until one is set
+.pilot-step-due .pilot-btn {
+    color: var(--pilot-faint);
+}
+
+.pilot-step-due .pilot-tag {
+    color: inherit;
+}
+
+// The steps lit while a feedback is dragged over them, to become one of them
+.pilot-checklist.pilot-drop-over {
+    outline: 2px dashed var(--pilot-primary);
+    outline-offset: .25rem;
+    border-radius: var(--pilot-radius);
+}
+
+// A line's text copied by a long press, never selected nor given the browser's menu meanwhile
+[data-pilot-hold-copy] {
+    -webkit-touch-callout: none;
 }
 
 // A group of steps headed by its name over a line, its count of ticked steps beside it
@@ -655,6 +751,65 @@ a.pilot-badge:hover {
 
 .pilot-card-foot {
     margin-top: auto;
+}
+
+// The handle a finger drags a tile by, on a touch screen only
+.pilot-card-handle {
+    display: none;
+}
+
+@media (pointer: coarse) {
+    .pilot-card-handle {
+        position: absolute;
+        top: .5rem;
+        right: .25rem;
+        display: flex;
+        padding: .25rem;
+        color: var(--pilot-faint);
+    }
+
+    .pilot-card:has(> .pilot-card-handle) .pilot-card-open {
+        padding-inline-end: 1.25rem;
+    }
+}
+
+// A zone a finger drags from (UiBundle's pointer-sort.js) keeps the gesture from the browser's scrolling
+.ui-sort-zone-touch {
+    touch-action: none;
+}
+
+.ui-dragging-body {
+    user-select: none;
+}
+
+// A card's tools, on its tile smaller than on its page
+.pilot-card-tools {
+    gap: .25rem;
+}
+
+.pilot-card .pilot-card-tools .pilot-btn-icon {
+    padding: .2rem .35rem;
+    font-size: .8rem;
+}
+
+// The day field behind its calendar icon, there for the browser's calendar to open from, never seen
+.pilot-due-pick {
+    position: relative;
+}
+
+.pilot-due-input {
+    position: absolute;
+    inset: auto 0 0 auto;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.pilot-due-day {
+    margin-inline-start: .4em;
 }
 
 .pilot-input-lg {

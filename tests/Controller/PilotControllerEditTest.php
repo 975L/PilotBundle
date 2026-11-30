@@ -32,6 +32,7 @@ use c975L\PilotBundle\Service\CardFlow;
 use c975L\PilotBundle\Service\CardImages;
 use c975L\PilotBundle\Service\CardMarkdown;
 use c975L\PilotBundle\Service\StepOrder;
+use c975L\PilotBundle\Tests\Fixtures\Lines;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Clock\MockClock;
@@ -106,6 +107,32 @@ class PilotControllerEditTest extends TestCase
         return new Card(new Project('catalog', 'Catalog'), 'item-1')->setNote('note-1')->setWaitingOn('someone')->setDoc(new Doc('catalog-file', 'File'));
     }
 
+    // A step given a day from its line and cleared, given a group that moves it to its group's last step before its text is written, and a feedback made a step
+    public function testStepDayGroupAndFeedbackToStep(): void
+    {
+        $controller = $this->controller();
+        $apply = new \ReflectionMethod($controller, 'apply');
+        $card = $this->card()->setChecklist([['t' => 'a', 'g' => 'Book'], ['t' => 'b'], ['t' => 'c'], ['t' => 'feedback-1', 'feedback' => true]]);
+
+        $apply->invoke($controller, $card, 'stepdue', new Request(request: ['index' => '1', 'due' => '2026-12-24']));
+        $this->assertSame('2026-12-24', $card->getChecklist()[1]['due']);
+        $apply->invoke($controller, $card, 'stepdue', new Request(request: ['index' => '1', 'due' => '']));
+        $this->assertArrayNotHasKey('due', $card->getChecklist()[1]);
+
+        $this->gesture($controller, 'stepEdit', $card, ['index' => '2', 'text' => 'c2', 'group' => 'Book']);
+        $this->assertSame([['t' => 'a', 'g' => 'Book'], ['t' => 'c2', 'g' => 'Book'], ['t' => 'b']], Lines::bare(array_values($card->getSteps())));
+
+        // A group split in two runs leaves a step renamed in place when its line posts the group it already has
+        $card->setChecklist([['t' => 'a', 'g' => 'Book'], ['t' => 'b'], ['t' => 'c', 'g' => 'Book'], ['t' => 'd']]);
+        $this->gesture($controller, 'stepEdit', $card, ['index' => '0', 'text' => 'a2', 'group' => 'Book']);
+        $this->assertSame(['a2', 'b', 'c', 'd'], array_column(array_values($card->getSteps()), 't'));
+
+        $card->setChecklist([['t' => 'a', 'g' => 'Book'], ['t' => 'c2', 'g' => 'Book'], ['t' => 'b'], ['t' => 'feedback-1', 'feedback' => true]]);
+        $apply->invoke($controller, $card, 'tostep', new Request(request: ['index' => '3']));
+        $this->assertSame(['a', 'c2', 'b', 'feedback-1'], array_column(array_values($card->getSteps()), 't'));
+        $this->assertSame([], $card->getFeedback());
+    }
+
     // A card moves to a space the account may write to, never to one it may not, and a card of a plan stays with it
     public function testMove(): void
     {
@@ -155,14 +182,14 @@ class PilotControllerEditTest extends TestCase
         $card = $this->card()->setChecklist([['t' => 'step-1'], ['t' => 'step-2']]);
 
         $this->gesture($controller, 'stepEdit', $card, ['index' => '0', 'text' => 'step-1', 'action' => 'build', 'params' => 'item=item-1; size = 2;bad']);
-        $this->assertSame(['t' => 'step-1', 'action' => 'build', 'params' => ['item' => 'item-1', 'size' => '2']], $card->getChecklist()[0]);
+        $this->assertSame(['t' => 'step-1', 'action' => 'build', 'params' => ['item' => 'item-1', 'size' => '2']], Lines::bare($card->getChecklist()[0]));
 
         $this->gesture($controller, 'stepEdit', $card, ['index' => '1', 'text' => 'step-2', 'action' => '', 'params' => 'item=item-1']);
-        $this->assertSame(['t' => 'step-2'], $card->getChecklist()[1]);
+        $this->assertSame(['t' => 'step-2'], Lines::bare($card->getChecklist()[1]));
 
         $card->setStepParams(0, ['item' => 'a;b']);
         $this->gesture($controller, 'stepEdit', $card, ['index' => '0', 'text' => 'step-3', 'action' => 'build', 'params' => 'item=a;b']);
-        $this->assertSame(['t' => 'step-3', 'action' => 'build', 'params' => ['item' => 'a;b']], $card->getChecklist()[0]);
+        $this->assertSame(['t' => 'step-3', 'action' => 'build', 'params' => ['item' => 'a;b']], Lines::bare($card->getChecklist()[0]));
     }
 
     // A step laid by the card's checklist template keeps its text, action and parameters when its line posts others, and is never removed there
@@ -172,7 +199,7 @@ class PilotControllerEditTest extends TestCase
         $card = $this->card()->setChecklist([['t' => 'step-1', 'action' => 'build']])->follow(new PlanTemplate('catalog', [['title' => 'step-1', 'action' => 'build']]));
 
         $this->gesture($controller, 'stepEdit', $card, ['index' => '0', 'text' => 'step-2', 'action' => 'publish', 'params' => 'item=item-1']);
-        $this->assertSame(['t' => 'step-1', 'action' => 'build'], $card->getChecklist()[0]);
+        $this->assertSame(['t' => 'step-1', 'action' => 'build'], Lines::bare($card->getChecklist()[0]));
         $this->gesture($controller, 'stepEdit', $card, ['index' => '0', 'text' => '']);
         $this->assertSame('step-1', $card->getChecklist()[0]['t']);
     }
@@ -282,11 +309,11 @@ class PilotControllerEditTest extends TestCase
         }
         $this->assertCount(Card::MAX_FEEDBACK_IMAGES, glob($root . '/' . Card::FEEDBACK_IMAGE_DIRECTORY . '/*') ?: []);
         $this->gesture($controller, 'feedbackImage', $card, ['index' => '0'], $this->png());
-        $this->assertArrayNotHasKey('img', $card->getChecklist()[0]);
+        $this->assertCount(1, $card->getChecklist()[0]['img'] ?? []);
 
-        [$first, $second, $third] = $card->getFeedbackImages();
+        [$step, $first, $second, $third] = $card->getFeedbackImages();
         $this->gesture($controller, 'feedbackImage', $card, ['index' => (string) $index, 'remove' => $second]);
-        $this->assertSame([$first, $third], $card->getFeedbackImages());
+        $this->assertSame([$step, $first, $third], $card->getFeedbackImages());
         new Filesystem()->remove($root);
     }
 

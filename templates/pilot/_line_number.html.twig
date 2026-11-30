@@ -1,0 +1,5 @@
+{# A line's number in its card, kept whatever its place, to name it to an agent ("n° 1772.12"); a click copies it #}
+{% if step.n is defined %}
+    {% set line_number = 'label.line_number'|trans({'%card%': card.id, '%line%': step.n}, 'pilot') %}
+    <button type="button" class="pilot-btn pilot-btn-ghost pilot-line-number" data-controller="pilot-copy" data-action="pilot-copy#copy" data-pilot-copy-text-value="{{ line_number }}" title="{{ 'label.line_number_copy'|trans({}, 'pilot') }}" aria-label="{{ line_number }}">.{{ step.n }}</button>
+{% endif %}

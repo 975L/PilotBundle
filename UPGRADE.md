@@ -1,5 +1,12 @@
 # UPGRADE
 
+## v1.14.0
+
+Steps dated, numbered, grouped and illustrated from the card.
+
+- Run `doctrine:migrations:diff` then `migrate`, which adds `pilot_card.line_seq` (0) and `pilot_card.step_due` (nullable); the lines already written get their number the first time their card is read.
+- A card is added from its tab by a title and a description: the pasted list of titles is gone, with the route `pilot_project_cards`, `PilotController::cards()`, `CardFiller::fill()`, `CardFiller::MAX_LINES` and `CardRepository::titlesOf()`; `CardFiller`'s constructor no longer takes the `CardRepository`.
+
 ## v1.12.0
 
 Queue reordered by dragging.

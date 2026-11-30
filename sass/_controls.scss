@@ -86,14 +86,16 @@
     color: var(--pilot-surface);
 }
 
-.pilot-btn-outline-success {
-    border-color: var(--pilot-success);
-    color: var(--pilot-success);
+// The box marking a card done, grey while it is still to do, green only under the pointer
+.pilot-btn-tick {
+    border-color: var(--pilot-border);
+    color: var(--pilot-muted);
 }
 
-.pilot-btn-outline-success:hover {
+.pilot-btn-tick:hover {
     background: var(--pilot-success-soft);
     border-color: var(--pilot-success);
+    color: var(--pilot-success);
 }
 
 .pilot-btn-danger {

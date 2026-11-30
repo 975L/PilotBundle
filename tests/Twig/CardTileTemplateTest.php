@@ -43,13 +43,32 @@ class CardTileTemplateTest extends TestCase
         $this->assertStringContainsString('title="step-a, step-b">First: step-a +1', $html);
     }
 
+    // A tile names the step it comes up for when a step is dated sooner than the card, shows its tools, and marks a card laid from a template and one whose steps are all ticked while it stays open
+    public function testTileShowsDatedStepToolsAndMarks(): void
+    {
+        $html = $this->render(false, null, ['t' => 'step-2', 'due' => '2026-12-01']);
+        $this->assertStringContainsString('Next step-2', $html);
+        $this->assertStringContainsString('pilot-card-step-due" title="step-2"', $html);
+        foreach (['pilot-schedule', 'pilot-duplicate', 'pilot-card-markdown', 'pilot-card-print', 'data-pilot-card-handle'] as $tool) {
+            $this->assertStringContainsString($tool, $html);
+        }
+        $this->assertStringNotContainsString('pilot-card-kept', $html);
+
+        $html = $this->render(false, null, null, true);
+        $this->assertStringContainsString('pilot-card-kept', $html);
+        $this->assertStringContainsString('pilot-card-from-template', $html);
+    }
+
     // The tile rendered alone, routes, tokens, dates and numbers stubbed, with its outlook offer when given
-    /** @param array<string, mixed>|null $offer */
-    private function render(bool $sheet, ?array $offer = null): string
+    /**
+     * @param array<string, mixed>|null          $offer
+     * @param array{t: string, due: string}|null $dated
+     */
+    private function render(bool $sheet, ?array $offer = null, ?array $dated = null, bool $kept = false): string
     {
         $translator = new Translator('en');
         $translator->addLoader('array', new ArrayLoader());
-        $translator->addResource('array', ['label.card_number_short' => 'No. %id%', 'label.outlook_awaits' => 'First: %steps%'], 'en', 'pilot');
+        $translator->addResource('array', ['label.card_number_short' => 'No. %id%', 'label.outlook_awaits' => 'First: %steps%', 'label.next' => 'Next'], 'en', 'pilot');
 
         $loader = new FilesystemLoader();
         $loader->addPath(\dirname(__DIR__, 2) . '/templates', 'c975LPilot');
@@ -70,6 +89,9 @@ class CardTileTemplateTest extends TestCase
             'image' => null,
             'note' => null,
             'due' => null,
+            'datedStep' => $dated,
+            'keptOpen' => $kept,
+            'fromTemplate' => $kept,
             'steps' => [],
             'checklist' => [['t' => 'step-1'], ['t' => 'step-2']],
             'feedback' => [],

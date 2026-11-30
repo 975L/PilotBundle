@@ -1,4 +1,5 @@
-{# One step of a card: its box, its text edited in place with the reason its run failed and the files its run produced under it, its cost, its run or its machine button, its AI copy last #}
+{# One step of a card: its box, its text edited in place by a double click and copied by a long press, with its number, its day, the reason its run failed and the files its run produced under it, its screenshots, its cost, its run or its machine button, its AI copy last #}
+{% import '@c975LPilot/pilot/_due.html.twig' as due %}
 {# A step still waiting for the steps it needs shows greyed out, its box still ticked by hand #}
 {% set waiting = not (step.done ?? false) and card.isStepWaiting(index) %}
 {% set step_run = step_runs[index] ?? null %}
@@ -17,7 +18,8 @@
     {# The step's text edited in place like the card's other fields, emptied to remove the step; a step laid by the card's template is written on the template alone, only ticked here #}
     {% set locked = card.isTemplateStep(index) %}
     <span{% if not locked %} data-controller="pilot-inline-edit"{% endif %} class="pilot-step-body">
-        <span class="{{ locked ? '' : 'pilot-inline-view ' }}pilot-step-text{{ (step.done ?? false) ? ' pilot-step-done' }}{{ waiting ? ' pilot-step-waiting' }}"{% if locked %} title="{{ 'label.info_step_template'|trans({}, 'pilot') }}"{% else %} data-pilot-inline-edit-target="view" data-action="click->pilot-inline-edit#edit keydown.enter->pilot-inline-edit#edit" tabindex="0" title="{{ 'label.step_edit'|trans({}, 'pilot') }}"{% endif %}>{{ step.t }}</span>
+        <span class="{{ locked ? '' : 'pilot-inline-view ' }}pilot-step-text{{ (step.done ?? false) ? ' pilot-step-done' }}{{ waiting ? ' pilot-step-waiting' }}"{% if locked %} title="{{ 'label.info_step_template'|trans({}, 'pilot') }}"{% else %} data-pilot-inline-edit-target="view" data-action="dblclick->pilot-inline-edit#edit keydown.enter->pilot-inline-edit#edit" tabindex="0" title="{{ 'label.info_line_edit'|trans({}, 'pilot') }}"{% endif %} data-pilot-hold-copy>{{ step.t }}</span>
+        {% include '@c975LPilot/pilot/_line_number.html.twig' %}
         {# When the step was last made and by whom: its run's files and the machine, else the moment it was ticked and the initials of who ticked it; marked to redo when a step it needs was redone after its files #}
         {% set run_made = step_run and step_run.status.value == 'done' and step_run.files is not empty %}
         {% set made_at = run_made ? step_run.finishedAt : ((step.done ?? false) ? step.doneAt ?? null : null) %}
@@ -28,15 +30,24 @@
         {% if not locked %}<form method="post" action="{{ path('pilot_card_gesture', {id: card.id, gesture: 'stepedit'}) }}" hidden data-pilot-inline-edit-target="form" data-action="focusout->pilot-inline-edit#leave keydown->pilot-inline-edit#key" class="pilot-inline-form">
             <input type="hidden" name="_token" value="{{ token }}">
             <input type="hidden" name="index" value="{{ index }}">
-            <input name="text" value="{{ step.t }}" maxlength="500" class="pilot-grow pilot-auto" aria-label="{{ 'label.step_edit'|trans({}, 'pilot') }}" placeholder="{{ 'label.info_step_edit'|trans({}, 'pilot') }}">
-            {# The machine action the step hands the card to, among those the machines declared #}
-            <select name="action" class="pilot-auto" aria-label="{{ 'label.step_action'|trans({}, 'pilot') }}">
-                <option value="">{{ 'label.step_no_action'|trans({}, 'pilot') }}</option>
-                {% for key, label in action_labels %}<option value="{{ key }}"{{ key == (step.action ?? null) ? ' selected' }}>{{ label }}</option>{% endfor %}
-                {% if step.action is defined and action_labels[step.action] is not defined %}<option value="{{ step.action }}" selected>{{ step.action }}</option>{% endif %}
-            </select>
-            {# The values the action asks, kept with the step and sent with its run #}
-            <input name="params" value="{{ (step.params ?? {})|map((value, name) => name ~ '=' ~ value)|join('; ') }}" maxlength="500" class="pilot-auto" aria-label="{{ 'label.step_params'|trans({}, 'pilot') }}" placeholder="{{ 'label.info_step_params_line'|trans({}, 'pilot') }}">
+            <textarea name="text" rows="1" maxlength="{{ constant('c975L\\PilotBundle\\Entity\\Card::LINE_LENGTH') }}" class="pilot-grow pilot-textarea-line" data-pilot-inline-edit-line aria-label="{{ 'label.step_edit'|trans({}, 'pilot') }}" placeholder="{{ 'label.info_step_edit'|trans({}, 'pilot') }}">{{ step.t }}</textarea>
+            {# The group gathering it with its neighbours, one of the card's or a new one typed, emptied to take it out #}
+            <label class="pilot-small pilot-muted pilot-step-field">{{ 'label.step_group'|trans({}, 'pilot') }}
+                <input name="group" value="{{ step.g ?? '' }}" maxlength="100" list="pilot-step-groups-{{ card.id }}" class="pilot-auto" placeholder="{{ 'label.info_step_group'|trans({}, 'pilot') }}">
+            </label>
+            {# The machine action the step hands the card to, among those the machines declared, and the values it asks, shown once an action is chosen #}
+            <span class="pilot-step-machine">
+                <label class="pilot-small pilot-muted pilot-step-field">{{ 'label.step_action'|trans({}, 'pilot') }}
+                    <select name="action" class="pilot-auto">
+                        <option value="">{{ 'label.step_no_action'|trans({}, 'pilot') }}</option>
+                        {% for key, label in action_labels %}<option value="{{ key }}"{{ key == (step.action ?? null) ? ' selected' }}>{{ label }}</option>{% endfor %}
+                        {% if step.action is defined and action_labels[step.action] is not defined %}<option value="{{ step.action }}" selected>{{ step.action }}</option>{% endif %}
+                    </select>
+                </label>
+                <label class="pilot-small pilot-muted pilot-step-field pilot-step-params">{{ 'label.step_params'|trans({}, 'pilot') }}
+                    <input name="params" value="{{ (step.params ?? {})|map((value, name) => name ~ '=' ~ value)|join('; ') }}" maxlength="500" class="pilot-auto" placeholder="{{ 'label.info_step_params_line'|trans({}, 'pilot') }}">
+                </label>
+            </span>
         </form>{% endif %}
         {# Why the step's run stopped, written under the step rather than hidden in a tooltip #}
         {% if step_failed and step_run.message and not (step.done ?? false) %}<span class="pilot-block pilot-small pilot-danger-text pilot-step-failed-reason">{{ step_run.message }}</span>{% endif %}
@@ -103,7 +114,21 @@
             <button class="pilot-btn pilot-btn-primary pilot-step-run"{% if waiting %} disabled{% endif %} title="{{ waiting ? 'label.step_waiting'|trans({'%steps%': card.stepAwaits(index)|join(', ')}, 'pilot') : 'label.step_run'|trans({}, 'pilot') }}">{{ pilot_icon('play') }}{{ action_labels[step.action] ?? step.action }}</button>
         </form>
     {% endif %}
+    {# The day an open step is planned for, the card coming up on it on the dashboard; picked from the calendar and saved at once, cleared to take it off #}
+    {% if not (step.done ?? false) and (can.edit or step.due is defined) %}
+        {% if can.edit %}
+            <form method="post" action="{{ path('pilot_card_gesture', {id: card.id, gesture: 'stepdue'}) }}" class="pilot-due-pick pilot-step-due" data-controller="pilot-due">
+                <input type="hidden" name="_token" value="{{ token }}">
+                <input type="hidden" name="index" value="{{ index }}">
+                <button type="button" class="pilot-btn pilot-btn-ghost{{ step.due is defined ? ' pilot-tag ' ~ due.tone(step.due, true) }}" data-action="pilot-due#pick" title="{{ 'label.step_due'|trans({}, 'pilot') }}" aria-label="{{ 'label.step_due'|trans({}, 'pilot') }}">{{ pilot_icon('calendar-days') }}{% if step.due is defined %}<span class="pilot-due-day">{{ step.due|format_date('short') }}</span>{% endif %}</button>
+                <input type="date" name="due" value="{{ step.due ?? '' }}" class="pilot-due-input" tabindex="-1" data-pilot-due-target="input" data-pilot-autosubmit aria-label="{{ 'label.step_due'|trans({}, 'pilot') }}">
+            </form>
+        {% else %}
+            <span class="pilot-tag {{ due.tone(step.due, true) }} pilot-step-due">{{ pilot_icon('calendar-days') }}<span class="pilot-due-day">{{ step.due|format_date('short') }}</span></span>
+        {% endif %}
+    {% endif %}
+    {% include '@c975LPilot/pilot/_line_images.html.twig' %}
     {% include '@c975LPilot/pilot/_line_delete.html.twig' with {running: step_run and step_run.status.value in ['queued', 'claimed']} %}
     {# Handed to an AI only on a card of its own, a template's step being done by its runner #}
-    {% if not card.template %}{% include '@c975LPilot/pilot/_ai_share.html.twig' %}{% endif %}
+    {% if not card.template %}{% include '@c975LPilot/pilot/_ai_share.html.twig' with {ai_image: (step.img ?? [])|map(name => url('pilot_feedback_image', {name: name}))|join(' ')} %}{% endif %}
 </li>

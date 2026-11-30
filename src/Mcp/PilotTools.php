@@ -96,11 +96,11 @@ class PilotTools
         return array_map($this->summary(...), \array_slice($cards, 0, self::LIMIT));
     }
 
-    // A card as markdown, with the index of each step and comment to tick one or answer it, the machine action a step names and where its last run stands
+    // A card as markdown, with the index of each step and comment to tick one or answer it, the number naming it whatever its place ("1772.12" for line 12 of card 1772), a step's group and day, the machine action a step names and where its last run stands
     /**
      * @param int $card id of the card
      *
-     * @return array{url: string, markdown: string, steps: list<array{index: int, text: string, done: bool, action?: string, run?: string, message?: string}>, comments: list<array{index: int, text: string, done: bool}>}
+     * @return array{url: string, markdown: string, steps: list<array{index: int, text: string, done: bool, number?: int, group?: string, due?: string, action?: string, run?: string, message?: string}>, comments: list<array{index: int, text: string, done: bool, number?: int}>}
      */
     public function card(int $card): array
     {
@@ -142,12 +142,14 @@ class PilotTools
      * @param int  $card id of the card
      * @param int  $step index of the step or comment, as the card tool gives it
      * @param bool $done false to untick it
+     * @param ?int $line number of the step or comment instead of its index (12 for "1772.12")
      *
      * @return array{done: bool}
      */
-    public function tickStep(int $card, int $step, bool $done = true): array
+    public function tickStep(int $card, int $step = -1, bool $done = true, ?int $line = null): array
     {
         $found = $this->served($card, PilotAccess::WORK);
+        $step = $this->lineAt($found, $step, $line);
         if (!isset($found->getChecklist()[$step])) {
             throw new ToolCallException(sprintf('The card has no step or comment %d.', $step));
         }
@@ -162,7 +164,7 @@ class PilotTools
     // A comment left at the end of a card, a done card opening again
     /**
      * @param int    $card id of the card
-     * @param string $text the comment, 500 characters at most
+     * @param string $text the comment, 1500 characters at most
      *
      * @return array{index: int}
      */
@@ -239,19 +241,24 @@ class PilotTools
         return ['steps' => $this->indexed($found->getSteps())];
     }
 
-    // A step's text, the machine action it names and that action's parameters, only the parts given changing, as its line on the card's page edits them; an unknown action refused, a parameter with no valid name dropped
+    // A step's text, group, day, the machine action it names and that action's parameters, only the parts given changing, as its line on the card's page edits them, a comment made a step first when asked; an unknown action refused, a parameter with no valid name dropped
     /**
      * @param int                    $card   id of the card
      * @param int                    $step   index of the step, as the card tool gives it
      * @param ?string                $text   new text of the step
      * @param ?string                $action key of a machine action, empty for none
      * @param ?array<string, string> $params values the action asks, by name, replacing those the step had
+     * @param ?string                $group  name of the group gathering it with its neighbours, empty for none
+     * @param ?string                $due    day it is planned for, as YYYY-MM-DD, empty for none; the card comes up on it on the dashboard
+     * @param ?int                   $line   number of the step instead of its index (12 for "1772.12")
+     * @param bool                   $toStep true to make the comment named a step, the last one
      *
-     * @return array{index: int, text: string, action: ?string, params: array<string, string>}
+     * @return array{index: int, text: string, action: ?string, params: array<string, string>, group: ?string, due: ?string}
      */
-    public function editStep(int $card, int $step, ?string $text = null, ?string $action = null, ?array $params = null): array
+    public function editStep(int $card, int $step = -1, ?string $text = null, ?string $action = null, ?array $params = null, ?string $group = null, ?string $due = null, ?int $line = null, bool $toStep = false): array
     {
         $found = $this->served($card, PilotAccess::EDIT);
+        $step = $this->madeStep($found, $this->lineAt($found, $step, $line), $toStep);
         if (!isset($found->getSteps()[$step])) {
             throw new ToolCallException(sprintf('The card has no step %d.', $step));
         }
@@ -265,13 +272,40 @@ class PilotTools
         if (null !== $params) {
             $found->setStepParams($step, array_filter(array_map(strval(...), $params), static fn (string $name): bool => 1 === preg_match(PlanStep::PARAM_NAME, $name), \ARRAY_FILTER_USE_KEY));
         }
-        if (null !== $text && '' !== trim($text)) {
-            $found->renameStep($step, $text, $this->clock->now());
-        }
+        $step = $this->stepTextDayGroup($found, $step, $text, $due, $group);
         $this->entityManager->flush();
-        $line = $found->getChecklist()[$step];
+        $edited = $found->getChecklist()[$step];
 
-        return ['index' => $step, 'text' => $line['t'], 'action' => $line['action'] ?? null, 'params' => $line['params'] ?? []];
+        return ['index' => $step, 'text' => $edited['t'], 'action' => $edited['action'] ?? null, 'params' => $edited['params'] ?? [], 'group' => $edited['g'] ?? null, 'due' => $edited['due'] ?? null];
+    }
+
+    // A comment made a step when asked, its new index given back, any other line left as it is
+    private function madeStep(Card $card, int $index, bool $toStep): int
+    {
+        if (!$toStep || !$card->isFeedback($index)) {
+            return $index;
+        }
+        $number = $card->getChecklist()[$index]['n'] ?? 0;
+        $this->flow(static fn (): Card => $card->feedbackToStep($index));
+
+        return $card->lineIndex($number) ?? $index;
+    }
+
+    // A step's text, day and group, those given only, its index given back once its group moved it
+    private function stepTextDayGroup(Card $card, int $index, ?string $text, ?string $due, ?string $group): int
+    {
+        if (null !== $text && '' !== trim($text)) {
+            $card->renameStep($index, $text, $this->clock->now());
+        }
+        if (null !== $due) {
+            $card->setStepDue($index, $this->day($due));
+        }
+        if (null === $group) {
+            return $index;
+        }
+        $number = $card->getChecklist()[$index]['n'] ?? 0;
+
+        return $card->setStepGroup($index, $group)->lineIndex($number) ?? $index;
     }
 
     // An action a machine declares
@@ -498,20 +532,30 @@ class PilotTools
         ], static fn (mixed $value): bool => null !== $value), $steps);
     }
 
-    // Lines of a checklist with their index in it
+    // Lines of a checklist with their index in it, their number, and a step's group and day when it has them
     /**
-     * @param array<int, array{t: string, done?: bool, s?: bool}> $lines
+     * @param array<int, array{t: string, done?: bool, s?: bool, n?: int, g?: string, due?: string}> $lines
      *
-     * @return list<array{index: int, text: string, done: bool}>
+     * @return list<array{index: int, text: string, done: bool, number?: int, group?: string, due?: string}>
      */
     private function indexed(array $lines): array
     {
         $indexed = [];
         foreach ($lines as $index => $line) {
-            $indexed[] = ['index' => $index, 'text' => $line['t'], 'done' => $line['done'] ?? false];
+            $indexed[] = ['index' => $index, 'text' => $line['t'], 'done' => $line['done'] ?? false] + array_filter(['number' => $line['n'] ?? null, 'group' => $line['g'] ?? null, 'due' => $line['due'] ?? null], static fn (mixed $value): bool => null !== $value);
         }
 
         return $indexed;
+    }
+
+    // The index of a line named by its number when one is given, else the index given
+    private function lineAt(Card $card, int $step, ?int $line): int
+    {
+        if (null === $line) {
+            return $step;
+        }
+
+        return $card->lineIndex($line) ?? throw new ToolCallException(sprintf('The card has no line numbered %d.', $line));
     }
 
     // A card as an absolute address opening it over its space's page, for the agent to hand it on

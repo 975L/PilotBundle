@@ -9,22 +9,23 @@ import { Controller } from "@hotwired/stimulus";
 import { addSortGesture } from "@c975l/ui-bundle/pointer-sort.js";
 import { notice } from "./pilot-notice.js";
 
-// Moves a card to another day of the Planning or to the backlog of its project, to another place in its own, onto another collection's tab or the + making a new one, or onto another space of the column, by dragging its tile with the mouse; the new date, order or space is saved on the drop
+// Moves a card to another day of the Planning or to the backlog of its project, to another place in its own, onto another collection's tab or the + making a new one, or onto another space of the column, by dragging its tile with the mouse, or its handle with a finger; the new date, order or space is saved on the drop
 export default class extends Controller {
     static targets = ["card", "zone", "space", "set"];
     static values = { failedLabel: String, orderUrl: String, orderToken: String };
 
-    // A click on the tile still opens it, buttons and forms inside it keep theirs
+    // A click on the tile still opens it, buttons and forms inside it keep theirs; a finger drags it by its handle alone, the tile itself left to scroll the page
     cardTargetConnected(card) {
-        addSortGesture(card, {
+        const gesture = {
             item: card,
-            touch: false,
-            ignore: "button, input, select, form",
             onStart: () => this.pickUp(card),
             onMove: (dragged, x, y) => this.moveTo(dragged, x, y),
             onDrop: () => this.drop(card),
             onCancel: () => this.revert(card),
-        });
+        };
+        addSortGesture(card, { ...gesture, touch: false, ignore: "button, input, select, form, [data-pilot-card-handle]" });
+        const handle = card.querySelector("[data-pilot-card-handle]");
+        if (handle) addSortGesture(handle, gesture);
     }
 
     pickUp(card) {

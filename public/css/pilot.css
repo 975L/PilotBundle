@@ -321,14 +321,15 @@ label {
   color: var(--pilot-surface);
 }
 
-.pilot-btn-outline-success {
-  border-color: var(--pilot-success);
-  color: var(--pilot-success);
+.pilot-btn-tick {
+  border-color: var(--pilot-border);
+  color: var(--pilot-muted);
 }
 
-.pilot-btn-outline-success:hover {
+.pilot-btn-tick:hover {
   background: var(--pilot-success-soft);
   border-color: var(--pilot-success);
+  color: var(--pilot-success);
 }
 
 .pilot-btn-danger {
@@ -619,6 +620,12 @@ a.pilot-list-item:hover {
   text-decoration: none;
 }
 
+.pilot-brand .pilot-icon-pilot-logo {
+  width: 1.75em;
+  height: 1.25em;
+  vertical-align: -0.3em;
+}
+
 .pilot-nav-heading {
   display: flex;
   align-items: center;
@@ -710,6 +717,15 @@ a.pilot-list-item:hover {
   background-color: color-mix(in srgb, var(--pilot-text) 18%, var(--pilot-surface));
 }
 
+.pilot-card-kept {
+  border-top-style: dashed;
+  background-color: var(--pilot-surface);
+}
+
+.pilot-card-kept-tag {
+  color: var(--pilot-success);
+}
+
 .pilot-card .pilot-card-gesture {
   position: relative;
   z-index: 2;
@@ -779,6 +795,17 @@ a.pilot-list-item:hover {
   box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.3);
   background: var(--pilot-surface);
   color: var(--pilot-text);
+  transform: translateX(var(--pilot-swipe, 0));
+  transition: transform 0.2s ease;
+  touch-action: pan-y pinch-zoom;
+}
+
+.pilot-dialog.pilot-zoom {
+  touch-action: auto;
+}
+
+.pilot-dialog.pilot-swiping {
+  transition: none;
 }
 
 .pilot-dialog-body {
@@ -947,6 +974,66 @@ a.pilot-list-item:hover {
 
 .pilot-step-line form {
   margin: 0;
+}
+
+.pilot-step-body .pilot-inline-form:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+}
+
+.pilot-step-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+
+.pilot-step-field > input, .pilot-step-field > select {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+.pilot-step-machine {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.pilot-step-machine:has(select option[value=""]:checked) .pilot-step-params {
+  display: none;
+}
+
+.pilot-line-number {
+  color: var(--pilot-faint);
+  font-size: 0.75rem;
+}
+
+.pilot-line-number:hover {
+  color: var(--pilot-muted);
+}
+
+.pilot-step-body:has(> .pilot-inline-form:not([hidden])) .pilot-line-number {
+  display: none;
+}
+
+.pilot-step-due .pilot-btn {
+  color: var(--pilot-faint);
+}
+
+.pilot-step-due .pilot-tag {
+  color: inherit;
+}
+
+.pilot-checklist.pilot-drop-over {
+  outline: 2px dashed var(--pilot-primary);
+  outline-offset: 0.25rem;
+  border-radius: var(--pilot-radius);
+}
+
+[data-pilot-hold-copy] {
+  -webkit-touch-callout: none;
 }
 
 .pilot-step-group {
@@ -1231,6 +1318,59 @@ a.pilot-badge:hover {
 
 .pilot-card-foot {
   margin-top: auto;
+}
+
+.pilot-card-handle {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .pilot-card-handle {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.25rem;
+    display: flex;
+    padding: 0.25rem;
+    color: var(--pilot-faint);
+  }
+  .pilot-card:has(> .pilot-card-handle) .pilot-card-open {
+    padding-inline-end: 1.25rem;
+  }
+}
+.ui-sort-zone-touch {
+  touch-action: none;
+}
+
+.ui-dragging-body {
+  user-select: none;
+}
+
+.pilot-card-tools {
+  gap: 0.25rem;
+}
+
+.pilot-card .pilot-card-tools .pilot-btn-icon {
+  padding: 0.2rem 0.35rem;
+  font-size: 0.8rem;
+}
+
+.pilot-due-pick {
+  position: relative;
+}
+
+.pilot-due-input {
+  position: absolute;
+  inset: auto 0 0 auto;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pilot-due-day {
+  margin-inline-start: 0.4em;
 }
 
 .pilot-input-lg {

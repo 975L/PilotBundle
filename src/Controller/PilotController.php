@@ -185,7 +185,6 @@ class PilotController extends AbstractController
             'reports' => $whole ? $this->reportRepository->findShownOn($project, $scope) : [],
             'cards' => $this->cardRepository->findOpen($project, $scope),
             'card_sets' => $this->cardSetRepository->findOfProject($project),
-            'max_lines' => CardFiller::MAX_LINES,
             'docs' => $whole ? $this->docRepository->findBy(['project' => $project], ['title' => 'ASC']) : [],
             'references' => $whole ? $this->docRepository->findReferences($project) : [],
             'done' => $this->cardRepository->countDone($project, $scope),
@@ -232,21 +231,6 @@ class PilotController extends AbstractController
         $color = strtolower($request->request->getString('color'));
         if (1 === preg_match('/^#[0-9a-f]{6}$/', $color) && $this->isCsrfTokenValid('pilot_project_color' . $project->getId(), $request->request->getString('_token'))) {
             $project->setColor($color);
-            $this->entityManager->flush();
-        }
-
-        return $this->redirectToRoute(self::PROJECT_ROUTE, ['slug' => $project->getSlug()]);
-    }
-
-    // Cards added to the space from a pasted list, one per line, the titles already there left aside
-    #[Route('/pilot/space/{slug}/cards', name: 'pilot_project_cards', methods: ['POST'])]
-    public function cards(#[MapEntity(mapping: ['slug' => 'slug'])] Project $project, Request $request): RedirectResponse
-    {
-        $this->guard($project, PilotAccess::EDIT);
-        if ($this->isCsrfTokenValid('pilot_project_cards' . $project->getId(), $request->request->getString('_token'))) {
-            foreach ($this->cardFiller->fill($project, $request->request->getString('titles'), $this->cardSetRepository->find((int) $request->request->getString('collection'))) as $card) {
-                $this->entityManager->persist($card);
-            }
             $this->entityManager->flush();
         }
 
@@ -598,8 +582,8 @@ class PilotController extends AbstractController
         return new BinaryFileResponse($path, Response::HTTP_OK, $headers, true, null === $media ? ResponseHeaderBag::DISPOSITION_ATTACHMENT : null);
     }
 
-    // Done, back to do, a date (empty sends it back to the backlog), another space, its title and note, a feedback added (with its screenshot), its screenshot set or removed, its steps reordered, a step ticked or run, or a machine gesture; then back where the gesture came from
-    #[Route('/pilot/card/{id}/{gesture}', name: 'pilot_card_gesture', requirements: ['id' => '\d+', 'gesture' => 'done|reopen|schedule|move|edit|assign|unassign|stepadd|feedbackadd|feedbackimage|stepedit|steporder|step|runstep|cancel|feedbackrun'], methods: ['POST'])]
+    // Done, back to do, a date (empty sends it back to the backlog), another space, its title and note, a feedback added (with its screenshot), a line's screenshot set or removed, a step's day, a feedback made a step, its steps reordered, a step ticked or run, or a machine gesture; then back where the gesture came from
+    #[Route('/pilot/card/{id}/{gesture}', name: 'pilot_card_gesture', requirements: ['id' => '\d+', 'gesture' => 'done|reopen|schedule|move|edit|assign|unassign|stepadd|feedbackadd|feedbackimage|stepedit|stepdue|tostep|steporder|step|runstep|cancel|feedbackrun'], methods: ['POST'])]
     public function gesture(Card $card, string $gesture, Request $request): Response
     {
         $this->guard($card, PilotAccess::VIEW);
@@ -631,7 +615,7 @@ class PilotController extends AbstractController
         return $this->redirect($this->back($request, $this->generateUrl(self::CARD_ROUTE, ['id' => $card->getId()])));
     }
 
-    // A card added in one line to a space's backlog, laid with the space's template, pointing to one of its references when added from its page; then opened over the page it was added from
+    // A card added by its title and an optional description to a space's backlog, laid with the space's template, pointing to one of its references when added from its page; then opened over the page it was added from
     #[Route('/pilot/card/new', name: 'pilot_card_new', methods: ['POST'])]
     public function newCard(Request $request): Response
     {
@@ -644,7 +628,8 @@ class PilotController extends AbstractController
         }
         $this->guard($project, PilotAccess::EDIT);
         $doc = $this->docRepository->find((int) $request->request->getString('doc'));
-        $card = $this->cardFiller->card($project, $title, $this->cardSetRepository->find((int) $request->request->getString('collection')))->setDoc($doc?->getProject() === $project ? $doc : null);
+        $note = trim($request->request->getString('note'));
+        $card = $this->cardFiller->card($project, $title, $this->cardSetRepository->find((int) $request->request->getString('collection')))->setDoc($doc?->getProject() === $project ? $doc : null)->setNote('' !== $note ? $note : null);
         $this->entityManager->persist($card);
         $this->entityManager->flush();
 
@@ -670,7 +655,8 @@ class PilotController extends AbstractController
         $this->entityManager->flush();
         $url = $this->generateUrl(self::CARD_ROUTE, ['id' => $copy->getId()]);
 
-        return $dialog ? new Response(null, Response::HTTP_NO_CONTENT, [self::LOCATION_HEADER => $url]) : $this->redirect($url);
+        // From a tile, the copy opened over the page it was made on
+        return $dialog ? new Response(null, Response::HTTP_NO_CONTENT, [self::LOCATION_HEADER => $url]) : $this->redirect(strtok($this->back($request, $url), '#') . '#card-' . $copy->getId());
     }
 
     // A card deleted for good with its picture, its runs and the files they kept, refused while a machine works on it; then back to its space, the dialog closing
@@ -711,6 +697,8 @@ class PilotController extends AbstractController
             'feedbackadd' => $this->feedbackAdd($card, $request),
             'feedbackimage' => $this->feedbackImage($card, $request),
             'stepedit' => $this->stepEdit($card, $request),
+            'stepdue' => $card->setStepDue($request->request->getInt('index', -1), $this->day($request->request->getString('due'))),
+            'tostep' => $card->feedbackToStep($request->request->getInt('index', -1)),
             'steporder' => $this->stepOrder->reorder($card, array_values(array_map(intval(...), array_filter($request->request->all('order'), is_numeric(...))))),
             'step' => $this->cardFlow->tick($card, $request->request->getInt('index', -1)),
             'runstep' => $this->cardFlow->runStep($card, $request->request->getInt('index', -1)),
@@ -784,7 +772,7 @@ class PilotController extends AbstractController
         return [] !== $images && $added !== $before ? $card->setFeedbackImages((int) $added, $images) : $card;
     }
 
-    // A screenshot added to a feedback, refused once it holds MAX_FEEDBACK_IMAGES before the file is kept, or the one named taken off by « remove »
+    // A screenshot added to a line, a step or a feedback, refused once it holds MAX_FEEDBACK_IMAGES before the file is kept, or the one named taken off by « remove »
     private function feedbackImage(Card $card, Request $request): Card
     {
         $index = $request->request->getInt('index', -1);
@@ -792,7 +780,7 @@ class PilotController extends AbstractController
         if ($request->request->has('remove')) {
             return $card->removeFeedbackImage($index, $request->request->getString('remove'));
         }
-        if (!$file instanceof UploadedFile || !$card->isFeedback($index)) {
+        if (!$file instanceof UploadedFile || !isset($card->getChecklist()[$index])) {
             return $card;
         }
         $card->expectImageRoom($index);
@@ -806,11 +794,17 @@ class PilotController extends AbstractController
         return $this->cardImages->storeFeedback($file) ?? throw new FlowException(t('label.card_image_refused', [], 'pilot'));
     }
 
-    // A step's text and, when posted, the machine action it names and that action's parameters, these written only once changed so a value holding « ; » survives a rename; an empty text removes the step
+    // A step's text and, when posted, its group, the machine action it names and that action's parameters, these written only once changed so a value holding « ; » survives a rename; an empty text removes the step
     private function stepEdit(Card $card, Request $request): Card
     {
         $index = $request->request->getInt('index', -1);
         $text = $request->request->getString('text');
+        // Joining another group may move the step, found again by its number; the same group posted again leaves it where it is
+        $group = trim($request->request->getString('group'));
+        if ('' !== trim($text) && $request->request->has('group') && $group !== ($card->getChecklist()[$index]['g'] ?? '')) {
+            $number = $card->getChecklist()[$index]['n'] ?? 0;
+            $index = $card->setStepGroup($index, $group)->lineIndex($number) ?? $index;
+        }
         $params = trim($request->request->getString('params'));
         $changed = $request->request->has('params') && $params !== PlanStep::paramsText($card->getChecklist()[$index]['params'] ?? [], '; ');
         if ('' !== trim($text) && $request->request->has('action')) {

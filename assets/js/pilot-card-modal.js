@@ -43,9 +43,11 @@ export default class extends Controller {
         window.addEventListener("popstate", this.onPopState);
         this.dialogTarget.addEventListener("close", () => this.closed());
         this.dialogTarget.addEventListener("click", (event) => { if (event.target === this.dialogTarget) this.dialogTarget.close(); });
-        // A horizontal swipe on the dialog goes to the card beside, as its arrows do
+        // A horizontal swipe on the dialog goes to the card beside, as its arrows do, the card following the finger meanwhile
         this.dialogTarget.addEventListener("touchstart", (event) => this.touched(event), { passive: true });
+        this.dialogTarget.addEventListener("touchmove", (event) => this.dragged(event), { passive: true });
         this.dialogTarget.addEventListener("touchend", (event) => this.swiped(event));
+        this.dialogTarget.addEventListener("touchcancel", () => this.slide(0));
         // The card read again by pilot-run-watch changed: the page behind shows it once the dialog closes
         this.dialogTarget.addEventListener("pilot:changed", () => { this.changed = true; });
         this.follow();
@@ -98,7 +100,7 @@ export default class extends Controller {
         return 0 < open.length;
     }
 
-    // A plain click on a card's title or a file's link (data-pilot-dialog naming it); a click asking for a new tab or window, or made during a guided project, keeps the browser's own behaviour
+    // A plain click on a card's title, its print or a file's link (data-pilot-dialog naming it); a click asking for a new tab or window, or made during a guided project, keeps the browser's own behaviour
     click(event) {
         if (this.zoomed(event)) return;
 
@@ -107,7 +109,9 @@ export default class extends Controller {
 
         event.preventDefault();
         window.history.pushState(null, "", "#" + link.dataset.pilotDialog);
-        this.open(link.href);
+        // The print of a tile (data-pilot-print) once its card shows in the dialog
+        const opened = this.open(link.href);
+        if (undefined !== link.dataset.pilotPrint) opened.then(() => { if (this.dialogTarget.open) window.print(); });
     }
 
     // A screenshot (data-pilot-zoom) shown full size in its own dialog rather than in a new tab, a click anywhere on it closing it
@@ -213,11 +217,12 @@ export default class extends Controller {
     // The card beside shown in the dialog, the address naming it in place of the one it replaces, so the back button still closes the dialog; a field saved by the click that leaves it is waited for
     go(step) {
         const name = this.beside(step);
-        if (!name) return;
+        if (!name) return null;
 
         const link = this.element.querySelector(`a[data-pilot-dialog="${name}"]`);
         window.history.replaceState(null, "", "#" + name);
-        Promise.resolve(this.pending).finally(() => this.open(link.href));
+
+        return Promise.resolve(this.pending).finally(() => this.open(link.href));
     }
 
     // Left and right arrow keys step through the cards while the dialog is the one on top, never while a field is typed in nor with a modifier
@@ -236,17 +241,45 @@ export default class extends Controller {
         this.swipe = 1 === event.touches.length && !event.target.closest("input, textarea, select, [contenteditable], .pilot-sort-handle, pre, table") ? { x: start.clientX, y: start.clientY } : null;
     }
 
-    // A swipe clearly sideways, long enough and with no text selected, goes to the card after (to the left) or before (to the right)
+    // The card follows a finger moving clearly sideways, held back where no card is beside
+    dragged(event) {
+        const start = this.swipe;
+        if (!start || 1 !== event.touches.length) return;
+
+        const dx = event.touches[0].clientX - start.x;
+        const dy = event.touches[0].clientY - start.y;
+        if (!start.moving && (12 > Math.abs(dx) || Math.abs(dx) < 2 * Math.abs(dy))) return;
+
+        start.moving = true;
+        this.slide(null === this.beside(0 > dx ? 1 : -1) ? dx / 4 : dx, true);
+    }
+
+    // A swipe clearly sideways, long enough and with no text selected, slides the card out and the card after (to the left) or before (to the right) in; a shorter one puts it back
     swiped(event) {
         const start = this.swipe;
         this.swipe = null;
-        if (!start || "" !== String(window.getSelection())) return;
+        if (!start) return;
 
         const dx = event.changedTouches[0].clientX - start.x;
         const dy = event.changedTouches[0].clientY - start.y;
-        if (60 > Math.abs(dx) || Math.abs(dx) < 2 * Math.abs(dy)) return;
+        const step = 0 > dx ? 1 : -1;
+        if (60 > Math.abs(dx) || Math.abs(dx) < 2 * Math.abs(dy) || "" !== String(window.getSelection()) || null === this.beside(step)) {
+            this.slide(0);
 
-        this.go(0 > dx ? 1 : -1);
+            return;
+        }
+
+        this.slide(-step * window.innerWidth);
+        this.go(step)?.finally(() => {
+            this.slide(step * window.innerWidth, true);
+            requestAnimationFrame(() => requestAnimationFrame(() => this.slide(0)));
+        });
+    }
+
+    // The card shifted sideways by so many pixels, at once while a finger holds it, eased otherwise
+    slide(offset, held = false) {
+        this.dialogTarget.classList.toggle("pilot-swiping", held);
+        this.dialogTarget.style.setProperty("--pilot-swipe", offset + "px");
     }
 
     // The page fetched, its dialog part alone kept, a reply overtaken by a later opening (arrows pressed in a row) dropped; a failure said, the card's own address leading back here

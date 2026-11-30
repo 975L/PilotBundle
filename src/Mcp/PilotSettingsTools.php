@@ -23,6 +23,7 @@ use c975L\PilotBundle\Repository\MachineRepository;
 use c975L\PilotBundle\Repository\PlanTemplateRepository;
 use c975L\PilotBundle\Repository\ProjectRepository;
 use c975L\PilotBundle\Security\PilotAccess;
+use c975L\PilotBundle\Service\CardImages;
 use c975L\PilotBundle\Service\StepOrder;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\EntityManagerInterface;
@@ -42,6 +43,7 @@ class PilotSettingsTools
         private readonly CardSetRepository $cardSetRepository,
         private readonly CardRepository $cardRepository,
         private readonly StepOrder $stepOrder,
+        private readonly CardImages $cardImages,
         private readonly PilotAccess $pilotAccess,
         private readonly EntityManagerInterface $entityManager,
         private readonly ClockInterface $clock,
@@ -104,10 +106,9 @@ class PilotSettingsTools
             $found->setSteps($this->steps($steps));
         }
         $this->entityManager->persist($found);
-        if (null !== $found->getId()) {
-            $this->stepOrder->fromTemplate($found, $previous);
-        }
+        $dropped = null === $found->getId() ? [] : $this->stepOrder->fromTemplate($found, $previous);
         $this->entityManager->flush();
+        $this->cardImages->forget($dropped);
 
         return $this->described($found);
     }

@@ -5,6 +5,6 @@
     {% if finished %}
         <button class="pilot-btn pilot-card-reopen" title="{{ 'label.reopen'|trans({}, 'pilot') }}" aria-label="{{ 'label.reopen'|trans({}, 'pilot') }}">{{ pilot_icon('rotate-left') }}{% if toggle_named ?? false %}{{ 'label.reopen'|trans({}, 'pilot') }}{% endif %}</button>
     {% else %}
-        <button class="pilot-btn pilot-btn-outline-success" title="{{ 'label.done'|trans({}, 'pilot') }}" aria-label="{{ 'label.done'|trans({}, 'pilot') }}">{{ pilot_icon('check') }}</button>
+        <button class="pilot-btn pilot-btn-tick" title="{{ 'label.done'|trans({}, 'pilot') }}" aria-label="{{ 'label.done'|trans({}, 'pilot') }}">{{ pilot_icon('check') }}</button>
     {% endif %}
 </form>

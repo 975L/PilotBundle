@@ -92,7 +92,7 @@
             <section class="pilot-tab-pane" role="tabpanel" id="pilot-pane-{{ pane.key }}" aria-labelledby="pilot-tab-{{ pane.key }}" data-pilot-tabs-target="pane" data-tab="{{ pane.key }}"{{ not loop.first ? ' hidden' }}>
                 {% if can_edit or (can_manage and pane.set) %}
                     <div class="pilot-row pilot-mb-sm">
-                        {% if can_edit %}{% include '@c975LPilot/pilot/_card_new.html.twig' with {new_project: project, new_set: pane.set, new_paste: true} %}{% endif %}
+                        {% if can_edit %}{% include '@c975LPilot/pilot/_card_new.html.twig' with {new_project: project, new_set: pane.set} %}{% endif %}
                         {% if can_manage and pane.set %}{% include '@c975LPilot/pilot/_collection_edit.html.twig' with {set: pane.set} %}{% endif %}
                     </div>
                 {% endif %}

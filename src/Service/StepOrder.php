@@ -63,16 +63,25 @@ class StepOrder
         return null !== $card->getTemplate();
     }
 
-    // A checklist template saved: each open card takes its steps in the template's order, gains the steps added, those it shares keeping their ticks, loses the ones removed unless ticked, its own steps kept after
-    /** @param list<array{title: string, action?: string, params?: array<string, string>, after?: list<int>, group?: string}> $previous */
-    public function fromTemplate(PlanTemplate $template, array $previous): void
+    // A checklist template saved: each open card takes its steps in the template's order, gains the steps added, those it shares keeping their ticks, loses the ones removed unless ticked, its own steps kept after; the screenshots of the steps lost given back, for the caller to remove once written
+    /**
+     * @param list<array{title: string, action?: string, params?: array<string, string>, after?: list<int>, group?: string}> $previous
+     *
+     * @return list<string>
+     */
+    public function fromTemplate(PlanTemplate $template, array $previous): array
     {
         $steps = $template->getSteps();
         $current = array_map(self::templateKey(...), $steps);
         $before = array_map(self::templateKey(...), $previous);
+        $dropped = [];
         foreach ($this->cardRepository->findOpenOfTemplate($template) as $card) {
+            $images = $card->getFeedbackImages();
             $this->relay($card, $steps, $current, $before);
+            $dropped = [...$dropped, ...array_diff($images, $card->getFeedbackImages())];
         }
+
+        return $dropped;
     }
 
     // One card laid again after its template: shared steps as they were, in their template step's group (a title holding {variables} known by the text that fills it), new ones filled with the values the card's steps already give, or the card's title on a card laid outside any plan

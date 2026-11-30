@@ -148,7 +148,8 @@ class PilotGuidedProjectProviderTest extends TestCase
     // The card's number project ends on the arrow going to the card beside
     public function testTheNumberProjectEndsOnTheNextArrow(): void
     {
-        $step = $this->guidedProjects()[3]['steps'][4];
+        $steps = $this->guidedProjects()[3]['steps'];
+        $step = $steps[array_key_last($steps)];
 
         $this->assertSame('label.guided_step_pilot_number_next', $step['label']);
         $this->assertSame('.pilot-dialog-next', $step['highlight']);

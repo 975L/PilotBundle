@@ -13,7 +13,6 @@ namespace c975L\PilotBundle\Repository;
 use c975L\PilotBundle\Entity\Card;
 use c975L\PilotBundle\Entity\Doc;
 use c975L\PilotBundle\Entity\Project;
-use c975L\PilotBundle\Enum\CardStatus;
 use c975L\PilotBundle\Security\PilotScope;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -72,7 +71,7 @@ class DocRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    // A project's references common to its work: its files but the one that belongs to a single open card (shown on that card), by title
+    // A project's references common to its work: its files but the one that belongs to a single card, open or done (shown on that card, kept with it once done), by title
     /**
      * @return list<Doc>
      */
@@ -80,8 +79,7 @@ class DocRepository extends ServiceEntityRepository
     {
         return $this->createQueryBuilder('d')
             ->where('d.project = :project')
-            ->andWhere('d.id NOT IN (SELECT IDENTITY(c.doc) FROM ' . Card::class . ' c WHERE c.doc IS NOT NULL GROUP BY c.doc HAVING COUNT(c.id) = 1 AND SUM(CASE WHEN c.status = :done THEN 0 ELSE 1 END) = 1)')
-            ->setParameter('done', CardStatus::Done)
+            ->andWhere('d.id NOT IN (SELECT IDENTITY(c.doc) FROM ' . Card::class . ' c WHERE c.doc IS NOT NULL GROUP BY c.doc HAVING COUNT(c.id) = 1)')
             ->setParameter('project', $project)
             ->orderBy('d.title', \SortDirection::Ascending)
             ->getQuery()

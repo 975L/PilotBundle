@@ -15,6 +15,7 @@ use c975L\PilotBundle\Entity\Project;
 use c975L\PilotBundle\Enum\CardStatus;
 use c975L\PilotBundle\Service\CardFlow;
 use c975L\PilotBundle\Service\PlanFactory;
+use c975L\PilotBundle\Tests\Fixtures\Lines;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Clock\MockClock;
 
@@ -49,7 +50,7 @@ class PlanFactoryTest extends TestCase
 
         $this->assertCount(1, $cards);
         $this->assertSame('Item 1', $cards[0]->getTitle());
-        $this->assertSame([['t' => 'Write item-1'], ['t' => 'Build item-1', 'action' => 'build', 'params' => ['item' => 'item-1', 'mode' => 'test']], ['t' => 'Publish']], $cards[0]->getChecklist());
+        $this->assertSame([['t' => 'Write item-1'], ['t' => 'Build item-1', 'action' => 'build', 'params' => ['item' => 'item-1', 'mode' => 'test']], ['t' => 'Publish']], Lines::bare($cards[0]->getChecklist()));
         $this->assertSame(CardStatus::Ready, $cards[0]->getStatus());
     }
 
@@ -76,6 +77,6 @@ class PlanFactoryTest extends TestCase
         $template = new PlanTemplate('catalog', [['title' => 'Write', 'group' => 'Book'], ['title' => 'Publish']]);
         $card = $this->factory->create($template, new Project('catalog', 'Catalog'), 'Item 1', [])->getCards()->first();
 
-        $this->assertSame([['t' => 'Write', 'g' => 'Book'], ['t' => 'Publish']], $card->getChecklist());
+        $this->assertSame([['t' => 'Write', 'g' => 'Book'], ['t' => 'Publish']], Lines::bare($card->getChecklist()));
     }
 }

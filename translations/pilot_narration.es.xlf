@@ -12,7 +12,7 @@
             </trans-unit>
             <trans-unit id="DCPEUea">
                 <source>narration.guided_step_pilot_agent_open</source>
-                <target>Abra las páginas del pilotaje, en su panel.</target>
+                <target>Abra las páginas de Pilot, en su panel.</target>
             </trans-unit>
             <trans-unit id="lxe.fUM">
                 <source>narration.guided_step_pilot_agent_run</source>
@@ -26,13 +26,21 @@
                 <source>narration.guided_step_pilot_agent_watch</source>
                 <target>Siga sus pasos: el agente marca cada uno que termina y comenta lo que hizo.</target>
             </trans-unit>
+            <trans-unit id="stfJXGZ">
+                <source>narration.guided_step_pilot_card_move</source>
+                <target>En la tarjeta abierta, haga clic en « Otro espacio » y elija adónde va.</target>
+            </trans-unit>
             <trans-unit id="WCGaA4V">
                 <source>narration.guided_step_pilot_card_new</source>
                 <target>Haga clic en el más de la pestaña donde va la tarjeta.</target>
             </trans-unit>
+            <trans-unit id="ZPv.qe7">
+                <source>narration.guided_step_pilot_card_note</source>
+                <target>Escriba una descripción bajo el título si lo desea, y añada la tarjeta.</target>
+            </trans-unit>
             <trans-unit id="CVhB4SC">
                 <source>narration.guided_step_pilot_card_open</source>
-                <target>Abra las páginas del pilotaje, en su panel.</target>
+                <target>Abra las páginas de Pilot, en su panel.</target>
             </trans-unit>
             <trans-unit id="v3b5ELx">
                 <source>narration.guided_step_pilot_card_space</source>
@@ -40,7 +48,7 @@
             </trans-unit>
             <trans-unit id="nK7qYns">
                 <source>narration.guided_step_pilot_card_title</source>
-                <target>Escriba su título y pulse Intro: la tarjeta se añade a la pestaña.</target>
+                <target>Escriba su título y pase a su descripción.</target>
             </trans-unit>
             <trans-unit id="MK3qNqw">
                 <source>narration.guided_step_pilot_credits_api_key</source>
@@ -48,7 +56,7 @@
             </trans-unit>
             <trans-unit id="TQi_db.">
                 <source>narration.guided_step_pilot_credits_dashboard</source>
-                <target>Haga clic en el nombre del pilotaje para volver al panel.</target>
+                <target>Haga clic en el nombre Pilot para volver al panel.</target>
             </trans-unit>
             <trans-unit id="udnBeFM">
                 <source>narration.guided_step_pilot_credits_done</source>
@@ -106,6 +114,10 @@
                 <source>narration.guided_step_pilot_number_card</source>
                 <target>Haga clic en el mosaico de una tarjeta: se abre sobre la página.</target>
             </trans-unit>
+            <trans-unit id=".BRDQZW">
+                <source>narration.guided_step_pilot_number_line</source>
+                <target>Haga clic en el pequeño número tras un paso: se copia, tarjeta y línea.</target>
+            </trans-unit>
             <trans-unit id="p61Q_cO">
                 <source>narration.guided_step_pilot_number_next</source>
                 <target>Haga clic en la flecha derecha, o deslice la tarjeta: la siguiente se abre en su lugar.</target>
@@ -116,7 +128,7 @@
             </trans-unit>
             <trans-unit id="3qzpfpd">
                 <source>narration.guided_step_pilot_number_open</source>
-                <target>Abra las páginas del pilotaje, en su panel.</target>
+                <target>Abra las páginas de Pilot, en su panel.</target>
             </trans-unit>
             <trans-unit id="fCBuxbo">
                 <source>narration.guided_step_pilot_number_space</source>
@@ -136,7 +148,7 @@
             </trans-unit>
             <trans-unit id="WZzL1wt">
                 <source>narration.guided_step_pilot_run_open</source>
-                <target>Abra las páginas del pilotaje, en su panel.</target>
+                <target>Abra las páginas de Pilot, en su panel.</target>
             </trans-unit>
             <trans-unit id="Eph6OId">
                 <source>narration.guided_step_pilot_run_run</source>
@@ -152,7 +164,7 @@
             </trans-unit>
             <trans-unit id="PvJqouY">
                 <source>narration.guided_step_pilot_search_open</source>
-                <target>Abra las páginas del pilotaje, en su panel.</target>
+                <target>Abra las páginas de Pilot, en su panel.</target>
             </trans-unit>
             <trans-unit id="Jbq4Cn7">
                 <source>narration.guided_step_pilot_search_words</source>
@@ -182,6 +194,14 @@
                 <source>narration.guided_step_pilot_steps_card</source>
                 <target>Haga clic en el mosaico de una tarjeta: se abre sobre la página.</target>
             </trans-unit>
+            <trans-unit id="zvkJr2m">
+                <source>narration.guided_step_pilot_steps_due</source>
+                <target>Haga clic en el calendario de un paso y elija su día.</target>
+            </trans-unit>
+            <trans-unit id="6YOhopZ">
+                <source>narration.guided_step_pilot_steps_edit</source>
+                <target>Haga doble clic en un paso para modificarlo, su grupo incluido.</target>
+            </trans-unit>
             <trans-unit id="18WlJ0e">
                 <source>narration.guided_step_pilot_steps_feedback</source>
                 <target>Anote un comentario después de los pasos, con hasta tres capturas pegadas en el campo si hace falta.</target>
@@ -192,7 +212,7 @@
             </trans-unit>
             <trans-unit id="GqUZgge">
                 <source>narration.guided_step_pilot_steps_open</source>
-                <target>Abra las páginas del pilotaje, en su panel.</target>
+                <target>Abra las páginas de Pilot, en su panel.</target>
             </trans-unit>
             <trans-unit id="pSDowMm">
                 <source>narration.guided_step_pilot_steps_space</source>
@@ -201,6 +221,10 @@
             <trans-unit id="OnobQL.">
                 <source>narration.guided_step_pilot_steps_step</source>
                 <target>Añada un paso en una línea, bajo los demás. En una tarjeta que sigue una plantilla, los pasos vienen de la plantilla.</target>
+            </trans-unit>
+            <trans-unit id="nrMTtwM">
+                <source>narration.guided_step_pilot_steps_tostep</source>
+                <target>Arrastre un comentario por su asa sobre los pasos: se convierte en el último.</target>
             </trans-unit>
             <trans-unit id="LBeYwZu">
                 <source>narration.guided_step_pilot_template_done</source>

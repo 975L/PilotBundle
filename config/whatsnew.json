@@ -1,5 +1,75 @@
 [
     {
+        "date": "2026-11-30",
+        "description": [
+            {
+                "en": "Pilot: the pages are named Pilot, with its logo at the top of the column.",
+                "fr": "Pilot : les pages s'appellent Pilot, avec son logo en haut de la colonne.",
+                "es": "Pilot: las páginas se llaman Pilot, con su logo arriba de la columna."
+            }
+        ]
+    },
+    {
+        "date": "2026-11-30",
+        "description": [
+            {
+                "en": "Pilot: a step is edited by a double click, in a box growing with its text (up to 1,500 characters), with its group, and copied by a long press of the finger; its machine parameters show once an action is chosen.",
+                "fr": "Pilot : une étape se modifie par un double-clic, dans un champ qui grandit avec son texte (jusqu'à 1 500 caractères), avec son groupe, et se copie par un appui long du doigt ; ses paramètres machine n'apparaissent qu'une action choisie.",
+                "es": "Pilot: un paso se modifica con un doble clic, en un campo que crece con su texto (hasta 1500 caracteres), con su grupo, y se copia con una pulsación larga del dedo; sus parámetros de máquina aparecen al elegir una acción."
+            }
+        ]
+    },
+    {
+        "date": "2026-11-30",
+        "description": [
+            {
+                "en": "Pilot: a step takes a day from its calendar, the card coming up on it on the dashboard without being dated, and up to three screenshots, like a comment; a comment dragged onto the steps becomes one.",
+                "fr": "Pilot : une étape prend un jour depuis son calendrier, la carte remontant ce jour-là au tableau de bord sans être datée, et jusqu'à trois captures, comme un commentaire ; un commentaire glissé sur les étapes en devient une.",
+                "es": "Pilot: un paso toma un día desde su calendario, la tarjeta subiendo ese día al panel sin quedar fechada, y hasta tres capturas, como un comentario; un comentario arrastrado sobre los pasos se convierte en uno."
+            }
+        ]
+    },
+    {
+        "date": "2026-11-30",
+        "description": [
+            {
+                "en": "Pilot: every step and comment has a number of its own, copied by a click to name it to an agent (n° 1772.12).",
+                "fr": "Pilot : chaque étape et commentaire a son numéro, copié d'un clic pour le citer à un agent (n° 1772.12).",
+                "es": "Pilot: cada paso y comentario tiene su número, copiado con un clic para citarlo a un agente (n.º 1772.12)."
+            }
+        ]
+    },
+    {
+        "date": "2026-11-30",
+        "description": [
+            {
+                "en": "Pilot: an open card shows how many steps are ticked with its bar and counts its comments; its ticked steps stay folded when a step is ticked, and it moves to another space from « Other space ».",
+                "fr": "Pilot : une carte ouverte montre ses étapes cochées avec sa barre et compte ses commentaires ; ses étapes cochées restent repliées quand on en coche une, et elle passe dans un autre espace par « Autre espace ».",
+                "es": "Pilot: una tarjeta abierta muestra sus pasos marcados con su barra y cuenta sus comentarios; sus pasos marcados quedan plegados al marcar uno, y pasa a otro espacio con « Otro espacio »."
+            }
+        ]
+    },
+    {
+        "date": "2026-11-30",
+        "description": [
+            {
+                "en": "Pilot: the tiles carry the tools of the card — its day picked from the calendar and saved at once, a copy, its markdown, its print — their box grey until ticked, a mark for a card laid from a template and « All done » for one kept open with every step ticked; on a phone a tile is dragged by its handle and an open card follows the finger when swiped.",
+                "fr": "Pilot : les tuiles portent les outils de la carte — son jour choisi au calendrier et enregistré aussitôt, une copie, son markdown, son impression —, leur coche grise tant qu'elle n'est pas cochée, une marque pour une carte issue d'un modèle et « Tout fait » pour une carte gardée ouverte toutes étapes cochées ; sur téléphone une tuile se glisse par sa poignée et une carte ouverte suit le doigt au glissement.",
+                "es": "Pilot: las fichas llevan las herramientas de la tarjeta — su día elegido en el calendario y guardado al instante, una copia, su markdown, su impresión —, su casilla gris hasta marcarla, una marca para una tarjeta creada desde una plantilla y « Todo hecho » para una abierta con todos sus pasos marcados; en el teléfono una ficha se arrastra por su asa y una tarjeta abierta sigue al dedo al deslizar."
+            }
+        ]
+    },
+    {
+        "date": "2026-11-30",
+        "description": [
+            {
+                "en": "Pilot: a card is added by its title and a description, and a reference of a single card stays with it once that card is done.",
+                "fr": "Pilot : une carte s'ajoute par son titre et une description, et la référence d'une seule carte reste avec elle une fois la carte terminée.",
+                "es": "Pilot: una tarjeta se añade por su título y una descripción, y la referencia de una sola tarjeta se queda con ella una vez terminada."
+            }
+        ]
+    },
+    {
         "date": "2026-11-27",
         "description": [
             {

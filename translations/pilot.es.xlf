@@ -70,9 +70,17 @@
                 <source>description.guided_step_pilot_agent_watch</source>
                 <target>Marca cada paso que termina y comenta lo que hizo.</target>
             </trans-unit>
+            <trans-unit id="zdD6ooE">
+                <source>description.guided_step_pilot_card_move</source>
+                <target>Una vez abierta, « Otro espacio » la lleva a otro espacio, útil en un teléfono que no muestra la columna de espacios.</target>
+            </trans-unit>
             <trans-unit id="LDz0SQV">
                 <source>description.guided_step_pilot_card_new</source>
                 <target>El + de una pestaña añade una tarjeta a esa colección.</target>
+            </trans-unit>
+            <trans-unit id="A03AyHZ">
+                <source>description.guided_step_pilot_card_note</source>
+                <target>Bajo su título, una descripción opcional en markdown, mostrada bajo el título de la tarjeta.</target>
             </trans-unit>
             <trans-unit id="z5wlNJ.">
                 <source>description.guided_step_pilot_card_open</source>
@@ -84,7 +92,7 @@
             </trans-unit>
             <trans-unit id="J.F6Dq_">
                 <source>description.guided_step_pilot_card_title</source>
-                <target>Una línea hace una tarjeta; una lista pegada hace una tarjeta por línea.</target>
+                <target>Su título primero, en una línea; Intro añade la tarjeta al instante, una descripción puede ir debajo antes.</target>
             </trans-unit>
             <trans-unit id="sGtWI89">
                 <source>description.guided_step_pilot_credits_api_key</source>
@@ -92,7 +100,7 @@
             </trans-unit>
             <trans-unit id="G20BlDr">
                 <source>description.guided_step_pilot_credits_dashboard</source>
-                <target>El nombre del pilotaje, arriba a la izquierda, lleva a él.</target>
+                <target>El nombre Pilot, arriba a la izquierda, lleva a él.</target>
             </trans-unit>
             <trans-unit id="lGuPaul">
                 <source>description.guided_step_pilot_credits_done</source>
@@ -149,6 +157,10 @@
             <trans-unit id="suU7fru">
                 <source>description.guided_step_pilot_number_card</source>
                 <target>Su mosaico muestra su número; un clic en él abre la tarjeta sobre la página.</target>
+            </trans-unit>
+            <trans-unit id="06e0IzC">
+                <source>description.guided_step_pilot_number_line</source>
+                <target>Cada paso y comentario tiene su número tras su texto, conservado sea cual sea su lugar; un clic lo copia, con el número de la tarjeta.</target>
             </trans-unit>
             <trans-unit id="Gu7fqUb">
                 <source>description.guided_step_pilot_number_next</source>
@@ -226,6 +238,14 @@
                 <source>description.guided_step_pilot_steps_card</source>
                 <target>Un clic en su mosaico la abre sobre la página.</target>
             </trans-unit>
+            <trans-unit id="KzUXmuv">
+                <source>description.guided_step_pilot_steps_due</source>
+                <target>El calendario de un paso le da un día: la tarjeta sube ese día al panel, sin quedar fechada ella misma.</target>
+            </trans-unit>
+            <trans-unit id="PGIQxDL">
+                <source>description.guided_step_pilot_steps_edit</source>
+                <target>Un doble clic en un paso modifica su texto, su grupo y su acción de máquina; una pulsación larga del dedo lo copia.</target>
+            </trans-unit>
             <trans-unit id="rlwMvLX">
                 <source>description.guided_step_pilot_steps_feedback</source>
                 <target>Una corrección o una idea después de los pasos, con hasta tres capturas pegadas en el campo si hace falta; los ya marcados al principio se pliegan bajo un solo título.</target>
@@ -245,6 +265,10 @@
             <trans-unit id="_D0Y6Dk">
                 <source>description.guided_step_pilot_steps_step</source>
                 <target>Una línea por paso; un paso puede nombrar una acción de máquina, lanzada con su botón, y los valores que pide, con un clic en su texto; ninguna acción sale de otro sitio. En una tarjeta que sigue una plantilla, los pasos vienen de la plantilla.</target>
+            </trans-unit>
+            <trans-unit id="ko9pEDa">
+                <source>description.guided_step_pilot_steps_tostep</source>
+                <target>Un comentario arrastrado por su asa sobre los pasos se convierte en el último de ellos, con sus capturas.</target>
             </trans-unit>
             <trans-unit id="IIwzwob">
                 <source>description.guided_step_pilot_template_done</source>
@@ -336,7 +360,7 @@
             </trans-unit>
             <trans-unit id="2CZvXot">
                 <source>label.ai_task</source>
-                <target>Aquí tienes una tarjeta de mi pilotaje, en markdown abajo. Lo que te confío: « %step% ». Hablemos antes de implementar.</target>
+                <target>Aquí tienes una tarjeta de mi Pilot, en markdown abajo. Lo que te confío: « %step% ». Hablemos antes de implementar.</target>
             </trans-unit>
             <trans-unit id="JHlt3eL">
                 <source>label.ask</source>
@@ -426,6 +450,10 @@
                 <source>label.card_edit</source>
                 <target>Haz clic para editar</target>
             </trans-unit>
+            <trans-unit id="tFRp2eT">
+                <source>label.card_from_template</source>
+                <target>Creada desde una plantilla</target>
+            </trans-unit>
             <trans-unit id="2XhdAom">
                 <source>label.card_image_download</source>
                 <target>Descargar la imagen</target>
@@ -442,6 +470,10 @@
                 <source>label.card_image_send</source>
                 <target>Enviar una imagen</target>
             </trans-unit>
+            <trans-unit id="rrSViRK">
+                <source>label.card_kept_open</source>
+                <target>Todo hecho</target>
+            </trans-unit>
             <trans-unit id="6x0Kr65">
                 <source>label.card_link_none</source>
                 <target>ninguno</target>
@@ -453,6 +485,10 @@
             <trans-unit id="dQc5Dgv">
                 <source>label.card_move_plan</source>
                 <target>Una tarjeta de un plan se queda en el espacio de su plan.</target>
+            </trans-unit>
+            <trans-unit id="khFgztr">
+                <source>label.card_move_space</source>
+                <target>Otro espacio</target>
             </trans-unit>
             <trans-unit id="tHxpxtn">
                 <source>label.card_new</source>
@@ -517,10 +553,6 @@
             <trans-unit id="gTzWFQi">
                 <source>label.cards</source>
                 <target>Tarjetas</target>
-            </trans-unit>
-            <trans-unit id="_j61Kq0">
-                <source>label.cards_add</source>
-                <target>Añadir varias: una línea por %item%</target>
             </trans-unit>
             <trans-unit id="fGzpfhk">
                 <source>label.cards_empty</source>
@@ -901,6 +933,10 @@
                 <source>label.feedback_ticked</source>
                 <target>Tratados (%count%)</target>
             </trans-unit>
+            <trans-unit id="335Uih5">
+                <source>label.feedback_to_step</source>
+                <target>Arrastrar sobre los pasos para convertirlo en paso</target>
+            </trans-unit>
             <trans-unit id="_J1nX.h">
                 <source>label.gesture_expired</source>
                 <target>El formulario caducó, recarga la página.</target>
@@ -963,7 +999,7 @@
             </trans-unit>
             <trans-unit id="7rMx2qh">
                 <source>label.guided_step_pilot_agent_open</source>
-                <target>Abrir el pilotaje</target>
+                <target>Abrir Pilot</target>
             </trans-unit>
             <trans-unit id="8KtbzXd">
                 <source>label.guided_step_pilot_agent_run</source>
@@ -977,13 +1013,21 @@
                 <source>label.guided_step_pilot_agent_watch</source>
                 <target>Seguir al agente</target>
             </trans-unit>
+            <trans-unit id="F1GHvN.">
+                <source>label.guided_step_pilot_card_move</source>
+                <target>Cámbiela de espacio</target>
+            </trans-unit>
             <trans-unit id="oJy6EmI">
                 <source>label.guided_step_pilot_card_new</source>
                 <target>Haga clic en el +</target>
             </trans-unit>
+            <trans-unit id="ZkQzZ.x">
+                <source>label.guided_step_pilot_card_note</source>
+                <target>Descríbala</target>
+            </trans-unit>
             <trans-unit id="wSkfhlL">
                 <source>label.guided_step_pilot_card_open</source>
-                <target>Abra el pilotaje</target>
+                <target>Abra Pilot</target>
             </trans-unit>
             <trans-unit id="V0FO8RJ">
                 <source>label.guided_step_pilot_card_space</source>
@@ -991,7 +1035,7 @@
             </trans-unit>
             <trans-unit id="xxuzKPq">
                 <source>label.guided_step_pilot_card_title</source>
-                <target>Escriba su título y pulse Intro</target>
+                <target>Escriba su título</target>
             </trans-unit>
             <trans-unit id="yGuSQOz">
                 <source>label.guided_step_pilot_credits_api_key</source>
@@ -1057,6 +1101,10 @@
                 <source>label.guided_step_pilot_number_card</source>
                 <target>Abra una tarjeta</target>
             </trans-unit>
+            <trans-unit id="yNycQnd">
+                <source>label.guided_step_pilot_number_line</source>
+                <target>Copie el número de una línea</target>
+            </trans-unit>
             <trans-unit id="GnhJcaQ">
                 <source>label.guided_step_pilot_number_next</source>
                 <target>Pase a la tarjeta contigua</target>
@@ -1067,7 +1115,7 @@
             </trans-unit>
             <trans-unit id="oml_4XK">
                 <source>label.guided_step_pilot_number_open</source>
-                <target>Abra el pilotaje</target>
+                <target>Abra Pilot</target>
             </trans-unit>
             <trans-unit id="uenJQik">
                 <source>label.guided_step_pilot_number_space</source>
@@ -1087,7 +1135,7 @@
             </trans-unit>
             <trans-unit id="yFxfbSD">
                 <source>label.guided_step_pilot_run_open</source>
-                <target>Abra el pilotaje</target>
+                <target>Abra Pilot</target>
             </trans-unit>
             <trans-unit id="XLafpuG">
                 <source>label.guided_step_pilot_run_run</source>
@@ -1103,7 +1151,7 @@
             </trans-unit>
             <trans-unit id="6baZCAr">
                 <source>label.guided_step_pilot_search_open</source>
-                <target>Abra el pilotaje</target>
+                <target>Abra Pilot</target>
             </trans-unit>
             <trans-unit id="awTe5jo">
                 <source>label.guided_step_pilot_search_words</source>
@@ -1133,6 +1181,14 @@
                 <source>label.guided_step_pilot_steps_card</source>
                 <target>Abra una tarjeta</target>
             </trans-unit>
+            <trans-unit id="UtThURA">
+                <source>label.guided_step_pilot_steps_due</source>
+                <target>Dele un día</target>
+            </trans-unit>
+            <trans-unit id="D81rsAH">
+                <source>label.guided_step_pilot_steps_edit</source>
+                <target>Modifique un paso</target>
+            </trans-unit>
             <trans-unit id="QtXE0Ao">
                 <source>label.guided_step_pilot_steps_feedback</source>
                 <target>Anote un comentario</target>
@@ -1143,7 +1199,7 @@
             </trans-unit>
             <trans-unit id="dYS52x0">
                 <source>label.guided_step_pilot_steps_open</source>
-                <target>Abra el pilotaje</target>
+                <target>Abra Pilot</target>
             </trans-unit>
             <trans-unit id="BP1WJOd">
                 <source>label.guided_step_pilot_steps_space</source>
@@ -1152,6 +1208,10 @@
             <trans-unit id="m9b_wPP">
                 <source>label.guided_step_pilot_steps_step</source>
                 <target>Añada un paso</target>
+            </trans-unit>
+            <trans-unit id="veSSrkh">
+                <source>label.guided_step_pilot_steps_tostep</source>
+                <target>Convierta un comentario en paso</target>
             </trans-unit>
             <trans-unit id="_OHs855">
                 <source>label.guided_step_pilot_template_done</source>
@@ -1193,9 +1253,17 @@
                 <source>label.info_card_doc_new</source>
                 <target>Título de la nueva referencia</target>
             </trans-unit>
+            <trans-unit id="IqO2MqR">
+                <source>label.info_card_kept_open</source>
+                <target>Todos sus pasos están marcados, la tarjeta sigue abierta como referencia o para lo que siga</target>
+            </trans-unit>
+            <trans-unit id="NLKt6iK">
+                <source>label.info_card_move_space</source>
+                <target>Mover la tarjeta a otro espacio</target>
+            </trans-unit>
             <trans-unit id="Sp7ejla">
                 <source>label.info_card_new</source>
-                <target>Nueva tarjeta, Intro para añadirla</target>
+                <target>Título de la nueva tarjeta</target>
             </trans-unit>
             <trans-unit id="EG_indX">
                 <source>label.info_card_note</source>
@@ -1204,10 +1272,6 @@
             <trans-unit id="YUG81Yr">
                 <source>label.info_card_waiting_on</source>
                 <target>Quién debe responder (vacío: nada que esperar)</target>
-            </trans-unit>
-            <trans-unit id="lMCgrss">
-                <source>label.info_cards_add</source>
-                <target>Un título por línea, %max% como máximo; un título que el espacio ya tiene se deja de lado.</target>
             </trans-unit>
             <trans-unit id="5ZJ5EkM">
                 <source>label.info_collection_delete</source>
@@ -1253,6 +1317,10 @@
                 <source>label.info_feedback_run</source>
                 <target>La máquina retoma la última acción de la tarjeta haciendo solo lo que piden los comentarios abiertos, marca los que trató y dice por qué deja los demás</target>
             </trans-unit>
+            <trans-unit id="NG4Cqlp">
+                <source>label.info_line_edit</source>
+                <target>Doble clic para modificar, pulsación larga para copiar</target>
+            </trans-unit>
             <trans-unit id="k5Ah_0s">
                 <source>label.info_machine_parallel</source>
                 <target>Cuántas ejecuciones lleva la máquina a la vez, según lo que soporta. Una acción marcada exclusiva en su actions.yaml siempre se ejecuta sola.</target>
@@ -1271,7 +1339,7 @@
             </trans-unit>
             <trans-unit id="oxNNeWJ">
                 <source>label.info_pilot</source>
-                <target>El pilotaje de todos los espacios: el panel, la búsqueda y la página de cada espacio.</target>
+                <target>Pilot para todos los espacios: el panel, la búsqueda y la página de cada espacio.</target>
             </trans-unit>
             <trans-unit id="3.31SY1">
                 <source>label.info_project</source>
@@ -1287,7 +1355,7 @@
             </trans-unit>
             <trans-unit id="_8BfrVA">
                 <source>label.info_projects</source>
-                <target>Los espacios del pilotaje: su nombre, color, sitios y lugar en la columna.</target>
+                <target>Los espacios de Pilot: su nombre, color, sitios y lugar en la columna.</target>
             </trans-unit>
             <trans-unit id="JgfAycz">
                 <source>label.info_run_no_machine</source>
@@ -1311,7 +1379,7 @@
             </trans-unit>
             <trans-unit id="QhFF29z">
                 <source>label.info_step_group</source>
-                <target>Los pasos de un mismo grupo se siguen y se pliegan juntos en la tarjeta (Libro, Película…). Vacío: sin grupo.</target>
+                <target>Ninguno, o el nombre de un grupo</target>
             </trans-unit>
             <trans-unit id="nkRHf1s">
                 <source>label.info_step_params</source>
@@ -1344,6 +1412,14 @@
             <trans-unit id=".c3ER3G">
                 <source>label.late</source>
                 <target>Atrasadas</target>
+            </trans-unit>
+            <trans-unit id=".H7Rraf">
+                <source>label.line_number</source>
+                <target>Tarjeta n.º %card%.%line%</target>
+            </trans-unit>
+            <trans-unit id="kqbXPCV">
+                <source>label.line_number_copy</source>
+                <target>Copiar el número de la línea, para citarla</target>
             </trans-unit>
             <trans-unit id="VCOHhjm">
                 <source>label.machine</source>
@@ -1439,7 +1515,7 @@
             </trans-unit>
             <trans-unit id="f8icqBu">
                 <source>label.pilot</source>
-                <target>Pilotaje</target>
+                <target>Pilot</target>
             </trans-unit>
             <trans-unit id="Tj2fHkm">
                 <source>label.plan_create</source>
@@ -1669,6 +1745,10 @@
                 <source>label.step_delete</source>
                 <target>Eliminar la línea</target>
             </trans-unit>
+            <trans-unit id="XAAV3Ex">
+                <source>label.step_due</source>
+                <target>Día del paso</target>
+            </trans-unit>
             <trans-unit id="1CiY47b">
                 <source>label.step_edit</source>
                 <target>Modificar el paso</target>
@@ -1712,6 +1792,10 @@
             <trans-unit id="sV6Za4c">
                 <source>label.step_waiting</source>
                 <target>A la espera de: %steps%</target>
+            </trans-unit>
+            <trans-unit id="TjbkKLY">
+                <source>label.steps_count</source>
+                <target>Pasos (%done%/%count%)</target>
             </trans-unit>
             <trans-unit id="5UPyb9h">
                 <source>label.steps_done</source>

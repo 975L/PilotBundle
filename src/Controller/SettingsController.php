@@ -17,6 +17,7 @@ use c975L\PilotBundle\Entity\Project;
 use c975L\PilotBundle\Repository\CardRepository;
 use c975L\PilotBundle\Repository\ProjectRepository;
 use c975L\PilotBundle\Security\PilotAccess;
+use c975L\PilotBundle\Service\CardImages;
 use c975L\PilotBundle\Service\CreditRefresher;
 use c975L\PilotBundle\Service\SettingsKinds;
 use c975L\PilotBundle\Service\StepOrder;
@@ -94,7 +95,7 @@ class SettingsController extends AbstractController
 
     // A row edited (a machine's token never shown again); a checklist template saved laying its steps on its open cards
     #[Route('/pilot/settings/{kind}/{id}', name: 'pilot_settings_edit', requirements: ['kind' => self::KINDS, 'id' => '\d+'], methods: ['GET', 'POST'])]
-    public function edit(string $kind, int $id, Request $request, StepOrder $stepOrder): Response
+    public function edit(string $kind, int $id, Request $request, StepOrder $stepOrder, CardImages $cardImages): Response
     {
         $this->denyUnlessAdmin(fully: true);
         $settings = $this->settingsKinds->get($kind);
@@ -102,11 +103,12 @@ class SettingsController extends AbstractController
         $previous = $row instanceof PlanTemplate ? $row->getSteps() : [];
         $form = $this->createForm($settings['form'], $row)->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-            if ($row instanceof PlanTemplate) {
-                $stepOrder->fromTemplate($row, $previous);
-            }
+            // The screenshots of the steps its cards lost removed once the cards are written
+            $dropped = $row instanceof PlanTemplate ? $stepOrder->fromTemplate($row, $previous) : [];
+            $saved = $this->saved($kind, $row);
+            $cardImages->forget($dropped);
 
-            return $this->saved($kind, $row);
+            return $saved;
         }
 
         return $this->formPage($kind, $settings, $form, $row);

@@ -39,7 +39,7 @@
         "symfony/http-client": "^8.0",
         "symfony/psr-http-message-bridge": "^8.0",
         "symfony/rate-limiter": "^8.0",
-        "symfony/routing": "^8.0",
+        "symfony/routing": "^8.2",
         "symfony/security-bundle": "^8.0",
         "symfony/string": "^8.0",
         "symfony/translation": "^8.0",

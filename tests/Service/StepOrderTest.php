@@ -17,6 +17,7 @@ use c975L\PilotBundle\Entity\Project;
 use c975L\PilotBundle\Entity\Run;
 use c975L\PilotBundle\Repository\CardRepository;
 use c975L\PilotBundle\Service\StepOrder;
+use c975L\PilotBundle\Tests\Fixtures\Lines;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Clock\MockClock;
 
@@ -46,7 +47,7 @@ class StepOrderTest extends TestCase
         $order = new StepOrder($repository, new MockClock('2026-11-19 10:00'));
 
         $order->fromTemplate($template, $template->getSteps());
-        $this->assertSame([['t' => 'Write item-1', 'done' => true], ['t' => 'Build', 'action' => 'build']], $card->getChecklist());
+        $this->assertSame([['t' => 'Write item-1', 'done' => true], ['t' => 'Build', 'action' => 'build']], Lines::bare($card->getChecklist()));
 
         $previous = $template->getSteps();
         $order->fromTemplate($template->setSteps([...$previous, ['title' => 'Clip {item}']]), $previous);
@@ -111,6 +112,19 @@ class StepOrderTest extends TestCase
         $this->assertSame(0, $run->getStep());
     }
 
+    // A template saved gives back the screenshots of the steps its cards lost, those of the steps kept left with them
+    public function testFromTemplateGivesBackTheLostScreenshots(): void
+    {
+        $project = new Project('catalog', 'Catalog');
+        $template = new PlanTemplate('catalog', [['title' => 'a']]);
+        $card = $this->card($project, $template, [['t' => 'a', 'img' => ['image-1.png']], ['t' => 'gone', 'img' => ['image-2.png', 'image-3.png']]]);
+        $repository = $this->createStub(CardRepository::class);
+        $repository->method('findOpenOfTemplate')->willReturn([$card]);
+
+        $this->assertSame(['image-2.png', 'image-3.png'], new StepOrder($repository, new MockClock('2026-11-18 10:00'))->fromTemplate($template, [['title' => 'a'], ['title' => 'gone']]));
+        $this->assertSame(['image-1.png'], $card->getFeedbackImages());
+    }
+
     // A template saved refreshes what each step of its open cards waits for, a step no longer naming any waiting for the previous one again
     public function testFromTemplateLaysAfter(): void
     {
@@ -133,7 +147,7 @@ class StepOrderTest extends TestCase
         $card = $this->card($project, $template, [['t' => 'review', 'done' => true], ['t' => 'build', 'action' => 'build'], ['t' => 'review']]);
         $run = $this->saveTemplate($card, $template, $previous);
 
-        $this->assertSame([['t' => 'review', 'done' => true], ['t' => 'review'], ['t' => 'build', 'action' => 'build']], $card->getChecklist());
+        $this->assertSame([['t' => 'review', 'done' => true], ['t' => 'review'], ['t' => 'build', 'action' => 'build']], Lines::bare($card->getChecklist()));
         $this->assertSame(2, $run->getStep());
     }
 
@@ -175,6 +189,6 @@ class StepOrderTest extends TestCase
         $card = $this->card($project, $template, [['t' => 'a', 'done' => true], ['t' => 'b', 'g' => 'Old']]);
         $this->saveTemplate($card, $template, $previous);
 
-        $this->assertSame([['t' => 'a', 'done' => true, 'g' => 'Book'], ['t' => 'b'], ['t' => 'c', 'g' => 'Film']], array_map(static fn (array $step): array => array_diff_key($step, ['after' => 1, 'doneAt' => 1]), $card->getChecklist()));
+        $this->assertSame([['t' => 'a', 'done' => true, 'g' => 'Book'], ['t' => 'b'], ['t' => 'c', 'g' => 'Film']], array_map(static fn (array $step): array => array_diff_key($step, ['after' => 1, 'doneAt' => 1]), Lines::bare($card->getChecklist())));
     }
 }

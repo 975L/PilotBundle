@@ -82,7 +82,7 @@ class PilotMcpProviderTest extends TestCase
         $this->other = new Project('other', 'Other');
         $this->card = new Card($this->catalog, 'item-1')->setDue(new \DateTimeImmutable('2026-11-19'))->addStep('step-1')->addStep('step-2')->setStepAction(0, 'action-1');
         $this->hidden = new Card($this->other, 'item-2');
-        foreach ([$this->catalog, $this->other, new CardSet($this->catalog, 'Stories'), new CardSet($this->catalog, 'Replies'), new Doc('catalog-file-1', 'file-1')->setProject($this->catalog)->write('summary-1', 'detail-1'), new Doc('other-file-2', 'file-2')->setProject($this->other), $this->card, $this->hidden, new Action('action-2')->declare('Action 2', ['item'])] as $entity) {
+        foreach ([$this->catalog, $this->other, new CardSet($this->catalog, 'Stories'), new CardSet($this->catalog, 'Replies'), new Doc('catalog-file-1', 'file-1')->setProject($this->catalog)->write('summary-1', 'detail-1'), new Doc('other-file-2', 'file-2')->setProject($this->other), $this->card, $this->hidden, new Action('action-1')->declare('Action 1', [])->addProject($this->catalog), new Action('action-2')->declare('Action 2', ['item'])] as $entity) {
             $this->entityManager->persist($entity);
         }
         $this->entityManager->flush();
@@ -157,7 +157,7 @@ class PilotMcpProviderTest extends TestCase
         $this->entityManager->flush();
 
         $this->assertSame(['key' => 'action-2', 'spaces' => ['catalog', 'other']], $this->tool('pilot_action_offer', ['action' => 'action-2', 'spaces' => ['catalog', 'other']]));
-        $this->assertSame(['machine-1'], $this->tool('pilot_actions')[0]['machines']);
+        $this->assertSame(['machine-1'], array_column($this->tool('pilot_actions'), 'machines', 'key')['action-2']);
         $this->assertSame([2, ['other'], true, ['action-2']], array_values(array_intersect_key($this->tool('pilot_machine_edit', ['machine' => 'machine-1', 'parallel' => 2, 'spaces' => ['other']]), array_flip(['parallel', 'spaces', 'online', 'actions']))));
         $this->assertStringContainsString('No machine', $this->toolError('pilot_machine_edit', ['machine' => 'machine-9']));
     }
@@ -348,7 +348,19 @@ class PilotMcpProviderTest extends TestCase
         $this->assertSame('The card has no step 1 naming a machine action.', $this->toolError('pilot_run_step', ['card' => $id, 'step' => 1]));
         $this->assertSame('flow.not_now', $this->toolError('pilot_run_step', ['card' => $id, 'step' => 0]));
         $steps = $this->tool('pilot_card', ['card' => $id])['steps'];
-        $this->assertSame(['index' => 0, 'text' => 'step-1', 'done' => false, 'action' => 'action-1', 'run' => 'queued'], $steps[0]);
+        $this->assertSame(['index' => 0, 'text' => 'step-1', 'done' => false, 'number' => 1, 'action' => 'action-1', 'run' => 'queued'], $steps[0]);
+    }
+
+    // A step naming an action its space is not offered never queued, whoever wrote it, the card left as it was
+    public function testRunStepRefusesActionNotOffered(): void
+    {
+        $id = (int) $this->card->getId();
+        $this->tool('pilot_edit_step', ['card' => $id, 'step' => 0, 'action' => 'action-2']);
+
+        $this->assertSame('flow.not_offered', $this->toolError('pilot_run_step', ['card' => $id, 'step' => 0]));
+        $this->assertArrayNotHasKey('run', $this->tool('pilot_card', ['card' => $id])['steps'][0]);
+        $this->tool('pilot_edit_step', ['card' => $id, 'step' => 0, 'action' => 'action-1']);
+        $this->assertSame('queued', $this->tool('pilot_run_step', ['card' => $id, 'step' => 0])['status']);
     }
 
     // A step given its action and that action's parameters, only what is given changing; an unknown action or step refused
@@ -356,11 +368,29 @@ class PilotMcpProviderTest extends TestCase
     {
         $id = (int) $this->card->getId();
 
-        $this->assertSame(['index' => 1, 'text' => 'step-2', 'action' => 'action-2', 'params' => ['item' => 'item-1']], $this->tool('pilot_edit_step', ['card' => $id, 'step' => 1, 'action' => 'action-2', 'params' => ['item' => 'item-1', 'bad name' => 'item-2']]));
-        $this->assertSame(['index' => 1, 'text' => 'step-3', 'action' => 'action-2', 'params' => ['item' => 'item-1']], $this->tool('pilot_edit_step', ['card' => $id, 'step' => 1, 'text' => 'step-3']));
-        $this->assertSame(['index' => 1, 'text' => 'step-3', 'action' => null, 'params' => []], $this->tool('pilot_edit_step', ['card' => $id, 'step' => 1, 'action' => '']));
+        $this->assertSame(['index' => 1, 'text' => 'step-2', 'action' => 'action-2', 'params' => ['item' => 'item-1'], 'group' => null, 'due' => null], $this->tool('pilot_edit_step', ['card' => $id, 'step' => 1, 'action' => 'action-2', 'params' => ['item' => 'item-1', 'bad name' => 'item-2']]));
+        $this->assertSame(['index' => 1, 'text' => 'step-3', 'action' => 'action-2', 'params' => ['item' => 'item-1'], 'group' => null, 'due' => null], $this->tool('pilot_edit_step', ['card' => $id, 'step' => 1, 'text' => 'step-3']));
+        $this->assertSame(['index' => 1, 'text' => 'step-3', 'action' => null, 'params' => [], 'group' => null, 'due' => null], $this->tool('pilot_edit_step', ['card' => $id, 'step' => 1, 'action' => '']));
         $this->assertSame('No machine declares the action action-9.', $this->toolError('pilot_edit_step', ['card' => $id, 'step' => 1, 'action' => 'action-9']));
         $this->assertSame('The card has no step 5.', $this->toolError('pilot_edit_step', ['card' => $id, 'step' => 5]));
+    }
+
+    // A step named by its number rather than its index, given a group and a day, kept apart for the dashboard; a comment made a step; a number no line holds refused
+    public function testEditStepByNumberWithGroupDayAndComment(): void
+    {
+        $id = (int) $this->card->getId();
+        $edited = $this->tool('pilot_edit_step', ['card' => $id, 'line' => 2, 'group' => 'Book', 'due' => '2026-12-24']);
+        $this->assertSame(['Book', '2026-12-24'], [$edited['group'], $edited['due']]);
+        $this->assertSame('2026-12-24', $this->entityManager->find(Card::class, $id)?->getStepDue()?->format('Y-m-d'));
+        $this->assertSame(['done' => true], $this->tool('pilot_tick_step', ['card' => $id, 'line' => 2]));
+        $this->assertSame('The card has no line numbered 99.', $this->toolError('pilot_tick_step', ['card' => $id, 'line' => 99]));
+
+        $comment = $this->tool('pilot_comment', ['card' => $id, 'text' => 'comment-1'])['index'];
+        $made = $this->tool('pilot_edit_step', ['card' => $id, 'step' => $comment, 'toStep' => true]);
+        $this->assertSame('comment-1', $made['text']);
+        $card = $this->tool('pilot_card', ['card' => $id]);
+        $this->assertSame(['step-1', 'step-2', 'comment-1'], array_column($card['steps'], 'text'));
+        $this->assertSame([], $card['comments']);
     }
 
     // A step laid by the card's checklist template is changed on the template alone: its action, parameters and text refused
@@ -529,18 +559,18 @@ class PilotMcpProviderTest extends TestCase
         $registry->method('getManagerForClass')->willReturn($this->entityManager);
         $urls = $this->createStub(UrlGeneratorInterface::class);
         $urls->method('generate')->willReturnCallback(static fn (string $route, array $parameters): string => 'https://site.example/pilot/' . ($parameters['slug'] ?? $parameters['space'] . '/' . $parameters['id']));
-        $flow = new CardFlow(new MockClock('2026-11-20 10:00'));
+        $flow = new CardFlow(new MockClock('2026-11-20 10:00'), null, new ActionRepository($registry));
         $cards = new CardRepository($registry);
         $translator = $this->createStub(TranslatorInterface::class);
         $translator->method('trans')->willReturnArgument(0);
         $root = sys_get_temp_dir() . '/pilot-mcp';
         $removal = new CardRemoval($this->entityManager, new CardImages($root), new RunOutputs($root));
         $access = $this->access();
-        $tools = new PilotTools(new ProjectRepository($registry), $cards, new CardFiller($cards, new PlanFactory($flow)), $flow, new CardMarkdown($urls), new PilotUrls($urls), $this->entityManager, new MockClock('2026-11-20 10:00'), new CardSetRepository($registry), $removal, $translator, new DocRepository($registry), $access, new ActionRepository($registry), new RunOrder(new RunRepository($registry), $access));
+        $tools = new PilotTools(new ProjectRepository($registry), $cards, new CardFiller(new PlanFactory($flow)), $flow, new CardMarkdown($urls), new PilotUrls($urls), $this->entityManager, new MockClock('2026-11-20 10:00'), new CardSetRepository($registry), $removal, $translator, new DocRepository($registry), $access, new ActionRepository($registry), new RunOrder(new RunRepository($registry), $access));
         $docs = new PilotDocTools(new ProjectRepository($registry), new DocRepository($registry), $this->entityManager, $urls, $access);
         $credits = new PilotCreditTools(new Planning($cards, $this->createStub(ConfigServiceInterface::class), new MockClock('2026-11-20 10:00')), new CreditRepository($registry), new CreditOutlook(), $access, new PilotUrls($urls), $this->entityManager, new MockClock('2026-11-20 10:00'));
 
-        $settings = new PilotSettingsTools(new ProjectRepository($registry), new PlanTemplateRepository($registry), new ActionRepository($registry), new MachineRepository($registry), new CardSetRepository($registry), $cards, new StepOrder($cards, new MockClock('2026-11-20 10:00')), $access, $this->entityManager, new MockClock('2026-11-20 10:00'));
+        $settings = new PilotSettingsTools(new ProjectRepository($registry), new PlanTemplateRepository($registry), new ActionRepository($registry), new MachineRepository($registry), new CardSetRepository($registry), $cards, new StepOrder($cards, new MockClock('2026-11-20 10:00')), new CardImages(sys_get_temp_dir()), $access, $this->entityManager, new MockClock('2026-11-20 10:00'));
 
         return new PilotMcpProvider($tools, $docs, $credits, $settings);
     }

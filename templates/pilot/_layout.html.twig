@@ -24,7 +24,7 @@
         <nav class="pilot-projects" aria-label="{{ 'label.projects'|trans({}, 'pilot') }}" data-controller="pilot-menu">
             <div class="pilot-row pilot-nav-pad pilot-mb-xs">
                 {# The way to the dashboard, current on it and on the search and questions asked from it #}
-                <a href="{{ path('pilot_dashboard') }}" class="pilot-brand"{{ app.request.attributes.get('_route') in ['pilot_dashboard', 'pilot_search', 'pilot_ask'] ? ' aria-current="page"' }}>{{ pilot_icon('compass', 'pilot-icon-before') }}{{ 'label.pilot'|trans({}, 'pilot') }}</a>
+                <a href="{{ path('pilot_dashboard') }}" class="pilot-brand"{{ app.request.attributes.get('_route') in ['pilot_dashboard', 'pilot_search', 'pilot_ask'] ? ' aria-current="page"' }}>{{ pilot_icon('pilot-logo', 'pilot-icon-before') }}{{ 'label.pilot'|trans({}, 'pilot') }}</a>
                 {# Donovan's button and panel, the back office's own (UiBundle's ai-assistant.js on its data attributes), drawn with this shell's classes: opened from here or by Ctrl/Cmd+K, its conversation and whether it is open kept for the tab under the account's key, a card it cites opened in its space #}
                 {% if pilot_ask_enabled() %}
                     <div class="ai-assistant-panel pilot-push" data-ai-assistant-panel>

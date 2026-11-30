@@ -1,5 +1,35 @@
 # Changelog
 
+## v1.14.0
+
+Steps dated, numbered and grouped on the card, tools on the tiles
+
+- Renamed Piloting to Pilot in every language, its logo before the name at the top of the column (30/11/2026)
+- A step is edited by a double click in a growing text box, with its group, its machine parameters shown once an action is chosen (30/11/2026)
+- Raised a step's and a comment's text to `Card::LINE_LENGTH`, 1,500 characters (30/11/2026)
+- A step or a comment is copied by a long press of the finger, in `pilot-hold-copy.js` (30/11/2026)
+- A step takes up to three screenshots, as a comment does (30/11/2026)
+- A step takes a day, the card coming up on the dashboard on the nearest one, kept in `Card::$stepDue` (30/11/2026)
+- Each step and comment gets a number of its own, kept in `Card::$lineSeq`, copied by a click and read or given as `line` by the MCP tools (30/11/2026)
+- A comment dragged onto the steps becomes the last one, `Card::feedbackToStep()` and the `tostep` gesture (30/11/2026)
+- `pilot_edit_step` gives a step its group and its day, and makes a comment a step (30/11/2026)
+- An open card shows its count of ticked steps with its progress bar, and its count of comments (30/11/2026)
+- The ticked steps a list starts with, and a group all ticked, stay folded from the start and when a step is ticked (30/11/2026)
+- An open card moves to another space from « Other space » (30/11/2026)
+- The tiles carry the card's tools, its day picked from the calendar and saved at once, its copy, markdown and print, in `_card_tools.html.twig` (30/11/2026)
+- The done box of a card is grey until ticked (30/11/2026)
+- A tile marks a card laid from a template and one kept open with every step ticked (30/11/2026)
+- A tile is dragged by its handle on a touch screen (30/11/2026)
+- An open card follows the finger while swiped, then slides out as the next one slides in (30/11/2026)
+- A card is added by its title and a description, the pasted list of titles removed (30/11/2026)
+- A reference of a single card stays with it once the card is done (30/11/2026)
+- Added the `calendar-days` and `pilot-logo` icons, removed `compass` (30/11/2026)
+- Added steps to the guided projects of a card and of its steps, moving it to another space and making a comment a step (30/11/2026)
+- `StepOrder::fromTemplate()` returns the screenshots of the steps its cards lost, removed once flushed (30/11/2026)
+- [BC-Break] Removed `PilotController::cards()`, the route `pilot_project_cards`, `CardFiller::fill()`, `CardFiller::MAX_LINES` and `CardRepository::titlesOf()` (30/11/2026)
+- Requires `symfony/routing` ^8.2 (30/11/2026)
+- Tests read `AttributeRouteControllerLoader` from the Routing component (30/11/2026)
+
 ## v1.13.0
 
 Open card browsed by arrows and swipe

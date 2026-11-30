@@ -1,0 +1,20 @@
+{# A card's tools, the same on its tile and on its page: its day picked from the calendar and saved at once (cleared back to the backlog), a copy, its markdown and its print; read only, the markdown and the print alone. On a tile the print opens the card in the dialog, then prints it #}
+{% set tools_page = tools_page ?? false %}
+{% set tools_token = csrf_token('pilot_card_gesture' ~ card.id) %}
+{% if tools_edit ?? true %}
+    <form method="post" action="{{ path('pilot_card_gesture', {id: card.id, gesture: 'schedule'}) }}" class="pilot-card-gesture pilot-due-pick" data-controller="pilot-due">
+        <input type="hidden" name="_token" value="{{ tools_token }}">
+        <button type="button" class="pilot-btn pilot-btn-icon pilot-schedule" data-action="pilot-due#pick" title="{{ 'label.schedule'|trans({}, 'pilot') }}" aria-label="{{ 'label.schedule'|trans({}, 'pilot') }}">{{ pilot_icon('calendar-days') }}{% if tools_page and card.due %}<span class="pilot-due-day">{{ card.due|format_date('short') }}</span>{% endif %}</button>
+        <input type="date" name="due" value="{{ card.due ? card.due|date('Y-m-d') : '' }}" class="pilot-due-input" tabindex="-1" data-pilot-due-target="input" data-pilot-autosubmit aria-label="{{ 'label.due'|trans({}, 'pilot') }}">
+    </form>
+    <form method="post" action="{{ path('pilot_card_duplicate', {id: card.id}) }}" class="pilot-card-gesture">
+        <input type="hidden" name="_token" value="{{ tools_token }}">
+        <button class="pilot-btn pilot-btn-icon pilot-duplicate" title="{{ 'label.card_duplicate'|trans({}, 'pilot') }}" aria-label="{{ 'label.card_duplicate'|trans({}, 'pilot') }}">{{ pilot_icon('clone') }}</button>
+    </form>
+{% endif %}
+<a href="{{ path('pilot_card_markdown', {id: card.id}) }}" draggable="false" class="pilot-btn pilot-btn-icon pilot-card-gesture pilot-card-markdown" title="{{ 'label.download_md'|trans({}, 'pilot') }}" aria-label="{{ 'label.download_md'|trans({}, 'pilot') }}">{{ pilot_icon('download') }}</a>
+{% if tools_page %}
+    <button type="button" class="pilot-btn pilot-btn-icon pilot-card-print" data-controller="pilot-print" data-action="pilot-print#print" title="{{ 'label.print'|trans({}, 'pilot') }}" aria-label="{{ 'label.print'|trans({}, 'pilot') }}">{{ pilot_icon('print') }}</button>
+{% else %}
+    <a href="{{ pilot_card_path(card) }}" data-pilot-dialog="card-{{ card.id }}" data-pilot-print draggable="false" class="pilot-btn pilot-btn-icon pilot-card-gesture pilot-card-print" title="{{ 'label.print'|trans({}, 'pilot') }}" aria-label="{{ 'label.print'|trans({}, 'pilot') }}">{{ pilot_icon('print') }}</a>
+{% endif %}

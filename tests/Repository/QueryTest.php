@@ -14,6 +14,7 @@ use c975L\PilotBundle\Entity\Action;
 use c975L\PilotBundle\Entity\Card;
 use c975L\PilotBundle\Entity\CardSet;
 use c975L\PilotBundle\Entity\Credit;
+use c975L\PilotBundle\Entity\Doc;
 use c975L\PilotBundle\Entity\Machine;
 use c975L\PilotBundle\Entity\Plan;
 use c975L\PilotBundle\Entity\PlanTemplate;
@@ -23,6 +24,7 @@ use c975L\PilotBundle\Enum\RunStatus;
 use c975L\PilotBundle\Repository\ActionRepository;
 use c975L\PilotBundle\Repository\CardRepository;
 use c975L\PilotBundle\Repository\CreditRepository;
+use c975L\PilotBundle\Repository\DocRepository;
 use c975L\PilotBundle\Repository\RunRepository;
 use c975L\PilotBundle\Security\PilotScope;
 use c975L\PilotBundle\Tests\Fixtures\TestEntityManager;
@@ -159,16 +161,6 @@ class QueryTest extends TestCase
         $this->assertSame([$following], new CardRepository($this->registry)->findOpenOfTemplate($template));
     }
 
-    // The titles of a space's cards, done ones included
-    public function testTitlesOf(): void
-    {
-        $this->card('item-1');
-        $this->card('item-2')->markDone(new \DateTimeImmutable('2026-11-19'));
-        $this->entityManager->flush();
-
-        $this->assertEqualsCanonicalizing(['item-1', 'item-2'], new CardRepository($this->registry)->titlesOf($this->project));
-    }
-
     // A guest of a space sees there only the cards given to it, a contributor all of them, nobody the other spaces'
     public function testScopeKeepsTheCardsSeen(): void
     {
@@ -275,6 +267,38 @@ class QueryTest extends TestCase
     }
 
     // A card of the project, persisted
+    // A card comes up on its own day or on its nearest open step's when sooner, in that order; a card with neither stays out
+    public function testDatedByTheirStepsToo(): void
+    {
+        $own = $this->card('item-1')->setDue(new \DateTimeImmutable('2026-12-10'));
+        $step = $this->card('item-2')->addStep('step-1')->setStepDue(0, new \DateTimeImmutable('2026-12-05'));
+        $both = $this->card('item-3')->setDue(new \DateTimeImmutable('2027-01-20'))->addStep('step-1')->setStepDue(0, new \DateTimeImmutable('2026-12-08'));
+        $this->card('item-4');
+        $this->entityManager->flush();
+        $repository = new CardRepository($this->registry);
+        $scope = new PilotScope(true);
+
+        $this->assertSame([$step, $both, $own], $repository->findDatedUntil(new \DateTimeImmutable('2026-12-31'), $scope));
+        $this->assertSame([$own], $repository->findDatedAfter(new \DateTimeImmutable('2026-12-08'), $scope));
+    }
+
+    // A file of a single card stays with it, done or not, a file shared by two cards or by none being a reference of the space
+    public function testReferencesLeaveAFileOfASingleCard(): void
+    {
+        $own = new Doc('catalog-item-1', 'item-1')->setProject($this->project);
+        $shared = new Doc('catalog-item-2', 'item-2')->setProject($this->project);
+        $free = new Doc('catalog-item-3', 'item-3')->setProject($this->project);
+        foreach ([$own, $shared, $free] as $doc) {
+            $this->entityManager->persist($doc);
+        }
+        $this->card('item-1')->setDoc($own)->markDone(new \DateTimeImmutable('2026-11-30'));
+        $this->card('item-2')->setDoc($shared);
+        $this->card('item-3')->setDoc($shared);
+        $this->entityManager->flush();
+
+        $this->assertSame(['item-2', 'item-3'], array_map(static fn (Doc $doc): string => $doc->getTitle(), new DocRepository($this->registry)->findReferences($this->project)));
+    }
+
     private function card(string $title): Card
     {
         $card = new Card($this->project, $title);

@@ -30,7 +30,7 @@ class Planning
     ) {
     }
 
-    // Late cards, the coming ones by day, then the later ones by month, among those the account sees
+    // Late cards, the coming ones by day, then the later ones by month, among those the account sees, each on its own day or its nearest open step's when sooner
     /**
      * @return array{today: \DateTimeImmutable, horizon: int, late: list<Card>, days: array<string, list<Card>>, later: array<string, list<Card>>, spend: array<string, array<string, int>>}
      */
@@ -43,14 +43,15 @@ class Planning
         $later = [];
         $last = $today->modify('+' . $horizon . ' days');
         foreach ($this->cardRepository->findDatedAfter($last, $scope) as $card) {
-            $later[$card->getDue()?->format('Y-m-01')][] = $card;
+            $later[$card->getPlannedDay()?->format('Y-m-01')][] = $card;
         }
         foreach ($this->cardRepository->findDatedUntil($last, $scope) as $card) {
-            if ($card->getDue() < $today) {
+            $day = $card->getPlannedDay() ?? $today;
+            if ($day < $today) {
                 $late[] = $card;
                 continue;
             }
-            $days[$card->getDue()->format('Y-m-d')][] = $card;
+            $days[$day->format('Y-m-d')][] = $card;
         }
         ksort($days);
 
@@ -80,7 +81,7 @@ class Planning
     {
         $spend = [];
         foreach ($cards as $card) {
-            $month = max($card->getDue() ?? $today, $today)->format('Y-m-01');
+            $month = max($card->getPlannedDay() ?? $today, $today)->format('Y-m-01');
             foreach ($card->getChecklist() as $step) {
                 $cost = Card::stepCost($step);
                 if (null !== $cost) {

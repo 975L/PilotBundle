@@ -41,6 +41,21 @@ class PlanningTest extends TestCase
         $this->assertCount(2, $planning['later']['2026-12-01']);
     }
 
+    // A card dated by one of its steps alone comes up on that step's day
+    public function testCardOnItsStepDay(): void
+    {
+        $card = new Card(new Project('catalog', 'Catalog'), 'item-1')->addStep('step-1')->setStepDue(0, new \DateTimeImmutable('2026-11-19'));
+        $cards = $this->createStub(CardRepository::class);
+        $cards->method('findDatedUntil')->willReturn([$card]);
+        $cards->method('findDatedAfter')->willReturn([]);
+        $config = $this->createStub(ConfigServiceInterface::class);
+        $config->method('get')->willReturn(7);
+
+        $planning = new Planning($cards, $config, new MockClock('2026-11-17 10:00'))->build(new PilotScope(true));
+
+        $this->assertSame([$card], $planning['days']['2026-11-19']);
+    }
+
     // Steps still to do count in the month of their card's date, a late card in this month, a ticked step, one without cost or with an incomplete one not at all
     public function testSpendByMonthAndCredit(): void
     {

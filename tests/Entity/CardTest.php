@@ -21,6 +21,7 @@ use c975L\PilotBundle\Entity\Run;
 use c975L\PilotBundle\Enum\CardStatus;
 use c975L\PilotBundle\Enum\RunStatus;
 use c975L\PilotBundle\Exception\FlowException;
+use c975L\PilotBundle\Tests\Fixtures\Lines;
 use PHPUnit\Framework\TestCase;
 
 class CardTest extends TestCase
@@ -129,10 +130,10 @@ class CardTest extends TestCase
         $day = new \DateTimeImmutable('2026-11-17 14:35:20');
 
         $card->toggleStep(1, $day, 'IT')->toggleStep(5, $day);
-        $this->assertSame([['t' => 'first'], ['t' => 'second', 'done' => true, 'doneAt' => '2026-11-17 14:35', 'doneBy' => 'IT']], $card->getChecklist());
+        $this->assertSame([['t' => 'first'], ['t' => 'second', 'done' => true, 'doneAt' => '2026-11-17 14:35', 'doneBy' => 'IT']], Lines::bare($card->getChecklist()));
 
         $card->toggleStep(1, $day);
-        $this->assertSame([['t' => 'first'], ['t' => 'second']], $card->getChecklist());
+        $this->assertSame([['t' => 'first'], ['t' => 'second']], Lines::bare($card->getChecklist()));
     }
 
     // Who an answer is awaited from is trimmed, and an empty value ends the wait
@@ -159,7 +160,7 @@ class CardTest extends TestCase
         $this->assertSame($card->getProject(), $copy->getProject());
         $this->assertSame('note-1', $copy->getNote());
         $this->assertSame('2026-11-20', $copy->getDue()?->format('Y-m-d'));
-        $this->assertSame([['t' => 'step-1', 'cost' => ['credit' => 'item-1', 'amount' => 2]], ['t' => 'feedback-1', 'feedback' => true]], $copy->getChecklist());
+        $this->assertSame([['t' => 'step-1', 'cost' => ['credit' => 'item-1', 'amount' => 2]], ['t' => 'feedback-1', 'feedback' => true]], Lines::bare($copy->getChecklist()));
         $this->assertNull($copy->getWaitingOn());
         $this->assertNull($copy->getDoneAt());
         $this->assertNotSame('done', $copy->getStatus()->value);
@@ -188,9 +189,9 @@ class CardTest extends TestCase
         $card = new Card(new Project('catalog', 'Catalog'), 'item-1')->setChecklist([['t' => 'step-1', 'action' => 'build', 'done' => true]]);
 
         $card->addStep(' step-2 ')->addStep(' ')->renameStep(0, 'step-1b', new \DateTimeImmutable())->renameStep(5, 'nothing', new \DateTimeImmutable());
-        $this->assertSame([['t' => 'step-1b', 'action' => 'build', 'done' => true], ['t' => 'step-2']], $card->getChecklist());
+        $this->assertSame([['t' => 'step-1b', 'action' => 'build', 'done' => true], ['t' => 'step-2']], Lines::bare($card->getChecklist()));
 
-        $this->assertSame([['t' => 'step-2']], $card->renameStep(0, '', new \DateTimeImmutable())->getChecklist());
+        $this->assertSame([['t' => 'step-2']], Lines::bare($card->renameStep(0, '', new \DateTimeImmutable())->getChecklist()));
     }
 
     // Steps reordered by their indices, the runs following their step; a partial order is ignored
@@ -214,10 +215,10 @@ class CardTest extends TestCase
         $card = new Card(new Project('catalog', 'Catalog'), 'item-1')->setChecklist([['t' => 'step-1', 'action' => 'build', 'params' => ['item' => 'item-1']], ['t' => 'step-2']]);
 
         $card->setStepAction(0, 'build')->setStepAction(1, ' copy ')->setStepAction(9, 'copy');
-        $this->assertSame([['t' => 'step-1', 'action' => 'build', 'params' => ['item' => 'item-1']], ['t' => 'step-2', 'action' => 'copy']], $card->getChecklist());
+        $this->assertSame([['t' => 'step-1', 'action' => 'build', 'params' => ['item' => 'item-1']], ['t' => 'step-2', 'action' => 'copy']], Lines::bare($card->getChecklist()));
 
         $card->setStepAction(0, 'publish')->setStepAction(1, '');
-        $this->assertSame([['t' => 'step-1', 'action' => 'publish'], ['t' => 'step-2']], $card->getChecklist());
+        $this->assertSame([['t' => 'step-1', 'action' => 'publish'], ['t' => 'step-2']], Lines::bare($card->getChecklist()));
     }
 
     // On a card following a checklist template, a step it laid keeps the template's action, text and parameters, by its action or by its title, a {variable} standing for any words; its own steps and its feedback stay free
@@ -255,10 +256,10 @@ class CardTest extends TestCase
         $card = new Card(new Project('catalog', 'Catalog'), 'item-1')->setChecklist([['t' => 'step-1', 'action' => 'build', 'params' => ['item' => 'item-1']], ['t' => 'step-2']]);
 
         $card->setStepParams(0, ['item' => 'item-2'])->setStepParams(1, ['item' => 'item-1'])->setStepParams(9, ['item' => 'item-1']);
-        $this->assertSame([['t' => 'step-1', 'action' => 'build', 'params' => ['item' => 'item-2']], ['t' => 'step-2']], $card->getChecklist());
+        $this->assertSame([['t' => 'step-1', 'action' => 'build', 'params' => ['item' => 'item-2']], ['t' => 'step-2']], Lines::bare($card->getChecklist()));
 
         $card->setStepParams(0, []);
-        $this->assertSame(['t' => 'step-1', 'action' => 'build'], $card->getChecklist()[0]);
+        $this->assertSame(['t' => 'step-1', 'action' => 'build'], Lines::bare($card->getChecklist()[0]));
 
         $card->setStepParams(0, ['item' => str_repeat('é', Card::FEEDBACK_PASS_LENGTH + 10)]);
         $this->assertSame(Card::FEEDBACK_PASS_LENGTH, mb_strlen($card->getChecklist()[0]['params']['item']));
@@ -413,7 +414,7 @@ class CardTest extends TestCase
 
         $this->assertSame(['step-1', 'step-2', 'feedback-1', 'feedback-2'], array_column($card->getChecklist(), 't'));
         $this->assertSame([0, 1], array_keys($card->getSteps()));
-        $this->assertSame([2 => ['t' => 'feedback-1', 'feedback' => true], 3 => ['t' => 'feedback-2', 'feedback' => true]], $card->getFeedback());
+        $this->assertSame([2 => ['t' => 'feedback-1', 'feedback' => true], 3 => ['t' => 'feedback-2', 'feedback' => true]], Lines::bare($card->getFeedback()));
         $this->assertSame(2, $run->getStep());
         $this->assertTrue($card->isFeedback(2));
     }
@@ -479,13 +480,14 @@ class CardTest extends TestCase
         $this->assertSame([0, 1, 2], array_keys($parts[0]['steps']));
     }
 
-    // Screenshots set on a feedback only, listed, added up to the most allowed, taken off one by one, and never carried to a copy of the card
+    // Screenshots set on a step or a feedback, listed, added up to the most allowed, taken off one by one, and never carried to a copy of the card
     public function testFeedbackImage(): void
     {
         $card = new Card($this->project, 'item-1')->addStep('step-1')->addFeedback('feedback-1');
         $card->setFeedbackImages(0, ['item-1.png'])->setFeedbackImages(1, ['item-2.png']);
-        $this->assertSame(['item-2.png'], $card->getFeedbackImages());
+        $this->assertSame(['item-1.png', 'item-2.png'], $card->getFeedbackImages());
         $this->assertSame([], $card->duplicate(' (copy)')->getFeedbackImages());
+        $card->setFeedbackImages(0, []);
 
         $card->addFeedbackImage(1, 'item-3.png')->addFeedbackImage(1, 'item-4.png');
         $this->assertSame(['item-2.png', 'item-3.png', 'item-4.png'], $card->getFeedbackImages());
@@ -602,5 +604,104 @@ class CardTest extends TestCase
             }
         }
         $this->assertCount(Card::MAX_CHECKLIST, $card->getChecklist());
+    }
+
+    // Each line gets a number of its own once written, kept whatever its place, never given again once its line is removed; a merged card's lines numbered after the card's
+    public function testLinesNumbered(): void
+    {
+        $card = new Card($this->project, 'item-1')->addStep('step-1')->addStep('step-2')->addFeedback('feedback-1');
+        $this->assertSame([1, 2, 3], array_column($card->getChecklist(), 'n'));
+
+        $card->reorderSteps([1, 0]);
+        $this->assertSame(['step-2', 'step-1'], array_column(array_values($card->getSteps()), 't'));
+        $this->assertSame(0, $card->lineIndex(2));
+        $card->renameStep(1, '', new \DateTimeImmutable());
+        $this->assertSame(4, $card->addStep('step-3')->getChecklist()[1]['n']);
+        $this->assertNull($card->lineIndex(1));
+
+        $other = new Card($this->project, 'item-2')->addStep('step-9');
+        $this->assertSame([2, 4, 5, 3], array_column($card->absorb($other)->getChecklist(), 'n'));
+    }
+
+    // Lines written before they were numbered get numbers in their order once the card is read
+    public function testLegacyLinesNumberedOnLoad(): void
+    {
+        $card = new Card($this->project, 'item-1');
+        new \ReflectionProperty(Card::class, 'checklist')->setValue($card, [['t' => 'step-1', 'n' => 4], ['t' => 'step-2'], ['t' => 'feedback-1', 'feedback' => true]]);
+        $card->numberLines();
+
+        $this->assertSame([4, 5, 6], array_column($card->getChecklist(), 'n'));
+    }
+
+    // A step given a day brings the card up on it when sooner than its own, the step named; a ticked step or a feedback counts for nothing
+    public function testStepDue(): void
+    {
+        $card = new Card($this->project, 'item-1')->addStep('step-1')->addStep('step-2')->addFeedback('feedback-1');
+        $card->setStepDue(1, new \DateTimeImmutable('2026-12-24'))->setStepDue(2, new \DateTimeImmutable('2026-12-01'));
+        $this->assertSame('2026-12-24', $card->getPlannedDay()?->format('Y-m-d'));
+        $this->assertSame(['t' => 'step-2', 'due' => '2026-12-24'], $card->getDatedStep());
+
+        $card->setDue(new \DateTimeImmutable('2026-12-10'));
+        $this->assertSame('2026-12-10', $card->getPlannedDay()?->format('Y-m-d'));
+        $this->assertNull($card->getDatedStep());
+
+        $card->setDue(null)->toggleStep(1, new \DateTimeImmutable());
+        $this->assertNull($card->getStepDue());
+        $this->assertNull($card->getPlannedDay());
+        $this->assertSame('2026-12-24', $card->getChecklist()[1]['due']);
+    }
+
+    // A step put in a group joins its last step, an empty name taking it out, a template's step or a feedback changing nothing
+    public function testStepGroup(): void
+    {
+        $card = new Card($this->project, 'item-1')->setChecklist([['t' => 'a', 'g' => 'Book'], ['t' => 'b'], ['t' => 'c'], ['t' => 'd'], ['t' => 'feedback-1', 'feedback' => true]]);
+        $card->setStepGroup(3, ' Book ');
+        $this->assertSame(['a', 'd', 'b', 'c'], array_column(array_values($card->getSteps()), 't'));
+        $this->assertSame('Book', $card->getChecklist()[1]['g']);
+        $card->setStepGroup(2, 'Book');
+        $this->assertSame(['a', 'd', 'b', 'c'], array_column(array_values($card->getSteps()), 't'));
+
+        $card->setStepGroup(2, '');
+        $this->assertArrayNotHasKey('g', $card->getChecklist()[2]);
+        $card->setStepGroup(4, 'Book');
+        $this->assertArrayNotHasKey('g', $card->getChecklist()[4]);
+        $card->follow(new PlanTemplate('catalog', [['title' => 'c']]))->setStepGroup(3, 'Book');
+        $this->assertArrayNotHasKey('g', $card->getChecklist()[3]);
+    }
+
+    // A feedback made the last step, its screenshots kept and why the machine left it open dropped; refused on a card following a checklist template
+    public function testFeedbackToStep(): void
+    {
+        $card = new Card($this->project, 'item-1')->addStep('step-1')->addFeedback('feedback-1')->addFeedback('feedback-2');
+        $card->setFeedbackImages(1, ['item-1.png'])->setFeedbackReason(1, 'reason');
+        $card->feedbackToStep(1)->feedbackToStep(0);
+
+        $this->assertSame([['t' => 'step-1'], ['t' => 'feedback-1', 'img' => ['item-1.png']], ['t' => 'feedback-2', 'feedback' => true]], Lines::bare($card->getChecklist()));
+
+        $card->follow(new PlanTemplate('catalog', [['title' => 'step-1']]));
+        $this->expectException(FlowException::class);
+        $card->feedbackToStep(2);
+    }
+
+    // A card tells whether it was laid from a template, and whether its steps are all ticked while it stays open
+    public function testFromTemplateAndKeptOpen(): void
+    {
+        $card = new Card($this->project, 'item-1');
+        $this->assertFalse($card->isFromTemplate());
+        $this->assertFalse($card->isKeptOpen());
+        $this->assertTrue($card->follow(new PlanTemplate('catalog', []))->isFromTemplate());
+
+        $card->addFeedback('feedback-1')->setChecklist([['t' => 'step-1', 'done' => true], ['t' => 'feedback-1', 'feedback' => true]]);
+        $this->assertTrue($card->isKeptOpen());
+        $this->assertFalse($card->markDone(new \DateTimeImmutable())->isKeptOpen());
+    }
+
+    // A step or a feedback stays on one line, its breaks made spaces, so the card's markdown keeps it one item
+    public function testLineBreaksMadeSpaces(): void
+    {
+        $card = new Card($this->project, 'item-1')->addStep("step-1\r\n  part-2")->addFeedback("feedback-1\npart-2");
+        $card->renameStep(0, "step-2\n\npart-3", new \DateTimeImmutable());
+
+        $this->assertSame(['step-2 part-3', 'feedback-1 part-2'], array_column($card->getChecklist(), 't'));
     }
 }

@@ -13,36 +13,13 @@ namespace c975L\PilotBundle\Service;
 use c975L\PilotBundle\Entity\Card;
 use c975L\PilotBundle\Entity\CardSet;
 use c975L\PilotBundle\Entity\Project;
-use c975L\PilotBundle\Repository\CardRepository;
 
-// Cards added to a space from typed or pasted lines, one per line, each laid with the steps of the space's checklist template, its {variables} filled with the card's title
+// A card added to a space, laid with the steps of its collection's checklist template, its {variables} filled with the card's title
 class CardFiller
 {
-    // Lines taken from one paste, the rest left aside
-    public const int MAX_LINES = 500;
-
     public function __construct(
-        private readonly CardRepository $cardRepository,
         private readonly PlanFactory $planFactory,
     ) {
-    }
-
-    // The new cards, not persisted: empty lines and titles the space already holds left aside, so the same list pasted again adds only what is new
-    /** @return list<Card> */
-    public function fill(Project $project, string $lines, ?CardSet $cardSet = null): array
-    {
-        $known = array_flip($this->cardRepository->titlesOf($project));
-        $cards = [];
-        foreach (\array_slice(preg_split('/\R/u', $lines) ?: [], 0, self::MAX_LINES) as $line) {
-            $title = mb_substr(trim($line), 0, 500);
-            if ('' === $title || isset($known[$title])) {
-                continue;
-            }
-            $known[$title] = true;
-            $cards[] = $this->card($project, $title, $cardSet);
-        }
-
-        return $cards;
     }
 
     // One card of the space, in the given collection of it, laid with the collection's template when it has one

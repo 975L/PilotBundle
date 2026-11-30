@@ -26,19 +26,22 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class CardRepository extends ServiceEntityRepository
 {
+    // The day a card comes up on, as Card::getPlannedDay() reads it: its own, or its nearest open step's when sooner
+    private const string PLANNED = 'CASE WHEN c.stepDue IS NOT NULL AND (c.due IS NULL OR c.stepDue < c.due) THEN c.stepDue ELSE c.due END';
+
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Card::class);
     }
 
-    // Open cards dated up to a day, every project, the oldest date first, with their project in one query
+    // Open cards dated up to a day, every project, the oldest date first, with their project in one query; a card comes up on its own day or on its nearest open step's when sooner
     /**
      * @return list<Card>
      */
     public function findDatedUntil(\DateTimeImmutable $last, PilotScope $scope): array
     {
         return $this->dated($scope)
-            ->andWhere('c.due <= :last')
+            ->andWhere(self::PLANNED . ' <= :last')
             ->setParameter('last', $last->format('Y-m-d'))
             ->getQuery()
             ->getResult();
@@ -49,7 +52,7 @@ class CardRepository extends ServiceEntityRepository
     public function findDatedAfter(\DateTimeImmutable $first, PilotScope $scope): array
     {
         return $this->dated($scope)
-            ->andWhere('c.due > :first')
+            ->andWhere(self::PLANNED . ' > :first')
             ->setParameter('first', $first->format('Y-m-d'))
             ->getQuery()
             ->getResult();
@@ -61,10 +64,10 @@ class CardRepository extends ServiceEntityRepository
         return $scope->restrictCards($this->createQueryBuilder('c'))
             ->addSelect('p')
             ->join('c.project', 'p')
-            ->andWhere('c.due IS NOT NULL')
+            ->andWhere('c.due IS NOT NULL OR c.stepDue IS NOT NULL')
             ->andWhere('c.status != :done')
             ->setParameter('done', CardStatus::Done)
-            ->orderBy('c.due', \SortDirection::Ascending)
+            ->orderBy(self::PLANNED, \SortDirection::Ascending)
             ->addOrderBy('c.rank', \SortDirection::Ascending)
             ->addOrderBy('c.position', \SortDirection::Ascending);
     }
@@ -226,18 +229,6 @@ class CardRepository extends ServiceEntityRepository
             ->setMaxResults($limit)
             ->getQuery()
             ->getResult();
-    }
-
-    // Titles of a space's cards, to leave aside a line pasted again
-    /** @return list<string> */
-    public function titlesOf(Project $project): array
-    {
-        return array_column($this->createQueryBuilder('c')
-            ->select('c.title')
-            ->where('c.project = :project')
-            ->setParameter('project', $project)
-            ->getQuery()
-            ->getArrayResult(), 'title');
     }
 
     // Open cards of every project, by project id

@@ -51,7 +51,7 @@ class CardMarkdown
         return implode("\n", [...$lines, ...$this->steps($card), ...$this->reference($card)]) . "\n";
     }
 
-    // The steps as task list items under the « ### » heading of their group, then the feedback, its screenshots as images on the indented lines under it
+    // The steps as task list items under the « ### » heading of their group, then the feedback, the screenshots of each line as images on the indented lines under it
     /** @return list<string> */
     private function steps(Card $card): array
     {
@@ -77,7 +77,7 @@ class CardMarkdown
         return $lines;
     }
 
-    // Absolute address of a feedback's screenshot, readable by whoever holds it, an AI fetching it included
+    // Absolute address of a line's screenshot, readable by whoever holds it, an AI fetching it included
     private function imageUrl(string $name): string
     {
         return $this->urlGenerator->generate(CardImageController::FEEDBACK_ROUTE, ['name' => $name], UrlGeneratorInterface::ABSOLUTE_URL);

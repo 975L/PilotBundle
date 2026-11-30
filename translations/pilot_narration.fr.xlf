@@ -12,7 +12,7 @@
             </trans-unit>
             <trans-unit id="DCPEUea">
                 <source>narration.guided_step_pilot_agent_open</source>
-                <target>Ouvrez les pages du pilotage, sur leur tableau de bord.</target>
+                <target>Ouvrez les pages de Pilot, sur leur tableau de bord.</target>
             </trans-unit>
             <trans-unit id="lxe.fUM">
                 <source>narration.guided_step_pilot_agent_run</source>
@@ -26,13 +26,21 @@
                 <source>narration.guided_step_pilot_agent_watch</source>
                 <target>Suivez ses étapes : l'agent coche chacune de celles qu'il termine et commente ce qu'il a fait.</target>
             </trans-unit>
+            <trans-unit id="stfJXGZ">
+                <source>narration.guided_step_pilot_card_move</source>
+                <target>Sur la carte ouverte, cliquez sur « Autre espace » et choisissez où la ranger.</target>
+            </trans-unit>
             <trans-unit id="WCGaA4V">
                 <source>narration.guided_step_pilot_card_new</source>
                 <target>Cliquez sur le plus de l'onglet où va la carte.</target>
             </trans-unit>
+            <trans-unit id="ZPv.qe7">
+                <source>narration.guided_step_pilot_card_note</source>
+                <target>Écrivez une description sous le titre si vous le souhaitez, puis ajoutez la carte.</target>
+            </trans-unit>
             <trans-unit id="CVhB4SC">
                 <source>narration.guided_step_pilot_card_open</source>
-                <target>Ouvrez les pages du pilotage, sur leur tableau de bord.</target>
+                <target>Ouvrez les pages de Pilot, sur leur tableau de bord.</target>
             </trans-unit>
             <trans-unit id="v3b5ELx">
                 <source>narration.guided_step_pilot_card_space</source>
@@ -40,7 +48,7 @@
             </trans-unit>
             <trans-unit id="nK7qYns">
                 <source>narration.guided_step_pilot_card_title</source>
-                <target>Tapez son titre et appuyez sur Entrée : la carte s'ajoute à l'onglet.</target>
+                <target>Tapez son titre, puis passez à sa description.</target>
             </trans-unit>
             <trans-unit id="MK3qNqw">
                 <source>narration.guided_step_pilot_credits_api_key</source>
@@ -48,7 +56,7 @@
             </trans-unit>
             <trans-unit id="TQi_db.">
                 <source>narration.guided_step_pilot_credits_dashboard</source>
-                <target>Cliquez sur le nom du pilotage pour revenir au tableau de bord.</target>
+                <target>Cliquez sur le nom Pilot pour revenir au tableau de bord.</target>
             </trans-unit>
             <trans-unit id="udnBeFM">
                 <source>narration.guided_step_pilot_credits_done</source>
@@ -106,6 +114,10 @@
                 <source>narration.guided_step_pilot_number_card</source>
                 <target>Cliquez sur la tuile d'une carte : elle s'ouvre par-dessus la page.</target>
             </trans-unit>
+            <trans-unit id=".BRDQZW">
+                <source>narration.guided_step_pilot_number_line</source>
+                <target>Cliquez sur le petit numéro après une étape : il est copié, carte et ligne.</target>
+            </trans-unit>
             <trans-unit id="p61Q_cO">
                 <source>narration.guided_step_pilot_number_next</source>
                 <target>Cliquez sur la flèche de droite, ou glissez la carte du doigt : la suivante s'ouvre à sa place.</target>
@@ -116,7 +128,7 @@
             </trans-unit>
             <trans-unit id="3qzpfpd">
                 <source>narration.guided_step_pilot_number_open</source>
-                <target>Ouvrez les pages du pilotage, sur leur tableau de bord.</target>
+                <target>Ouvrez les pages de Pilot, sur leur tableau de bord.</target>
             </trans-unit>
             <trans-unit id="fCBuxbo">
                 <source>narration.guided_step_pilot_number_space</source>
@@ -136,7 +148,7 @@
             </trans-unit>
             <trans-unit id="WZzL1wt">
                 <source>narration.guided_step_pilot_run_open</source>
-                <target>Ouvrez les pages du pilotage, sur leur tableau de bord.</target>
+                <target>Ouvrez les pages de Pilot, sur leur tableau de bord.</target>
             </trans-unit>
             <trans-unit id="Eph6OId">
                 <source>narration.guided_step_pilot_run_run</source>
@@ -152,7 +164,7 @@
             </trans-unit>
             <trans-unit id="PvJqouY">
                 <source>narration.guided_step_pilot_search_open</source>
-                <target>Ouvrez les pages du pilotage, sur leur tableau de bord.</target>
+                <target>Ouvrez les pages de Pilot, sur leur tableau de bord.</target>
             </trans-unit>
             <trans-unit id="Jbq4Cn7">
                 <source>narration.guided_step_pilot_search_words</source>
@@ -182,6 +194,14 @@
                 <source>narration.guided_step_pilot_steps_card</source>
                 <target>Cliquez sur la tuile d'une carte : elle s'ouvre par-dessus la page.</target>
             </trans-unit>
+            <trans-unit id="zvkJr2m">
+                <source>narration.guided_step_pilot_steps_due</source>
+                <target>Cliquez sur le calendrier d'une étape et choisissez son jour.</target>
+            </trans-unit>
+            <trans-unit id="6YOhopZ">
+                <source>narration.guided_step_pilot_steps_edit</source>
+                <target>Double-cliquez sur une étape pour la modifier, son groupe compris.</target>
+            </trans-unit>
             <trans-unit id="18WlJ0e">
                 <source>narration.guided_step_pilot_steps_feedback</source>
                 <target>Notez un retour après les étapes, avec jusqu'à trois captures collées sur le champ au besoin.</target>
@@ -192,7 +212,7 @@
             </trans-unit>
             <trans-unit id="GqUZgge">
                 <source>narration.guided_step_pilot_steps_open</source>
-                <target>Ouvrez les pages du pilotage, sur leur tableau de bord.</target>
+                <target>Ouvrez les pages de Pilot, sur leur tableau de bord.</target>
             </trans-unit>
             <trans-unit id="pSDowMm">
                 <source>narration.guided_step_pilot_steps_space</source>
@@ -201,6 +221,10 @@
             <trans-unit id="OnobQL.">
                 <source>narration.guided_step_pilot_steps_step</source>
                 <target>Ajoutez une étape en une ligne, sous les autres. Sur une carte qui suit un modèle, les étapes viennent du modèle.</target>
+            </trans-unit>
+            <trans-unit id="nrMTtwM">
+                <source>narration.guided_step_pilot_steps_tostep</source>
+                <target>Glissez un commentaire par sa poignée sur les étapes : il devient la dernière.</target>
             </trans-unit>
             <trans-unit id="LBeYwZu">
                 <source>narration.guided_step_pilot_template_done</source>

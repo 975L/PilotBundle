@@ -2,7 +2,7 @@
 
 {% block pilot %}
     {# Wrapped so the dialog of the listing pages takes this content alone #}
-    <div class="pilot-dialog-page">
+    <div class="pilot-dialog-page" data-controller="pilot-to-step pilot-hold-copy">
         {% import '@c975LPilot/pilot/_due.html.twig' as due %}
         {% set token = csrf_token('pilot_card_gesture' ~ card.id) %}
         {# Read again every few seconds while a run waits or works, so its progress and its end show without reloading (pilot-run-watch) #}
@@ -62,6 +62,18 @@
         {% endif %}
         <div class="pilot-row pilot-row-tight pilot-mb">
             <a href="{{ path('pilot_project', {slug: card.project.slug}) }}" class="pilot-tag pilot-badge pilot-color-{{ card.project.slug }}">{{ card.project.name }}</a>
+            {# Moved to another space from here, a phone showing no column to drop it on; a card of a plan stays with its plan #}
+            {% if can.edit and card.plan is null and pilot_projects|length > 1 %}
+            <span data-controller="pilot-inline-edit">
+                <button type="button" class="pilot-tag pilot-inline-view pilot-muted pilot-card-move" data-pilot-inline-edit-target="view" data-action="click->pilot-inline-edit#edit" title="{{ 'label.info_card_move_space'|trans({}, 'pilot') }}">{{ pilot_icon('arrow-right-to-bracket') }}{{ 'label.card_move_space'|trans({}, 'pilot') }}</button>
+                <form method="post" action="{{ path('pilot_card_gesture', {id: card.id, gesture: 'move'}) }}" hidden data-pilot-inline-edit-target="form" data-action="focusout->pilot-inline-edit#leave keydown->pilot-inline-edit#key" class="pilot-inline-form">
+                    <input type="hidden" name="_token" value="{{ token }}">
+                    <select name="project" class="pilot-auto" data-pilot-autosubmit aria-label="{{ 'label.card_move_space'|trans({}, 'pilot') }}">
+                        {% for item in pilot_projects %}<option value="{{ item.id }}"{{ item.id == card.project.id ? ' selected' }}>{{ item.name }}</option>{% endfor %}
+                    </select>
+                </form>
+            </span>
+            {% endif %}
             {% if card.status.value != 'ready' %}<span class="pilot-tag{{ card.status.value == 'running' ? ' pilot-tag-info' : (card.status.value == 'failed' ? ' pilot-tag-danger' : '') }}">{{ card.status.label|trans }}</span>{% endif %}
             {% if card.template %}
                 {# The template the card comes from, its plan's or the one it was laid from, where its steps are kept for every card built from it #}
@@ -155,30 +167,11 @@
             </div>
         {% endif %}
 
-        {# The card kept as a markdown file or printed (a PDF through the browser's print), whoever may read it #}
-        {% set exports %}
-            <a href="{{ path('pilot_card_markdown', {id: card.id}) }}" class="pilot-btn pilot-btn-icon pilot-card-markdown" title="{{ 'label.download_md'|trans({}, 'pilot') }}" aria-label="{{ 'label.download_md'|trans({}, 'pilot') }}">{{ pilot_icon('download') }}</a>
-            <button type="button" class="pilot-btn pilot-btn-icon pilot-card-print" data-controller="pilot-print" data-action="pilot-print#print" title="{{ 'label.print'|trans({}, 'pilot') }}" aria-label="{{ 'label.print'|trans({}, 'pilot') }}">{{ pilot_icon('print') }}</button>
-        {% endset %}
-        {% if not can.edit %}<div class="pilot-row pilot-mb">{{ exports }}</div>{% endif %}
-        {% if can.edit %}
-        <div class="pilot-row pilot-row-bottom pilot-mb">
-            <form method="post" action="{{ path('pilot_card_gesture', {id: card.id, gesture: 'schedule'}) }}" class="pilot-row pilot-row-bottom">
-                <input type="hidden" name="_token" value="{{ token }}">
-                <label class="pilot-label pilot-m0">{{ 'label.due'|trans({}, 'pilot') }}
-                    <input type="date" id="pilot-due" name="due" value="{{ card.due ? card.due|date('Y-m-d') : '' }}">
-                </label>
-                <button class="pilot-btn pilot-btn-outline-primary pilot-schedule">{{ 'label.schedule'|trans({}, 'pilot') }}</button>
-            </form>
-            {% include '@c975LPilot/pilot/_done_toggle.html.twig' with {toggle_named: true} %}
-            <form method="post" action="{{ path('pilot_card_duplicate', {id: card.id}) }}">
-                <input type="hidden" name="_token" value="{{ token }}">
-                <button class="pilot-btn pilot-btn-icon pilot-duplicate" title="{{ 'label.card_duplicate'|trans({}, 'pilot') }}" aria-label="{{ 'label.card_duplicate'|trans({}, 'pilot') }}">{{ pilot_icon('clone') }}</button>
-            </form>
-            {{ exports }}
+        {# Its tools, the ones of its tile: its day, a copy, its markdown and its print, then done or back to do #}
+        <div class="pilot-row pilot-mb pilot-card-tools">
+            {% include '@c975LPilot/pilot/_card_tools.html.twig' with {tools_page: true, tools_edit: can.edit} %}
+            {% if can.edit %}{% include '@c975LPilot/pilot/_done_toggle.html.twig' with {toggle_named: true} %}{% endif %}
         </div>
-        {% endif %}
-
 
         {# The card's markdown, the context a step handed to an AI is copied with #}
         <textarea id="pilot-ai-context-{{ card.id }}" hidden>{{ markdown }}</textarea>
@@ -186,13 +179,26 @@
         <textarea id="pilot-ai-brief-{{ card.id }}" hidden>{{ '# ' ~ card.title ~ (card.note ? "\n\n" ~ card.note : '') }}</textarea>
         {# A sheet has no steps nor machine work, only its pitch, its picture and its feedback #}
         {% if not card.sheet %}
-        {# The steps, ticked, their text edited in place (emptied to remove one) and added here, each group folding under its name, open from the start. Dragged by their handle into a new order within their group, carried to the card's checklist template and its other open cards #}
+        {# The steps, ticked, their text edited in place (emptied to remove one) and added here, each group folding under its name, folded from the start once all its steps are ticked. Dragged by their handle into a new order within their group, carried to the card's checklist template and its other open cards #}
         {# Every group of steps folded or unfolded at once, when there are several #}
         {% set step_groups = card.stepGroups %}
-        <div class="pilot-checklist" data-controller="pilot-step-sort pilot-fold-all" data-pilot-step-sort-url-value="{{ path('pilot_card_gesture', {id: card.id, gesture: 'steporder'}) }}" data-pilot-step-sort-token-value="{{ token }}" data-pilot-step-sort-failed-label-value="{{ 'label.order_failed'|trans({}, 'pilot') }}">
+        {# The names of the card's groups, offered to a step being edited #}
+        {% set group_names = [] %}
+        {% for item in step_groups %}{% if item.group is not null and item.group not in group_names %}{% set group_names = group_names|merge([item.group]) %}{% endif %}{% endfor %}
+        <datalist id="pilot-step-groups-{{ card.id }}">{% for group in group_names %}<option value="{{ group }}">{% endfor %}</datalist>
+        {# How many steps are ticked out of all, with the bar the card's tile shows #}
+        {% set steps_all = card.steps|length %}
+        {% if steps_all > 0 %}
+            {% set steps_ticked = card.steps|filter(step => step.done ?? false)|length %}
+            <div class="pilot-mt-sm pilot-mb-sm pilot-steps-count">
+                <h2 class="pilot-subtitle pilot-muted pilot-upper pilot-m0 pilot-mb-xs">{{ 'label.steps_count'|trans({'%done%': steps_ticked, '%count%': steps_all}, 'pilot') }}</h2>
+                <progress class="pilot-card-progress" value="{{ steps_ticked }}" max="{{ steps_all }}" aria-label="{{ 'label.steps_done'|trans({}, 'pilot') }}">{{ steps_ticked }}/{{ steps_all }}</progress>
+            </div>
+        {% endif %}
+        <div class="pilot-checklist" data-pilot-to-step-target="steps" data-controller="pilot-step-sort pilot-fold-all" data-pilot-step-sort-url-value="{{ path('pilot_card_gesture', {id: card.id, gesture: 'steporder'}) }}" data-pilot-step-sort-token-value="{{ token }}" data-pilot-step-sort-failed-label-value="{{ 'label.order_failed'|trans({}, 'pilot') }}">
             {% set step_runs = card.stepRuns %}
             {% set stale_steps = card.staleSteps %}
-            {# The ticked steps stay in their place, struck through, those the list starts with, when several, gathered under a heading that folds them, open from the start #}
+            {# The ticked steps stay in their place, struck through, those the list starts with, when several, gathered under a heading that folds them, folded from the start and kept so when a step is ticked #}
             {% if step_groups|filter(group => group.group)|length > 1 %}
                 <div class="pilot-row pilot-row-end pilot-steps-fold-all" data-pilot-fold-all-target="bar">
                     <button type="button" class="pilot-btn pilot-btn-ghost pilot-small" data-action="pilot-fold-all#toggle">
@@ -204,14 +210,14 @@
             {% for run in step_groups %}
             {% if run.group %}
             {% set group_done = run.steps|filter(step => step.done ?? false)|length %}
-            <details open class="pilot-step-group pilot-mb-xs"{% if group_done == run.steps|length %} data-pilot-fold-all-finished{% endif %}>
+            <details class="pilot-step-group pilot-mb-xs"{% if group_done == run.steps|length %} data-pilot-fold-all-finished{% else %} open{% endif %}>
                 <summary class="pilot-step-group-head">{{ run.group }} <span class="pilot-step-group-count">{{ group_done }}/{{ run.steps|length }}</span></summary>
             {% endif %}
             <ul class="pilot-bare-list pilot-mb-xs">
             {% for part in run.parts %}
                 {% if part.folded %}
                 <li class="pilot-steps-done pilot-mb-xs">
-                    <details open>
+                    <details>
                         <summary class="pilot-small">{{ 'label.steps_ticked'|trans({'%count%': part.steps|length}, 'pilot') }}</summary>
                         <ul class="pilot-bare-list pilot-mb-xs pilot-mt-xs">
                         {% for index, step in part.steps %}{% include '@c975LPilot/pilot/_step.html.twig' %}{% endfor %}
@@ -230,7 +236,7 @@
         {% if can.edit and card.takesStepsByHand %}
         <form method="post" action="{{ path('pilot_card_gesture', {id: card.id, gesture: 'stepadd'}) }}" class="pilot-mb pilot-step-add">
             <input type="hidden" name="_token" value="{{ token }}">
-            <input name="text" maxlength="500" placeholder="{{ 'label.step_add'|trans({}, 'pilot') }}" aria-label="{{ 'label.step_add'|trans({}, 'pilot') }}" required data-pilot-refocus>
+            <input name="text" maxlength="{{ constant('c975L\\PilotBundle\\Entity\\Card::LINE_LENGTH') }}" placeholder="{{ 'label.step_add'|trans({}, 'pilot') }}" aria-label="{{ 'label.step_add'|trans({}, 'pilot') }}" required data-pilot-refocus>
         </form>
         {% endif %}
         {% endif %}
@@ -239,7 +245,7 @@
         {% set feedback_open = card.feedback|filter(line => not (line.done ?? false))|length %}
         {% set feedback_run = can.run and feedback_open > 0 and run and run.step is not null and not run.status.active and card.status.value not in ['running', 'done'] %}
         <div class="pilot-row pilot-mt-sm pilot-mb-sm">
-            <h2 class="pilot-subtitle pilot-muted pilot-upper pilot-m0">{{ 'label.feedback'|trans({}, 'pilot') }}</h2>
+            <h2 class="pilot-subtitle pilot-muted pilot-upper pilot-m0 pilot-feedback-count">{{ 'label.feedback'|trans({}, 'pilot') }}{% if card.feedback is not empty %} ({{ card.feedback|length }}){% endif %}</h2>
             {% if feedback_run %}
                 <form method="post" action="{{ path('pilot_card_gesture', {id: card.id, gesture: 'feedbackrun'}) }}">
                     <input type="hidden" name="_token" value="{{ token }}">
@@ -269,7 +275,7 @@
         {# Up to the most screenshots allowed, pasted or dropped on the field one after the other, or chosen together by its button, go with the line #}
         <form method="post" action="{{ path('pilot_card_gesture', {id: card.id, gesture: 'feedbackadd'}) }}" enctype="multipart/form-data" class="pilot-mb pilot-row pilot-row-nowrap pilot-feedback-add" data-controller="pilot-paste-image" data-pilot-paste-image-max-value="{{ constant('c975L\\PilotBundle\\Entity\\Card::MAX_FEEDBACK_IMAGES') }}">
             <input type="hidden" name="_token" value="{{ token }}">
-            <input name="text" maxlength="500" class="pilot-grow" placeholder="{{ 'label.info_feedback_add'|trans({}, 'pilot') }}" aria-label="{{ 'label.feedback_add'|trans({}, 'pilot') }}" required data-pilot-refocus data-action="paste->pilot-paste-image#paste drop->pilot-paste-image#drop dragover->pilot-paste-image#over">
+            <input name="text" maxlength="{{ constant('c975L\\PilotBundle\\Entity\\Card::LINE_LENGTH') }}" class="pilot-grow" placeholder="{{ 'label.info_feedback_add'|trans({}, 'pilot') }}" aria-label="{{ 'label.feedback_add'|trans({}, 'pilot') }}" required data-pilot-refocus data-action="paste->pilot-paste-image#paste drop->pilot-paste-image#drop dragover->pilot-paste-image#over">
             <span hidden class="pilot-row pilot-row-nowrap pilot-fixed" data-pilot-paste-image-target="preview" data-alt="{{ 'label.feedback_image_view'|trans({}, 'pilot') }}"></span>
             <label class="pilot-btn pilot-btn-icon pilot-fixed" title="{{ 'label.feedback_image'|trans({}, 'pilot') }}">{{ pilot_icon('image') }}
                 <input type="file" name="image[]" multiple accept="image/png, image/jpeg, image/webp, image/gif" hidden data-pilot-paste-image-target="file" data-action="change->pilot-paste-image#chosen" aria-label="{{ 'label.feedback_image'|trans({}, 'pilot') }}">

@@ -20,6 +20,7 @@ use c975L\PilotBundle\Enum\RunStatus;
 use c975L\PilotBundle\Exception\FlowException;
 use c975L\PilotBundle\Repository\ActionRepository;
 use c975L\PilotBundle\Service\CardFlow;
+use c975L\PilotBundle\Tests\Fixtures\Lines;
 use PHPUnit\Framework\TestCase;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Clock\MockClock;
@@ -74,7 +75,7 @@ class CardFlowTest extends TestCase
         $run = $this->flow->entrust($this->card, 'hello', ['text' => 'catalog'], 'Hello');
         $index = (int) array_key_last($this->card->getSteps());
 
-        $this->assertSame(['t' => 'Hello', 'action' => 'hello', 'params' => ['text' => 'catalog']], $this->card->getChecklist()[$index]);
+        $this->assertSame(['t' => 'Hello', 'action' => 'hello', 'params' => ['text' => 'catalog']], Lines::bare($this->card->getChecklist()[$index]));
         $this->assertSame([$index, 'hello', ['text' => 'catalog']], [$run->getStep(), $run->getAction(), $run->getParams()]);
         $this->assertSame(CardStatus::Running, $this->card->getStatus());
 
