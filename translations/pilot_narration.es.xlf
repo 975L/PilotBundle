@@ -116,7 +116,7 @@
             </trans-unit>
             <trans-unit id=".BRDQZW">
                 <source>narration.guided_step_pilot_number_line</source>
-                <target>Haga clic en el pequeño número tras un paso: se copia, tarjeta y línea.</target>
+                <target>Haga clic en el pequeño número a la izquierda de la casilla de un paso: se copia, tarjeta y línea.</target>
             </trans-unit>
             <trans-unit id="p61Q_cO">
                 <source>narration.guided_step_pilot_number_next</source>
@@ -129,6 +129,10 @@
             <trans-unit id="3qzpfpd">
                 <source>narration.guided_step_pilot_number_open</source>
                 <target>Abra las páginas de Pilot, en su panel.</target>
+            </trans-unit>
+            <trans-unit id="ihghwy9">
+                <source>narration.guided_step_pilot_number_reference</source>
+                <target>Localice el número bajo el título de una referencia; en su página, un clic lo copia.</target>
             </trans-unit>
             <trans-unit id="fCBuxbo">
                 <source>narration.guided_step_pilot_number_space</source>

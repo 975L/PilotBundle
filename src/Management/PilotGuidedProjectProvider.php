@@ -69,6 +69,7 @@ class PilotGuidedProjectProvider implements GuidedProjectProviderInterface
             self::project('pilot_number', 12040, null, [
                 ['key' => 'open', 'url' => $this->dashboard()],
                 ['key' => 'space', 'highlight' => self::SPACE],
+                ['key' => 'reference', 'highlight' => '.pilot-reference-number'],
                 ['key' => 'card', 'highlight' => self::CARD],
                 ['key' => 'number', 'highlight' => '.pilot-card-number'],
                 ['key' => 'line', 'highlight' => '.pilot-line-number'],

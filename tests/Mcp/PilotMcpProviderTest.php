@@ -447,11 +447,16 @@ class PilotMcpProviderTest extends TestCase
         $this->assertSame([], $this->tool('pilot_docs', ['search' => 'file-2']));
         $this->assertStringContainsString('detail-1', $this->tool('pilot_doc', ['doc' => 'catalog-file-1'])['markdown']);
         $this->assertSame('No file "other-file-2".', $this->toolError('pilot_doc', ['doc' => 'other-file-2']));
+        $number = $this->tool('pilot_docs')[0]['number'];
+        $this->assertSame($number, $this->tool('pilot_doc', ['doc' => (string) $number])['number']);
+        $this->assertStringContainsString('detail-1', $this->tool('pilot_doc', ['doc' => '#' . $number])['markdown']);
 
         $added = $this->tool('pilot_write_doc', ['space' => 'catalog', 'title' => 'file-3', 'summary' => 'summary-3']);
         $this->assertSame('catalog-file-3', $added['slug']);
         $this->assertSame('A new file needs a title.', $this->toolError('pilot_write_doc', ['space' => 'catalog']));
         $this->tool('pilot_write_doc', ['doc' => 'catalog-file-1', 'detail' => 'detail-9']);
+        $this->tool('pilot_edit_card', ['card' => $this->card->getId(), 'doc' => (string) $added['number']]);
+        $this->assertSame($added['number'], $this->tool('pilot_write_doc', ['doc' => (string) $added['number'], 'detail' => 'detail-3'])['number']);
         $this->tool('pilot_edit_card', ['card' => $this->card->getId(), 'doc' => 'catalog-file-1']);
         $this->assertSame('No file "other-file-2" in this space.', $this->toolError('pilot_edit_card', ['card' => $this->card->getId(), 'doc' => 'other-file-2']));
         $this->entityManager->clear();
@@ -465,6 +470,10 @@ class PilotMcpProviderTest extends TestCase
     {
         $this->denied = [PilotAccess::EDIT];
         $this->assertSame('No file "catalog-file-1".', $this->toolError('pilot_doc', ['doc' => 'catalog-file-1']));
+        $this->denied = [];
+        $number = (string) $this->tool('pilot_docs')[0]['number'];
+        $this->denied = [PilotAccess::EDIT];
+        $this->assertSame('No file "' . $number . '".', $this->toolError('pilot_doc', ['doc' => $number]));
         $this->assertSame('This account may not do that in the space "catalog".', $this->toolError('pilot_docs', ['space' => 'catalog']));
         $this->assertSame('No file "catalog-file-1".', $this->toolError('pilot_write_doc', ['doc' => 'catalog-file-1', 'detail' => 'detail-9']));
     }

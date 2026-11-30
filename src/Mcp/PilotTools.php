@@ -188,7 +188,7 @@ class PilotTools
      * @param ?string $due        day it is planned for, as YYYY-MM-DD, empty for the backlog
      * @param ?string $space      slug of the space to move it to
      * @param ?string $collection name of a collection of its space, as pilot_spaces lists them
-     * @param ?string $doc        slug of a file of its space to attach, empty to detach it
+     * @param ?string $doc        slug or number of a file of its space to attach, empty to detach it
      *
      * @return array{url: string}
      */
@@ -469,13 +469,13 @@ class PilotTools
         $card->moveTo($project);
     }
 
-    // A file of the card's space by its slug, none for an empty one
+    // A file of the card's space by its slug or number, none for an empty one
     private function file(Card $card, string $slug): ?Doc
     {
         if (null === $this->text($slug)) {
             return null;
         }
-        $doc = $this->docRepository->findOneBy(['slug' => trim($slug)]);
+        $doc = $this->docRepository->findByKey($slug);
         if (!$doc instanceof Doc || $doc->getProject() !== $card->getProject()) {
             throw new ToolCallException(sprintf('No file "%s" in this space.', $slug));
         }

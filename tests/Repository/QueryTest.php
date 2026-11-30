@@ -299,6 +299,22 @@ class QueryTest extends TestCase
         $this->assertSame(['item-2', 'item-3'], array_map(static fn (Doc $doc): string => $doc->getTitle(), new DocRepository($this->registry)->findReferences($this->project)));
     }
 
+    // A file is found by its number, by its slug, and by a slug of digits alone no number takes
+    public function testFindByKeyTakesTheNumberThenTheSlug(): void
+    {
+        $file = new Doc('catalog-item-1', 'item-1')->setProject($this->project);
+        $digits = new Doc('2026', 'item-2');
+        $this->entityManager->persist($file);
+        $this->entityManager->persist($digits);
+        $this->entityManager->flush();
+        $repository = new DocRepository($this->registry);
+
+        $this->assertSame($file, $repository->findByKey(' #' . $file->getId()));
+        $this->assertSame($file, $repository->findByKey('catalog-item-1'));
+        $this->assertSame($digits, $repository->findByKey('2026'));
+        $this->assertNull($repository->findByKey('catalog-item-9'));
+    }
+
     private function card(string $title): Card
     {
         $card = new Card($this->project, $title);

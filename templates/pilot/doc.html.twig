@@ -3,6 +3,9 @@
 {# A file on its own page, the part the dialog of the listing pages takes #}
 {% block pilot %}
     <div class="pilot-dialog-page">
+        {# The file's number, its id, to name it to an agent; a click copies it #}
+        {% set number = 'label.doc_number'|trans({'%id%': doc.id}, 'pilot') %}
+        <button type="button" class="pilot-btn pilot-btn-ghost pilot-small pilot-doc-number" data-controller="pilot-copy" data-action="pilot-copy#copy" data-pilot-copy-text-value="{{ number }}" title="{{ 'label.doc_number_copy'|trans({}, 'pilot') }}">{{ number }}</button>
         {% include '@c975LPilot/pilot/_doc.html.twig' with {open: true} %}
 
         {# A new request added here points to this reference; its memory: the cards pointing to it, the open ones first, then the done ones #}

@@ -416,18 +416,17 @@
     display: none;
 }
 
-// A line's number, faint until pointed at
+// A line's number left of its box, faint until pointed at, wide enough for the boxes to line up
 .pilot-line-number {
     color: var(--pilot-faint);
     font-size: .75rem;
+    min-width: 2.5em;
+    padding-inline: 0;
+    justify-content: flex-end;
 }
 
 .pilot-line-number:hover {
     color: var(--pilot-muted);
-}
-
-.pilot-step-body:has(> .pilot-inline-form:not([hidden])) .pilot-line-number {
-    display: none;
 }
 
 // A step's day, its icon alone until one is set

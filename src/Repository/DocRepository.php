@@ -28,6 +28,14 @@ class DocRepository extends ServiceEntityRepository
         parent::__construct($registry, Doc::class);
     }
 
+    // A file by its number, the one its page shows, else by its slug, an imported or ingested slug of digits alone still found when no file has that number
+    public function findByKey(string $key): ?Doc
+    {
+        $key = ltrim(trim($key), '#');
+
+        return (ctype_digit($key) ? $this->find((int) $key) : null) ?? $this->findOneBy(['slug' => $key]);
+    }
+
     // Files whose title or text holds the words, among those of the spaces the account works in whole
     /**
      * @return list<Doc>

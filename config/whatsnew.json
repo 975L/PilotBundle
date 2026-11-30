@@ -3,6 +3,16 @@
         "date": "2026-11-30",
         "description": [
             {
+                "en": "Pilot: a reference shows its number, on its tile and at the top of its page where a click copies it, to name it to an agent.",
+                "fr": "Pilot : une référence montre son numéro, sur sa tuile et en haut de sa page où un clic le copie, pour la désigner à un agent.",
+                "es": "Pilot: una referencia muestra su número, en su mosaico y arriba de su página, donde un clic lo copia, para designarla ante un agente."
+            }
+        ]
+    },
+    {
+        "date": "2026-11-30",
+        "description": [
+            {
                 "en": "Pilot: the pages are named Pilot, with its logo at the top of the column.",
                 "fr": "Pilot : les pages s'appellent Pilot, avec son logo en haut de la colonne.",
                 "es": "Pilot: las páginas se llaman Pilot, con su logo arriba de la columna."

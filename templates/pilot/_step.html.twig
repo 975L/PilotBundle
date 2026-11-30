@@ -1,4 +1,4 @@
-{# One step of a card: its box, its text edited in place by a double click and copied by a long press, with its number, its day, the reason its run failed and the files its run produced under it, its screenshots, its cost, its run or its machine button, its AI copy last #}
+{# One step of a card: its box, its text edited in place by a double click and copied by a long press, its number left of its box, its day, the reason its run failed and the files its run produced under it, its screenshots, its cost, its run or its machine button, its AI copy last #}
 {% import '@c975LPilot/pilot/_due.html.twig' as due %}
 {# A step still waiting for the steps it needs shows greyed out, its box still ticked by hand #}
 {% set waiting = not (step.done ?? false) and card.isStepWaiting(index) %}
@@ -10,6 +10,8 @@
     {% if not card.template %}
         {% if step.done ?? false %}<span class="pilot-sort-handle pilot-invisible" aria-hidden="true">{{ pilot_icon('grip-vertical', 'pilot-icon-sm') }}</span>{% else %}<span class="pilot-sort-handle pilot-step-handle" data-pilot-step-sort-handle title="{{ 'label.step_move'|trans({}, 'pilot') }}" aria-hidden="true">{{ pilot_icon('grip-vertical', 'pilot-icon-sm') }}</span>{% endif %}
     {% endif %}
+    {# Its number left of its box #}
+    {% include '@c975LPilot/pilot/_line_number.html.twig' %}
     <form method="post" action="{{ path('pilot_card_gesture', {id: card.id, gesture: 'step'}) }}" class="pilot-step-box">
         <input type="hidden" name="_token" value="{{ token }}">
         <input type="hidden" name="index" value="{{ index }}">
@@ -19,7 +21,6 @@
     {% set locked = card.isTemplateStep(index) %}
     <span{% if not locked %} data-controller="pilot-inline-edit"{% endif %} class="pilot-step-body">
         <span class="{{ locked ? '' : 'pilot-inline-view ' }}pilot-step-text{{ (step.done ?? false) ? ' pilot-step-done' }}{{ waiting ? ' pilot-step-waiting' }}"{% if locked %} title="{{ 'label.info_step_template'|trans({}, 'pilot') }}"{% else %} data-pilot-inline-edit-target="view" data-action="dblclick->pilot-inline-edit#edit keydown.enter->pilot-inline-edit#edit" tabindex="0" title="{{ 'label.info_line_edit'|trans({}, 'pilot') }}"{% endif %} data-pilot-hold-copy>{{ step.t }}</span>
-        {% include '@c975LPilot/pilot/_line_number.html.twig' %}
         {# When the step was last made and by whom: its run's files and the machine, else the moment it was ticked and the initials of who ticked it; marked to redo when a step it needs was redone after its files #}
         {% set run_made = step_run and step_run.status.value == 'done' and step_run.files is not empty %}
         {% set made_at = run_made ? step_run.finishedAt : ((step.done ?? false) ? step.doneAt ?? null : null) %}

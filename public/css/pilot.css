@@ -1008,14 +1008,13 @@ a.pilot-list-item:hover {
 .pilot-line-number {
   color: var(--pilot-faint);
   font-size: 0.75rem;
+  min-width: 2.5em;
+  padding-inline: 0;
+  justify-content: flex-end;
 }
 
 .pilot-line-number:hover {
   color: var(--pilot-muted);
-}
-
-.pilot-step-body:has(> .pilot-inline-form:not([hidden])) .pilot-line-number {
-  display: none;
 }
 
 .pilot-step-due .pilot-btn {

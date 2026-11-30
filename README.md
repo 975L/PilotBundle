@@ -25,7 +25,7 @@
 - Cards with steps, a deadline, a description and feedback with screenshots.
 - Members with a role in each space, from a guest ticking the cards given to them to the owner setting the space up.
 - A dashboard of late cards and coming deadlines, day by day then month by month.
-- Cards named by their number, so that an agent reads the one it is told, and downloaded as markdown.
+- Cards and references named by their number, so that an agent reads the one it is told, and downloaded as markdown.
 - Steps handed to a runner machine of yours, which runs the action and ticks the step, a human step after it to check the work when it needs one.
 - Plans built from templates, and reports a machine sends shown on the pages.
 - An MCP server so an AI agent works on the cards and files with its account's rights.
@@ -91,7 +91,7 @@ Add PilotBundle on top of the shared [CoreBundle](https://github.com/975L/CoreBu
 - **Step groups**: a template step may name a group (Book, Film…), and a step of a card of its own takes one typed on its line, among the card's (it then joins that group's last step); the steps of one group follow each other and fold together on the card, open from the start, « Fold all » folding only the groups entirely ticked, and its markdown writes them under `### Group`.
 - **Moving a card**: a card without a date is dragged onto another space of the column to move it there, or sent to one from « Other space » in its dialog (a card of a plan stays with it); on a space's page a dated card keeps its place; on a touch screen a tile is dragged by its handle, the tile itself scrolling the page.
 - **Days of the steps**: an open step is given a day from its calendar icon, saved as soon as it is picked; the card then comes up on the dashboard on the nearest of them when sooner than its own day, without being dated itself, its tile naming the step.
-- **Line numbers**: every step and feedback gets a number of its own in its card, kept whatever its place and never given again, shown faint after its text and copied by a click (« Card no. 1772.12 »), for an agent to find it (`pilot_card` gives it, `pilot_tick_step` and `pilot_edit_step` take it as `line`).
+- **Line numbers**: every step and feedback gets a number of its own in its card, kept whatever its place and never given again, shown faint left of its box and copied by a click (« Card no. 1772.12 »), for an agent to find it (`pilot_card` gives it, `pilot_tick_step` and `pilot_edit_step` take it as `line`).
 - **Tile marks and tools**: a tile laid from a template shows its list icon, one whose steps are all ticked while it stays open « All done » on a dashed top; every tile carries the tools of the card's page — its day picked from the calendar and saved at once (cleared back to the backlog), a copy, its markdown and its print — then its done box, grey until it is ticked.
 - **Reopened when unticked**: a done card opens again once one of its boxes is to tick, a step unticked, a step or a feedback added, or a markdown rewrite bringing one.
 - **Waiting for an answer**: a card can name who it waits on (a company, a person), written in its markdown (`- Waiting on:`), shown on the card and listed on the Dashboard until the field is emptied.
@@ -232,7 +232,7 @@ The piloting brings its tools to the site's MCP endpoint, `/api/mcp`, which c975
 | `pilot_add_card` | A card added to a `space`, with a `title`, an optional `note` and `due` day (`YYYY-MM-DD`) |
 | `pilot_tick_step` | A step or a comment of a `card` ticked by its index or its number (`line`), or unticked with `done` false, a call repeated changing nothing |
 | `pilot_comment` | A comment left at the end of a `card` |
-| `pilot_edit_card` | Only the fields given: `title`, `note` (empty clears it), `due` (empty for the backlog), `space` (slug), `collection` (name) and `doc` (slug of a file of its space, empty to detach it) |
+| `pilot_edit_card` | Only the fields given: `title`, `note` (empty clears it), `due` (empty for the backlog), `space` (slug), `collection` (name) and `doc` (slug or number of a file of its space, empty to detach it) |
 | `pilot_add_steps` | `steps` added after the card's last one, refused on a card following a template |
 | `pilot_edit_step` | Only what is given of a `step` (or the `line` numbered so) changes, a comment made a step first with `toStep`: its `text`, its `group`, its `due` day (`YYYY-MM-DD`, empty for none), the machine `action` it names (empty for none, an undeclared one refused, a step laid by the card's checklist template refused, changed on the template) and that action's `params`, replacing the step's |
 | `pilot_close_card` | A `card` marked done, or opened again with `done` false |
@@ -241,9 +241,9 @@ The piloting brings its tools to the site's MCP endpoint, `/api/mcp`, which c975
 | `pilot_order_runs` | The queue of the runs waiting for a machine, the first taken first; the `runs` given by id take, in that order, the places they held, the others keeping theirs and the runs of one card their order of arrival, none given only reading it |
 | `pilot_merge_cards` | A `card` merged `into` another (note, steps and comments carried over), then deleted |
 | `pilot_delete_card` | A `card` deleted for good with its runs and their files |
-| `pilot_docs` | The files holding the `search` words, else those of a `space`, else every file the account sees |
-| `pilot_doc` | A file as markdown: title, summary, then detail |
-| `pilot_write_doc` | A file added to a `space` with its `title`, or the one named by `doc` rewritten, only the `summary` or `detail` given changing |
+| `pilot_docs` | The files holding the `search` words, else those of a `space`, else every file the account sees, each with its `number` |
+| `pilot_doc` | A file named by its slug or its number, as markdown: title, summary, then detail |
+| `pilot_write_doc` | A file added to a `space` with its `title`, or the one named by `doc` (slug or number) rewritten, only the `summary` or `detail` given changing |
 | `pilot_templates` | For the admin, the checklist templates, with the spaces offering them, their steps counted and their open cards |
 | `pilot_template` | For the admin, a `template` (id or name) with its steps numbered from 1, as their `after` names them |
 | `pilot_template_save` | For the admin, a template made (`name` and `steps`) or the one named by `template` changed in what is given only: `name`, `spaces` (slugs) and `steps` given whole in their order (`title`, `action`, `params`, `after` as step numbers, `[]` for none, `group`), checked as the settings form checks them and laid on its open cards as the settings page does |
@@ -255,7 +255,7 @@ The piloting brings its tools to the site's MCP endpoint, `/api/mcp`, which c975
 | `pilot_credit_outlook` | For the admin, each credit the steps planned before its renewal leave unspent or overspend, with its tone (`fine`, `soon`, `late`), the later steps that could spend it and the steps they wait for |
 | `pilot_credit_set` | For the admin, the balance of a credit typed in by hand, as read on its service's site (in a browser for a service without an API), with its next `renews` day; a credit read from its API refused |
 
-A card is named to an agent by its number, shown on its tile and in its dialog, where a click copies it: `pilot_card` takes that id.
+A card is named to an agent by its number, shown on its tile and in its dialog, where a click copies it: `pilot_card` takes that id. A reference has its number too (« Reference no. 12 »), shown on its tile and at the top of its page, where a click copies it: `pilot_doc`, `pilot_write_doc` and `pilot_edit_card` take it as well as its slug.
 
 The reading tools are marked read-only, the writing ones not and merging and deleting destructive, so the client asks before each write unless it was told to allow it: the confirmation is the client's, the server enforcing none. With Claude Code:
 
@@ -290,7 +290,7 @@ Everything the piloting pages and the settings show is in the `pilot` domain, th
 
 The bundle contributes its guided projects in the 12000 block `GuidedProjectProviderInterface` reserves it, walked on the piloting pages themselves: their layout mounts ConfigBundle's panel (`pilot_guided_project_mount()`) and loads its script beside the bundle's. `pilot-space` opens the form of a new space, then walks its name, its address and its colour, and ends on the save button. `pilot-machine` does the same for a runner machine — its name, the runs it takes at once, the spaces it serves — the token then shown once. `pilot-template` makes a plan template — its name, the spaces it is offered on, whether it lays one checklist card, its steps — and `pilot-credits` a credit — its label, its key, its service or a balance typed in by hand, its API key — then goes back to the dashboard to read the balances again and the cards to bring forward to spend them before their renewal. These four are offered to `site-role-admin`, the settings being the admin's.
 
-`pilot-card`, `pilot-steps`, `pilot-number`, `pilot-run`, `pilot-agent` and `pilot-search` open on the dashboard and let the user pick the space and the card they work on, never guessing it: the first adds a card from the + of a tab, the second gives a card a step (from its template on a card following one), folds its step groups and adds a feedback, the third copies its number to name it to an agent, and `pilot-run` launches a machine step with its ▶ then hands the card's open feedback to the machine, and `pilot-agent` hands a step to an AI agent started by the runner, which works on the card through the site's MCP endpoint, ticks what it finishes and asks on the card what it misses, and `pilot-search` types a few words in the dashboard's search field, then opens Donovan's panel to ask it a question, a step left out until the back office's AI key is filled in. They are offered to whoever opens the guided projects' page, each gesture then checking the account's role in the space.
+`pilot-card`, `pilot-steps`, `pilot-number`, `pilot-run`, `pilot-agent` and `pilot-search` open on the dashboard and let the user pick the space and the card they work on, never guessing it: the first adds a card from the + of a tab, the second gives a card a step (from its template on a card following one), folds its step groups and adds a feedback, the third points to a reference's number on its tile, then copies a card's number to name it to an agent, and `pilot-run` launches a machine step with its ▶ then hands the card's open feedback to the machine, and `pilot-agent` hands a step to an AI agent started by the runner, which works on the card through the site's MCP endpoint, ticks what it finishes and asks on the card what it misses, and `pilot-search` types a few words in the dashboard's search field, then opens Donovan's panel to ask it a question, a step left out until the back office's AI key is filled in. They are offered to whoever opens the guided projects' page, each gesture then checking the account's role in the space.
 
 ---
 

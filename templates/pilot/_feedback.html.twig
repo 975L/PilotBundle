@@ -1,4 +1,4 @@
-{# A feedback line of a card's page: its handle making it a step once dropped on the steps, its box, its text edited in place by a double click and copied by a long press, its number, why the machine left it open, its screenshots, its bin and its robot button #}
+{# A feedback line of a card's page: its handle making it a step once dropped on the steps, its box, its text edited in place by a double click and copied by a long press, its number left of its box, why the machine left it open, its screenshots, its bin and its robot button #}
 <li class="pilot-step-line" data-pilot-to-step-target="line">
     {# Dragged onto the steps it becomes the last of them, on a card taking its steps by hand #}
     {% if can.edit and card.takesStepsByHand and not (step.done ?? false) %}
@@ -8,6 +8,8 @@
             <input type="hidden" name="index" value="{{ index }}">
         </form>
     {% endif %}
+    {# Its number left of its box #}
+    {% include '@c975LPilot/pilot/_line_number.html.twig' %}
     <form method="post" action="{{ path('pilot_card_gesture', {id: card.id, gesture: 'step'}) }}" class="pilot-step-box">
         <input type="hidden" name="_token" value="{{ token }}">
         <input type="hidden" name="index" value="{{ index }}">
@@ -15,7 +17,6 @@
     </form>
     <span data-controller="pilot-inline-edit" class="pilot-step-body">
         <span class="pilot-inline-view pilot-step-text{{ (step.done ?? false) ? ' pilot-step-done' }}" data-pilot-inline-edit-target="view" data-action="dblclick->pilot-inline-edit#edit keydown.enter->pilot-inline-edit#edit" data-pilot-hold-copy tabindex="0" title="{{ 'label.info_line_edit'|trans({}, 'pilot') }}">{{ step.t }}</span>
-        {% include '@c975LPilot/pilot/_line_number.html.twig' %}
         <form method="post" action="{{ path('pilot_card_gesture', {id: card.id, gesture: 'stepedit'}) }}" hidden data-pilot-inline-edit-target="form" data-action="focusout->pilot-inline-edit#leave keydown->pilot-inline-edit#key" class="pilot-inline-form">
             <input type="hidden" name="_token" value="{{ token }}">
             <input type="hidden" name="index" value="{{ index }}">

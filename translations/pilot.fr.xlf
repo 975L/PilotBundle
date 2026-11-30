@@ -20,7 +20,7 @@
             </trans-unit>
             <trans-unit id="CwWFkkf">
                 <source>description.guided_project_pilot_number</source>
-                <target>Le numéro d'une carte la désigne à un agent, qui la lit par ce numéro.</target>
+                <target>Le numéro d'une carte ou d'une référence la désigne à un agent, qui la lit par ce numéro.</target>
             </trans-unit>
             <trans-unit id="p5i8ubY">
                 <source>description.guided_project_pilot_run</source>
@@ -160,7 +160,7 @@
             </trans-unit>
             <trans-unit id="06e0IzC">
                 <source>description.guided_step_pilot_number_line</source>
-                <target>Chaque étape et commentaire a son numéro après son texte, gardé quelle que soit sa place ; un clic le copie, avec le numéro de la carte.</target>
+                <target>Chaque étape et commentaire a son numéro à gauche de sa case, gardé quelle que soit sa place ; un clic le copie, avec le numéro de la carte.</target>
             </trans-unit>
             <trans-unit id="Gu7fqUb">
                 <source>description.guided_step_pilot_number_next</source>
@@ -173,6 +173,10 @@
             <trans-unit id="QecVcCh">
                 <source>description.guided_step_pilot_number_open</source>
                 <target>Le tableau de bord : les cartes en retard, puis les jours qui viennent.</target>
+            </trans-unit>
+            <trans-unit id="jkelm0i">
+                <source>description.guided_step_pilot_number_reference</source>
+                <target>Une référence a aussi son numéro, sur sa tuile et en haut de sa page où un clic le copie ; un agent la lit par ce numéro comme par son slug.</target>
             </trans-unit>
             <trans-unit id="R2_PFTN">
                 <source>description.guided_step_pilot_number_space</source>
@@ -869,6 +873,18 @@
                 <source>label.doc_edit</source>
                 <target>Modifier la référence</target>
             </trans-unit>
+            <trans-unit id="fcfFouP">
+                <source>label.doc_number</source>
+                <target>Référence n° %id%</target>
+            </trans-unit>
+            <trans-unit id="nsfKY1e">
+                <source>label.doc_number_copy</source>
+                <target>Copier le numéro de la référence</target>
+            </trans-unit>
+            <trans-unit id="pIi4.Tq">
+                <source>label.doc_number_short</source>
+                <target>réf. n° %id%</target>
+            </trans-unit>
             <trans-unit id="PkNfbLn">
                 <source>label.doc_summary</source>
                 <target>L'essentiel (pour toi)</target>
@@ -963,7 +979,7 @@
             </trans-unit>
             <trans-unit id="94xnC4c">
                 <source>label.guided_project_pilot_number</source>
-                <target>Donner le numéro d'une carte</target>
+                <target>Donner le numéro d'une carte ou d'une référence</target>
             </trans-unit>
             <trans-unit id="WxFxGBi">
                 <source>label.guided_project_pilot_run</source>
@@ -1116,6 +1132,10 @@
             <trans-unit id="oml_4XK">
                 <source>label.guided_step_pilot_number_open</source>
                 <target>Ouvrez Pilot</target>
+            </trans-unit>
+            <trans-unit id="8DQ0L.H">
+                <source>label.guided_step_pilot_number_reference</source>
+                <target>Repérez le numéro d'une référence</target>
             </trans-unit>
             <trans-unit id="uenJQik">
                 <source>label.guided_step_pilot_number_space</source>

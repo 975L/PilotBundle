@@ -20,7 +20,7 @@
             </trans-unit>
             <trans-unit id="CwWFkkf">
                 <source>description.guided_project_pilot_number</source>
-                <target>El número de una tarjeta la designa ante un agente, que la lee por ese número.</target>
+                <target>El número de una tarjeta o de una referencia la designa ante un agente, que la lee por ese número.</target>
             </trans-unit>
             <trans-unit id="p5i8ubY">
                 <source>description.guided_project_pilot_run</source>
@@ -160,7 +160,7 @@
             </trans-unit>
             <trans-unit id="06e0IzC">
                 <source>description.guided_step_pilot_number_line</source>
-                <target>Cada paso y comentario tiene su número tras su texto, conservado sea cual sea su lugar; un clic lo copia, con el número de la tarjeta.</target>
+                <target>Cada paso y comentario tiene su número a la izquierda de su casilla, conservado sea cual sea su lugar; un clic lo copia, con el número de la tarjeta.</target>
             </trans-unit>
             <trans-unit id="Gu7fqUb">
                 <source>description.guided_step_pilot_number_next</source>
@@ -173,6 +173,10 @@
             <trans-unit id="QecVcCh">
                 <source>description.guided_step_pilot_number_open</source>
                 <target>El panel: las tarjetas atrasadas y luego los próximos días.</target>
+            </trans-unit>
+            <trans-unit id="jkelm0i">
+                <source>description.guided_step_pilot_number_reference</source>
+                <target>Una referencia también tiene su número, en su mosaico y arriba de su página, donde un clic lo copia; un agente la lee por ese número como por su slug.</target>
             </trans-unit>
             <trans-unit id="R2_PFTN">
                 <source>description.guided_step_pilot_number_space</source>
@@ -869,6 +873,18 @@
                 <source>label.doc_edit</source>
                 <target>Modificar la referencia</target>
             </trans-unit>
+            <trans-unit id="fcfFouP">
+                <source>label.doc_number</source>
+                <target>Referencia n.º %id%</target>
+            </trans-unit>
+            <trans-unit id="nsfKY1e">
+                <source>label.doc_number_copy</source>
+                <target>Copiar el número de la referencia</target>
+            </trans-unit>
+            <trans-unit id="pIi4.Tq">
+                <source>label.doc_number_short</source>
+                <target>ref. n.º %id%</target>
+            </trans-unit>
             <trans-unit id="PkNfbLn">
                 <source>label.doc_summary</source>
                 <target>Lo esencial (para una persona)</target>
@@ -963,7 +979,7 @@
             </trans-unit>
             <trans-unit id="94xnC4c">
                 <source>label.guided_project_pilot_number</source>
-                <target>Dar el número de una tarjeta</target>
+                <target>Dar el número de una tarjeta o de una referencia</target>
             </trans-unit>
             <trans-unit id="WxFxGBi">
                 <source>label.guided_project_pilot_run</source>
@@ -1116,6 +1132,10 @@
             <trans-unit id="oml_4XK">
                 <source>label.guided_step_pilot_number_open</source>
                 <target>Abra Pilot</target>
+            </trans-unit>
+            <trans-unit id="8DQ0L.H">
+                <source>label.guided_step_pilot_number_reference</source>
+                <target>Localice el número de una referencia</target>
             </trans-unit>
             <trans-unit id="uenJQik">
                 <source>label.guided_step_pilot_number_space</source>

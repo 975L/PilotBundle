@@ -137,12 +137,21 @@ class PilotGuidedProjectProviderTest extends TestCase
     // Every word a step needs is named after its project and its key
     public function testTheKeysFollowTheProject(): void
     {
-        $step = $this->guidedProjects()[3]['steps'][3];
+        $step = $this->guidedProjects()[3]['steps'][4];
 
         $this->assertSame('label.guided_step_pilot_number_number', $step['label']);
         $this->assertSame('description.guided_step_pilot_number_number', $step['description']);
         $this->assertSame('narration.guided_step_pilot_number_number', $step['narration']);
         $this->assertSame('.pilot-card-number', $step['highlight']);
+    }
+
+    // The number project points to a reference's number on its tile, before opening a card
+    public function testTheNumberProjectShowsAReferenceNumber(): void
+    {
+        $step = $this->guidedProjects()[3]['steps'][2];
+
+        $this->assertSame('label.guided_step_pilot_number_reference', $step['label']);
+        $this->assertSame('.pilot-reference-number', $step['highlight']);
     }
 
     // The card's number project ends on the arrow going to the card beside

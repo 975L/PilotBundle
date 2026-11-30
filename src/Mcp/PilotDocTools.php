@@ -40,7 +40,7 @@ class PilotDocTools
      * @param ?string $space  slug of a space, to list its files
      * @param ?string $search words looked for in the titles and texts
      *
-     * @return list<array{slug: string, title: string, space: ?string, updated: string}>
+     * @return list<array{number: ?int, slug: string, title: string, space: ?string, updated: string}>
      */
     public function docs(?string $space = null, ?string $search = null): array
     {
@@ -49,6 +49,7 @@ class PilotDocTools
             : $this->docRepository->findFiles($this->space((string) $space, PilotAccess::EDIT));
 
         return array_map(static fn (Doc $doc): array => [
+            'number' => $doc->getId(),
             'slug' => $doc->getSlug(),
             'title' => $doc->getTitle(),
             'space' => $doc->getProject()?->getSlug(),
@@ -58,15 +59,15 @@ class PilotDocTools
 
     // A file as markdown: its title, its summary under its heading, then its detail
     /**
-     * @param string $doc slug of the file
+     * @param string $doc slug or number of the file
      *
-     * @return array{url: string, markdown: string}
+     * @return array{number: ?int, url: string, markdown: string}
      */
     public function doc(string $doc): array
     {
         $found = $this->served($doc);
 
-        return ['url' => $this->url($found), 'markdown' => $found->toMarkdown()];
+        return ['number' => $found->getId(), 'url' => $this->url($found), 'markdown' => $found->toMarkdown()];
     }
 
     // A file written: a new one in a space when no slug is given, else the one named, only the floors given changing
@@ -75,9 +76,9 @@ class PilotDocTools
      * @param ?string $title   title of the file, needed for a new one
      * @param ?string $summary short summary for a human, markdown
      * @param ?string $detail  detail for an agent, markdown
-     * @param ?string $doc     slug of the file to rewrite, none to add one
+     * @param ?string $doc     slug or number of the file to rewrite, none to add one
      *
-     * @return array{slug: string, url: string}
+     * @return array{number: ?int, slug: string, url: string}
      */
     public function writeDoc(?string $space = null, ?string $title = null, ?string $summary = null, ?string $detail = null, ?string $doc = null): array
     {
@@ -88,7 +89,7 @@ class PilotDocTools
         $found->write(null === $summary ? $found->getSummary() : $this->text($summary), null === $detail ? $found->getDetail() : $this->text($detail));
         $this->entityManager->flush();
 
-        return ['slug' => $found->getSlug(), 'url' => $this->url($found)];
+        return ['number' => $found->getId(), 'slug' => $found->getSlug(), 'url' => $this->url($found)];
     }
 
     // The repository the spaces are found in
@@ -114,10 +115,10 @@ class PilotDocTools
         return $this->docRepository->newFile($project, (string) $this->text($title));
     }
 
-    // A file by its slug, as its page guards it: one of a space for a contributor there at least, a guest seeing only its cards, one of no space for the admin only; any other refused as unknown
+    // A file by its slug or number, as its page guards it: one of a space for a contributor there at least, a guest seeing only its cards, one of no space for the admin only; any other refused as unknown
     private function served(string $slug): Doc
     {
-        $doc = $this->docRepository->findOneBy(['slug' => trim($slug)]);
+        $doc = $this->docRepository->findByKey($slug);
         $project = $doc?->getProject();
         if (!$doc instanceof Doc || !(null === $project ? $this->pilotAccess->isAdmin() : $this->pilotAccess->can($project, PilotAccess::EDIT))) {
             throw new ToolCallException(sprintf('No file "%s".', $slug));

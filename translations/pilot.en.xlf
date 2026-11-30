@@ -20,7 +20,7 @@
             </trans-unit>
             <trans-unit id="CwWFkkf">
                 <source>description.guided_project_pilot_number</source>
-                <target>A card's number names it to an agent, which reads it by that number.</target>
+                <target>A card's or a reference's number names it to an agent, which reads it by that number.</target>
             </trans-unit>
             <trans-unit id="p5i8ubY">
                 <source>description.guided_project_pilot_run</source>
@@ -160,7 +160,7 @@
             </trans-unit>
             <trans-unit id="06e0IzC">
                 <source>description.guided_step_pilot_number_line</source>
-                <target>Each step and comment has its number after its text, kept whatever its place; a click copies it, the card's number with it.</target>
+                <target>Each step and comment has its number left of its box, kept whatever its place; a click copies it, the card's number with it.</target>
             </trans-unit>
             <trans-unit id="Gu7fqUb">
                 <source>description.guided_step_pilot_number_next</source>
@@ -173,6 +173,10 @@
             <trans-unit id="QecVcCh">
                 <source>description.guided_step_pilot_number_open</source>
                 <target>The dashboard: the late cards, then the coming days.</target>
+            </trans-unit>
+            <trans-unit id="jkelm0i">
+                <source>description.guided_step_pilot_number_reference</source>
+                <target>A reference has its number too, on its tile and at the top of its page where a click copies it; an agent reads it by that number as by its slug.</target>
             </trans-unit>
             <trans-unit id="R2_PFTN">
                 <source>description.guided_step_pilot_number_space</source>
@@ -869,6 +873,18 @@
                 <source>label.doc_edit</source>
                 <target>Edit the reference</target>
             </trans-unit>
+            <trans-unit id="fcfFouP">
+                <source>label.doc_number</source>
+                <target>Reference no. %id%</target>
+            </trans-unit>
+            <trans-unit id="nsfKY1e">
+                <source>label.doc_number_copy</source>
+                <target>Copy the reference's number</target>
+            </trans-unit>
+            <trans-unit id="pIi4.Tq">
+                <source>label.doc_number_short</source>
+                <target>ref. no. %id%</target>
+            </trans-unit>
             <trans-unit id="PkNfbLn">
                 <source>label.doc_summary</source>
                 <target>The essentials (for a human)</target>
@@ -963,7 +979,7 @@
             </trans-unit>
             <trans-unit id="94xnC4c">
                 <source>label.guided_project_pilot_number</source>
-                <target>Give a card's number</target>
+                <target>Give a card's or a reference's number</target>
             </trans-unit>
             <trans-unit id="WxFxGBi">
                 <source>label.guided_project_pilot_run</source>
@@ -1116,6 +1132,10 @@
             <trans-unit id="oml_4XK">
                 <source>label.guided_step_pilot_number_open</source>
                 <target>Open Pilot</target>
+            </trans-unit>
+            <trans-unit id="8DQ0L.H">
+                <source>label.guided_step_pilot_number_reference</source>
+                <target>Spot a reference's number</target>
             </trans-unit>
             <trans-unit id="uenJQik">
                 <source>label.guided_step_pilot_number_space</source>

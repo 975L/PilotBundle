@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.14.1
+
+References numbered, named to an agent by their number
+
+- A reference shows its number on its tile and at the top of its page, copied by a click (30/11/2026)
+- `pilot_doc`, `pilot_write_doc` and `pilot_edit_card` take a file's number as well as its slug, `pilot_docs`, `pilot_doc` and `pilot_write_doc` giving it, through `DocRepository::findByKey()` (30/11/2026)
+- A step's or a comment's number shows left of its box (30/11/2026)
+- Added a step to the guided project of the numbers, a reference's number on its tile (30/11/2026)
+
 ## v1.14.0
 
 Steps dated, numbered and grouped on the card, tools on the tiles

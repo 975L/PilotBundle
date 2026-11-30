@@ -116,7 +116,7 @@
             </trans-unit>
             <trans-unit id=".BRDQZW">
                 <source>narration.guided_step_pilot_number_line</source>
-                <target>Click the faint number after a step: it is copied, card and line.</target>
+                <target>Click the faint number left of a step's box: it is copied, card and line.</target>
             </trans-unit>
             <trans-unit id="p61Q_cO">
                 <source>narration.guided_step_pilot_number_next</source>
@@ -129,6 +129,10 @@
             <trans-unit id="3qzpfpd">
                 <source>narration.guided_step_pilot_number_open</source>
                 <target>Open the Pilot pages, on their dashboard.</target>
+            </trans-unit>
+            <trans-unit id="ihghwy9">
+                <source>narration.guided_step_pilot_number_reference</source>
+                <target>Spot the number under a reference's title; on its page, a click copies it.</target>
             </trans-unit>
             <trans-unit id="fCBuxbo">
                 <source>narration.guided_step_pilot_number_space</source>
