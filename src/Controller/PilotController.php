@@ -118,7 +118,7 @@ class PilotController extends AbstractController
     ) {
     }
 
-    // Late cards, the coming days up to the horizon, then the later ones by month, the credits toned by their renewal and the cards that could spend them above them
+    // Late cards, the coming days up to the horizon, then the later ones by month, the credits toned by their renewal and the cards that could spend them above them, the steps a machine finished lately folded under the runs under way
     #[Route('/pilot', name: 'pilot_dashboard')]
     public function dashboard(Planning $planning, CreditRepository $creditRepository, RunRepository $runRepository, CreditOutlook $creditOutlook): Response
     {
@@ -134,6 +134,7 @@ class PilotController extends AbstractController
             'tones' => $creditOutlook->tones($credits, $outlook, $plan['today']),
             'outlookCards' => $creditOutlook->byCard($outlook),
             'runs' => $runRepository->findActive($scope),
+            'finished_runs' => $runRepository->findFinished($scope, $this->clock->now()),
             'reports' => $this->reportRepository->findShownOn(null, $scope),
             'waiting' => $this->cardRepository->findWaiting($scope),
         ]);
@@ -168,7 +169,7 @@ class PilotController extends AbstractController
         return $this->redirectToRoute(self::DASHBOARD_ROUTE);
     }
 
-    // A space: its open cards as tiles, the done ones as short rows, its references
+    // A space: its open cards as tiles, the done ones as short rows, its references, the steps a machine finished lately folded under the runs under way
     #[Route('/pilot/{slug}', name: PilotUrls::SPACE_ROUTE, requirements: ['slug' => '[a-z0-9-]+'], priority: -10)]
     public function project(#[MapEntity(mapping: ['slug' => 'slug'])] Project $project, PlanTemplateRepository $planTemplateRepository, ActionOffer $actionOffer, RunRepository $runRepository): Response
     {
@@ -182,6 +183,7 @@ class PilotController extends AbstractController
             'templates' => $whole ? $planTemplateRepository->findOfferedTo($project) : [],
             'actions' => $this->pilotAccess->can($project, PilotAccess::RUN) ? $actionOffer->on($project) : [],
             'runs' => $runRepository->findActive($scope, $project),
+            'finished_runs' => $runRepository->findFinished($scope, $this->clock->now(), $project),
             'reports' => $whole ? $this->reportRepository->findShownOn($project, $scope) : [],
             'cards' => $this->cardRepository->findOpen($project, $scope),
             'card_sets' => $this->cardSetRepository->findOfProject($project),

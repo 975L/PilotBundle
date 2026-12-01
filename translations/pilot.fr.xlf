@@ -194,6 +194,10 @@
                 <source>description.guided_step_pilot_run_feedback</source>
                 <target>Après l'exécution, les retours ouverts repartent à la machine, qui coche ceux qu'elle a traités.</target>
             </trans-unit>
+            <trans-unit id="c67Awuv">
+                <source>description.guided_step_pilot_run_finished</source>
+                <target>Une fois finie, l'étape rejoint les étapes terminées ces derniers jours, repliées sous les exécutions en cours, sur le tableau de bord et sur la page de son espace.</target>
+            </trans-unit>
             <trans-unit id="L1DCfzO">
                 <source>description.guided_step_pilot_run_open</source>
                 <target>Le tableau de bord : les exécutions en cours d'abord.</target>
@@ -1153,6 +1157,10 @@
                 <source>label.guided_step_pilot_run_feedback</source>
                 <target>Confiez les retours à la machine</target>
             </trans-unit>
+            <trans-unit id="uGfKvtG">
+                <source>label.guided_step_pilot_run_finished</source>
+                <target>Retrouvez les étapes terminées</target>
+            </trans-unit>
             <trans-unit id="yFxfbSD">
                 <source>label.guided_step_pilot_run_open</source>
                 <target>Ouvrez Pilot</target>
@@ -1676,6 +1684,10 @@
             <trans-unit id="xSMG8Sj">
                 <source>label.runs_active</source>
                 <target>En cours</target>
+            </trans-unit>
+            <trans-unit id="7cfk9sT">
+                <source>label.runs_finished</source>
+                <target>Étapes terminées · %days% derniers jours (%count%)</target>
             </trans-unit>
             <trans-unit id="wKs_dOO">
                 <source>label.runs_since</source>

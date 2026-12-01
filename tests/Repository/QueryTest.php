@@ -114,6 +114,33 @@ class QueryTest extends TestCase
         $this->assertSame([$held, $third, $second, $first], $repository->findActive(new PilotScope(true)));
     }
 
+    // The runs finished over the last days are listed the latest first, of one space or all, a run withdrawn, one still under way and an older one left out
+    public function testFindFinishedKeepsTheLastDays(): void
+    {
+        $now = new \DateTimeImmutable('2026-11-30 10:00');
+        $other = new Project('other', 'Other');
+        $this->entityManager->persist($other);
+        $done = new Run($this->card('item-1'), 'build', [], 0);
+        $failed = new Run($this->card('item-2'), 'build', [], 0);
+        $outside = new Card($other, 'item-3');
+        $this->entityManager->persist($outside);
+        $elsewhere = new Run($outside, 'build', [], 0);
+        $old = new Run($this->card('item-4'), 'build', [], 0);
+        $cancelled = new Run($this->card('item-5'), 'build', [], 0);
+        $queued = new Run($this->card('item-6'), 'build', [], 0);
+        $done->finish(RunStatus::Done, null, [], $now->modify('-2 days'));
+        $failed->finish(RunStatus::Failed, 'error', [], $now->modify('-1 day'));
+        $elsewhere->finish(RunStatus::Done, null, [], $now->modify('-3 days'));
+        $old->finish(RunStatus::Done, null, [], $now->modify('-8 days'));
+        $cancelled->cancel($now);
+        $this->entityManager->flush();
+        $repository = new RunRepository($this->registry);
+
+        $this->assertSame([$failed, $done, $elsewhere], $repository->findFinished(new PilotScope(true), $now));
+        $this->assertSame([$failed, $done], $repository->findFinished(new PilotScope(true), $now, $this->project));
+        $this->assertNotContains($queued, $repository->findFinished(new PilotScope(true), $now));
+    }
+
     // An action's usual time is the median of its last runs done, from the moment a machine took each, none before a run is done
     public function testTypicalSecondsIsTheMedianOfTheRunsDone(): void
     {

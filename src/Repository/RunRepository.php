@@ -23,6 +23,9 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class RunRepository extends ServiceEntityRepository
 {
+    // Days the steps run by a machine stay listed once finished
+    public const int FINISHED_DAYS = 7;
+
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Run::class);
@@ -42,6 +45,26 @@ class RunRepository extends ServiceEntityRepository
             ->orderBy('waiting', \SortDirection::Ascending)
             ->addOrderBy('r.priority', \SortDirection::Descending)
             ->addOrderBy('r.id', \SortDirection::Ascending);
+        if (null !== $project) {
+            $builder->andWhere('c.project = :project')->setParameter('project', $project);
+        }
+
+        return $scope->restrictCards($builder)->getQuery()->getResult();
+    }
+
+    // Runs finished by a machine over the last days, done, failed or blocked, of one project or all, on the cards the account sees, the latest first; a run withdrawn left out
+    /** @return list<Run> */
+    public function findFinished(PilotScope $scope, \DateTimeImmutable $now, ?Project $project = null): array
+    {
+        $builder = $this->createQueryBuilder('r')
+            ->addSelect('c')
+            ->join('r.card', 'c')
+            ->where('r.status IN (:finished)')
+            ->andWhere('r.finishedAt >= :since')
+            ->setParameter('finished', [RunStatus::Done, RunStatus::Failed, RunStatus::Blocked])
+            ->setParameter('since', $now->modify('-' . self::FINISHED_DAYS . ' days'))
+            ->orderBy('r.finishedAt', \SortDirection::Descending)
+            ->addOrderBy('r.id', \SortDirection::Descending);
         if (null !== $project) {
             $builder->andWhere('c.project = :project')->setParameter('project', $project);
         }

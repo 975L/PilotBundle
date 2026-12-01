@@ -194,6 +194,10 @@
                 <source>description.guided_step_pilot_run_feedback</source>
                 <target>After the run, the open feedback goes back to the machine, which ticks what it handled.</target>
             </trans-unit>
+            <trans-unit id="c67Awuv">
+                <source>description.guided_step_pilot_run_finished</source>
+                <target>Once ended, a step joins the steps finished lately, folded under the runs under way, on the dashboard and on its space's page.</target>
+            </trans-unit>
             <trans-unit id="L1DCfzO">
                 <source>description.guided_step_pilot_run_open</source>
                 <target>The dashboard: the runs under way first.</target>
@@ -1153,6 +1157,10 @@
                 <source>label.guided_step_pilot_run_feedback</source>
                 <target>Hand the feedback to the machine</target>
             </trans-unit>
+            <trans-unit id="uGfKvtG">
+                <source>label.guided_step_pilot_run_finished</source>
+                <target>Find the finished steps</target>
+            </trans-unit>
             <trans-unit id="yFxfbSD">
                 <source>label.guided_step_pilot_run_open</source>
                 <target>Open Pilot</target>
@@ -1676,6 +1684,10 @@
             <trans-unit id="xSMG8Sj">
                 <source>label.runs_active</source>
                 <target>Under way</target>
+            </trans-unit>
+            <trans-unit id="7cfk9sT">
+                <source>label.runs_finished</source>
+                <target>Steps finished · last %days% days (%count%)</target>
             </trans-unit>
             <trans-unit id="wKs_dOO">
                 <source>label.runs_since</source>

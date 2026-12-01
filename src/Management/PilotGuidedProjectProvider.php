@@ -96,6 +96,7 @@ class PilotGuidedProjectProvider implements GuidedProjectProviderInterface
                 ['key' => 'action', 'highlight' => '.pilot-step-text'],
                 ['key' => 'run', 'highlight' => '.pilot-step-run'],
                 ['key' => 'feedback', 'highlight' => '.pilot-feedback-run'],
+                ['key' => 'finished', 'highlight' => '.pilot-runs-finished'],
             ]),
             self::project('pilot_credits', 12080, $admin, [
                 ['key' => 'open', 'url' => $this->urlGenerator->generate('pilot_settings_new', ['kind' => 'credit'])],

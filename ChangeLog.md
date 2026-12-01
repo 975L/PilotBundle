@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.17.0
+
+Steps finished over the last 7 days folded on the dashboard and spaces
+
+- Steps a machine finished over the last 7 days folded under the runs under way, on the dashboard and on each space's page, each linking to its card (01/12/2026)
+- `RunRepository::findFinished()` listing the runs done, failed or blocked since `RunRepository::FINISHED_DAYS` (01/12/2026)
+- `pilot_finished_runs` MCP tool reading the steps finished lately, of a space or of all (01/12/2026)
+- The run guided project ending on the steps finished lately (01/12/2026)
+
 ## v1.16.0
 
 Red bin on touch screens, agent deletes lines, steps sorted in place

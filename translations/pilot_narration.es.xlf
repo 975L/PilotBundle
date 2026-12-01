@@ -150,6 +150,10 @@
                 <source>narration.guided_step_pilot_run_feedback</source>
                 <target>Anote sus comentarios y haga clic en Confiar a la máquina.</target>
             </trans-unit>
+            <trans-unit id="qAZUec.">
+                <source>narration.guided_step_pilot_run_finished</source>
+                <target>Una vez terminado, encuentre el paso en la lista de pasos terminados, plegada bajo las ejecuciones en curso.</target>
+            </trans-unit>
             <trans-unit id="WZzL1wt">
                 <source>narration.guided_step_pilot_run_open</source>
                 <target>Abra las páginas de Pilot, en su panel.</target>

@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-01",
+        "description": [
+            {
+                "en": "Pilot: the steps a machine finished over the last 7 days are folded under the runs under way, on the dashboard and on each space, each leading to its card.",
+                "fr": "Pilot : les étapes terminées par une machine ces 7 derniers jours sont repliées sous les tâches en cours, sur l'accueil et dans chaque espace, chacune menant à sa carte.",
+                "es": "Pilot: los pasos terminados por una máquina en los últimos 7 días se pliegan bajo las tareas en curso, en el inicio y en cada espacio, cada uno con enlace a su tarjeta."
+            }
+        ]
+    },
+    {
         "date": "2026-11-30",
         "description": [
             {

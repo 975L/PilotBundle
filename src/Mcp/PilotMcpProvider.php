@@ -12,6 +12,7 @@ namespace c975L\PilotBundle\Mcp;
 
 use c975L\ConfigBundle\Mcp\McpTool;
 use c975L\ConfigBundle\Mcp\McpToolProviderInterface;
+use c975L\PilotBundle\Repository\RunRepository;
 
 // The piloting's tools on the site's MCP endpoint, its cards and files, acting with the rights of the agent token's account
 class PilotMcpProvider implements McpToolProviderInterface
@@ -50,6 +51,7 @@ class PilotMcpProvider implements McpToolProviderInterface
         yield new McpTool('pilot_run_step', 'Run a step', 'Queues the machine action a step names for a machine of its space; its run then shows on the step in pilot_card.', $this->pilotTools->runStep(...), true);
         yield new McpTool('pilot_cancel_run', 'Cancel a run', 'Withdraws a run queued or under way on a card, the run given (its id from pilot_run_step) or else the card\'s last; a machine holding it stops at its next sign of life.', $this->pilotTools->cancelRun(...), true);
         yield new McpTool('pilot_order_runs', 'Order the queue', 'The runs waiting for a machine, the first taken first; the runs given by id take, in that order, the places they held in the queue, the others keeping theirs and the runs of one card their order of arrival, none given only reading it.', $this->pilotTools->orderRuns(...), true);
+        yield new McpTool('pilot_finished_runs', 'Finished steps', 'The steps a machine finished over the last ' . RunRepository::FINISHED_DAYS . ' days, of a space or of all, the latest first, each done, failed or blocked with its card; a run withdrawn left out.', $this->pilotTools->finishedRuns(...));
         yield new McpTool('pilot_merge_cards', 'Merge two cards', 'Merges card into the card into: its note, steps and comments carried over, then card deleted.', $this->pilotTools->mergeCards(...), true, true);
         yield new McpTool('pilot_delete_card', 'Delete a card', 'Deletes a card permanently, with its runs and their files.', $this->pilotTools->deleteCard(...), true, true);
         yield new McpTool('pilot_docs', 'Files', 'Files whose title or text holds the search words, else those of a space, else every file the account sees, each with its number.', $this->pilotDocTools->docs(...));

@@ -22,6 +22,7 @@ use c975L\PilotBundle\Repository\CardRepository;
 use c975L\PilotBundle\Repository\CardSetRepository;
 use c975L\PilotBundle\Repository\DocRepository;
 use c975L\PilotBundle\Repository\ProjectRepository;
+use c975L\PilotBundle\Repository\RunRepository;
 use c975L\PilotBundle\Security\PilotAccess;
 use c975L\PilotBundle\Service\CardFiller;
 use c975L\PilotBundle\Service\CardFlow;
@@ -58,6 +59,7 @@ class PilotTools
         private readonly PilotAccess $pilotAccess,
         private readonly ActionRepository $actionRepository,
         private readonly RunOrder $runOrder,
+        private readonly RunRepository $runRepository,
     ) {
     }
 
@@ -408,6 +410,26 @@ class PilotTools
         $this->entityManager->flush();
 
         return array_map(fn (Run $run): array => ['run' => $run->getId(), 'card' => $run->getCard()->getId(), 'title' => $run->getCard()->getTitle(), 'step' => $run->getStepText() ?? $run->getAction(), 'url' => $this->url($run->getCard())], $queue);
+    }
+
+    // The steps a machine finished over the last days, of a space or of all, the latest first: done, failed or blocked, a run withdrawn left out
+    /** @return list<array{run: int, card: int, title: string, space: string, step: string, status: string, message: ?string, finished: string, url: string}> */
+    public function finishedRuns(?string $space = null): array
+    {
+        $project = null !== $space && '' !== trim($space) ? $this->space($space) : null;
+        $runs = $this->runRepository->findFinished($this->scope(), $this->clock->now(), $project);
+
+        return array_map(fn (Run $run): array => [
+            'run' => (int) $run->getId(),
+            'card' => (int) $run->getCard()->getId(),
+            'title' => $run->getCard()->getTitle(),
+            'space' => $run->getCard()->getProject()->getSlug(),
+            'step' => $run->getStepText() ?? (string) $run->getAction(),
+            'status' => $run->getStatus()->value,
+            'message' => $run->getMessage(),
+            'finished' => (string) $run->getFinishedAt()?->format(\DATE_ATOM),
+            'url' => $this->url($run->getCard()),
+        ], \array_slice($runs, 0, self::LIMIT));
     }
 
     // A card merged into another one and deleted: its note, steps (ticked ones staying so) and feedback carried over; refused while a machine works on either or past the checklist's ceiling

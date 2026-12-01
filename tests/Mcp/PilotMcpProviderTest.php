@@ -22,6 +22,8 @@ use c975L\PilotBundle\Entity\Doc;
 use c975L\PilotBundle\Entity\Machine;
 use c975L\PilotBundle\Entity\PlanTemplate;
 use c975L\PilotBundle\Entity\Project;
+use c975L\PilotBundle\Entity\Run;
+use c975L\PilotBundle\Enum\RunStatus;
 use c975L\PilotBundle\Mcp\PilotCreditTools;
 use c975L\PilotBundle\Mcp\PilotDocTools;
 use c975L\PilotBundle\Mcp\PilotMcpProvider;
@@ -103,7 +105,7 @@ class PilotMcpProviderTest extends TestCase
         $this->assertStringStartsWith('# item-2', $this->tool('pilot_card', ['card' => $this->hidden->getId()])['markdown']);
 
         $this->writable = false;
-        $this->assertSame(['pilot_spaces', 'pilot_cards', 'pilot_card', 'pilot_docs', 'pilot_doc', 'pilot_templates', 'pilot_template', 'pilot_actions', 'pilot_machines', 'pilot_credit_outlook'], array_column($this->call(['jsonrpc' => '2.0', 'id' => 2, 'method' => 'tools/list'])['result']['tools'], 'name'));
+        $this->assertSame(['pilot_spaces', 'pilot_cards', 'pilot_card', 'pilot_finished_runs', 'pilot_docs', 'pilot_doc', 'pilot_templates', 'pilot_template', 'pilot_actions', 'pilot_machines', 'pilot_credit_outlook'], array_column($this->call(['jsonrpc' => '2.0', 'id' => 2, 'method' => 'tools/list'])['result']['tools'], 'name'));
     }
 
     // The handshake answers on the site's own host, the tools listed with the writing ones not marked read-only and the deleting ones marked destructive
@@ -114,7 +116,7 @@ class PilotMcpProviderTest extends TestCase
         $this->assertStringContainsString('Cards are tasks grouped in spaces', $initialized['result']['instructions']);
 
         $tools = array_column($this->call(['jsonrpc' => '2.0', 'id' => 2, 'method' => 'tools/list'])['result']['tools'], null, 'name');
-        $this->assertSame(['pilot_spaces', 'pilot_cards', 'pilot_card', 'pilot_add_card', 'pilot_tick_step', 'pilot_comment', 'pilot_edit_card', 'pilot_add_steps', 'pilot_edit_step', 'pilot_delete_line', 'pilot_close_card', 'pilot_run_step', 'pilot_cancel_run', 'pilot_order_runs', 'pilot_merge_cards', 'pilot_delete_card', 'pilot_docs', 'pilot_doc', 'pilot_write_doc', 'pilot_templates', 'pilot_template', 'pilot_template_save', 'pilot_actions', 'pilot_action_offer', 'pilot_machines', 'pilot_machine_edit', 'pilot_collection_save', 'pilot_credit_outlook', 'pilot_credit_set'], array_keys($tools));
+        $this->assertSame(['pilot_spaces', 'pilot_cards', 'pilot_card', 'pilot_add_card', 'pilot_tick_step', 'pilot_comment', 'pilot_edit_card', 'pilot_add_steps', 'pilot_edit_step', 'pilot_delete_line', 'pilot_close_card', 'pilot_run_step', 'pilot_cancel_run', 'pilot_order_runs', 'pilot_finished_runs', 'pilot_merge_cards', 'pilot_delete_card', 'pilot_docs', 'pilot_doc', 'pilot_write_doc', 'pilot_templates', 'pilot_template', 'pilot_template_save', 'pilot_actions', 'pilot_action_offer', 'pilot_machines', 'pilot_machine_edit', 'pilot_collection_save', 'pilot_credit_outlook', 'pilot_credit_set'], array_keys($tools));
         $this->assertTrue($tools['pilot_card']['annotations']['readOnlyHint']);
         $this->assertFalse($tools['pilot_add_card']['annotations']['readOnlyHint']);
         $this->assertFalse($tools['pilot_edit_card']['annotations']['destructiveHint']);
@@ -446,6 +448,19 @@ class PilotMcpProviderTest extends TestCase
         $this->assertSame('This account may not do that on card ' . $id . '.', $this->toolError('pilot_cancel_run', ['card' => $id]));
     }
 
+    // The steps a machine finished lately read with their card and state, of a space or of all, one withdrawn left out
+    public function testFinishedRuns(): void
+    {
+        $run = $this->tool('pilot_run_step', ['card' => $this->card->getId(), 'step' => 0])['run'];
+        $this->assertSame([], $this->tool('pilot_finished_runs'));
+
+        $this->entityManager->find(Run::class, $run)->finish(RunStatus::Failed, 'error', [], new \DateTimeImmutable('2026-11-19 10:00'));
+        $this->entityManager->flush();
+        $finished = $this->tool('pilot_finished_runs', ['space' => 'catalog']);
+        $this->assertSame([$run], array_column($finished, 'run'));
+        $this->assertSame(['failed', 'error', 'catalog'], [$finished[0]['status'], $finished[0]['message'], $finished[0]['space']]);
+    }
+
     // The queue read, then put in a new order, the first given taken first
     public function testOrderRuns(): void
     {
@@ -598,7 +613,7 @@ class PilotMcpProviderTest extends TestCase
         $root = sys_get_temp_dir() . '/pilot-mcp';
         $removal = new CardRemoval($this->entityManager, new CardImages($root), new RunOutputs($root));
         $access = $this->access();
-        $tools = new PilotTools(new ProjectRepository($registry), $cards, new CardFiller(new PlanFactory($flow)), $flow, new CardMarkdown($urls), new PilotUrls($urls), $this->entityManager, new MockClock('2026-11-20 10:00'), new CardSetRepository($registry), $removal, $translator, new DocRepository($registry), $access, new ActionRepository($registry), new RunOrder(new RunRepository($registry), $access));
+        $tools = new PilotTools(new ProjectRepository($registry), $cards, new CardFiller(new PlanFactory($flow)), $flow, new CardMarkdown($urls), new PilotUrls($urls), $this->entityManager, new MockClock('2026-11-20 10:00'), new CardSetRepository($registry), $removal, $translator, new DocRepository($registry), $access, new ActionRepository($registry), new RunOrder(new RunRepository($registry), $access), new RunRepository($registry));
         $docs = new PilotDocTools(new ProjectRepository($registry), new DocRepository($registry), $this->entityManager, $urls, $access);
         $credits = new PilotCreditTools(new Planning($cards, $this->createStub(ConfigServiceInterface::class), new MockClock('2026-11-20 10:00')), new CreditRepository($registry), new CreditOutlook(), $access, new PilotUrls($urls), $this->entityManager, new MockClock('2026-11-20 10:00'));
 

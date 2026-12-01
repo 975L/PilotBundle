@@ -164,6 +164,16 @@ class PilotGuidedProjectProviderTest extends TestCase
         $this->assertSame('.pilot-dialog-next', $step['highlight']);
     }
 
+    // The run project ends on the steps a machine finished lately, folded under the runs under way
+    public function testTheRunProjectEndsOnTheFinishedSteps(): void
+    {
+        $steps = $this->guidedProjects()[6]['steps'];
+        $step = $steps[array_key_last($steps)];
+
+        $this->assertSame('label.guided_step_pilot_run_finished', $step['label']);
+        $this->assertSame('.pilot-runs-finished', $step['highlight']);
+    }
+
     // The keys a translation file carries
     /** @return list<string> */
     private function sources(string $domain, string $locale): array

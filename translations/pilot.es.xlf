@@ -194,6 +194,10 @@
                 <source>description.guided_step_pilot_run_feedback</source>
                 <target>Tras la ejecución, los comentarios abiertos vuelven a la máquina, que marca los que trató.</target>
             </trans-unit>
+            <trans-unit id="c67Awuv">
+                <source>description.guided_step_pilot_run_finished</source>
+                <target>Una vez terminado, el paso se une a los pasos terminados en los últimos días, plegados bajo las ejecuciones en curso, en el panel y en la página de su espacio.</target>
+            </trans-unit>
             <trans-unit id="L1DCfzO">
                 <source>description.guided_step_pilot_run_open</source>
                 <target>El panel: primero las ejecuciones en curso.</target>
@@ -1153,6 +1157,10 @@
                 <source>label.guided_step_pilot_run_feedback</source>
                 <target>Confíe los comentarios a la máquina</target>
             </trans-unit>
+            <trans-unit id="uGfKvtG">
+                <source>label.guided_step_pilot_run_finished</source>
+                <target>Encuentre los pasos terminados</target>
+            </trans-unit>
             <trans-unit id="yFxfbSD">
                 <source>label.guided_step_pilot_run_open</source>
                 <target>Abra Pilot</target>
@@ -1676,6 +1684,10 @@
             <trans-unit id="xSMG8Sj">
                 <source>label.runs_active</source>
                 <target>En curso</target>
+            </trans-unit>
+            <trans-unit id="7cfk9sT">
+                <source>label.runs_finished</source>
+                <target>Pasos terminados · últimos %days% días (%count%)</target>
             </trans-unit>
             <trans-unit id="wKs_dOO">
                 <source>label.runs_since</source>

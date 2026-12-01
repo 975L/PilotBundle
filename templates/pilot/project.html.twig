@@ -27,6 +27,7 @@
 
     {# The machine work under way on the project first #}
     {% include '@c975LPilot/pilot/_runs.html.twig' %}
+    {% include '@c975LPilot/pilot/_runs_finished.html.twig' %}
     {% for site in project.sites %}
         <a href="https://{{ site }}" target="_blank" rel="noopener" class="pilot-site">{{ site }}</a>
     {% endfor %}
