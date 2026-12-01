@@ -40,6 +40,19 @@ class CardDialogNavigationTest extends TestCase
         $this->assertMatchesRegularExpression('/open\(url\) \{\n(?:(?!\n    \}).)*if \(url !== this\.current\) return;/s', $script);
     }
 
+    // The arrows step from the place the card was opened at while it names the card shown, through the tiles in their date order, the runs listed above them and a card shown twice never breaking it
+    public function testArrowsFollowThePlaceTheCardWasOpenedAt(): void
+    {
+        $script = (string) file_get_contents(__DIR__ . '/../assets/js/pilot-card-modal.js');
+
+        $this->assertMatchesRegularExpression('/click\(event\) \{\n(?:(?!\n    \}).)*this\.origin = link\.closest\("\.pilot-card"\)/s', $script);
+        $this->assertStringContainsString("'.pilot-card a.pilot-card-open[data-pilot-dialog^=\"card-\"]'", $script);
+        $this->assertMatchesRegularExpression('/opener\(\) \{\n(?:(?!\n    \}).)*origin\.dataset\.pilotDialog === window\.location\.hash\.slice\(1\)/s', $script);
+        $this->assertMatchesRegularExpression('/beside\(step\) \{\n(?:(?!\n    \}).)*links\.indexOf\(origin\)/s', $script);
+        $this->assertMatchesRegularExpression('/go\(step\) \{\n(?:(?!\n    \}).)*this\.origin = link;/s', $script);
+        $this->assertStringNotContainsString('new Set(names)', $script);
+    }
+
     // Steps ordered in the dialog have the card read again there, the dialog staying open, rather than the page reloaded and the card closed
     public function testStepOrderReadsTheCardAgainInItsDialog(): void
     {

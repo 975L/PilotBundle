@@ -3,6 +3,11 @@
         "date": "2026-12-01",
         "description": [
             {
+                "en": "Pilot: the arrows of an open card go to the card beside it in the order of the page, by date, from the place it was opened at.",
+                "fr": "Pilot : les flèches d'une carte ouverte passent à la carte voisine dans l'ordre de la page, par date, depuis l'endroit où elle a été ouverte.",
+                "es": "Pilot: las flechas de una tarjeta abierta pasan a la tarjeta contigua en el orden de la página, por fecha, desde el lugar donde se abrió."
+            },
+            {
                 "en": "Pilot: the steps a machine finished over the last 7 days are folded under the runs under way, on the dashboard and on each space, each leading to its card.",
                 "fr": "Pilot : les étapes terminées par une machine ces 7 derniers jours sont repliées sous les tâches en cours, sur l'accueil et dans chaque espace, chacune menant à sa carte.",
                 "es": "Pilot: los pasos terminados por una máquina en los últimos 7 días se pliegan bajo las tareas en curso, en el inicio y en cada espacio, cada uno con enlace a su tarjeta."

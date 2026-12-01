@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.17.1
+
+Card arrows follow the order of the page, by date
+
+- The arrows of an open card step from the place it was opened at, through the tiles only, or through the run list it was opened from (01/12/2026)
+
 ## v1.17.0
 
 Steps finished over the last 7 days folded on the dashboard and spaces

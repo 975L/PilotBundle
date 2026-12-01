@@ -113,6 +113,8 @@ export default class extends Controller {
         if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
 
         event.preventDefault();
+        // The place it was opened from, the arrows stepping on from there: a tile's own title for its print button
+        this.origin = link.closest(".pilot-card")?.querySelector("a.pilot-card-open") ?? link;
         window.history.pushState(null, "", "#" + link.dataset.pilotDialog);
         // The print of a tile (data-pilot-print) once its card shows in the dialog
         const opened = this.open(link.href);
@@ -188,21 +190,29 @@ export default class extends Controller {
         else if (this.dialogTarget.open) this.dialogTarget.close();
     }
 
-    // The cards of the page the dialog steps through, in their order, once each: those shown, never one inside the dialog itself
-    neighbours() {
-        const names = [...this.element.querySelectorAll('a[data-pilot-dialog^="card-"]')]
-            .filter((link) => !this.dialogTarget.contains(link) && 0 < link.getClientRects().length)
-            .map((link) => link.dataset.pilotDialog);
+    // The link the card shown was opened at, while it is still on the page, outside the dialog and naming that card (a card reached by the back button or made by a copy has none)
+    opener() {
+        const origin = this.origin;
 
-        return [...new Set(names)];
+        return origin?.isConnected && !this.dialogTarget.contains(origin) && origin.dataset.pilotDialog === window.location.hash.slice(1) ? origin : null;
     }
 
-    // The card before (-1) or after (1) the one shown, or null at either end, for a file, or for a card the page does not list
-    beside(step) {
-        const names = this.neighbours();
-        const index = names.indexOf(window.location.hash.slice(1));
+    // The links the dialog steps through, in their order on the page, a card shown twice kept at each place, never one inside the dialog: the lines of the run list a card was opened from, else the tiles, whose order is the date's
+    neighbours() {
+        const origin = this.opener();
+        const list = origin && !origin.closest(".pilot-card") ? origin.closest("ul") : null;
+        const links = (list ?? this.element).querySelectorAll(list ? 'a.pilot-card-open[data-pilot-dialog^="card-"]' : '.pilot-card a.pilot-card-open[data-pilot-dialog^="card-"]');
 
-        return -1 === index ? null : (names[index + step] ?? null);
+        return [...links].filter((link) => !this.dialogTarget.contains(link) && 0 < link.getClientRects().length);
+    }
+
+    // The link before (-1) or after (1) the card shown, from the place it was opened at while the address names it, else from its first tile; null at either end, for a file, or for a card the page does not list
+    beside(step) {
+        const origin = this.opener();
+        const links = this.neighbours();
+        const index = links.includes(origin) ? links.indexOf(origin) : links.findIndex((link) => link.dataset.pilotDialog === window.location.hash.slice(1));
+
+        return -1 === index ? null : (links[index + step] ?? null);
     }
 
     // The arrows shown only where a card is beside
@@ -222,11 +232,11 @@ export default class extends Controller {
 
     // The card beside shown in the dialog, the address naming it in place of the one it replaces, so the back button still closes the dialog; a field saved by the click that leaves it is waited for
     go(step) {
-        const name = this.beside(step);
-        if (!name) return null;
+        const link = this.beside(step);
+        if (!link) return null;
 
-        const link = this.element.querySelector(`a[data-pilot-dialog="${name}"]`);
-        window.history.replaceState(null, "", "#" + name);
+        this.origin = link;
+        window.history.replaceState(null, "", "#" + link.dataset.pilotDialog);
 
         return Promise.resolve(this.pending).finally(() => this.open(link.href));
     }
