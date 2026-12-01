@@ -39,4 +39,15 @@ class CardDialogNavigationTest extends TestCase
         $this->assertStringContainsString('removeEventListener("keydown", this.onArrow)', $script);
         $this->assertMatchesRegularExpression('/open\(url\) \{\n(?:(?!\n    \}).)*if \(url !== this\.current\) return;/s', $script);
     }
+
+    // Steps ordered in the dialog have the card read again there, the dialog staying open, rather than the page reloaded and the card closed
+    public function testStepOrderReadsTheCardAgainInItsDialog(): void
+    {
+        $sort = (string) file_get_contents(__DIR__ . '/../assets/js/pilot-step-sort.js');
+        $modal = (string) file_get_contents(__DIR__ . '/../assets/js/pilot-card-modal.js');
+
+        $this->assertStringContainsString('response.ok ? this.reread() : this.failed()', $sort);
+        $this->assertMatchesRegularExpression('/reread\(\) \{\n(?:(?!\n    \}).)*dispatchEvent\(new CustomEvent\("pilot:reread"\)\)/s', $sort);
+        $this->assertMatchesRegularExpression('/addEventListener\("pilot:reread", \(\) => \{\n\s*this\.changed = true;\n\s*this\.open\(this\.current\);/', $modal);
+    }
 }

@@ -50,6 +50,11 @@ export default class extends Controller {
         this.dialogTarget.addEventListener("touchcancel", () => this.slide(0));
         // The card read again by pilot-run-watch changed: the page behind shows it once the dialog closes
         this.dialogTarget.addEventListener("pilot:changed", () => { this.changed = true; });
+        // A gesture saved by its own request (steps ordered) asks for the card read again, the dialog staying open
+        this.dialogTarget.addEventListener("pilot:reread", () => {
+            this.changed = true;
+            this.open(this.current);
+        });
         this.follow();
     }
 

@@ -280,6 +280,33 @@ class PilotTools
         return ['index' => $step, 'text' => $edited['t'], 'action' => $edited['action'] ?? null, 'params' => $edited['params'] ?? [], 'group' => $edited['g'] ?? null, 'due' => $edited['due'] ?? null];
     }
 
+    // A step or a comment deleted with its screenshots, as its bin on the card's page deletes it; a step laid by the checklist template, or one whose run is under way, refused
+    /**
+     * @param int  $card id of the card
+     * @param int  $step index of the step or comment, as the card tool gives it
+     * @param ?int $line number of the step or comment instead of its index (12 for "1772.12")
+     *
+     * @return array{deleted: string}
+     */
+    public function deleteLine(int $card, int $step = -1, ?int $line = null): array
+    {
+        $found = $this->served($card, PilotAccess::EDIT);
+        $step = $this->lineAt($found, $step, $line);
+        $text = $found->getChecklist()[$step]['t'] ?? null;
+        if (null === $text) {
+            throw new ToolCallException(sprintf('The card has no step or comment %d.', $step));
+        }
+        if ($found->isTemplateStep($step)) {
+            throw new ToolCallException('This step comes from the checklist template the card follows: it is removed on the template.');
+        }
+        if ($found->stepRun($step)?->getStatus()->isActive() ?? false) {
+            throw new ToolCallException('The run of this step is under way: cancel it first.');
+        }
+        $this->cardRemoval->removeLine($found, $step, $this->clock->now());
+
+        return ['deleted' => $text];
+    }
+
     // A comment made a step when asked, its new index given back, any other line left as it is
     private function madeStep(Card $card, int $index, bool $toStep): int
     {

@@ -362,13 +362,17 @@ label {
 }
 
 .pilot-btn-delete {
-  color: color-mix(in srgb, var(--pilot-danger) 45%, var(--pilot-surface));
-}
-
-:is(.pilot-step-line, tr, .pilot-list-item, .pilot-framed):hover .pilot-btn-delete, .pilot-btn-delete:hover, .pilot-btn-delete:focus-visible {
   color: var(--pilot-danger);
 }
 
+@media (hover: hover) {
+  .pilot-btn-delete {
+    color: color-mix(in srgb, var(--pilot-danger) 45%, var(--pilot-surface));
+  }
+  :is(.pilot-step-line, tr, .pilot-list-item, .pilot-framed):hover .pilot-btn-delete, .pilot-btn-delete:hover, .pilot-btn-delete:focus-visible {
+    color: var(--pilot-danger);
+  }
+}
 .pilot-btn-close {
   width: 2rem;
   height: 2rem;

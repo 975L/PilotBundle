@@ -47,4 +47,13 @@ class CardRemoval
             unlink($image);
         }
     }
+
+    // A step or a comment of a card removed with the screenshots it held, as its bin does
+    public function removeLine(Card $card, int $index, \DateTimeImmutable $now): void
+    {
+        $images = $card->getFeedbackImages();
+        $card->renameStep($index, '', $now);
+        $this->entityManager->flush();
+        $this->cardImages->forget(array_values(array_diff($images, $card->getFeedbackImages())));
+    }
 }

@@ -41,7 +41,7 @@ Then follow the full [installation](#installation) section below: migration, pub
 ## For AI agents
 
 - Skills: [`c975l-pilot`](skills/c975l-pilot/SKILL.md) — the model, the pages and what each role may do, the runner's protocol and the MCP tools. A coding agent reads it straight from `vendor/c975l/pilot-bundle/skills/`.
-- MCP: an AI agent works with the piloting through the site's MCP endpoint (CoreBundle's `/api/mcp`), with the rights of its token's account — `pilot_spaces`, `pilot_cards`, `pilot_card`, `pilot_add_card`, `pilot_edit_card`, `pilot_add_steps`, `pilot_edit_step`, `pilot_tick_step`, `pilot_comment`, `pilot_close_card`, `pilot_run_step`, `pilot_cancel_run`, `pilot_order_runs`, `pilot_merge_cards`, `pilot_delete_card`, `pilot_docs`, `pilot_doc`, `pilot_write_doc`, `pilot_templates`, `pilot_template`, `pilot_template_save`, `pilot_actions`, `pilot_action_offer`, `pilot_machines`, `pilot_machine_edit`, `pilot_collection_save`, `pilot_credit_outlook` and `pilot_credit_set`. See [MCP server](#mcp-server).
+- MCP: an AI agent works with the piloting through the site's MCP endpoint (CoreBundle's `/api/mcp`), with the rights of its token's account — `pilot_spaces`, `pilot_cards`, `pilot_card`, `pilot_add_card`, `pilot_edit_card`, `pilot_add_steps`, `pilot_edit_step`, `pilot_delete_line`, `pilot_tick_step`, `pilot_comment`, `pilot_close_card`, `pilot_run_step`, `pilot_cancel_run`, `pilot_order_runs`, `pilot_merge_cards`, `pilot_delete_card`, `pilot_docs`, `pilot_doc`, `pilot_write_doc`, `pilot_templates`, `pilot_template`, `pilot_template_save`, `pilot_actions`, `pilot_action_offer`, `pilot_machines`, `pilot_machine_edit`, `pilot_collection_save`, `pilot_credit_outlook` and `pilot_credit_set`. See [MCP server](#mcp-server).
 
 ## Reference
 
@@ -235,6 +235,7 @@ The piloting brings its tools to the site's MCP endpoint, `/api/mcp`, which c975
 | `pilot_edit_card` | Only the fields given: `title`, `note` (empty clears it), `due` (empty for the backlog), `space` (slug), `collection` (name) and `doc` (slug or number of a file of its space, empty to detach it) |
 | `pilot_add_steps` | `steps` added after the card's last one, in the `group` named if any, refused on a card following a template |
 | `pilot_edit_step` | Only what is given of a `step` (or the `line` numbered so) changes, a comment made a step first with `toStep`: its `text`, its `group`, its `due` day (`YYYY-MM-DD`, empty for none), the machine `action` it names (empty for none, an undeclared one refused, a step laid by the card's checklist template refused, changed on the template) and that action's `params`, replacing the step's |
+| `pilot_delete_line` | A `step` or comment (or the `line` numbered so) deleted with its screenshots, as its bin does; a step laid by the card's checklist template, or whose run is under way, refused |
 | `pilot_close_card` | A `card` marked done, or opened again with `done` false |
 | `pilot_run_step` | The machine action a `step` names queued for a machine of its space, its run then read on the step |
 | `pilot_cancel_run` | A `run` of a `card` queued or under way withdrawn, the card's last without one, a machine holding it stopping at its next sign of life |

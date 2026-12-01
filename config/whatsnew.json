@@ -3,6 +3,26 @@
         "date": "2026-11-30",
         "description": [
             {
+                "en": "Pilot: the bin of a step or a comment shows in full red on a phone or tablet.",
+                "fr": "Pilot : la corbeille d'une étape ou d'un commentaire s'affiche en rouge franc sur téléphone et tablette.",
+                "es": "Pilot: la papelera de un paso o de un comentario se muestra en rojo intenso en el móvil y la tableta."
+            },
+            {
+                "en": "Pilot: an AI agent can delete a step or a comment of a card, with its screenshots.",
+                "fr": "Pilot : un agent IA peut supprimer une étape ou un commentaire d'une carte, avec ses captures.",
+                "es": "Pilot: un agente de IA puede eliminar un paso o un comentario de una tarjeta, con sus capturas."
+            },
+            {
+                "en": "Pilot: the steps of an open card are reordered without the card closing.",
+                "fr": "Pilot : les étapes d'une carte ouverte se réordonnent sans que la carte se ferme.",
+                "es": "Pilot: los pasos de una tarjeta abierta se reordenan sin que la tarjeta se cierre."
+            }
+        ]
+    },
+    {
+        "date": "2026-11-30",
+        "description": [
+            {
                 "en": "Pilot: a card laid from a template shows a lock on its tile.",
                 "fr": "Pilot : une carte issue d'un modèle montre un cadenas sur sa tuile.",
                 "es": "Pilot: una tarjeta creada a partir de una plantilla muestra un candado en su mosaico."

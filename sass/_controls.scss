@@ -128,13 +128,20 @@
     color: var(--pilot-text);
 }
 
-// A deletion in a pale red, full red once its line or itself is pointed at
+// A deletion in full red on a touch screen, with no pointer to bring it out
 .pilot-btn-delete {
-    color: color-mix(in srgb, var(--pilot-danger) 45%, var(--pilot-surface));
+    color: var(--pilot-danger);
 }
 
-:is(.pilot-step-line, tr, .pilot-list-item, .pilot-framed):hover .pilot-btn-delete, .pilot-btn-delete:hover, .pilot-btn-delete:focus-visible {
-    color: var(--pilot-danger);
+// Under a pointer, a deletion in a pale red, full red once its line or itself is pointed at
+@media (hover: hover) {
+    .pilot-btn-delete {
+        color: color-mix(in srgb, var(--pilot-danger) 45%, var(--pilot-surface));
+    }
+
+    :is(.pilot-step-line, tr, .pilot-list-item, .pilot-framed):hover .pilot-btn-delete, .pilot-btn-delete:hover, .pilot-btn-delete:focus-visible {
+        color: var(--pilot-danger);
+    }
 }
 
 .pilot-btn-close {

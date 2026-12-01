@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.16.0
+
+Red bin on touch screens, agent deletes lines, steps sorted in place
+
+- The bin of a step or a comment in full red on a touch screen, pale only under a pointer (30/11/2026)
+- `pilot_delete_line` MCP tool deleting a step or a comment with its screenshots (30/11/2026)
+- `CardRemoval::removeLine()` removing a line and the screenshots it held (30/11/2026)
+- Steps ordered in a card's dialog read the card again there, the dialog no longer closed by a page reload (30/11/2026)
+
 ## v1.15.0
 
 Tiles and comments dragged by a long press, finished cards greyed

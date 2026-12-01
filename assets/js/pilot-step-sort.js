@@ -8,7 +8,7 @@
 import { addSortGesture } from "@c975l/ui-bundle/pointer-sort.js";
 import PilotListSort from "./pilot-list-sort.js";
 
-// Orders a card's steps by dragging them by their handle within their group, saved on the drop then read again, the indices the other forms carry having moved
+// Orders a card's steps by dragging them by their handle within their group, saved on the drop then read again, the indices the other forms carry having moved: in its dialog the card alone, its own page reloaded
 export default class extends PilotListSort {
     // A step moves among the steps of its own list, its group's
     moveTo(dragged, y) {
@@ -35,12 +35,20 @@ export default class extends PilotListSort {
         if (handle) addSortGesture(handle, this.gesture(item));
     }
 
+    // The indices in their new order, sent with the card's gesture token
     save() {
         const body = new FormData();
         body.append("_token", this.tokenValue);
         this.itemTargets.forEach((item) => { body.append("order[]", item.dataset.index); });
         fetch(this.urlValue, { method: "POST", headers: { "X-Pilot-Dialog": "1" }, body })
-            .then((response) => (response.ok ? window.location.reload() : this.failed()))
+            .then((response) => (response.ok ? this.reread() : this.failed()))
             .catch(() => this.failed());
+    }
+
+    // The new order shown: the card read again by its dialog, which stays open, or the page reloaded
+    reread() {
+        const dialog = this.element.closest("dialog");
+        if (dialog) dialog.dispatchEvent(new CustomEvent("pilot:reread"));
+        else window.location.reload();
     }
 }
