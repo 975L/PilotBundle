@@ -20,6 +20,7 @@ use c975L\PilotBundle\Entity\Plan;
 use c975L\PilotBundle\Entity\PlanTemplate;
 use c975L\PilotBundle\Entity\Project;
 use c975L\PilotBundle\Entity\Run;
+use c975L\PilotBundle\Enum\CardStatus;
 use c975L\PilotBundle\Enum\RunStatus;
 use c975L\PilotBundle\Repository\ActionRepository;
 use c975L\PilotBundle\Repository\CardRepository;
@@ -232,7 +233,7 @@ class QueryTest extends TestCase
         $this->assertSame([], $repository->findHolding([], new PilotScope(true)));
     }
 
-    // The done cards of a tab: counted by collection, listed for one collection or for none, a guest seeing only those given to it
+    // The done cards of a tab: counted by collection, listed for one collection or for none, a guest seeing only those given to it; the abandoned ones apart
     public function testDoneByCollection(): void
     {
         $user = new UserFixture();
@@ -242,18 +243,26 @@ class QueryTest extends TestCase
         $now = new \DateTimeImmutable();
         $inSet = $this->card('item-1')->setCardSet($set)->markDone($now);
         $own = $this->card('item-2')->markDone($now)->addAssignee($user);
-        $this->card('item-3');
+        $open = $this->card('item-3');
+        $abandoned = $this->card('item-4')->markAbandoned($now);
         $this->entityManager->flush();
         $repository = new CardRepository($this->registry);
         $id = (int) $this->project->getId();
+        $all = new PilotScope(true);
 
-        $counts = $repository->countDone($this->project, new PilotScope(true));
+        $counts = $repository->countClosed($this->project, $all, CardStatus::Done);
         ksort($counts);
         $this->assertSame([0 => 1, (int) $set->getId() => 1], $counts);
-        $this->assertSame([$inSet], $repository->findDone($this->project, new PilotScope(true), $set));
-        $this->assertSame([$own], $repository->findDone($this->project, new PilotScope(true), null));
-        $this->assertSame([0 => 1], $repository->countDone($this->project, new PilotScope(false, [], [$id], $user)));
-        $this->assertSame([], $repository->findDone($this->project, new PilotScope(false, [], [$id], $user), $set));
+        $this->assertSame([$inSet], $repository->findClosed($this->project, $all, $set, CardStatus::Done));
+        $this->assertSame([$own], $repository->findClosed($this->project, $all, null, CardStatus::Done));
+        $this->assertSame([0 => 1], $repository->countClosed($this->project, new PilotScope(false, [], [$id], $user), CardStatus::Done));
+        $this->assertSame([], $repository->findClosed($this->project, new PilotScope(false, [], [$id], $user), $set, CardStatus::Done));
+
+        // The abandoned ones apart from the done ones, both out of the open cards
+        $this->assertSame([0 => 1], $repository->countClosed($this->project, $all, CardStatus::Abandoned));
+        $this->assertSame([$abandoned], $repository->findClosed($this->project, $all, null, CardStatus::Abandoned));
+        $this->assertSame([$open], $repository->findOpen($this->project, $all));
+        $this->assertSame([$id => 1], $repository->countOpenByProject($all));
     }
 
     // A machine serving some spaces takes only their runs, one serving every space all of them

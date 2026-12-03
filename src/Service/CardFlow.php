@@ -45,18 +45,32 @@ class CardFlow
     // Closes a card by hand
     public function complete(Card $card): Card
     {
+        $this->expectIdle($card);
+
+        return $this->close($card);
+    }
+
+    // Abandons a card by hand, closed without being deleted
+    public function abandon(Card $card): Card
+    {
+        $this->expectIdle($card);
+
+        return $card->markAbandoned($this->clock->now()->setTime(0, 0));
+    }
+
+    // A card a machine works on is closed only once its run is stopped
+    private function expectIdle(Card $card): void
+    {
         if (CardStatus::Running === $card->getStatus()) {
             throw new FlowException(t('flow.not_now', [], 'pilot'));
         }
-
-        return $this->close($card);
     }
 
     // Hands the card to a machine through a new step naming the action and the values of its parameters, its text the action's label, queued at once
     /** @param array<string, string> $params */
     public function entrust(Card $card, string $action, array $params, string $label): Run
     {
-        if (\in_array($card->getStatus(), [CardStatus::Running, CardStatus::Done], true)) {
+        if (CardStatus::Running === $card->getStatus() || $card->isClosed()) {
             throw new FlowException(t('flow.not_now', [], 'pilot'));
         }
         $card->addStep('' !== trim($label) ? $label : $action);
@@ -72,7 +86,7 @@ class CardFlow
         $comment = $this->feedbackComment($card);
         $last = $card->lastRun();
         $step = $last?->getStep();
-        if (null === $last || null === $step || !isset($card->getChecklist()[$step]) || $last->getStatus()->isActive() || \in_array($card->getStatus(), [CardStatus::Running, CardStatus::Done], true)) {
+        if (null === $last || null === $step || !isset($card->getChecklist()[$step]) || $last->getStatus()->isActive() || CardStatus::Running === $card->getStatus() || $card->isClosed()) {
             throw new FlowException(t('flow.not_now', [], 'pilot'));
         }
         $params = $last->getParams();
@@ -210,7 +224,7 @@ class CardFlow
         $step = $card->getChecklist()[$index] ?? null;
 
         return null !== $step && !($step['done'] ?? false) && isset($step['action']) && !$card->isStepWaiting($index)
-            && CardStatus::Done !== $card->getStatus()
+            && !$card->isClosed()
             && !($card->stepRun($index)?->getStatus()->isActive() ?? false);
     }
 

@@ -65,8 +65,8 @@ class CardRepository extends ServiceEntityRepository
             ->addSelect('p')
             ->join('c.project', 'p')
             ->andWhere('c.due IS NOT NULL OR c.stepDue IS NOT NULL')
-            ->andWhere('c.status != :done')
-            ->setParameter('done', CardStatus::Done)
+            ->andWhere('c.status NOT IN (:closed)')
+            ->setParameter('closed', CardStatus::closedValues())
             ->orderBy(self::PLANNED, \SortDirection::Ascending)
             ->addOrderBy('c.rank', \SortDirection::Ascending)
             ->addOrderBy('c.position', \SortDirection::Ascending);
@@ -80,9 +80,9 @@ class CardRepository extends ServiceEntityRepository
     {
         return $scope->restrictCards($this->createQueryBuilder('c'))
             ->andWhere('c.project = :project')
-            ->andWhere('c.status != :done')
+            ->andWhere('c.status NOT IN (:closed)')
             ->setParameter('project', $project)
-            ->setParameter('done', CardStatus::Done)
+            ->setParameter('closed', CardStatus::closedValues())
             ->addOrderBy('CASE WHEN c.due IS NULL THEN 1 ELSE 0 END', \SortDirection::Ascending)
             ->addOrderBy('c.due', \SortDirection::Ascending)
             ->addOrderBy('c.rank', \SortDirection::Ascending)
@@ -92,7 +92,7 @@ class CardRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    // Cards pointing to a reference, its memory: the open ones first, then the done ones, the latest first
+    // Cards pointing to a reference, its memory: the open ones first, then the closed ones, the latest first
     /**
      * @return list<Card>
      */
@@ -101,8 +101,8 @@ class CardRepository extends ServiceEntityRepository
         return $this->createQueryBuilder('c')
             ->where('c.doc = :doc')
             ->setParameter('doc', $doc)
-            ->addOrderBy('CASE WHEN c.status = :done THEN 1 ELSE 0 END', \SortDirection::Ascending)
-            ->setParameter('done', CardStatus::Done)
+            ->addOrderBy('CASE WHEN c.status IN (:closed) THEN 1 ELSE 0 END', \SortDirection::Ascending)
+            ->setParameter('closed', CardStatus::closedValues())
             ->addOrderBy('c.doneAt', \SortDirection::Descending)
             ->addOrderBy('c.id', \SortDirection::Descending)
             ->getQuery()
@@ -116,9 +116,9 @@ class CardRepository extends ServiceEntityRepository
         return $this->createQueryBuilder('c')
             ->leftJoin('c.plan', 'p')
             ->where('p.template = :template OR (p.id IS NULL AND c.template = :template)')
-            ->andWhere('c.status != :done')
+            ->andWhere('c.status NOT IN (:closed)')
             ->setParameter('template', $template)
-            ->setParameter('done', CardStatus::Done)
+            ->setParameter('closed', CardStatus::closedValues())
             ->getQuery()
             ->getResult();
     }
@@ -131,20 +131,20 @@ class CardRepository extends ServiceEntityRepository
     {
         return $scope->restrictCards($this->createQueryBuilder('c'))
             ->andWhere('c.waitingOn IS NOT NULL')
-            ->andWhere('c.status != :done')
-            ->setParameter('done', CardStatus::Done)
+            ->andWhere('c.status NOT IN (:closed)')
+            ->setParameter('closed', CardStatus::closedValues())
             ->orderBy('c.id', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }
 
-    // Done cards of a project in a collection, or in none when it is null, the latest first
+    // Closed cards of a project in one state, done or abandoned, in a collection, or in none when it is null, the latest first
     /**
      * @return list<Card>
      */
-    public function findDone(Project $project, PilotScope $scope, ?CardSet $set, int $limit = 1000): array
+    public function findClosed(Project $project, PilotScope $scope, ?CardSet $set, CardStatus $status, int $limit = 1000): array
     {
-        $builder = $this->done($project, $scope)
+        $builder = $this->closed($project, $scope, $status)
             ->orderBy('c.doneAt', \SortDirection::Descending)
             ->setMaxResults($limit);
         if (null === $set) {
@@ -156,11 +156,11 @@ class CardRepository extends ServiceEntityRepository
         return $builder->getQuery()->getResult();
     }
 
-    // Done cards of a project by collection id, 0 for the ones in none
+    // Closed cards of a project in one state by collection id, 0 for the ones in none
     /** @return array<int, int> */
-    public function countDone(Project $project, PilotScope $scope): array
+    public function countClosed(Project $project, PilotScope $scope, CardStatus $status): array
     {
-        $rows = $this->done($project, $scope)
+        $rows = $this->closed($project, $scope, $status)
             ->select('IDENTITY(c.cardSet) AS cardSet, COUNT(c.id) AS cards')
             ->groupBy('c.cardSet')
             ->getQuery()
@@ -169,17 +169,17 @@ class CardRepository extends ServiceEntityRepository
         return array_column(array_map(static fn (array $row): array => ['set' => (int) $row['cardSet'], 'cards' => (int) $row['cards']], $rows), 'cards', 'set');
     }
 
-    // The done cards of a project the account sees
-    private function done(Project $project, PilotScope $scope): QueryBuilder
+    // The cards of a project in one state the account sees
+    private function closed(Project $project, PilotScope $scope, CardStatus $status): QueryBuilder
     {
         return $scope->restrictCards($this->createQueryBuilder('c'))
             ->andWhere('c.project = :project')
-            ->andWhere('c.status = :done')
+            ->andWhere('c.status = :status')
             ->setParameter('project', $project)
-            ->setParameter('done', CardStatus::Done);
+            ->setParameter('status', $status);
     }
 
-    // Cards whose title or note holds the words, done ones included, open ones first
+    // Cards whose title or note holds the words, closed ones included, open ones first
     /**
      * @return list<Card>
      */
@@ -190,8 +190,8 @@ class CardRepository extends ServiceEntityRepository
             ->join('c.project', 'p')
             ->andWhere('c.title LIKE :words OR c.note LIKE :words')
             ->setParameter('words', '%' . addcslashes($words, '%_') . '%')
-            ->addOrderBy('CASE WHEN c.status = :done THEN 1 ELSE 0 END', \SortDirection::Ascending)
-            ->setParameter('done', CardStatus::Done)
+            ->addOrderBy('CASE WHEN c.status IN (:closed) THEN 1 ELSE 0 END', \SortDirection::Ascending)
+            ->setParameter('closed', CardStatus::closedValues())
             ->addOrderBy('c.id', \SortDirection::Descending)
             ->setMaxResults($limit)
             ->getQuery()
@@ -223,8 +223,8 @@ class CardRepository extends ServiceEntityRepository
         return $builder->addSelect('(' . implode(' + ', array_map(static fn (string $one): string => 'CASE WHEN ' . $one . ' THEN 1 ELSE 0 END', $holding)) . ') AS HIDDEN hits')
             ->andWhere('(' . implode(') OR (', $holding) . ')')
             ->orderBy('hits', \SortDirection::Descending)
-            ->addOrderBy('CASE WHEN c.status = :done THEN 1 ELSE 0 END', \SortDirection::Ascending)
-            ->setParameter('done', CardStatus::Done)
+            ->addOrderBy('CASE WHEN c.status IN (:closed) THEN 1 ELSE 0 END', \SortDirection::Ascending)
+            ->setParameter('closed', CardStatus::closedValues())
             ->addOrderBy('c.id', \SortDirection::Descending)
             ->setMaxResults($limit)
             ->getQuery()
@@ -237,8 +237,8 @@ class CardRepository extends ServiceEntityRepository
     {
         $rows = $scope->restrictCards($this->createQueryBuilder('c'))
             ->select('IDENTITY(c.project) AS project, COUNT(c.id) AS cards')
-            ->andWhere('c.status != :done')
-            ->setParameter('done', CardStatus::Done)
+            ->andWhere('c.status NOT IN (:closed)')
+            ->setParameter('closed', CardStatus::closedValues())
             ->groupBy('c.project')
             ->getQuery()
             ->getArrayResult();

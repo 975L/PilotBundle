@@ -332,6 +332,17 @@ label {
   color: var(--pilot-success);
 }
 
+.pilot-btn-abandon {
+  border-color: var(--pilot-border);
+  color: var(--pilot-muted);
+}
+
+.pilot-btn-abandon:hover {
+  background: var(--pilot-danger-soft);
+  border-color: var(--pilot-danger);
+  color: var(--pilot-danger);
+}
+
 .pilot-btn-danger {
   border-color: var(--pilot-danger);
   background: var(--pilot-danger);
@@ -721,6 +732,14 @@ a.pilot-list-item:hover {
   background-color: color-mix(in srgb, var(--pilot-text) 18%, var(--pilot-surface));
 }
 
+.pilot-card-abandoned {
+  background-color: color-mix(in srgb, var(--pilot-danger) 10%, var(--pilot-surface));
+}
+
+.pilot-card-abandoned .pilot-card-open {
+  text-decoration: line-through;
+}
+
 .pilot-card-kept {
   background-color: color-mix(in srgb, var(--pilot-text) 10%, var(--pilot-surface));
 }
@@ -801,6 +820,22 @@ a.pilot-list-item:hover {
   transform: translateX(var(--pilot-swipe, 0));
   transition: transform 0.2s ease;
   touch-action: pan-y pinch-zoom;
+}
+
+.pilot-dialog.pilot-tint-open {
+  background: color-mix(in srgb, var(--pilot-ink, var(--pilot-neutral)) 12%, var(--pilot-surface));
+}
+
+.pilot-dialog.pilot-tint-done {
+  background: color-mix(in srgb, var(--pilot-text) 18%, var(--pilot-surface));
+}
+
+.pilot-dialog.pilot-tint-abandoned {
+  background: color-mix(in srgb, var(--pilot-danger) 10%, var(--pilot-surface));
+}
+
+.pilot-tint-abandoned .pilot-card-title {
+  text-decoration: line-through;
 }
 
 .pilot-dialog.pilot-zoom {

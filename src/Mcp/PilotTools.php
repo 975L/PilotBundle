@@ -81,7 +81,7 @@ class PilotTools
     // Cards whose title or note holds the words, else the open cards of a space, else the open cards due today or late
     /**
      * @param ?string $space  slug of a space, to list its open cards
-     * @param ?string $search words looked for in the titles and notes, done cards included
+     * @param ?string $search words looked for in the titles and notes, closed cards included
      *
      * @return list<array{id: ?int, title: string, space: string, collection: ?string, status: string, due: ?string, steps: string}>
      */
@@ -163,7 +163,7 @@ class PilotTools
         return ['done' => $found->getChecklist()[$step]['done'] ?? false];
     }
 
-    // A comment left at the end of a card, a done card opening again
+    // A comment left at the end of a card, a closed card, done or abandoned, opening again
     /**
      * @param int    $card id of the card
      * @param string $text the comment, 1500 characters at most
@@ -220,7 +220,7 @@ class PilotTools
         return ['url' => $this->url($found)];
     }
 
-    // Steps added after the card's last one, before its feedback, in the group named if any, empty ones left aside; a done card opens again, a card following a checklist template refused
+    // Steps added after the card's last one, before its feedback, in the group named if any, empty ones left aside; a closed card, done or abandoned, opens again, a card following a checklist template refused
     /**
      * @param int          $card  id of the card
      * @param list<string> $steps texts of the steps, in their order
@@ -366,17 +366,22 @@ class PilotTools
         }
     }
 
-    // A card marked done, or opened again with done false; refused while a machine works on it
+    // A card marked done, abandoned (closed without being deleted), or opened again with done false; refused while a machine works on it
     /**
-     * @param int  $card id of the card
-     * @param bool $done false to open it again
+     * @param int  $card      id of the card
+     * @param bool $done      false to open it again, a done or abandoned card alike
+     * @param bool $abandoned true to abandon it rather than mark it done
      *
      * @return array{status: string}
      */
-    public function closeCard(int $card, bool $done = true): array
+    public function closeCard(int $card, bool $done = true, bool $abandoned = false): array
     {
         $found = $this->served($card, PilotAccess::EDIT);
-        $this->flow(fn (): Card => $done ? $this->cardFlow->complete($found) : $found->markDone(null));
+        $this->flow(fn (): Card => match (true) {
+            !$done => $found->markDone(null),
+            $abandoned => $this->cardFlow->abandon($found),
+            default => $this->cardFlow->complete($found),
+        });
         $this->entityManager->flush();
 
         return ['status' => $found->getStatus()->value];

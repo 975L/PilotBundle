@@ -1,5 +1,11 @@
 # UPGRADE
 
+## v1.19.0
+
+Cards abandoned without being deleted.
+
+- `CardRepository::findDone()` and `countDone()` are replaced by `findClosed()` and `countClosed()`, which take the `CardStatus` to read (`Done` or `Abandoned`); the route `pilot_project_done` takes a `status` (`done` or `abandoned`) before the collection. No migration: `pilot_card.status` already holds the new `abandoned` value.
+
 ## v1.14.0
 
 Steps dated, numbered, grouped and illustrated from the card.

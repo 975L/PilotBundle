@@ -1,8 +1,8 @@
 {% extends '@c975LPilot/pilot/_layout.html.twig' %}
 
 {% block pilot %}
-    {# Wrapped so the dialog of the listing pages takes this content alone #}
-    <div class="pilot-dialog-page" data-controller="pilot-to-step pilot-hold-copy">
+    {# Wrapped so the dialog of the listing pages takes this content alone, and the tint of its tile: its space's colour while open, grey once done, pale brick once abandoned #}
+    <div class="pilot-dialog-page" data-controller="pilot-to-step pilot-hold-copy" data-pilot-tint="pilot-ink-{{ card.project.slug }} pilot-tint-{{ card.done ? 'done' : (card.abandoned ? 'abandoned' : 'open') }}">
         {% import '@c975LPilot/pilot/_due.html.twig' as due %}
         {% set token = csrf_token('pilot_card_gesture' ~ card.id) %}
         {# Read again every few seconds while a run waits or works, so its progress and its end show without reloading (pilot-run-watch) #}
@@ -74,7 +74,7 @@
                 </form>
             </span>
             {% endif %}
-            {% if card.status.value != 'ready' %}<span class="pilot-tag{{ card.status.value == 'running' ? ' pilot-tag-info' : (card.status.value == 'failed' ? ' pilot-tag-danger' : '') }}">{{ card.status.label|trans }}</span>{% endif %}
+            {% if card.status.value != 'ready' %}<span class="pilot-tag{{ card.status.value == 'running' ? ' pilot-tag-info' : (card.status.value in ['failed', 'abandoned'] ? ' pilot-tag-danger' : '') }}">{{ card.status.label|trans }}</span>{% endif %}
             {% if card.template %}
                 {# The template the card comes from, its plan's or the one it was laid from, where its steps are kept for every card built from it #}
                 <a href="{{ path('pilot_settings_edit', {kind: 'template', id: card.template.id}) }}" class="pilot-tag pilot-card-template">{{ pilot_icon('list-ol') }}{{ 'label.card_template'|trans({'%name%': card.template.name}, 'pilot') }}</a>
@@ -167,7 +167,7 @@
             </div>
         {% endif %}
 
-        {# Its tools, the ones of its tile: its day, a copy, its markdown and its print, then done or back to do #}
+        {# Its tools, the ones of its tile: its day, a copy, its markdown and its print, then abandoned, done or back to do #}
         <div class="pilot-row pilot-mb pilot-card-tools">
             {% include '@c975LPilot/pilot/_card_tools.html.twig' with {tools_page: true, tools_edit: can.edit} %}
             {% if can.edit %}{% include '@c975LPilot/pilot/_done_toggle.html.twig' with {toggle_named: true} %}{% endif %}
@@ -261,7 +261,7 @@
 
         {# The feedback on the card (a fix, an idea), ticked once dealt with; a box to tick opens a done card again; the open lines handed to the machine at once, after a run of one of its steps, each ticked once done or kept with the machine's reason #}
         {% set feedback_open = card.feedback|filter(line => not (line.done ?? false))|length %}
-        {% set feedback_run = can.run and feedback_open > 0 and run and run.step is not null and not run.status.active and card.status.value not in ['running', 'done'] %}
+        {% set feedback_run = can.run and feedback_open > 0 and run and run.step is not null and not run.status.active and card.status.value != 'running' and not card.closed %}
         <div class="pilot-row pilot-mt-sm pilot-mb-sm">
             <h2 class="pilot-subtitle pilot-muted pilot-upper pilot-m0 pilot-feedback-count">{{ 'label.feedback'|trans({}, 'pilot') }}{% if card.feedback is not empty %} ({{ card.feedback|length }}){% endif %}</h2>
             {% if feedback_run %}

@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.19.0
+
+Cards abandoned without being deleted, the dialog on the card's tint
+
+- `CardStatus::Abandoned`, a card closed by the cross beside its tick without being deleted, through the `abandon` gesture and `CardFlow::abandon()` (03/12/2026)
+- The abandoned cards of a tab folded under the done ones, on a pale brick background, their title struck through (03/12/2026)
+- [BC-Break] `CardRepository::findDone()` and `countDone()` replaced by `findClosed()` and `countClosed()` taking the state, `pilot_project_done` taking it in its path (03/12/2026)
+- `pilot_close_card` abandons a card with `abandoned` true (03/12/2026)
+- A card's dialog on the tint of its tile: its space's colour while open, grey once done, pale brick once abandoned (03/12/2026)
+- Added a step on closing a card to the guided project of the cards (03/12/2026)
+
 ## v1.18.0
 
 Long press in the dialog, groups of steps removed, steps independent

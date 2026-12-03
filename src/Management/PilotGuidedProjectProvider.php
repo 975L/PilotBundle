@@ -54,6 +54,7 @@ class PilotGuidedProjectProvider implements GuidedProjectProviderInterface
                 ['key' => 'title', 'highlight' => 'form[action$="/pilot/card/new"] input[name="title"]'],
                 ['key' => 'note', 'highlight' => 'form[action$="/pilot/card/new"] textarea[name="note"]'],
                 ['key' => 'move', 'highlight' => '.pilot-card-move'],
+                ['key' => 'close', 'highlight' => '.pilot-dialog .pilot-btn-abandon'],
             ]),
             self::project('pilot_steps', 12030, null, [
                 ['key' => 'open', 'url' => $this->dashboard()],

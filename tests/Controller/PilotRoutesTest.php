@@ -33,6 +33,7 @@ class PilotRoutesTest extends TestCase
         yield 'space' => ['/pilot/catalog', 'pilot_project'];
         yield 'plan' => ['/pilot/catalog/plan', 'pilot_plan_new'];
         yield 'done cards of a tab' => ['/pilot/space/catalog/done/0', 'pilot_project_done'];
+        yield 'abandoned cards of a tab' => ['/pilot/space/catalog/abandoned/0', 'pilot_project_done'];
         yield 'card of the space' => ['/pilot/catalog/12', 'pilot_space_card'];
         yield 'settings' => ['/pilot/settings', 'pilot_settings'];
         yield 'settings of a kind' => ['/pilot/settings/template', 'pilot_settings_list'];

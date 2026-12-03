@@ -148,6 +148,25 @@ class CardFlowTest extends TestCase
         $this->assertFirstTickedAndIdle();
     }
 
+    // A card abandoned by hand on the day, refused while a machine works on it, then neither handed to a machine nor run
+    public function testAbandon(): void
+    {
+        $run = $this->flow->entrust($this->card, 'hello', [], 'Hello');
+        try {
+            $this->flow->abandon($this->card);
+            $this->fail('A running card is not abandoned.');
+        } catch (FlowException) {
+            $this->assertSame(CardStatus::Running, $this->card->getStatus());
+        }
+
+        $this->finish($run, RunStatus::Done);
+        $this->flow->runFinished($run);
+        $this->assertSame(CardStatus::Abandoned, $this->flow->abandon($this->card)->getStatus());
+        $this->assertEquals(new \DateTimeImmutable('2026-11-17'), $this->card->getDoneAt());
+        $this->expectException(FlowException::class);
+        $this->flow->entrust($this->card, 'hello', [], 'Hello');
+    }
+
     // A card closed by hand while its run goes on stays closed when the run ends
     public function testRunFinishedLeavesAClosedCard(): void
     {

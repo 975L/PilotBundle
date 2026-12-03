@@ -70,6 +70,10 @@
                 <source>description.guided_step_pilot_agent_watch</source>
                 <target>It ticks each step it finishes and comments what it did.</target>
             </trans-unit>
+            <trans-unit id="8JQiTTn">
+                <source>description.guided_step_pilot_card_close</source>
+                <target>The tick marks it done, the cross abandons it without deleting it; each folds under the open cards, where its arrow puts it back to do.</target>
+            </trans-unit>
             <trans-unit id="zdD6ooE">
                 <source>description.guided_step_pilot_card_move</source>
                 <target>Once open, « Other space » moves it to another space, handy on a phone that shows no column of spaces.</target>
@@ -349,6 +353,18 @@
             <trans-unit id="Kf88JWX">
                 <source>flow.unknown_status</source>
                 <target>Unknown end status.</target>
+            </trans-unit>
+            <trans-unit id="RrCJ_J6">
+                <source>label.abandon</source>
+                <target>Abandon without deleting</target>
+            </trans-unit>
+            <trans-unit id="96NzN4A">
+                <source>label.abandoned_cards</source>
+                <target>Abandoned (%count%)</target>
+            </trans-unit>
+            <trans-unit id="di5qwlX">
+                <source>label.abandoned_failed</source>
+                <target>The abandoned cards could not be loaded: close and open again to retry.</target>
             </trans-unit>
             <trans-unit id="5ZMPsA1">
                 <source>label.action</source>
@@ -1048,6 +1064,10 @@
             <trans-unit id="LXtjKss">
                 <source>label.guided_step_pilot_agent_watch</source>
                 <target>Follow the agent</target>
+            </trans-unit>
+            <trans-unit id="CN5TunY">
+                <source>label.guided_step_pilot_card_close</source>
+                <target>Close it</target>
             </trans-unit>
             <trans-unit id="F1GHvN.">
                 <source>label.guided_step_pilot_card_move</source>
@@ -1764,6 +1784,10 @@
             <trans-unit id="5eiyx0C">
                 <source>label.spend_month</source>
                 <target>Planned spending in %month%</target>
+            </trans-unit>
+            <trans-unit id="KW4KTz4">
+                <source>label.status_abandoned</source>
+                <target>Abandoned</target>
             </trans-unit>
             <trans-unit id="qWFPyfX">
                 <source>label.status_done</source>

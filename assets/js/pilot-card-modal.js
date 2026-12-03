@@ -316,12 +316,20 @@ export default class extends Controller {
                 if (!content) throw new Error(url);
                 // The page's wrapper kept, the controllers it carries (a feedback dragged onto the steps, a line copied by a long press) working in the dialog too
                 this.bodyTarget.replaceChildren(content);
+                this.tint(content.dataset.pilotTint);
                 if (!this.dialogTarget.open) this.show();
                 this.arrows();
                 if (this.refocus) this.bodyTarget.querySelector(`form[action="${CSS.escape(this.refocus)}"] [data-pilot-refocus]`)?.focus();
                 this.refocus = null;
             })
             .catch(() => notice(this.failedLabelValue));
+    }
+
+    // The dialog on the tint its content names (a card's: its space's colour, grey once done, pale brick once abandoned), the previous one taken off, none for a page naming none
+    tint(classes = "") {
+        this.dialogTarget.classList.remove(...(this.tints ?? []));
+        this.tints = classes.split(" ").filter(Boolean);
+        this.dialogTarget.classList.add(...this.tints);
     }
 
     // The dialog opened centred, then held by its top so a group folded or a card read again moves its bottom only; left without the modal's backdrop while a guided project runs, which would make its panel inert, the card shown all the same as it is
@@ -336,6 +344,7 @@ export default class extends Controller {
     // Closed by its button, Escape or a click beside it: the address no longer names what it showed, the page shows what changed in it
     closed() {
         this.bodyTarget.replaceChildren();
+        this.tint();
         this.dialogTarget.classList.remove("pilot-dialog-pinned");
         if (/^#(card|doc)-/.test(window.location.hash)) window.history.pushState(null, "", window.location.pathname + window.location.search);
         // A gesture still on its way is waited for, the reload would cut it

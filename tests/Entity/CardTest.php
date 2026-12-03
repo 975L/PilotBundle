@@ -51,6 +51,27 @@ class CardTest extends TestCase
         $this->assertNull($card->getDoneAt());
     }
 
+    // An abandoned card is closed without being done: out of the backlog, on the day it was, a plan holding it done with it, put back to do as a done one is or by a box to tick
+    public function testAbandonedIsClosed(): void
+    {
+        $day = new \DateTimeImmutable('2026-12-03');
+        $plan = new Plan(new PlanTemplate('Test', []), $this->project, 'item-1');
+        $card = new Card($this->project, 'item-1')->setChecklist([['t' => 'step-1', 'done' => true]])->placeIn($plan, 0)->markAbandoned($day);
+
+        $this->assertSame(CardStatus::Abandoned, $card->getStatus());
+        $this->assertTrue($card->isClosed());
+        $this->assertTrue($card->isAbandoned());
+        $this->assertFalse($card->isDone());
+        $this->assertFalse($card->isInBacklog());
+        $this->assertFalse($card->isKeptOpen());
+        $this->assertSame($day, $card->getDoneAt());
+        $this->assertTrue($plan->isDone());
+
+        $this->assertSame(CardStatus::Ready, $card->markDone(null)->getStatus());
+        $this->assertNull($card->getDoneAt());
+        $this->assertSame(CardStatus::Ready, $card->markAbandoned($day)->addStep('step-2')->getStatus());
+    }
+
     // A plan holds its card, done once its card is; a place given by hand kept
     public function testPlanCard(): void
     {

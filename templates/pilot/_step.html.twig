@@ -108,7 +108,7 @@
                 <input type="hidden" name="run" value="{{ step_run.id }}">
                 <button class="pilot-btn pilot-btn-ghost pilot-btn-delete pilot-step-cancel" title="{{ stop_label }}" aria-label="{{ stop_label }}">{{ pilot_icon(step_run.status.value == 'claimed' ? 'stop' : 'xmark') }}</button>
             </form>
-        {% elseif can.run and step.action is defined and not (step.done ?? false) and card.status.value != 'done' %}
+        {% elseif can.run and step.action is defined and not (step.done ?? false) and not card.closed %}
             {% if step_failed %}<span class="pilot-tag pilot-tag-danger pilot-step-failed">{{ step_run.status.label|trans }}</span>{% endif %}
             {# The machine action the step names, queued by hand right after its text, named on the button, after any action already queued; disabled while a step it waits for is still to tick #}
             <form method="post" action="{{ path('pilot_card_gesture', {id: card.id, gesture: 'runstep'}) }}">

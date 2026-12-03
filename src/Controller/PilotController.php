@@ -17,6 +17,7 @@ use c975L\PilotBundle\Entity\Machine;
 use c975L\PilotBundle\Entity\Project;
 use c975L\PilotBundle\Entity\Report;
 use c975L\PilotBundle\Entity\Run;
+use c975L\PilotBundle\Enum\CardStatus;
 use c975L\PilotBundle\Enum\RunStatus;
 use c975L\PilotBundle\Exception\FlowException;
 use c975L\PilotBundle\Form\PlanStep;
@@ -169,7 +170,7 @@ class PilotController extends AbstractController
         return $this->redirectToRoute(self::DASHBOARD_ROUTE);
     }
 
-    // A space: its open cards as tiles, the done ones as short rows, its references, the steps a machine finished lately folded under the runs under way
+    // A space: its open cards as tiles, the done and abandoned ones folded apart, its references, the steps a machine finished lately folded under the runs under way
     #[Route('/pilot/{slug}', name: PilotUrls::SPACE_ROUTE, requirements: ['slug' => '[a-z0-9-]+'], priority: -10)]
     public function project(#[MapEntity(mapping: ['slug' => 'slug'])] Project $project, PlanTemplateRepository $planTemplateRepository, ActionOffer $actionOffer, RunRepository $runRepository): Response
     {
@@ -189,15 +190,16 @@ class PilotController extends AbstractController
             'card_sets' => $this->cardSetRepository->findOfProject($project),
             'docs' => $whole ? $this->docRepository->findBy(['project' => $project], ['title' => 'ASC']) : [],
             'references' => $whole ? $this->docRepository->findReferences($project) : [],
-            'done' => $this->cardRepository->countDone($project, $scope),
+            'done' => $this->cardRepository->countClosed($project, $scope, CardStatus::Done),
+            'abandoned' => $this->cardRepository->countClosed($project, $scope, CardStatus::Abandoned),
             'can_edit' => $whole,
             'can_manage' => $this->pilotAccess->can($project, PilotAccess::MANAGE),
         ]);
     }
 
-    // The done cards of a tab of a space (0 for the space's own cards), read when their fold opens
-    #[Route('/pilot/space/{slug}/done/{set}', name: self::DONE_ROUTE, requirements: ['set' => '\d+'], methods: ['GET'])]
-    public function done(#[MapEntity(mapping: ['slug' => 'slug'])] Project $project, int $set): Response
+    // The done or abandoned cards of a tab of a space (0 for the space's own cards), read when their fold opens
+    #[Route('/pilot/space/{slug}/{status}/{set}', name: self::DONE_ROUTE, requirements: ['status' => 'done|abandoned', 'set' => '\d+'], methods: ['GET'])]
+    public function done(#[MapEntity(mapping: ['slug' => 'slug'])] Project $project, CardStatus $status, int $set): Response
     {
         $this->guard($project, PilotAccess::VIEW);
         $cardSet = 0 === $set ? null : $this->cardSetRepository->find($set);
@@ -207,7 +209,7 @@ class PilotController extends AbstractController
 
         return $this->render('@c975LPilot/pilot/_done.html.twig', [
             'project' => $project,
-            'cards' => $this->cardRepository->findDone($project, $this->pilotAccess->scope(), $cardSet),
+            'cards' => $this->cardRepository->findClosed($project, $this->pilotAccess->scope(), $cardSet, $status),
         ]);
     }
 
@@ -341,7 +343,7 @@ class PilotController extends AbstractController
         ]);
     }
 
-    // Cards holding the words, from two letters, done ones included; only the results when fetched while typing
+    // Cards holding the words, from two letters, closed ones included; only the results when fetched while typing
     #[Route('/pilot/search', name: 'pilot_search', methods: ['GET'])]
     public function search(Request $request): Response
     {
@@ -584,8 +586,8 @@ class PilotController extends AbstractController
         return new BinaryFileResponse($path, Response::HTTP_OK, $headers, true, null === $media ? ResponseHeaderBag::DISPOSITION_ATTACHMENT : null);
     }
 
-    // Done, back to do, a date (empty sends it back to the backlog), another space, its title and note, a feedback added (with its screenshot), a line's screenshot set or removed, a step's day, a feedback made a step, its steps reordered, a group of steps taken apart or removed, a step ticked or run, or a machine gesture; then back where the gesture came from
-    #[Route('/pilot/card/{id}/{gesture}', name: 'pilot_card_gesture', requirements: ['id' => '\d+', 'gesture' => 'done|reopen|schedule|move|edit|assign|unassign|stepadd|feedbackadd|feedbackimage|stepedit|stepdue|tostep|steporder|groupdelete|step|runstep|cancel|feedbackrun'], methods: ['POST'])]
+    // Done, abandoned, back to do, a date (empty sends it back to the backlog), another space, its title and note, a feedback added (with its screenshot), a line's screenshot set or removed, a step's day, a feedback made a step, its steps reordered, a group of steps taken apart or removed, a step ticked or run, or a machine gesture; then back where the gesture came from
+    #[Route('/pilot/card/{id}/{gesture}', name: 'pilot_card_gesture', requirements: ['id' => '\d+', 'gesture' => 'done|abandon|reopen|schedule|move|edit|assign|unassign|stepadd|feedbackadd|feedbackimage|stepedit|stepdue|tostep|steporder|groupdelete|step|runstep|cancel|feedbackrun'], methods: ['POST'])]
     public function gesture(Card $card, string $gesture, Request $request): Response
     {
         $this->guard($card, PilotAccess::VIEW);
@@ -690,6 +692,7 @@ class PilotController extends AbstractController
     {
         $run = match ($gesture) {
             'done' => $this->cardFlow->complete($card),
+            'abandon' => $this->cardFlow->abandon($card),
             'reopen' => $card->markDone(null),
             'schedule' => $card->setDue($this->day($request->request->getString('due'))),
             'move' => $this->move($card, $request->request->getInt('project')),

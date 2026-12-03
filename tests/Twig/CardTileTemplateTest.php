@@ -61,12 +61,30 @@ class CardTileTemplateTest extends TestCase
         $this->assertStringNotContainsString('https://example.com/result', $html);
     }
 
+    // An open tile offers the cross abandoning it beside the tick; an abandoned one is tinted, named so and only put back to do
+    public function testTileAbandoned(): void
+    {
+        $html = $this->render(false);
+        $this->assertStringContainsString('/pilot_card_gesture" class="pilot-card-gesture">', $html);
+        $this->assertStringContainsString('pilot-btn-abandon', $html);
+        $this->assertStringContainsString('pilot-btn-tick', $html);
+        $this->assertStringNotContainsString('pilot-card-abandoned', $html);
+
+        $html = $this->render(false, status: 'abandoned');
+        $this->assertStringContainsString('pilot-card-abandoned', $html);
+        $this->assertStringContainsString('pilot-tag pilot-tag-danger">status.abandoned', $html);
+        $this->assertStringContainsString('pilot-card-reopen', $html);
+        $this->assertStringNotContainsString('pilot-btn-abandon', $html);
+        $this->assertStringNotContainsString('pilot-btn-tick', $html);
+        $this->assertStringNotContainsString('data-pilot-card-drag-target', $html);
+    }
+
     // The tile rendered alone, routes, tokens, dates and numbers stubbed, with its outlook offer when given
     /**
      * @param array<string, mixed>|null          $offer
      * @param array{t: string, due: string}|null $dated
      */
-    private function render(bool $sheet, ?array $offer = null, ?array $dated = null, bool $kept = false): string
+    private function render(bool $sheet, ?array $offer = null, ?array $dated = null, bool $kept = false, string $status = 'ready'): string
     {
         $translator = new Translator('en');
         $translator->addLoader('array', new ArrayLoader());
@@ -87,7 +105,9 @@ class CardTileTemplateTest extends TestCase
             'id' => 7,
             'title' => 'item-1',
             'sheet' => $sheet,
-            'done' => false,
+            'done' => 'done' === $status,
+            'abandoned' => 'abandoned' === $status,
+            'closed' => \in_array($status, ['done', 'abandoned'], true),
             'image' => null,
             'note' => null,
             'due' => null,
@@ -99,7 +119,7 @@ class CardTileTemplateTest extends TestCase
             'feedback' => [],
             'waitingOn' => null,
             'resultUrl' => $kept ? 'https://example.com/result' : null,
-            'status' => ['value' => 'ready', 'label' => 'status.ready'],
+            'status' => ['value' => $status, 'label' => 'status.' . $status],
             'project' => ['id' => 1, 'slug' => 'catalog', 'name' => 'Catalog'],
         ]]);
     }

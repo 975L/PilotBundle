@@ -10,7 +10,6 @@
 
 namespace c975L\PilotBundle\Entity;
 
-use c975L\PilotBundle\Enum\CardStatus;
 use c975L\PilotBundle\Repository\PlanRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -96,13 +95,13 @@ class Plan
         return $this;
     }
 
-    // Number of finished cards
+    // Number of closed cards, done or abandoned
     public function doneCount(): int
     {
-        return $this->cards->filter(static fn (Card $card): bool => CardStatus::Done === $card->getStatus())->count();
+        return $this->cards->filter(static fn (Card $card): bool => $card->isClosed())->count();
     }
 
-    // Whether every card is done
+    // Whether every card is closed
     public function isDone(): bool
     {
         return $this->cards->count() === $this->doneCount();

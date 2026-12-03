@@ -67,10 +67,10 @@
 
     {# The open cards as tiles, the dated ones first, in tabs: one per collection then the cards of the space itself, each with its done ones folded below, and a + adding a collection; the + of a tab adds a card there, a tile dropped on another tab changes its collection #}
     {% set own_cards = cards|filter(card => not card.cardSet) %}
-    {% set panes = card_sets|map(set => {key: 'collection-' ~ set.id, set: set, name: set.name, cards: cards|filter(card => card.cardSet and card.cardSet.id == set.id), done: done[set.id] ?? 0}) %}
+    {% set panes = card_sets|map(set => {key: 'collection-' ~ set.id, set: set, name: set.name, cards: cards|filter(card => card.cardSet and card.cardSet.id == set.id), done: done[set.id] ?? 0, abandoned: abandoned[set.id] ?? 0}) %}
     {# Every card lives in a collection: a tab of the space itself only for a space without any yet (its first card making one), or for cards a collection was taken from #}
     {% if card_sets is empty or own_cards is not empty %}
-        {% set panes = panes|merge([{key: 'cards', set: null, name: card_sets is empty ? 'label.cards'|trans({}, 'pilot') : 'label.cards_other'|trans({}, 'pilot'), cards: own_cards, done: done[0] ?? 0}]) %}
+        {% set panes = panes|merge([{key: 'cards', set: null, name: card_sets is empty ? 'label.cards'|trans({}, 'pilot') : 'label.cards_other'|trans({}, 'pilot'), cards: own_cards, done: done[0] ?? 0, abandoned: abandoned[0] ?? 0}]) %}
     {% endif %}
     <div class="pilot-mt-lg pilot-tabs" data-controller="pilot-tabs">
         {# The collection tabs dragged into a new order and renamed by a double click, for the space's owner #}
@@ -100,13 +100,15 @@
                 <div class="pilot-cards pilot-drop{{ pane.set and pane.set.sheets ? ' pilot-sheets' }}" data-pilot-card-drag-target="zone" data-collection="{{ pane.set ? pane.set.id }}">
                     {% for card in pane.cards %}{% include '@c975LPilot/pilot/_card.html.twig' %}{% else %}<p class="pilot-muted">{{ 'label.cards_empty'|trans({}, 'pilot') }}</p>{% endfor %}
                 </div>
-                {# The done ones of the tab folded below, as tiles too, read when the fold opens (pilot-done), each put back to do from its tile #}
-                {% if pane.done > 0 %}
-                    <details class="pilot-mt" data-controller="pilot-done" data-action="toggle->pilot-done#load" data-pilot-done-url-value="{{ path('pilot_project_done', {slug: project.slug, set: pane.set ? pane.set.id : 0}) }}" data-pilot-done-failed-label-value="{{ 'label.done_failed'|trans({}, 'pilot') }}">
-                        <summary>{{ 'label.done_cards'|trans({'%count%': pane.done}, 'pilot') }}</summary>
-                        <div class="pilot-cards pilot-mt-sm pilot-cards-done" data-pilot-done-target="list"></div>
-                    </details>
-                {% endif %}
+                {# The done ones of the tab folded below, then the abandoned ones, as tiles too, read when the fold opens (pilot-done), each put back to do from its tile #}
+                {% for closed in [{status: 'done', count: pane.done, label: 'label.done_cards'|trans({'%count%': pane.done}, 'pilot'), failed: 'label.done_failed'|trans({}, 'pilot')}, {status: 'abandoned', count: pane.abandoned, label: 'label.abandoned_cards'|trans({'%count%': pane.abandoned}, 'pilot'), failed: 'label.abandoned_failed'|trans({}, 'pilot')}] %}
+                    {% if closed.count > 0 %}
+                        <details class="pilot-mt" data-controller="pilot-done" data-action="toggle->pilot-done#load" data-pilot-done-url-value="{{ path('pilot_project_done', {slug: project.slug, status: closed.status, set: pane.set ? pane.set.id : 0}) }}" data-pilot-done-failed-label-value="{{ closed.failed }}">
+                            <summary>{{ closed.label }}</summary>
+                            <div class="pilot-cards pilot-mt-sm pilot-cards-done" data-pilot-done-target="list"></div>
+                        </details>
+                    {% endif %}
+                {% endfor %}
             </section>
         {% endfor %}
     </div>

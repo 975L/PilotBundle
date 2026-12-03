@@ -116,6 +116,15 @@
     background-color: color-mix(in srgb, var(--pilot-text) 18%, var(--pilot-surface));
 }
 
+// Abandoned, closed without being deleted: a pale brick background, its title struck through
+.pilot-card-abandoned {
+    background-color: color-mix(in srgb, var(--pilot-danger) 10%, var(--pilot-surface));
+}
+
+.pilot-card-abandoned .pilot-card-open {
+    text-decoration: line-through;
+}
+
 // Every step ticked while it stays open: a greyed background, lighter than a closed card's, told apart from what is still to do
 .pilot-card-kept {
     background-color: color-mix(in srgb, var(--pilot-text) 10%, var(--pilot-surface));
@@ -201,6 +210,23 @@
     transform: translateX(var(--pilot-swipe, 0));
     transition: transform .2s ease;
     touch-action: pan-y pinch-zoom;
+}
+
+// The dialog on the tint of the card it shows: its space's colour while open, grey once done, pale brick once abandoned, its title struck through
+.pilot-dialog.pilot-tint-open {
+    background: color-mix(in srgb, var(--pilot-ink, var(--pilot-neutral)) 12%, var(--pilot-surface));
+}
+
+.pilot-dialog.pilot-tint-done {
+    background: color-mix(in srgb, var(--pilot-text) 18%, var(--pilot-surface));
+}
+
+.pilot-dialog.pilot-tint-abandoned {
+    background: color-mix(in srgb, var(--pilot-danger) 10%, var(--pilot-surface));
+}
+
+.pilot-tint-abandoned .pilot-card-title {
+    text-decoration: line-through;
 }
 
 // A screenshot shown full size keeps every gesture of the finger, zoom and pan

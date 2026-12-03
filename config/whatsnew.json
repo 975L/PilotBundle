@@ -3,6 +3,16 @@
         "date": "2026-12-03",
         "description": [
             {
+                "en": "Pilot: a card is abandoned without being deleted by the cross beside its tick; the abandoned cards fold under the done ones, on a pale brick background, and an AI agent can abandon one too.",
+                "fr": "Pilot : une carte s'abandonne sans être supprimée par la croix à côté de sa coche ; les cartes abandonnées se replient sous les terminées, sur un fond brique pâle, et un agent IA peut aussi en abandonner une.",
+                "es": "Pilot: una tarjeta se abandona sin eliminarla con la cruz junto a su marca; las tarjetas abandonadas se pliegan bajo las terminadas, sobre un fondo ladrillo pálido, y un agente de IA también puede abandonar una."
+            },
+            {
+                "en": "Pilot: an opened card takes the background of its tile, its space's colour while open, grey once done, pale brick once abandoned.",
+                "fr": "Pilot : une carte ouverte prend le fond de sa tuile, la couleur de son espace tant qu'elle est à faire, gris une fois terminée, brique pâle une fois abandonnée.",
+                "es": "Pilot: una tarjeta abierta toma el fondo de su ficha, el color de su espacio mientras está por hacer, gris una vez terminada, ladrillo pálido una vez abandonada."
+            },
+            {
                 "en": "Pilot: the steps of a card of its own no longer wait for the one above, only those of a card following a template do.",
                 "fr": "Pilot : les étapes d'une carte libre n'attendent plus celle du dessus, seules celles d'une carte issue d'un modèle le font.",
                 "es": "Pilot: los pasos de una tarjeta propia ya no esperan al de arriba, solo lo hacen los de una tarjeta que sigue una plantilla."

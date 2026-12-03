@@ -26,6 +26,10 @@
                 <source>narration.guided_step_pilot_agent_watch</source>
                 <target>Suivez ses étapes : l'agent coche chacune de celles qu'il termine et commente ce qu'il a fait.</target>
             </trans-unit>
+            <trans-unit id="XwyH5A3">
+                <source>narration.guided_step_pilot_card_close</source>
+                <target>Sur la carte ouverte, cliquez sur la coche une fois qu'elle est faite, ou sur la croix pour l'abandonner sans la supprimer.</target>
+            </trans-unit>
             <trans-unit id="stfJXGZ">
                 <source>narration.guided_step_pilot_card_move</source>
                 <target>Sur la carte ouverte, cliquez sur « Autre espace » et choisissez où la ranger.</target>

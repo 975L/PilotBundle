@@ -1,11 +1,11 @@
-{# A card as a tile in the project's colour, opened by a click anywhere on it, dragged with the mouse (a finger held still on it) to another day, to the backlog or onto another space (on a space's page only while it has no date): title, number, a lock when laid from a template, another when every step is ticked while it stays open, project (left out on the project's own page), date coloured by its nearness, steps ticked (in the credits outlook, the steps that could spend a credit), feedback still open, status, the next action, the tools of its page and its done box; on a tint of that colour while open, a grey background once done. The rest is on its page #}
+{# A card as a tile in the project's colour, opened by a click anywhere on it, dragged with the mouse (a finger held still on it) to another day, to the backlog or onto another space (on a space's page only while it has no date): title, number, a lock when laid from a template, another when every step is ticked while it stays open, project (left out on the project's own page), date coloured by its nearness, steps ticked (in the credits outlook, the steps that could spend a credit), feedback still open, status, the next action, the tools of its page and its done and abandon boxes; on a tint of that colour while open, a grey background once done, a pale brick one, its title struck through, once abandoned. The rest is on its page #}
 {% import '@c975LPilot/pilot/_due.html.twig' as due %}
 {# The step it comes up for when one is dated sooner than the card, else its first open one #}
 {% set dated = card.datedStep %}
 {% set next = dated ?? card.steps|filter(step => not (step.done ?? false))|first %}
 {% set ticked = card.steps|filter(step => (step.done ?? false))|length %}
 {% set feedback_open = card.feedback|filter(step => not (step.done ?? false))|length %}
-<div class="pilot-card{{ card.sheet ? ' pilot-sheet' }}{{ card.done ? ' pilot-card-done' }}{{ card.keptOpen ? ' pilot-card-kept' }} pilot-ink-{{ card.project.slug }}" {% if not card.done and (project is not defined or not card.due) %} data-pilot-card-drag-target="card"{% endif %} data-card-id="{{ card.id }}" data-project-id="{{ card.project.id }}" data-schedule-url="{{ path('pilot_card_gesture', {id: card.id, gesture: 'schedule'}) }}" data-move-url="{{ path('pilot_card_gesture', {id: card.id, gesture: 'move'}) }}" data-edit-url="{{ path('pilot_card_gesture', {id: card.id, gesture: 'edit'}) }}" data-token="{{ csrf_token('pilot_card_gesture' ~ card.id) }}">
+<div class="pilot-card{{ card.sheet ? ' pilot-sheet' }}{{ card.done ? ' pilot-card-done' }}{{ card.abandoned ? ' pilot-card-abandoned' }}{{ card.keptOpen ? ' pilot-card-kept' }} pilot-ink-{{ card.project.slug }}" {% if not card.closed and (project is not defined or not card.due) %} data-pilot-card-drag-target="card"{% endif %} data-card-id="{{ card.id }}" data-project-id="{{ card.project.id }}" data-schedule-url="{{ path('pilot_card_gesture', {id: card.id, gesture: 'schedule'}) }}" data-move-url="{{ path('pilot_card_gesture', {id: card.id, gesture: 'move'}) }}" data-edit-url="{{ path('pilot_card_gesture', {id: card.id, gesture: 'edit'}) }}" data-token="{{ csrf_token('pilot_card_gesture' ~ card.id) }}">
     {# A sheet shows its picture, or its initial without one, then its title, its number and the first line of its pitch #}
     {% if card.sheet %}
         {% if card.image %}<img src="{{ path('pilot_card_image', {id: card.id}) }}" alt="{{ card.title }}" class="pilot-sheet-image" loading="lazy" draggable="false">{% else %}<div class="pilot-sheet-image pilot-sheet-initial">{{ card.title|first|upper }}</div>{% endif %}
@@ -36,15 +36,15 @@
             {% if project is not defined %}<a href="{{ path('pilot_project', {slug: card.project.slug}) }}" draggable="false" class="pilot-tag pilot-badge pilot-card-gesture pilot-color-{{ card.project.slug }}">{{ card.project.name }}</a>{% endif %}
             {% if card.due %}
                 {# Coloured by its nearness while it is still to do #}
-                <span class="pilot-tag {{ due.tone(card.due, card.status.value != 'done') }}">{{ card.due|format_date('short') }}</span>
+                <span class="pilot-tag {{ due.tone(card.due, not card.closed) }}">{{ card.due|format_date('short') }}</span>
             {% endif %}
             {% if dated %}<span class="pilot-tag {{ due.tone(dated.due, true) }} pilot-card-step-due" title="{{ dated.t }}">{{ pilot_icon('calendar-days') }}{{ dated.due|format_date('short') }}</span>{% endif %}
             {% if card.steps is not empty %}<span class="pilot-muted" title="{{ 'label.steps_done'|trans({}, 'pilot') }}">{{ ticked }}/{{ card.steps|length }}</span>{% endif %}
             {% if feedback_open > 0 %}<span class="pilot-tag pilot-tag-warning" title="{{ 'label.feedback'|trans({}, 'pilot') }}">{{ pilot_icon('comment') }}{{ feedback_open }}</span>{% endif %}
-            {# The state only when it says more than « to do »: running, done, failed #}
-            {% if card.status.value != 'ready' %}<span class="pilot-tag{{ card.status.value == 'running' ? ' pilot-tag-info' : (card.status.value == 'failed' ? ' pilot-tag-danger' : '') }}">{{ card.status.label|trans }}</span>{% endif %}
+            {# The state only when it says more than « to do »: running, done, failed, abandoned #}
+            {% if card.status.value != 'ready' %}<span class="pilot-tag{{ card.status.value == 'running' ? ' pilot-tag-info' : (card.status.value in ['failed', 'abandoned'] ? ' pilot-tag-danger' : '') }}">{{ card.status.label|trans }}</span>{% endif %}
             {% if card.waitingOn %}<span class="pilot-tag pilot-tag-info">{{ 'label.waiting_on'|trans({'%who%': card.waitingOn}, 'pilot') }}</span>{% endif %}
-            {# The tools of its page, then done or back to do, a gesture its role does not allow refused when sent #}
+            {# The tools of its page, then abandoned, done or back to do, a gesture its role does not allow refused when sent #}
             <span class="pilot-row pilot-row-tight pilot-push pilot-card-tools">
                 {% include '@c975LPilot/pilot/_card_tools.html.twig' %}
                 {% include '@c975LPilot/pilot/_done_toggle.html.twig' with {toggle_class: 'pilot-card-gesture'} %}

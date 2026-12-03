@@ -114,6 +114,7 @@ class Card implements \Stringable
     #[ORM\JoinColumn(onDelete: 'SET NULL')]
     private ?CardSet $cardSet = null;
 
+    // The day it was closed, done or abandoned
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $doneAt = null;
 
@@ -250,7 +251,7 @@ class Card implements \Stringable
     {
         $steps = $this->getSteps();
 
-        return CardStatus::Done !== $this->status && [] !== $steps && [] === array_filter($steps, static fn (array $step): bool => !($step['done'] ?? false));
+        return !$this->status->isClosed() && [] !== $steps && [] === array_filter($steps, static fn (array $step): bool => !($step['done'] ?? false));
     }
 
     // Whether steps may be added to it by hand, a card following a checklist template taking its steps from it alone
@@ -277,6 +278,18 @@ class Card implements \Stringable
     public function isDone(): bool
     {
         return CardStatus::Done === $this->status;
+    }
+
+    // Whether the card is abandoned, closed without being deleted
+    public function isAbandoned(): bool
+    {
+        return CardStatus::Abandoned === $this->status;
+    }
+
+    // Whether the card is closed, done or abandoned
+    public function isClosed(): bool
+    {
+        return $this->status->isClosed();
     }
 
     // Places the card in a plan, at a position from 1
@@ -340,7 +353,7 @@ class Card implements \Stringable
     // In the backlog as long as it has no date
     public function isInBacklog(): bool
     {
-        return null === $this->due && CardStatus::Done !== $this->status;
+        return null === $this->due && !$this->status->isClosed();
     }
 
     public function getStatus(): CardStatus
@@ -753,10 +766,10 @@ class Card implements \Stringable
         return \count(array_filter($this->getFeedback(), static fn (array $feedback): bool => !($feedback['done'] ?? false))) - \count($this->feedbackToHand());
     }
 
-    // A done card opened again once one of its boxes is to tick
+    // A closed card, done or abandoned, opened again once one of its boxes is to tick
     private function reopen(): static
     {
-        if (CardStatus::Done === $this->status && [] !== array_filter($this->checklist, static fn (array $step): bool => !($step['done'] ?? false))) {
+        if ($this->status->isClosed() && [] !== array_filter($this->checklist, static fn (array $step): bool => !($step['done'] ?? false))) {
             $this->markDone(null);
         }
 
@@ -1121,11 +1134,20 @@ class Card implements \Stringable
         return $this->doneAt;
     }
 
-    // Marks the card done on a day, or back to do when null
+    // Marks the card done on a day, or back to do when null, an abandoned one included
     public function markDone(?\DateTimeImmutable $day): static
     {
         $this->doneAt = $day;
         $this->status = null === $day ? CardStatus::Ready : CardStatus::Done;
+
+        return $this;
+    }
+
+    // Marks the card abandoned on a day, closed without being deleted, put back to do by markDone(null)
+    public function markAbandoned(\DateTimeImmutable $day): static
+    {
+        $this->doneAt = $day;
+        $this->status = CardStatus::Abandoned;
 
         return $this;
     }

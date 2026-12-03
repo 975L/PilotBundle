@@ -15,22 +15,26 @@
                 {% include '@c975LPilot/pilot/_card_new.html.twig' with {new_project: doc.project, new_doc: doc} %}
             </div>
         {% endif %}
-        {% set done = cards|filter(card => card.status.value == 'done') %}
-        {% set open = cards|filter(card => card.status.value != 'done') %}
+        {% set open = cards|filter(card => not card.closed) %}
         {% if open is not empty %}
             <h2 class="pilot-title pilot-mt-lg">{{ 'label.cards'|trans({}, 'pilot') }}</h2>
             <div class="pilot-cards pilot-doc-cards">
                 {% for card in open %}{% include '@c975LPilot/pilot/_card.html.twig' %}{% endfor %}
             </div>
         {% endif %}
-        {% if done is not empty %}
-            <details class="pilot-mt-lg">
-                <summary>{{ 'label.done_cards'|trans({'%count%': done|length}, 'pilot') }}</summary>
-                <div class="pilot-cards pilot-mt-sm">
-                    {% for card in done %}{% include '@c975LPilot/pilot/_card.html.twig' %}{% endfor %}
-                </div>
-            </details>
-        {% endif %}
+        {# The done ones, then the abandoned ones, each folded apart #}
+        {% set done = cards|filter(card => card.done) %}
+        {% set abandoned = cards|filter(card => card.abandoned) %}
+        {% for closed in [{cards: done, label: 'label.done_cards'|trans({'%count%': done|length}, 'pilot')}, {cards: abandoned, label: 'label.abandoned_cards'|trans({'%count%': abandoned|length}, 'pilot')}] %}
+            {% if closed.cards is not empty %}
+                <details class="pilot-mt-lg">
+                    <summary>{{ closed.label }}</summary>
+                    <div class="pilot-cards pilot-mt-sm">
+                        {% for card in closed.cards %}{% include '@c975LPilot/pilot/_card.html.twig' %}{% endfor %}
+                    </div>
+                </details>
+            {% endif %}
+        {% endfor %}
 
         {# The title and the two floors written here, the summary for a human, the detail for Claude #}
         <details class="pilot-mt pilot-doc-form">

@@ -98,6 +98,18 @@
     color: var(--pilot-success);
 }
 
+// The cross abandoning a card without deleting it, grey while it is still to do, red only under the pointer
+.pilot-btn-abandon {
+    border-color: var(--pilot-border);
+    color: var(--pilot-muted);
+}
+
+.pilot-btn-abandon:hover {
+    background: var(--pilot-danger-soft);
+    border-color: var(--pilot-danger);
+    color: var(--pilot-danger);
+}
+
 .pilot-btn-danger {
     border-color: var(--pilot-danger);
     background: var(--pilot-danger);

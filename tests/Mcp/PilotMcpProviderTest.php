@@ -284,13 +284,15 @@ class PilotMcpProviderTest extends TestCase
         $this->assertSame('Stories', $card->getCardSet()?->getName());
     }
 
-    // Steps added after the others, the card closed then opened again
+    // Steps added after the others, the card closed then opened again, abandoned then opened again
     public function testAddStepsAndClose(): void
     {
         $id = $this->card->getId();
         $this->assertSame(['step-1', 'step-2', 'step-3'], array_column($this->tool('pilot_add_steps', ['card' => $id, 'steps' => ['step-3', ' ']])['steps'], 'text'));
         $this->assertSame('Book', $this->tool('pilot_add_steps', ['card' => $id, 'steps' => ['step-4'], 'group' => 'Book'])['steps'][3]['group'] ?? null);
         $this->assertSame(['status' => 'done'], $this->tool('pilot_close_card', ['card' => $id]));
+        $this->assertSame(['status' => 'ready'], $this->tool('pilot_close_card', ['card' => $id, 'done' => false]));
+        $this->assertSame(['status' => 'abandoned'], $this->tool('pilot_close_card', ['card' => $id, 'abandoned' => true]));
         $this->assertSame(['status' => 'ready'], $this->tool('pilot_close_card', ['card' => $id, 'done' => false]));
     }
 
