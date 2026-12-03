@@ -1,5 +1,30 @@
 [
     {
+        "date": "2026-12-03",
+        "description": [
+            {
+                "en": "Pilot: the steps of a card of its own no longer wait for the one above, only those of a card following a template do.",
+                "fr": "Pilot : les étapes d'une carte libre n'attendent plus celle du dessus, seules celles d'une carte issue d'un modèle le font.",
+                "es": "Pilot: los pasos de una tarjeta propia ya no esperan al de arriba, solo lo hacen los de una tarjeta que sigue una plantilla."
+            },
+            {
+                "en": "Pilot: a group of steps is taken apart, keeping its steps, or deleted with them, by the buttons beside its name; an AI agent can do it too.",
+                "fr": "Pilot : un groupe d'étapes se défait en gardant ses étapes, ou se supprime avec elles, par les boutons à côté de son nom ; un agent IA peut le faire aussi.",
+                "es": "Pilot: un grupo de pasos se deshace conservando sus pasos, o se elimina con ellos, con los botones junto a su nombre; un agente de IA también puede hacerlo."
+            },
+            {
+                "en": "Pilot: in an open card, a long press copies a step or a comment again, and a comment is dragged onto the steps on a phone.",
+                "fr": "Pilot : dans une carte ouverte, un appui long copie de nouveau une étape ou un commentaire, et un commentaire se glisse sur les étapes au téléphone.",
+                "es": "Pilot: en una tarjeta abierta, una pulsación larga vuelve a copiar un paso o un comentario, y un comentario se arrastra a los pasos en el móvil."
+            },
+            {
+                "en": "Pilot: on a phone, a step is moved by a long press anywhere on its line, and the handles of steps and comments no longer take room.",
+                "fr": "Pilot : sur téléphone, une étape se déplace par un appui long n'importe où sur sa ligne, et les poignées des étapes et commentaires ne prennent plus de place.",
+                "es": "Pilot: en el móvil, un paso se mueve con una pulsación larga en cualquier parte de su línea, y las asas de pasos y comentarios ya no ocupan espacio."
+            }
+        ]
+    },
+    {
         "date": "2026-12-01",
         "description": [
             {

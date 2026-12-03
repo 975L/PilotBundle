@@ -67,7 +67,7 @@ class CardTest extends TestCase
     // A step's files are out of date once an earlier step's run wrote files after them, a run without files or not done changing nothing
     public function testStaleSteps(): void
     {
-        $card = new Card(new Project('catalog', 'Catalog'), 'item-1')->setChecklist([['t' => 'step-1'], ['t' => 'step-2'], ['t' => 'step-3'], ['t' => 'step-4']]);
+        $card = new Card(new Project('catalog', 'Catalog'), 'item-1')->follow(new PlanTemplate('catalog-checklist', []))->setChecklist([['t' => 'step-1'], ['t' => 'step-2'], ['t' => 'step-3'], ['t' => 'step-4']]);
         new Run($card, 'action-1', [], 1)->finish(RunStatus::Done, null, [], new \DateTimeImmutable('2026-11-20 10:00'))->setFiles(['/x/item-2.pdf']);
         new Run($card, 'action-1', [], 2)->finish(RunStatus::Done, null, [], new \DateTimeImmutable('2026-11-20 11:00'))->setFiles(['/x/item-3.jpg']);
         new Run($card, 'action-1', [], 3)->finish(RunStatus::Done, null, [], new \DateTimeImmutable('2026-11-20 12:00'))->setFiles(['/x/item-4.jpg']);
@@ -81,7 +81,7 @@ class CardTest extends TestCase
     // A step naming the steps it needs is only out of date by them, a newer run of another earlier step leaving it as it is
     public function testStaleStepsFollowWhatAStepNeeds(): void
     {
-        $card = new Card(new Project('catalog', 'Catalog'), 'item-1')->setChecklist([['t' => 'step-1'], ['t' => 'step-2'], ['t' => 'step-3', 'after' => ['text:step-1']]]);
+        $card = new Card(new Project('catalog', 'Catalog'), 'item-1')->follow(new PlanTemplate('catalog-checklist', []))->setChecklist([['t' => 'step-1'], ['t' => 'step-2'], ['t' => 'step-3', 'after' => ['text:step-1']]]);
         new Run($card, 'action-1', [], 0)->finish(RunStatus::Done, null, [], new \DateTimeImmutable('2026-11-20 09:00'))->setFiles(['/x/item-1.mp3']);
         new Run($card, 'action-1', [], 2)->finish(RunStatus::Done, null, [], new \DateTimeImmutable('2026-11-20 10:00'))->setFiles(['/x/item-3.mp4']);
         new Run($card, 'action-1', [], 1)->finish(RunStatus::Done, null, [], new \DateTimeImmutable('2026-11-21 10:00'))->setFiles(['/x/item-2.pdf']);
@@ -318,10 +318,10 @@ class CardTest extends TestCase
         $this->assertNull($card->stepRun(2));
     }
 
-    // A step waits for the step before unless its "after" names others, by action or by text; the first one waits for nothing
+    // On a card following a template, a step waits for the step before unless its "after" names others, by action or by text; the first one waits for nothing
     public function testStepNeeds(): void
     {
-        $card = new Card(new Project('catalog', 'Catalog'), 'item-1')->setChecklist([
+        $card = new Card(new Project('catalog', 'Catalog'), 'item-1')->follow(new PlanTemplate('catalog-checklist', []))->setChecklist([
             ['t' => 'first', 'action' => 'hello'],
             ['t' => 'second'],
             ['t' => 'third', 'after' => ['action:hello', 'text:missing']],
@@ -335,10 +335,24 @@ class CardTest extends TestCase
         $this->assertSame([], $card->stepNeeds(9));
     }
 
+    // On a card taking its steps by hand, each step stands on its own, waiting only for those its "after" names
+    public function testStepNeedsOnACardOfItsOwn(): void
+    {
+        $card = new Card(new Project('catalog', 'Catalog'), 'item-1')->setChecklist([
+            ['t' => 'first'],
+            ['t' => 'second', 'action' => 'copy'],
+            ['t' => 'third', 'after' => ['text:first']],
+        ]);
+
+        $this->assertSame([], $card->stepNeeds(1));
+        $this->assertFalse($card->isStepWaiting(1));
+        $this->assertSame([0], $card->stepNeeds(2));
+    }
+
     // A step waits while one of the steps it needs is still to tick, and no longer once they are
     public function testStepWaitingUntilItsStepsAreTicked(): void
     {
-        $card = new Card(new Project('catalog', 'Catalog'), 'item-1')->setChecklist([['t' => 'first'], ['t' => 'second', 'action' => 'copy']]);
+        $card = new Card(new Project('catalog', 'Catalog'), 'item-1')->follow(new PlanTemplate('catalog-checklist', []))->setChecklist([['t' => 'first'], ['t' => 'second', 'action' => 'copy']]);
 
         $this->assertTrue($card->isStepWaiting(1));
         $this->assertSame(['first'], $card->stepAwaits(1));
@@ -419,10 +433,10 @@ class CardTest extends TestCase
         $this->assertTrue($card->isFeedback(2));
     }
 
-    // A feedback waits for nothing, a step after one waits for the step before it; a reorder of the steps keeps the feedback after them
+    // A feedback waits for nothing, a step after one waits for the step before it on a card following a template; a reorder of the steps keeps the feedback after them
     public function testFeedbackOutOfTheChain(): void
     {
-        $card = new Card($this->project, 'item-1')->setChecklist([['t' => 'step-1'], ['t' => 'feedback-1', 'feedback' => true], ['t' => 'step-2']]);
+        $card = new Card($this->project, 'item-1')->follow(new PlanTemplate('catalog-checklist', []))->setChecklist([['t' => 'step-1'], ['t' => 'feedback-1', 'feedback' => true], ['t' => 'step-2']]);
 
         $this->assertSame([], $card->stepNeeds(1));
         $this->assertSame([0], $card->stepNeeds(2));
@@ -667,6 +681,35 @@ class CardTest extends TestCase
         $this->assertArrayNotHasKey('g', $card->getChecklist()[4]);
         $card->follow(new PlanTemplate('catalog', [['title' => 'c']]))->setStepGroup(3, 'Book');
         $this->assertArrayNotHasKey('g', $card->getChecklist()[3]);
+    }
+
+    // A group taken apart leaves its steps out of any group; removed with its steps, their screenshots go and the runs of the others follow them, never while one of its runs is under way, nor on a card following a template
+    public function testRemoveStepGroup(): void
+    {
+        $now = new \DateTimeImmutable('2026-12-03');
+        $card = new Card($this->project, 'item-1')->setChecklist([['t' => 'a', 'g' => 'Book'], ['t' => 'b', 'g' => 'Book', 'img' => ['item-1.png']], ['t' => 'c'], ['t' => 'd', 'g' => 'Shop'], ['t' => 'feedback-1', 'feedback' => true]]);
+        $run = new Run($card, 'action-1', [], 2);
+
+        $card->removeStepGroup('Shop', false, $now);
+        $this->assertArrayNotHasKey('g', $card->getChecklist()[3]);
+        $card->removeStepGroup('Book', true, $now);
+        $this->assertSame(['c', 'd', 'feedback-1'], array_column($card->getChecklist(), 't'));
+        $this->assertSame([], $card->getFeedbackImages());
+        $this->assertSame(0, $run->getStep());
+        $card->removeStepGroup('missing', true, $now);
+        $this->assertCount(3, $card->getChecklist());
+
+        $card->setStepGroup(0, 'Book');
+        try {
+            $card->removeStepGroup('Book', true, $now);
+            $this->fail('A group whose run is under way was removed');
+        } catch (FlowException $exception) {
+            $this->assertSame('flow.group_running', $exception->reason->getMessage());
+        }
+        $this->assertSame('Book', $card->getChecklist()[0]['g']);
+
+        $this->expectException(FlowException::class);
+        $card->follow(new PlanTemplate('catalog', []))->removeStepGroup('Book', false, $now);
     }
 
     // A step added in a group joins its last step, a new name starting a group at the end, none leaving it out

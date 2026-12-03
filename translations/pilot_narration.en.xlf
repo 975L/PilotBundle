@@ -218,6 +218,10 @@
                 <source>narration.guided_step_pilot_steps_fold</source>
                 <target>Click Fold all to fold every group of steps at once.</target>
             </trans-unit>
+            <trans-unit id="4Pr2Rqc">
+                <source>narration.guided_step_pilot_steps_group</source>
+                <target>Beside a group's name, the left icon takes it apart and keeps its steps, the bin deletes it with them.</target>
+            </trans-unit>
             <trans-unit id="GqUZgge">
                 <source>narration.guided_step_pilot_steps_open</source>
                 <target>Open the Pilot pages, on their dashboard.</target>

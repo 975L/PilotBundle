@@ -218,6 +218,10 @@
                 <source>narration.guided_step_pilot_steps_fold</source>
                 <target>Haga clic en Plegar todo para plegar de una vez todos los grupos de pasos.</target>
             </trans-unit>
+            <trans-unit id="4Pr2Rqc">
+                <source>narration.guided_step_pilot_steps_group</source>
+                <target>Junto al nombre de un grupo, el icono de la izquierda lo deshace y conserva sus pasos, la papelera lo elimina con ellos.</target>
+            </trans-unit>
             <trans-unit id="GqUZgge">
                 <source>narration.guided_step_pilot_steps_open</source>
                 <target>Abra las páginas de Pilot, en su panel.</target>

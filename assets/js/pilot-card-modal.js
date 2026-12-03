@@ -314,7 +314,8 @@ export default class extends Controller {
                 if (url !== this.current) return;
                 const content = new DOMParser().parseFromString(html, "text/html").querySelector(".pilot-dialog-page");
                 if (!content) throw new Error(url);
-                this.bodyTarget.replaceChildren(...content.childNodes);
+                // The page's wrapper kept, the controllers it carries (a feedback dragged onto the steps, a line copied by a long press) working in the dialog too
+                this.bodyTarget.replaceChildren(content);
                 if (!this.dialogTarget.open) this.show();
                 this.arrows();
                 if (this.refocus) this.bodyTarget.querySelector(`form[action="${CSS.escape(this.refocus)}"] [data-pilot-refocus]`)?.focus();

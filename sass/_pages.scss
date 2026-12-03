@@ -283,6 +283,13 @@
     cursor: grab;
 }
 
+// A step or a comment dragged at the finger by a long press anywhere on its line, its handle left to the mouse so the text takes its room
+@media (pointer: coarse) {
+    .pilot-step-line > .pilot-sort-handle {
+        display: none;
+    }
+}
+
 .pilot-fold-head {
     cursor: pointer;
 }
@@ -492,6 +499,18 @@
     margin-inline-start: .35rem;
     color: var(--pilot-muted);
     font-weight: 400;
+}
+
+// The buttons taking a group apart or deleting it, beside its count
+.pilot-step-group-tools {
+    display: inline-flex;
+    gap: .25rem;
+    margin-inline-start: .5rem;
+    vertical-align: middle;
+}
+
+.pilot-step-group-tools .pilot-btn {
+    padding: .1rem .3rem;
 }
 
 // A step still to do written in the strongest ink, a ticked one crossed out and greyed

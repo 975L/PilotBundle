@@ -82,6 +82,26 @@ class CardRemovalTest extends TestCase
         $this->removal($this->createStub(EntityManagerInterface::class))->remove($card);
     }
 
+    // A group removed with its steps deletes their screenshots once written, a group taken apart keeping them
+    public function testGroupScreenshotsDeletedAfterTheFlush(): void
+    {
+        $shot = str_repeat('b', 32) . '.png';
+        $card = new Card(new Project('catalog', 'Catalog'), 'item-1')->addStep('step-1', 'group-1')->addStep('step-2');
+        $card->setFeedbackImages(0, [$shot]);
+        $screenshot = $this->root . '/' . Card::FEEDBACK_IMAGE_DIRECTORY . '/' . $shot;
+        new Filesystem()->dumpFile($screenshot, 'catalog');
+        $removal = $this->removal($this->createStub(EntityManagerInterface::class));
+
+        $removal->removeGroup($card, 'group-1', false, new \DateTimeImmutable());
+        $this->assertFileExists($screenshot);
+        $this->assertSame(['step-1', 'step-2'], array_column($card->getChecklist(), 't'));
+
+        $card->setStepGroup(0, 'group-1');
+        $removal->removeGroup($card, 'group-1', true, new \DateTimeImmutable());
+        $this->assertFileDoesNotExist($screenshot);
+        $this->assertSame(['step-2'], array_column($card->getChecklist(), 't'));
+    }
+
     // The removal on the test's folder
     private function removal(EntityManagerInterface $entityManager): CardRemoval
     {

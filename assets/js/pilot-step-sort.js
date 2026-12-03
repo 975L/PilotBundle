@@ -8,7 +8,7 @@
 import { addSortGesture } from "@c975l/ui-bundle/pointer-sort.js";
 import PilotListSort from "./pilot-list-sort.js";
 
-// Orders a card's steps by dragging them by their handle within their group, saved on the drop then read again, the indices the other forms carry having moved: in its dialog the card alone, its own page reloaded
+// Orders a card's steps by dragging them within their group, by their handle with the mouse, anywhere on the line with a finger held still on it, saved on the drop then read again, the indices the other forms carry having moved: in its dialog the card alone, its own page reloaded
 export default class extends PilotListSort {
     // A step moves among the steps of its own list, its group's
     moveTo(dragged, y) {
@@ -29,10 +29,13 @@ export default class extends PilotListSort {
         else item.parentNode.appendChild(item);
     }
 
-    // Each step grabbed by its handle only, its text and buttons keeping their own click
+    // Each step grabbed by its handle with the mouse, its text and buttons keeping their own click; by a finger held still on its line, a finger lifted where it was copying it instead (pilot-hold-copy.js)
     itemTargetConnected(item) {
         const handle = item.querySelector("[data-pilot-step-sort-handle]");
-        if (handle) addSortGesture(handle, this.gesture(item));
+        if (!handle) return;
+
+        addSortGesture(handle, this.gesture(item));
+        addSortGesture(item, { ...this.gesture(item), hold: true, mouse: false, ignore: "input, textarea, button, a, .pilot-step-tools" });
     }
 
     // The indices in their new order, sent with the card's gesture token

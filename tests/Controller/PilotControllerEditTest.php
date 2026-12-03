@@ -133,6 +133,19 @@ class PilotControllerEditTest extends TestCase
         $this->assertSame([], $card->getFeedback());
     }
 
+    // A group taken apart by its heading, then another removed with its steps
+    public function testGroupDelete(): void
+    {
+        $controller = $this->controller();
+        $apply = new \ReflectionMethod($controller, 'apply');
+        $card = $this->card()->setChecklist([['t' => 'a', 'g' => 'Book'], ['t' => 'b', 'g' => 'Shop'], ['t' => 'c']]);
+
+        $apply->invoke($controller, $card, 'groupdelete', new Request(request: ['group' => 'Book', 'steps' => '0']));
+        $this->assertArrayNotHasKey('g', $card->getChecklist()[0]);
+        $apply->invoke($controller, $card, 'groupdelete', new Request(request: ['group' => 'Shop', 'steps' => '1']));
+        $this->assertSame(['a', 'c'], array_column($card->getChecklist(), 't'));
+    }
+
     // A card moves to a space the account may write to, never to one it may not, and a card of a plan stays with it
     public function testMove(): void
     {

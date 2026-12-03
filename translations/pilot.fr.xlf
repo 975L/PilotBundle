@@ -252,7 +252,7 @@
             </trans-unit>
             <trans-unit id="PGIQxDL">
                 <source>description.guided_step_pilot_steps_edit</source>
-                <target>Un double-clic sur une étape modifie son texte, son groupe et son action machine ; un appui long du doigt la copie.</target>
+                <target>Un double-clic sur une étape modifie son texte, son groupe et son action machine ; un appui long du doigt la copie, et la déplace parmi les étapes si le doigt glisse.</target>
             </trans-unit>
             <trans-unit id="rlwMvLX">
                 <source>description.guided_step_pilot_steps_feedback</source>
@@ -261,6 +261,10 @@
             <trans-unit id="0QvzaYX">
                 <source>description.guided_step_pilot_steps_fold</source>
                 <target>Quand les étapes forment plusieurs groupes, un clic plie ceux qui sont entièrement cochés, en laissant ouverts ceux qui restent à faire, et un autre les déplie tous.</target>
+            </trans-unit>
+            <trans-unit id="1R_YjfF">
+                <source>description.guided_step_pilot_steps_group</source>
+                <target>À côté du nom d'un groupe, une icône le défait en gardant ses étapes, la corbeille le supprime avec ses étapes après confirmation.</target>
             </trans-unit>
             <trans-unit id="kXHyi5f">
                 <source>description.guided_step_pilot_steps_open</source>
@@ -321,6 +325,10 @@
             <trans-unit id="Kkrj897">
                 <source>flow.file_refused</source>
                 <target>Fichier refusé.</target>
+            </trans-unit>
+            <trans-unit id=".jWR1dM">
+                <source>flow.group_running</source>
+                <target>Une étape de ce groupe tourne sur une machine : arrêtez-la d'abord.</target>
             </trans-unit>
             <trans-unit id="nU4eMAs">
                 <source>flow.not_held</source>
@@ -965,6 +973,14 @@
                 <source>label.gesture_forbidden</source>
                 <target>Votre rôle dans cet espace ne le permet pas.</target>
             </trans-unit>
+            <trans-unit id="KB01giw">
+                <source>label.group_delete</source>
+                <target>Supprimer le groupe et ses étapes</target>
+            </trans-unit>
+            <trans-unit id="CxlNe4Z">
+                <source>label.group_ungroup</source>
+                <target>Dégrouper, les étapes restent</target>
+            </trans-unit>
             <trans-unit id="7pQ_3En">
                 <source>label.guided_project_pilot_agent</source>
                 <target>Confier une étape à un agent IA</target>
@@ -1225,6 +1241,10 @@
                 <source>label.guided_step_pilot_steps_fold</source>
                 <target>Tout plier</target>
             </trans-unit>
+            <trans-unit id="nT9IWvb">
+                <source>label.guided_step_pilot_steps_group</source>
+                <target>Défaire un groupe</target>
+            </trans-unit>
             <trans-unit id="dYS52x0">
                 <source>label.guided_step_pilot_steps_open</source>
                 <target>Ouvrez Pilot</target>
@@ -1344,6 +1364,10 @@
             <trans-unit id="vULSJYl">
                 <source>label.info_feedback_run</source>
                 <target>La machine reprend la dernière action de la carte en ne faisant que ce que demandent les commentaires ouverts, coche ceux qu'elle a traités et dit pourquoi elle laisse les autres</target>
+            </trans-unit>
+            <trans-unit id="yWLyDrm">
+                <source>label.info_group_delete</source>
+                <target>Le groupe, ses étapes et leurs captures sont supprimés, sans retour possible.</target>
             </trans-unit>
             <trans-unit id="NG4Cqlp">
                 <source>label.info_line_edit</source>

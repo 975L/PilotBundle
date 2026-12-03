@@ -63,6 +63,7 @@ class PilotGuidedProjectProvider implements GuidedProjectProviderInterface
                 ['key' => 'edit', 'highlight' => '.pilot-step-text'],
                 ['key' => 'due', 'highlight' => '.pilot-step-due'],
                 ['key' => 'fold', 'highlight' => '[data-action="pilot-fold-all#toggle"]'],
+                ['key' => 'group', 'highlight' => '.pilot-step-group-tools'],
                 ['key' => 'feedback', 'highlight' => '.pilot-feedback-add'],
                 ['key' => 'tostep', 'highlight' => '[data-pilot-to-step-handle]'],
             ]),

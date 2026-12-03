@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.18.0
+
+Long press in the dialog, groups of steps removed, steps independent
+
+- A step of a card taking its steps by hand no longer waits for the step before, only for the steps its `after` names (03/12/2026)
+- A group of steps taken apart or deleted with its steps by the buttons of its heading, the `groupdelete` gesture, through `Card::removeStepGroup()` (03/12/2026)
+- `pilot_delete_group` MCP tool taking a group of steps apart or deleting it with its steps, through `CardRemoval::removeGroup()` (03/12/2026)
+- A line copied by a long press and a comment dragged onto the steps in a card's dialog, its page's wrapper and controllers kept there (03/12/2026)
+- A step dragged by a long press anywhere on its line at the finger, as a comment is (03/12/2026)
+- The drag handles of steps and comments hidden on a touch screen (03/12/2026)
+- Added a step on groups to the guided project of the steps (03/12/2026)
+- Added `SECURITY.md`, vulnerabilities reported privately through GitHub (03/12/2026)
+- CI actions pinned by SHA, kept up to date by Dependabot (03/12/2026)
+
 ## v1.17.1
 
 Card arrows follow the order of the page, by date

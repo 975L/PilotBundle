@@ -211,7 +211,22 @@
             {% if run.group %}
             {% set group_done = run.steps|filter(step => step.done ?? false)|length %}
             <details class="pilot-step-group pilot-mb-xs"{% if group_done == run.steps|length %} data-pilot-fold-all-finished{% else %} open{% endif %}>
-                <summary class="pilot-step-group-head">{{ run.group }} <span class="pilot-step-group-count">{{ group_done }}/{{ run.steps|length }}</span></summary>
+                <summary class="pilot-step-group-head">{{ run.group }} <span class="pilot-step-group-count">{{ group_done }}/{{ run.steps|length }}</span>
+                    {# Taken apart, its steps kept out of any group, or deleted with its steps once confirmed, on a card taking its steps by hand #}
+                    {% if can.edit and card.takesStepsByHand %}<span class="pilot-step-group-tools">
+                        <button class="pilot-btn pilot-btn-ghost pilot-group-ungroup" form="pilot-group-ungroup-{{ card.id }}-{{ loop.index }}" title="{{ 'label.group_ungroup'|trans({}, 'pilot') }}" aria-label="{{ 'label.group_ungroup'|trans({}, 'pilot') }}">{{ pilot_icon('object-ungroup') }}</button>
+                        <button class="pilot-btn pilot-btn-ghost pilot-btn-delete pilot-group-delete" form="pilot-group-delete-{{ card.id }}-{{ loop.index }}" title="{{ 'label.group_delete'|trans({}, 'pilot') }}" aria-label="{{ 'label.group_delete'|trans({}, 'pilot') }}">{{ pilot_icon('trash') }}</button>
+                    </span>{% endif %}
+                </summary>
+                {% if can.edit and card.takesStepsByHand %}
+                    {% for with_steps in [false, true] %}
+                        <form method="post" action="{{ path('pilot_card_gesture', {id: card.id, gesture: 'groupdelete'}) }}" id="pilot-group-{{ with_steps ? 'delete' : 'ungroup' }}-{{ card.id }}-{{ loop.parent.loop.index }}" hidden{% if with_steps %} data-pilot-confirm="{{ 'label.info_group_delete'|trans({}, 'pilot') }}"{% endif %}>
+                            <input type="hidden" name="_token" value="{{ token }}">
+                            <input type="hidden" name="group" value="{{ run.group }}">
+                            <input type="hidden" name="steps" value="{{ with_steps ? 1 : 0 }}">
+                        </form>
+                    {% endfor %}
+                {% endif %}
             {% endif %}
             <ul class="pilot-bare-list pilot-mb-xs">
             {% for part in run.parts %}

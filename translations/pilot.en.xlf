@@ -252,7 +252,7 @@
             </trans-unit>
             <trans-unit id="PGIQxDL">
                 <source>description.guided_step_pilot_steps_edit</source>
-                <target>A double click on a step edits its text, its group and its machine action; a long press of the finger copies it.</target>
+                <target>A double click on a step edits its text, its group and its machine action; a long press of the finger copies it, and moves it among the steps if the finger slides.</target>
             </trans-unit>
             <trans-unit id="rlwMvLX">
                 <source>description.guided_step_pilot_steps_feedback</source>
@@ -261,6 +261,10 @@
             <trans-unit id="0QvzaYX">
                 <source>description.guided_step_pilot_steps_fold</source>
                 <target>When the steps form several groups, one click folds those entirely ticked, leaving open those still to do, and another unfolds them all.</target>
+            </trans-unit>
+            <trans-unit id="1R_YjfF">
+                <source>description.guided_step_pilot_steps_group</source>
+                <target>Beside a group's name, one icon takes it apart while keeping its steps, the bin deletes it with its steps once confirmed.</target>
             </trans-unit>
             <trans-unit id="kXHyi5f">
                 <source>description.guided_step_pilot_steps_open</source>
@@ -321,6 +325,10 @@
             <trans-unit id="Kkrj897">
                 <source>flow.file_refused</source>
                 <target>File refused.</target>
+            </trans-unit>
+            <trans-unit id=".jWR1dM">
+                <source>flow.group_running</source>
+                <target>A step of this group is running on a machine: stop it first.</target>
             </trans-unit>
             <trans-unit id="nU4eMAs">
                 <source>flow.not_held</source>
@@ -965,6 +973,14 @@
                 <source>label.gesture_forbidden</source>
                 <target>Your role in this space does not allow it.</target>
             </trans-unit>
+            <trans-unit id="KB01giw">
+                <source>label.group_delete</source>
+                <target>Delete the group and its steps</target>
+            </trans-unit>
+            <trans-unit id="CxlNe4Z">
+                <source>label.group_ungroup</source>
+                <target>Ungroup, keeping the steps</target>
+            </trans-unit>
             <trans-unit id="7pQ_3En">
                 <source>label.guided_project_pilot_agent</source>
                 <target>Hand a step to an AI agent</target>
@@ -1225,6 +1241,10 @@
                 <source>label.guided_step_pilot_steps_fold</source>
                 <target>Fold all</target>
             </trans-unit>
+            <trans-unit id="nT9IWvb">
+                <source>label.guided_step_pilot_steps_group</source>
+                <target>Take a group apart</target>
+            </trans-unit>
             <trans-unit id="dYS52x0">
                 <source>label.guided_step_pilot_steps_open</source>
                 <target>Open Pilot</target>
@@ -1344,6 +1364,10 @@
             <trans-unit id="vULSJYl">
                 <source>label.info_feedback_run</source>
                 <target>The machine takes the card's last action again, doing only what the open comments ask, ticks those it handled and says why it leaves the others</target>
+            </trans-unit>
+            <trans-unit id="yWLyDrm">
+                <source>label.info_group_delete</source>
+                <target>The group, its steps and their screenshots are deleted, with no way back.</target>
             </trans-unit>
             <trans-unit id="NG4Cqlp">
                 <source>label.info_line_edit</source>

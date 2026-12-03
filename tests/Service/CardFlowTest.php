@@ -13,6 +13,7 @@ namespace c975L\PilotBundle\Tests\Service;
 use c975L\PilotBundle\Entity\Action;
 use c975L\PilotBundle\Entity\Card;
 use c975L\PilotBundle\Entity\Machine;
+use c975L\PilotBundle\Entity\PlanTemplate;
 use c975L\PilotBundle\Entity\Project;
 use c975L\PilotBundle\Entity\Run;
 use c975L\PilotBundle\Enum\CardStatus;
@@ -332,10 +333,10 @@ class CardFlowTest extends TestCase
         $this->flow->treatFeedback($this->card);
     }
 
-    // A step whose previous step is still to tick cannot be launched, and can be once that step is ticked
+    // On a card following a template, a step whose previous step is still to tick cannot be launched, and can be once that step is ticked
     public function testRunStepWaitsForThePreviousStep(): void
     {
-        $this->card->setChecklist([['t' => 'first'], ['t' => 'second', 'action' => 'copy']]);
+        $this->card->follow(new PlanTemplate('catalog-checklist', []))->setChecklist([['t' => 'first'], ['t' => 'second', 'action' => 'copy']]);
         try {
             $this->flow->runStep($this->card, 1);
             $this->fail('A step waiting for the previous one was launched');

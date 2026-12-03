@@ -879,6 +879,11 @@ a.pilot-list-item:hover {
   cursor: grab;
 }
 
+@media (pointer: coarse) {
+  .pilot-step-line > .pilot-sort-handle {
+    display: none;
+  }
+}
 .pilot-fold-head {
   cursor: pointer;
 }
@@ -1077,6 +1082,17 @@ a.pilot-list-item:hover {
   margin-inline-start: 0.35rem;
   color: var(--pilot-muted);
   font-weight: 400;
+}
+
+.pilot-step-group-tools {
+  display: inline-flex;
+  gap: 0.25rem;
+  margin-inline-start: 0.5rem;
+  vertical-align: middle;
+}
+
+.pilot-step-group-tools .pilot-btn {
+  padding: 0.1rem 0.3rem;
 }
 
 .pilot-step-text {

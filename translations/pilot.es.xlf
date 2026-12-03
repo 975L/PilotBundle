@@ -252,7 +252,7 @@
             </trans-unit>
             <trans-unit id="PGIQxDL">
                 <source>description.guided_step_pilot_steps_edit</source>
-                <target>Un doble clic en un paso modifica su texto, su grupo y su acción de máquina; una pulsación larga del dedo lo copia.</target>
+                <target>Un doble clic en un paso modifica su texto, su grupo y su acción de máquina; una pulsación larga del dedo lo copia, y lo mueve entre los pasos si el dedo se desliza.</target>
             </trans-unit>
             <trans-unit id="rlwMvLX">
                 <source>description.guided_step_pilot_steps_feedback</source>
@@ -261,6 +261,10 @@
             <trans-unit id="0QvzaYX">
                 <source>description.guided_step_pilot_steps_fold</source>
                 <target>Cuando los pasos forman varios grupos, un clic pliega los que están completamente marcados, dejando abiertos los que quedan por hacer, y otro los despliega todos.</target>
+            </trans-unit>
+            <trans-unit id="1R_YjfF">
+                <source>description.guided_step_pilot_steps_group</source>
+                <target>Junto al nombre de un grupo, un icono lo deshace conservando sus pasos, la papelera lo elimina con sus pasos tras confirmación.</target>
             </trans-unit>
             <trans-unit id="kXHyi5f">
                 <source>description.guided_step_pilot_steps_open</source>
@@ -321,6 +325,10 @@
             <trans-unit id="Kkrj897">
                 <source>flow.file_refused</source>
                 <target>Archivo rechazado.</target>
+            </trans-unit>
+            <trans-unit id=".jWR1dM">
+                <source>flow.group_running</source>
+                <target>Un paso de este grupo se está ejecutando en una máquina: deténgalo primero.</target>
             </trans-unit>
             <trans-unit id="nU4eMAs">
                 <source>flow.not_held</source>
@@ -965,6 +973,14 @@
                 <source>label.gesture_forbidden</source>
                 <target>Su rol en este espacio no lo permite.</target>
             </trans-unit>
+            <trans-unit id="KB01giw">
+                <source>label.group_delete</source>
+                <target>Eliminar el grupo y sus pasos</target>
+            </trans-unit>
+            <trans-unit id="CxlNe4Z">
+                <source>label.group_ungroup</source>
+                <target>Desagrupar, los pasos se quedan</target>
+            </trans-unit>
             <trans-unit id="7pQ_3En">
                 <source>label.guided_project_pilot_agent</source>
                 <target>Confiar un paso a un agente de IA</target>
@@ -1225,6 +1241,10 @@
                 <source>label.guided_step_pilot_steps_fold</source>
                 <target>Plegar todo</target>
             </trans-unit>
+            <trans-unit id="nT9IWvb">
+                <source>label.guided_step_pilot_steps_group</source>
+                <target>Deshacer un grupo</target>
+            </trans-unit>
             <trans-unit id="dYS52x0">
                 <source>label.guided_step_pilot_steps_open</source>
                 <target>Abra Pilot</target>
@@ -1344,6 +1364,10 @@
             <trans-unit id="vULSJYl">
                 <source>label.info_feedback_run</source>
                 <target>La máquina retoma la última acción de la tarjeta haciendo solo lo que piden los comentarios abiertos, marca los que trató y dice por qué deja los demás</target>
+            </trans-unit>
+            <trans-unit id="yWLyDrm">
+                <source>label.info_group_delete</source>
+                <target>El grupo, sus pasos y sus capturas se eliminan, sin vuelta atrás.</target>
             </trans-unit>
             <trans-unit id="NG4Cqlp">
                 <source>label.info_line_edit</source>

@@ -12,6 +12,7 @@ namespace c975L\PilotBundle\Tests\Service;
 
 use c975L\PilotBundle\Entity\Card;
 use c975L\PilotBundle\Entity\Credit;
+use c975L\PilotBundle\Entity\PlanTemplate;
 use c975L\PilotBundle\Entity\Project;
 use c975L\PilotBundle\Service\CreditOutlook;
 use PHPUnit\Framework\TestCase;
@@ -127,10 +128,10 @@ class CreditOutlookTest extends TestCase
         return new Credit($key)->setRemaining($remaining)->setRenewsOn(new \DateTimeImmutable($renewsOn));
     }
 
-    // A card dated with its steps
+    // A card dated with its steps, following a template so that a step waits for the one before
     /** @param list<array{t: string, done?: bool, cost?: array{credit: string, amount: int}, after?: list<string>}> $steps */
     private function card(string $due, array $steps): Card
     {
-        return new Card($this->project, 'item-' . $due)->setDue(new \DateTimeImmutable($due))->setChecklist($steps);
+        return new Card($this->project, 'item-' . $due)->follow(new PlanTemplate('catalog-checklist', []))->setDue(new \DateTimeImmutable($due))->setChecklist($steps);
     }
 }

@@ -309,6 +309,26 @@ class PilotTools
         return ['deleted' => $text];
     }
 
+    // A group of steps taken apart, its steps kept out of any group, or deleted with its steps and their screenshots, as the buttons of its heading on the card's page do
+    /**
+     * @param int    $card  id of the card
+     * @param string $group name of the group, as the card tool gives it
+     * @param bool   $steps true to delete its steps with it, false to keep them out of any group
+     *
+     * @return array{group: string, steps: list<string>, deleted: bool}
+     */
+    public function deleteGroup(int $card, string $group, bool $steps = false): array
+    {
+        $found = $this->served($card, PilotAccess::EDIT);
+        $texts = array_values(array_map(static fn (array $step): string => $step['t'], array_filter($found->getSteps(), static fn (array $step): bool => $group === ($step['g'] ?? null))));
+        if ([] === $texts) {
+            throw new ToolCallException(sprintf('The card has no group "%s".', $group));
+        }
+        $this->flow(fn () => $this->cardRemoval->removeGroup($found, $group, $steps, $this->clock->now()));
+
+        return ['group' => $group, 'steps' => $texts, 'deleted' => $steps];
+    }
+
     // A comment made a step when asked, its new index given back, any other line left as it is
     private function madeStep(Card $card, int $index, bool $toStep): int
     {

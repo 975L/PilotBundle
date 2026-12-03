@@ -479,6 +479,28 @@ class Card implements \Stringable
         return $this->reorderSteps($order);
     }
 
+    // A group of steps taken apart, its steps left out of any group, or removed with its steps and their screenshots, never while one of their runs is under way; refused on a card following a checklist template, which takes its steps from it alone
+    public function removeStepGroup(string $group, bool $withSteps, \DateTimeImmutable $now): static
+    {
+        if (!$this->takesStepsByHand()) {
+            throw new FlowException(t('flow.template_steps', [], 'pilot'));
+        }
+        $members = array_keys(array_filter($this->getSteps(), static fn (array $step): bool => $group === ($step['g'] ?? null)));
+        if (!$withSteps) {
+            foreach ($members as $index) {
+                unset($this->checklist[$index]['g']);
+            }
+
+            return $this;
+        }
+        if ([] !== array_filter($members, fn (int $index): bool => $this->stepRun($index)?->getStatus()->isActive() ?? false)) {
+            throw new FlowException(t('flow.group_running', [], 'pilot'));
+        }
+        $kept = array_diff_key($this->checklist, array_flip($members));
+
+        return [] === $members ? $this : $this->restep(array_values($kept), array_keys($kept), $now);
+    }
+
     // A feedback turned into a step, the last one, its screenshots kept; refused on a card following a checklist template, which takes its steps from it alone
     public function feedbackToStep(int $index): static
     {
@@ -782,11 +804,11 @@ class Card implements \Stringable
         return 1 === preg_match('/\{\w+\}/', $templateKey) && 1 === preg_match($pattern, $key);
     }
 
-    // Indices of the steps a step waits for: those its "after" names by their key, or the step before when it names none; a feedback waits for nothing
+    // Indices of the steps a step waits for: those its "after" names by their key, or, on a card following a template, the step before when it names none; a step of a card taking its steps by hand and a feedback wait for nothing
     /** @return list<int> */
     public function stepNeeds(int $index): array
     {
-        if (!isset($this->checklist[$index]) || $this->isFeedback($index)) {
+        if (!isset($this->checklist[$index]) || $this->isFeedback($index) || (!isset($this->checklist[$index]['after']) && $this->takesStepsByHand())) {
             return [];
         }
         if (!isset($this->checklist[$index]['after'])) {

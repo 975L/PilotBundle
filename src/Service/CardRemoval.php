@@ -51,8 +51,20 @@ class CardRemoval
     // A step or a comment of a card removed with the screenshots it held, as its bin does
     public function removeLine(Card $card, int $index, \DateTimeImmutable $now): void
     {
+        $this->removing($card, static fn () => $card->renameStep($index, '', $now));
+    }
+
+    // A group of steps taken apart, or removed with its steps and the screenshots they held, as the bins of its heading do
+    public function removeGroup(Card $card, string $group, bool $withSteps, \DateTimeImmutable $now): void
+    {
+        $this->removing($card, static fn () => $card->removeStepGroup($group, $withSteps, $now));
+    }
+
+    // A change of the card's lines written, the screenshots it took off deleted once it is
+    private function removing(Card $card, \Closure $change): void
+    {
         $images = $card->getFeedbackImages();
-        $card->renameStep($index, '', $now);
+        $change();
         $this->entityManager->flush();
         $this->cardImages->forget(array_values(array_diff($images, $card->getFeedbackImages())));
     }

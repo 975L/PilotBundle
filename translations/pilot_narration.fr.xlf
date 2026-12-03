@@ -218,6 +218,10 @@
                 <source>narration.guided_step_pilot_steps_fold</source>
                 <target>Cliquez sur Tout plier pour replier d'un coup tous les groupes d'étapes.</target>
             </trans-unit>
+            <trans-unit id="4Pr2Rqc">
+                <source>narration.guided_step_pilot_steps_group</source>
+                <target>À côté du nom d'un groupe, l'icône de gauche le défait en gardant ses étapes, la corbeille le supprime avec elles.</target>
+            </trans-unit>
             <trans-unit id="GqUZgge">
                 <source>narration.guided_step_pilot_steps_open</source>
                 <target>Ouvrez les pages de Pilot, sur leur tableau de bord.</target>
