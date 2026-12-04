@@ -1,8 +1,8 @@
 {% extends '@c975LPilot/pilot/_layout.html.twig' %}
 
 {% block pilot %}
-    {# Wrapped so the dialog of the listing pages takes this content alone, and the tint of its tile: its space's colour while open, grey once done, pale brick once abandoned #}
-    <div class="pilot-dialog-page" data-controller="pilot-to-step pilot-hold-copy" data-pilot-tint="pilot-ink-{{ card.project.slug }} pilot-tint-{{ card.done ? 'done' : (card.abandoned ? 'abandoned' : 'open') }}">
+    {# Wrapped so the dialog of the listing pages takes this content alone, and the tint of its tile: its space's colour while open, grey once done or every step ticked, pale brick once abandoned #}
+    <div class="pilot-dialog-page" data-controller="pilot-to-step pilot-hold-copy" data-pilot-tint="pilot-ink-{{ card.project.slug }} pilot-tint-{{ card.tint }}">
         {% import '@c975LPilot/pilot/_due.html.twig' as due %}
         {% set token = csrf_token('pilot_card_gesture' ~ card.id) %}
         {# Read again every few seconds while a run waits or works, so its progress and its end show without reloading (pilot-run-watch) #}

@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.19.2
+
+OpenSSF Scorecard, cards with every step ticked greyed
+
+- OpenSSF Scorecard run weekly, its badge in the README (04/12/2026)
+- A card with every step ticked greyed like a done one, on its tile and in the dialog (04/12/2026)
+
 ## v1.19.1
 
 CI actions bumped, Dependabot grouped in one pull request

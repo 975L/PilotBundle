@@ -112,7 +112,7 @@
     transform: translateY(-2px);
 }
 
-.pilot-card-done {
+.pilot-card-done, .pilot-card-kept {
     background-color: color-mix(in srgb, var(--pilot-text) 18%, var(--pilot-surface));
 }
 
@@ -123,11 +123,6 @@
 
 .pilot-card-abandoned .pilot-card-open {
     text-decoration: line-through;
-}
-
-// Every step ticked while it stays open: a greyed background, lighter than a closed card's, told apart from what is still to do
-.pilot-card-kept {
-    background-color: color-mix(in srgb, var(--pilot-text) 10%, var(--pilot-surface));
 }
 
 .pilot-card-kept-tag {
@@ -212,12 +207,12 @@
     touch-action: pan-y pinch-zoom;
 }
 
-// The dialog on the tint of the card it shows: its space's colour while open, grey once done, pale brick once abandoned, its title struck through
+// The dialog on the tint of the card it shows: its space's colour while open, grey once done or every step ticked, pale brick once abandoned, its title struck through
 .pilot-dialog.pilot-tint-open {
     background: color-mix(in srgb, var(--pilot-ink, var(--pilot-neutral)) 12%, var(--pilot-surface));
 }
 
-.pilot-dialog.pilot-tint-done {
+.pilot-dialog.pilot-tint-done, .pilot-dialog.pilot-tint-kept {
     background: color-mix(in srgb, var(--pilot-text) 18%, var(--pilot-surface));
 }
 

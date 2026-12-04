@@ -325,7 +325,7 @@ export default class extends Controller {
             .catch(() => notice(this.failedLabelValue));
     }
 
-    // The dialog on the tint its content names (a card's: its space's colour, grey once done, pale brick once abandoned), the previous one taken off, none for a page naming none
+    // The dialog on the tint its content names (a card's: its space's colour, grey once done or every step ticked, pale brick once abandoned), the previous one taken off, none for a page naming none
     tint(classes = "") {
         this.dialogTarget.classList.remove(...(this.tints ?? []));
         this.tints = classes.split(" ").filter(Boolean);

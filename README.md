@@ -4,6 +4,7 @@
 [![Packagist Version](https://img.shields.io/packagist/v/c975l/pilot-bundle)](https://packagist.org/packages/c975l/pilot-bundle)
 [![PHP Version](https://img.shields.io/packagist/php-v/c975l/pilot-bundle)](https://packagist.org/packages/c975l/pilot-bundle)
 [![Codacy Grade](https://app.codacy.com/project/badge/Grade/31500f477a104dcd9a9dead479f70865)](https://app.codacy.com/gh/975L/PilotBundle/dashboard)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/975L/PilotBundle/badge)](https://scorecard.dev/viewer/?uri=github.com/975L/PilotBundle)
 
 <p align="center"><img src=".github/images/PilotBundle.svg" alt="PilotBundle"></p>
 

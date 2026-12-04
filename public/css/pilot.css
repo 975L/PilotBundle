@@ -728,7 +728,7 @@ a.pilot-list-item:hover {
   transform: translateY(-2px);
 }
 
-.pilot-card-done {
+.pilot-card-done, .pilot-card-kept {
   background-color: color-mix(in srgb, var(--pilot-text) 18%, var(--pilot-surface));
 }
 
@@ -738,10 +738,6 @@ a.pilot-list-item:hover {
 
 .pilot-card-abandoned .pilot-card-open {
   text-decoration: line-through;
-}
-
-.pilot-card-kept {
-  background-color: color-mix(in srgb, var(--pilot-text) 10%, var(--pilot-surface));
 }
 
 .pilot-card-kept-tag {
@@ -826,7 +822,7 @@ a.pilot-list-item:hover {
   background: color-mix(in srgb, var(--pilot-ink, var(--pilot-neutral)) 12%, var(--pilot-surface));
 }
 
-.pilot-dialog.pilot-tint-done {
+.pilot-dialog.pilot-tint-done, .pilot-dialog.pilot-tint-kept {
   background: color-mix(in srgb, var(--pilot-text) 18%, var(--pilot-surface));
 }
 

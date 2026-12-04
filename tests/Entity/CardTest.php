@@ -72,6 +72,18 @@ class CardTest extends TestCase
         $this->assertSame(CardStatus::Ready, $card->markAbandoned($day)->addStep('step-2')->getStatus());
     }
 
+    // The dialog's tint follows the state: open, every step ticked, done, abandoned
+    public function testTint(): void
+    {
+        $day = new \DateTimeImmutable('2026-12-04');
+        $card = new Card($this->project, 'item-1')->setChecklist([['t' => 'step-1']]);
+
+        $this->assertSame('open', $card->getTint());
+        $this->assertSame('kept', $card->setChecklist([['t' => 'step-1', 'done' => true]])->getTint());
+        $this->assertSame('done', $card->markDone($day)->getTint());
+        $this->assertSame('abandoned', $card->markAbandoned($day)->getTint());
+    }
+
     // A plan holds its card, done once its card is; a place given by hand kept
     public function testPlanCard(): void
     {
@@ -677,7 +689,7 @@ class CardTest extends TestCase
         $this->assertSame(['t' => 'step-2', 'due' => '2026-12-24'], $card->getDatedStep());
 
         $card->setDue(new \DateTimeImmutable('2026-12-10'));
-        $this->assertSame('2026-12-10', $card->getPlannedDay()?->format('Y-m-d'));
+        $this->assertSame('2026-12-10', $card->getPlannedDay()->format('Y-m-d'));
         $this->assertNull($card->getDatedStep());
 
         $card->setDue(null)->toggleStep(1, new \DateTimeImmutable());

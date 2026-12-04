@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-04",
+        "description": [
+            {
+                "en": "Pilot: a card with every step ticked takes the grey of a done one, on its tile and in its dialog.",
+                "fr": "Pilot : une carte dont toutes les étapes sont cochées prend le gris d'une carte terminée, sur sa tuile et dans sa fenêtre.",
+                "es": "Pilot: una tarjeta con todos sus pasos marcados toma el gris de una terminada, en su ficha y en su ventana."
+            }
+        ]
+    },
+    {
         "date": "2026-12-03",
         "description": [
             {

@@ -254,6 +254,17 @@ class Card implements \Stringable
         return !$this->status->isClosed() && [] !== $steps && [] === array_filter($steps, static fn (array $step): bool => !($step['done'] ?? false));
     }
 
+    // The tint of its dialog: grey once done or every step ticked, pale brick once abandoned, its space's colour otherwise
+    public function getTint(): string
+    {
+        return match (true) {
+            $this->isDone() => 'done',
+            $this->isAbandoned() => 'abandoned',
+            $this->isKeptOpen() => 'kept',
+            default => 'open',
+        };
+    }
+
     // Whether steps may be added to it by hand, a card following a checklist template taking its steps from it alone
     public function takesStepsByHand(): bool
     {
