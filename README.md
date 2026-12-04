@@ -230,7 +230,7 @@ The piloting brings its tools to the site's MCP endpoint, `/api/mcp`, which c975
 | `pilot_spaces` | The spaces the account sees, with their open cards counted and their collections |
 | `pilot_cards` | The cards holding the `search` words, else the open cards of a `space`, else every open card due today or late |
 | `pilot_card` | A card as markdown, with its address and the index and `number` of each step and comment, a step's `group` and `due` day, the action a step names and where its last run stands |
-| `pilot_add_card` | A card added to a `space`, with a `title`, an optional `note` and `due` day (`YYYY-MM-DD`) |
+| `pilot_add_card` | A card added to a `space`, with a `title`, an optional `note`, `due` day (`YYYY-MM-DD`) and `collection`, its checklist template laying the card's steps |
 | `pilot_tick_step` | A step or a comment of a `card` ticked by its index or its number (`line`), or unticked with `done` false, a call repeated changing nothing |
 | `pilot_comment` | A comment left at the end of a `card` |
 | `pilot_edit_card` | Only the fields given: `title`, `note` (empty clears it), `due` (empty for the backlog), `space` (slug), `collection` (name) and `doc` (slug or number of a file of its space, empty to detach it) |

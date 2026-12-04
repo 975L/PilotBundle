@@ -6,6 +6,11 @@
                 "en": "Pilot: a card with every step ticked takes the grey of a done one, on its tile and in its dialog.",
                 "fr": "Pilot : une carte dont toutes les étapes sont cochées prend le gris d'une carte terminée, sur sa tuile et dans sa fenêtre.",
                 "es": "Pilot: una tarjeta con todos sus pasos marcados toma el gris de una terminada, en su ficha y en su ventana."
+            },
+            {
+                "en": "Pilot: an AI agent can add a card in a collection, its checklist template laying the card's steps as on the page.",
+                "fr": "Pilot : un agent IA peut ajouter une carte dans une collection, son modèle de checklist posant les étapes de la carte comme sur la page.",
+                "es": "Pilot: un agente IA puede añadir una tarjeta en una colección, su plantilla de checklist colocando los pasos de la tarjeta como en la página."
             }
         ]
     },

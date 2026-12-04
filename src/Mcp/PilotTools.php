@@ -116,23 +116,25 @@ class PilotTools
         ];
     }
 
-    // A card added to a space, in its first collection, with its note and its date when given
+    // A card added to a space, with its note and its date when given, in the collection named laid with its checklist template as the page adds it there, else in the space's first collection
     /**
-     * @param string  $space slug of the space
-     * @param string  $title title of the card
-     * @param ?string $note  free text under the title
-     * @param ?string $due   day it is planned for, as YYYY-MM-DD, left in the backlog without one
+     * @param string  $space      slug of the space
+     * @param string  $title      title of the card
+     * @param ?string $note       free text under the title
+     * @param ?string $due        day it is planned for, as YYYY-MM-DD, left in the backlog without one
+     * @param ?string $collection name of a collection of the space, as pilot_spaces lists them, its template laying the card's steps
      *
      * @return array{id: ?int, url: string}
      */
-    public function addCard(string $space, string $title, ?string $note = null, ?string $due = null): array
+    public function addCard(string $space, string $title, ?string $note = null, ?string $due = null, ?string $collection = null): array
     {
         $project = $this->space($space, PilotAccess::EDIT);
         $title = trim($title);
         if ('' === $title) {
             throw new ToolCallException('The title is empty.');
         }
-        $card = $this->cardFiller->card($project, $title)->setNote($this->text($note))->setDue($this->day($due));
+        $cardSet = null === $this->text($collection) ? null : $this->collection($project, (string) $collection);
+        $card = $this->cardFiller->card($project, $title, $cardSet)->setNote($this->text($note))->setDue($this->day($due));
         $this->entityManager->persist($card);
         $this->entityManager->flush();
 
@@ -210,7 +212,7 @@ class PilotTools
             $this->move($found, $this->space((string) $space, PilotAccess::EDIT));
         }
         if (null !== $this->text($collection)) {
-            $found->setCardSet($this->collection($found, (string) $collection));
+            $found->setCardSet($this->collection($found->getProject(), (string) $collection));
         }
         if (null !== $doc) {
             $found->setDoc($this->file($found, $doc));
@@ -558,10 +560,10 @@ class PilotTools
         return $doc;
     }
 
-    // A collection of the card's space by its name, the names there given back when none matches
-    private function collection(Card $card, string $name): CardSet
+    // A collection of the space by its name, the names there given back when none matches
+    private function collection(Project $project, string $name): CardSet
     {
-        $collections = $this->cardSetRepository->findOfProject($card->getProject());
+        $collections = $this->cardSetRepository->findOfProject($project);
         foreach ($collections as $cardSet) {
             if (0 === strcasecmp($cardSet->getName(), trim($name))) {
                 return $cardSet;

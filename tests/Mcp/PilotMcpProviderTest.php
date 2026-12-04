@@ -270,6 +270,23 @@ class PilotMcpProviderTest extends TestCase
         $this->assertSame('No space "other".', $this->toolError('pilot_add_card', ['space' => 'other', 'title' => 'item-4']));
     }
 
+    // A card added in a collection named, laid with the steps of its template, an unknown collection refused with those of the space
+    public function testAddCardInCollection(): void
+    {
+        $template = new PlanTemplate('Template 1', [['title' => 'step-1'], ['title' => 'step-2']]);
+        $this->entityManager->persist($template);
+        $this->entityManager->createQuery('SELECT s FROM ' . CardSet::class . " s WHERE s.name = 'Stories'")->getSingleResult()->setTemplate($template);
+        $this->entityManager->flush();
+
+        $added = $this->tool('pilot_add_card', ['space' => 'catalog', 'title' => 'item-3', 'collection' => 'stories']);
+        $this->entityManager->clear();
+        $card = $this->entityManager->find(Card::class, $added['id']);
+        $this->assertSame('Stories', $card->getCardSet()?->getName());
+        $this->assertSame('Template 1', $card->getTemplate()?->getName());
+        $this->assertSame(['step-1', 'step-2'], array_column($this->tool('pilot_card', ['card' => $added['id']])['steps'], 'text'));
+        $this->assertSame('No collection "films" in this space, only: Replies, Stories.', $this->toolError('pilot_add_card', ['space' => 'catalog', 'title' => 'item-4', 'collection' => 'films']));
+    }
+
     // Only the fields given change, an empty day sending the card to the backlog, a collection chosen by its name, an unknown one refused with those of the space
     public function testEditCard(): void
     {

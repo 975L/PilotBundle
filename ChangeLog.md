@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.20.0
+
+MCP card added in a collection, laid with its template
+
+- Rector and PHPStan pinned in require-dev to the versions checked on every c975L bundle, Rector no longer installed by the CI (04/12/2026)
+- pilot_add_card takes a collection, its checklist template laying the card's steps as the page does (04/12/2026)
+
 ## v1.19.2
 
 OpenSSF Scorecard, cards with every step ticked greyed
