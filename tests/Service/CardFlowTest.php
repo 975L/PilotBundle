@@ -239,6 +239,61 @@ class CardFlowTest extends TestCase
         $this->assertSame(CardStatus::Ready, $this->card->getStatus());
     }
 
+    // A step's run waiting for a person leaves the card waiting once nothing else runs, a failed step winning over it
+    public function testStepRunBlockedLeavesTheCardWaiting(): void
+    {
+        [$first, $second] = $this->queueTwoSteps();
+        $this->finish($first, RunStatus::Blocked);
+        $this->flow->runFinished($first);
+        $this->finish($second, RunStatus::Done);
+        $this->flow->runFinished($second);
+
+        $this->assertSame(CardStatus::Waiting, $this->card->getStatus());
+        $this->assertFalse($this->card->getChecklist()[0]['done'] ?? false);
+
+        [$third, $fourth] = $this->queueTwoSteps();
+        $this->finish($third, RunStatus::Blocked);
+        $this->flow->runFinished($third);
+        $this->finish($fourth, RunStatus::Failed);
+        $this->flow->runFinished($fourth);
+
+        $this->assertSame(CardStatus::Failed, $this->card->getStatus());
+    }
+
+    // The failed or waiting run of a step still to do is withdrawn, the step left to run later and the card ready again; a run done is not
+    public function testCancelClearsAStepsFailure(): void
+    {
+        [$first, $second] = $this->queueTwoSteps();
+        new \ReflectionProperty(Run::class, 'id')->setValue($first, 1);
+        new \ReflectionProperty(Run::class, 'id')->setValue($second, 2);
+        $this->finish($first, RunStatus::Blocked);
+        $this->flow->runFinished($first);
+        $this->finish($second, RunStatus::Done);
+        $this->flow->runFinished($second);
+        $this->flow->cancel($this->card, 1);
+
+        $this->assertSame(RunStatus::Cancelled, $first->getStatus());
+        $this->assertSame(CardStatus::Ready, $this->card->getStatus());
+        $this->assertFalse($this->card->getChecklist()[0]['done'] ?? false);
+
+        $this->expectException(FlowException::class);
+        $this->flow->cancel($this->card, 2);
+    }
+
+    // The failed run of a step withdrawn while another still runs leaves the card running, the step left to run later
+    public function testCancelClearsAStepsFailureWhileAnotherRuns(): void
+    {
+        [$first, $second] = $this->queueTwoSteps();
+        $this->finish($first, RunStatus::Failed);
+        $this->flow->runFinished($first);
+        new \ReflectionProperty(Run::class, 'id')->setValue($first, 1);
+        $this->flow->cancel($this->card, 1);
+
+        $this->assertSame(RunStatus::Cancelled, $first->getStatus());
+        $this->assertSame(CardStatus::Running, $this->card->getStatus());
+        $this->assertTrue($second->getStatus()->isActive());
+    }
+
     // One queued step among others is withdrawn alone, the card running on
     public function testCancelOneQueuedStep(): void
     {

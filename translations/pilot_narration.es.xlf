@@ -24,7 +24,7 @@
             </trans-unit>
             <trans-unit id="md0YRzH">
                 <source>narration.guided_step_pilot_agent_watch</source>
-                <target>Siga sus pasos: el agente marca cada uno que termina y comenta lo que hizo.</target>
+                <target>Siga sus pasos: el agente marca cada uno que termina y comenta lo que hizo. Si necesita una decisión o un archivo, la tarjeta espera su intervención.</target>
             </trans-unit>
             <trans-unit id="XwyH5A3">
                 <source>narration.guided_step_pilot_card_close</source>

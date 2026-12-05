@@ -24,7 +24,7 @@
             </trans-unit>
             <trans-unit id="md0YRzH">
                 <source>narration.guided_step_pilot_agent_watch</source>
-                <target>Follow its steps: the agent ticks each one it finishes and comments what it did.</target>
+                <target>Follow its steps: the agent ticks each one it finishes and comments what it did. When it needs a decision or a file, the card waits for you.</target>
             </trans-unit>
             <trans-unit id="XwyH5A3">
                 <source>narration.guided_step_pilot_card_close</source>

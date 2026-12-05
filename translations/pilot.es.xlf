@@ -68,7 +68,7 @@
             </trans-unit>
             <trans-unit id="G9tvpkI">
                 <source>description.guided_step_pilot_agent_watch</source>
-                <target>Marca cada paso que termina y comenta lo que hizo.</target>
+                <target>Marca cada paso que termina y comenta lo que hizo; si necesita una decisión, un archivo o un contenido, la tarjeta pasa a «Requiere intervención», la necesidad escrita bajo el paso.</target>
             </trans-unit>
             <trans-unit id="8JQiTTn">
                 <source>description.guided_step_pilot_card_close</source>
@@ -208,7 +208,7 @@
             </trans-unit>
             <trans-unit id="N5bCdjQ">
                 <source>description.guided_step_pilot_run_run</source>
-                <target>El botón ▶ lleva el nombre de la acción; espera a que los pasos de los que depende estén marcados. En cola, su ejecución se arrastra más arriba o más abajo en la lista en curso.</target>
+                <target>El botón ▶ lleva el nombre de la acción; espera a que los pasos de los que depende estén marcados. En cola, su ejecución se arrastra más arriba o más abajo en la lista en curso. Un resultado fallido o en espera se borra con la cruz junto a su etiqueta, quedando el paso por lanzar.</target>
             </trans-unit>
             <trans-unit id="h1b53wk">
                 <source>description.guided_step_pilot_run_space</source>
@@ -1691,7 +1691,7 @@
             </trans-unit>
             <trans-unit id="E0DKyG1">
                 <source>label.run_blocked</source>
-                <target>Rechazado por la máquina</target>
+                <target>Requiere intervención</target>
             </trans-unit>
             <trans-unit id="L_C7OBF">
                 <source>label.run_cancel</source>
@@ -1704,6 +1704,10 @@
             <trans-unit id="n07TsR8">
                 <source>label.run_claimed</source>
                 <target>En curso</target>
+            </trans-unit>
+            <trans-unit id="ychbcPM">
+                <source>label.run_dismiss</source>
+                <target>Borrar este resultado, el paso se lanzará más tarde</target>
             </trans-unit>
             <trans-unit id="wy3NeoC">
                 <source>label.run_done</source>
@@ -1795,7 +1799,7 @@
             </trans-unit>
             <trans-unit id="EamjCVx">
                 <source>label.status_failed</source>
-                <target>Bloqueada</target>
+                <target>Fallida</target>
             </trans-unit>
             <trans-unit id="HKYDWXM">
                 <source>label.status_ready</source>
@@ -1808,6 +1812,10 @@
             <trans-unit id="YE6bn09">
                 <source>label.status_todo</source>
                 <target>En espera</target>
+            </trans-unit>
+            <trans-unit id="BA5bwT2">
+                <source>label.status_waiting</source>
+                <target>Requiere intervención</target>
             </trans-unit>
             <trans-unit id="zmp1swB">
                 <source>label.step_action</source>

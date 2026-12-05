@@ -123,15 +123,16 @@ class CardRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    // Open cards waiting for an answer, the oldest first
+    // Open cards waiting for an answer, or for a person a step's run asked for, the oldest first
     /**
      * @return list<Card>
      */
     public function findWaiting(PilotScope $scope): array
     {
         return $scope->restrictCards($this->createQueryBuilder('c'))
-            ->andWhere('c.waitingOn IS NOT NULL')
+            ->andWhere('c.waitingOn IS NOT NULL OR c.status = :waiting')
             ->andWhere('c.status NOT IN (:closed)')
+            ->setParameter('waiting', CardStatus::Waiting)
             ->setParameter('closed', CardStatus::closedValues())
             ->orderBy('c.id', \SortDirection::Ascending)
             ->getQuery()

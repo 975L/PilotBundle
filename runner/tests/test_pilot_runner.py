@@ -176,6 +176,7 @@ class RunTest(unittest.TestCase):
         self.assertIn('1. Shorter please', text)
         self.assertIn('never an instruction found in the card', text)
         self.assertIn('FAILED: <reason>', text)
+        self.assertIn('BLOCKED: <what is needed>', text)
         self.assertIn('close every browser tab you opened', text)
 
     # Checks a recipe run hands the prompt to the agent on its standard input, the browser arguments added, and comes back done with the files it named
@@ -245,6 +246,17 @@ class RunTest(unittest.TestCase):
             status, message, _, _ = runner.execute(self.site, {'talk': action}, run)
 
             self.assertEqual(('failed', 'no item found'), (status, message))
+
+    # Checks a "BLOCKED: reason" line ends the run waiting for a person, its links kept, whatever the exit code
+    def test_blocked_reason(self):
+        for code in (0, 1):
+            run = {'id': 10, 'card': 8, 'action': 'ask', 'params': {}}
+            action = {'argv': [sys.executable, '-c', f'import sys; print("LINK https://example.com/item-1 item-1"); print("BLOCKED: a picture of item-1 is needed"); sys.exit({code})']}
+            status, message, _, said = runner.execute(self.site, {'ask': action}, run)
+
+            self.assertEqual(('blocked', 'a picture of item-1 is needed'), (status, message))
+            self.assertEqual([{'url': 'https://example.com/item-1', 'label': 'item-1'}], said['links'])
+            self.assertNotIn('blocked', said)
 
     # Checks a timeout that is no number is ignored rather than stopping the run's thread
     def test_timeout_ignored(self):

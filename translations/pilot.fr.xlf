@@ -68,7 +68,7 @@
             </trans-unit>
             <trans-unit id="G9tvpkI">
                 <source>description.guided_step_pilot_agent_watch</source>
-                <target>Il coche chaque étape qu'il termine et commente ce qu'il a fait.</target>
+                <target>Il coche chaque étape qu'il termine et commente ce qu'il a fait ; s'il lui faut une décision, un fichier ou un contenu, la carte passe « Attend une intervention », le besoin écrit sous l'étape.</target>
             </trans-unit>
             <trans-unit id="8JQiTTn">
                 <source>description.guided_step_pilot_card_close</source>
@@ -208,7 +208,7 @@
             </trans-unit>
             <trans-unit id="N5bCdjQ">
                 <source>description.guided_step_pilot_run_run</source>
-                <target>Le bouton ▶ porte le nom de l'action ; il attend que les étapes dont elle dépend soient cochées. En file, son exécution se glisse plus haut ou plus bas dans la liste « En cours ».</target>
+                <target>Le bouton ▶ porte le nom de l'action ; il attend que les étapes dont elle dépend soient cochées. En file, son exécution se glisse plus haut ou plus bas dans la liste « En cours ». Un résultat en échec ou en attente s'efface par la croix à côté de son étiquette, l'étape restant à lancer.</target>
             </trans-unit>
             <trans-unit id="h1b53wk">
                 <source>description.guided_step_pilot_run_space</source>
@@ -1691,7 +1691,7 @@
             </trans-unit>
             <trans-unit id="E0DKyG1">
                 <source>label.run_blocked</source>
-                <target>Refusé par la machine</target>
+                <target>Attend une intervention</target>
             </trans-unit>
             <trans-unit id="L_C7OBF">
                 <source>label.run_cancel</source>
@@ -1704,6 +1704,10 @@
             <trans-unit id="n07TsR8">
                 <source>label.run_claimed</source>
                 <target>En cours</target>
+            </trans-unit>
+            <trans-unit id="ychbcPM">
+                <source>label.run_dismiss</source>
+                <target>Effacer ce résultat, l'étape sera lancée plus tard</target>
             </trans-unit>
             <trans-unit id="wy3NeoC">
                 <source>label.run_done</source>
@@ -1795,7 +1799,7 @@
             </trans-unit>
             <trans-unit id="EamjCVx">
                 <source>label.status_failed</source>
-                <target>Bloquée</target>
+                <target>En échec</target>
             </trans-unit>
             <trans-unit id="HKYDWXM">
                 <source>label.status_ready</source>
@@ -1808,6 +1812,10 @@
             <trans-unit id="YE6bn09">
                 <source>label.status_todo</source>
                 <target>En attente</target>
+            </trans-unit>
+            <trans-unit id="BA5bwT2">
+                <source>label.status_waiting</source>
+                <target>Attend une intervention</target>
             </trans-unit>
             <trans-unit id="zmp1swB">
                 <source>label.step_action</source>

@@ -11,6 +11,16 @@
                 "en": "Pilot: a step naming a machine action takes the title its checklist template now gives once the template is saved, its tick kept.",
                 "fr": "Pilot : une étape qui nomme une action machine prend le titre que son modèle de checklist lui donne désormais dès l'enregistrement du modèle, sa coche conservée.",
                 "es": "Pilot: un paso que nombra una acción de máquina toma el título que su plantilla de checklist le da ahora al guardar la plantilla, conservando su marca."
+            },
+            {
+                "en": "Pilot: a step whose machine run waits for you (a decision, a file, a content to make) leaves its card \"Needs a hand\", in orange and among the waiting cards of the dashboard, rather than failed.",
+                "fr": "Pilot : une étape dont le passage machine attend une intervention de votre part (une décision, un fichier, un contenu à faire) laisse sa carte « Attend une intervention », en orange et parmi les cartes en attente du tableau de bord, et non plus en échec.",
+                "es": "Pilot: un paso cuya ejecución de máquina espera una intervención suya (una decisión, un archivo, un contenido por hacer) deja su tarjeta «Requiere intervención», en naranja y entre las tarjetas en espera del panel, y ya no fallida."
+            },
+            {
+                "en": "Pilot: the failed or waiting result of a step still to do is cleared by its cross, the step left to run later.",
+                "fr": "Pilot : le résultat en échec ou en attente d'une étape encore à faire s'efface par sa croix, l'étape restant à lancer plus tard.",
+                "es": "Pilot: el resultado fallido o en espera de un paso aún por hacer se borra con su cruz, quedando el paso por lanzar más tarde."
             }
         ]
     },

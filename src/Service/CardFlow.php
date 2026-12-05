@@ -175,10 +175,18 @@ class CardFlow
         return $this->queue($card, $step['action'] ?? '', $step['params'] ?? [], $index);
     }
 
-    // Withdraws a run of the card, the given one or else the last: one still queued never leaves, one a machine holds is stopped at its next sign of life (refused, the machine stops the command); the card back to do once nothing else waits
+    // Withdraws a run of the card, the given one or else the last: one still queued never leaves, one a machine holds is stopped at its next sign of life (refused, the machine stops the command); the card back to do once nothing else waits. The failed or waiting last run of a step still to do is withdrawn too, the step left to run later
     public function cancel(Card $card, ?int $runId = null): Run
     {
         $run = null === $runId ? $card->lastRun() : $card->getRuns()->findFirst(static fn (int $key, Run $run): bool => $runId === $run->getId());
+        if (null !== $run && $this->dismissable($card, $run)) {
+            $run->cancel($this->clock->now());
+            if (CardStatus::Running !== $card->getStatus()) {
+                $card->setStatus(self::settled($card, RunStatus::Done));
+            }
+
+            return $run;
+        }
         if (CardStatus::Running !== $card->getStatus() || !($run?->getStatus()->isActive() ?? false)) {
             throw new FlowException(t('flow.not_now', [], 'pilot'));
         }
@@ -190,7 +198,7 @@ class CardFlow
         return $run;
     }
 
-    // Applies the result of a finished run to its card, unless the card was closed meanwhile: a step's run done ticks the step, the next one left to a hand so nothing runs on unchecked; a failure leaves the other runs queued, each step its own call
+    // Applies the result of a finished run to its card, unless the card was closed meanwhile: a step's run done ticks the step, the next one left to a hand so nothing runs on unchecked; a failure leaves the other runs queued, each step its own call, and a run waiting for a person leaves the card waiting unless a step failed
     public function runFinished(Run $run): void
     {
         $card = $run->getCard();
@@ -203,19 +211,34 @@ class CardFlow
         if ($done && ($named['action'] ?? null) === $run->getAction() && !($named['done'] ?? false)) {
             $card->toggleStep($step, $this->clock->now(), $run->getMachine()?->getName());
         }
-        $card->setStatus(match (true) {
-            [] !== $card->activeRuns() => CardStatus::Running,
-            !$done || self::stepFailed($card) => CardStatus::Failed,
-            default => CardStatus::Ready,
-        });
+        $card->setStatus([] !== $card->activeRuns() ? CardStatus::Running : self::settled($card, $run->getStatus()));
     }
 
-    // Whether a step still to do had its last run fail, even when another run ends well after it, one ticked by hand since then no longer counting
-    private static function stepFailed(Card $card): bool
+    // The state of a card nothing runs on any more, after a run ending so: failed when it failed or a step still to do last failed, waiting when it or such a step waits for a person, ready otherwise
+    private static function settled(Card $card, RunStatus $last): CardStatus
+    {
+        return match (true) {
+            !\in_array($last, [RunStatus::Done, RunStatus::Blocked], true) || self::stepEnded($card, RunStatus::Failed) => CardStatus::Failed,
+            RunStatus::Blocked === $last || self::stepEnded($card, RunStatus::Blocked) => CardStatus::Waiting,
+            default => CardStatus::Ready,
+        };
+    }
+
+    // Whether a run is the failed or waiting last run of a step still to do on an open card, to be withdrawn so the step runs later
+    private function dismissable(Card $card, Run $run): bool
+    {
+        $step = $run->getStep();
+
+        return \in_array($run->getStatus(), [RunStatus::Failed, RunStatus::Blocked], true) && null !== $step && $run === $card->stepRun($step)
+            && !($card->getChecklist()[$step]['done'] ?? false) && !$card->isClosed();
+    }
+
+    // Whether a step still to do had its last run end so, failed or waiting for a person, even when another run ends well after it, one ticked by hand since then no longer counting
+    private static function stepEnded(Card $card, RunStatus $status): bool
     {
         $checklist = $card->getChecklist();
 
-        return [] !== array_filter($card->stepRuns(), static fn (Run $last, int $index): bool => RunStatus::Failed === $last->getStatus() && !($checklist[$index]['done'] ?? false), \ARRAY_FILTER_USE_BOTH);
+        return [] !== array_filter($card->stepRuns(), static fn (Run $last, int $index): bool => $status === $last->getStatus() && !($checklist[$index]['done'] ?? false), \ARRAY_FILTER_USE_BOTH);
     }
 
     // Whether a step names an action, is still to do, no longer waits for the steps it needs, is not already under way, and the card is open with no output waiting for validation

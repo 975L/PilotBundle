@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.21.0
+
+A card waiting for a person rather than failed, a step's failure cleared
+
+- Runner `BLOCKED: <reason>` line ending a run waiting for a person, its card in the new `Waiting` state, shown in orange and among the waiting cards (05/12/2026)
+- Failed or waiting result of a step still to do cleared by a cross beside its tag and by `pilot_cancel_run`, the step left to run later (05/12/2026)
+- Failed card labelled « En échec » and a run refused by the machine « Attend une intervention » (05/12/2026)
+
 ## v1.20.4
 
 A step naming an action renamed with its template

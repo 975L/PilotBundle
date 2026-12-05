@@ -41,8 +41,8 @@
             {% if dated %}<span class="pilot-tag {{ due.tone(dated.due, true) }} pilot-card-step-due" title="{{ dated.t }}">{{ pilot_icon('calendar-days') }}{{ dated.due|format_date('short') }}</span>{% endif %}
             {% if card.steps is not empty %}<span class="pilot-muted" title="{{ 'label.steps_done'|trans({}, 'pilot') }}">{{ ticked }}/{{ card.steps|length }}</span>{% endif %}
             {% if feedback_open > 0 %}<span class="pilot-tag pilot-tag-warning" title="{{ 'label.feedback'|trans({}, 'pilot') }}">{{ pilot_icon('comment') }}{{ feedback_open }}</span>{% endif %}
-            {# The state only when it says more than « to do »: running, done, failed, abandoned #}
-            {% if card.status.value != 'ready' %}<span class="pilot-tag{{ card.status.value == 'running' ? ' pilot-tag-info' : (card.status.value in ['failed', 'abandoned'] ? ' pilot-tag-danger' : '') }}">{{ card.status.label|trans }}</span>{% endif %}
+            {# The state only when it says more than « to do »: running, done, waiting for a person, failed, abandoned #}
+            {% if card.status.value != 'ready' %}<span class="pilot-tag{{ card.status.value == 'running' ? ' pilot-tag-info' : (card.status.value in ['failed', 'abandoned'] ? ' pilot-tag-danger' : (card.status.value == 'waiting' ? ' pilot-tag-warning' : '')) }}">{{ card.status.label|trans }}</span>{% endif %}
             {% if card.waitingOn %}<span class="pilot-tag pilot-tag-info">{{ 'label.waiting_on'|trans({'%who%': card.waitingOn}, 'pilot') }}</span>{% endif %}
             {# The tools of its page, then abandoned, done or back to do, a gesture its role does not allow refused when sent #}
             <span class="pilot-row pilot-row-tight pilot-push pilot-card-tools">

@@ -74,7 +74,7 @@
                 </form>
             </span>
             {% endif %}
-            {% if card.status.value != 'ready' %}<span class="pilot-tag{{ card.status.value == 'running' ? ' pilot-tag-info' : (card.status.value in ['failed', 'abandoned'] ? ' pilot-tag-danger' : '') }}">{{ card.status.label|trans }}</span>{% endif %}
+            {% if card.status.value != 'ready' %}<span class="pilot-tag{{ card.status.value == 'running' ? ' pilot-tag-info' : (card.status.value in ['failed', 'abandoned'] ? ' pilot-tag-danger' : (card.status.value == 'waiting' ? ' pilot-tag-warning' : '')) }}">{{ card.status.label|trans }}</span>{% endif %}
             {% if card.template %}
                 {# The template the card comes from, its plan's or the one it was laid from, where its steps are kept for every card built from it #}
                 <a href="{{ path('pilot_settings_edit', {kind: 'template', id: card.template.id}) }}" class="pilot-tag pilot-card-template">{{ pilot_icon('list-ol') }}{{ 'label.card_template'|trans({'%name%': card.template.name}, 'pilot') }}</a>

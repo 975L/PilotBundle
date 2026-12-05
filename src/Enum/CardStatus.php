@@ -14,13 +14,14 @@ use Symfony\Contracts\Translation\TranslatableInterface;
 
 use function Symfony\Component\Translation\t;
 
-// Life of a card: waiting for its plan to open it, to do, running on a machine, done, failed or abandoned without being deleted
+// Life of a card: waiting for its plan to open it, to do, running on a machine, waiting for a person a step's run asked for, done, failed or abandoned without being deleted
 enum CardStatus: string
 {
     case Todo = 'todo';
     case Ready = 'ready';
     case Running = 'running';
     case Done = 'done';
+    case Waiting = 'waiting';
     case Failed = 'failed';
     case Abandoned = 'abandoned';
 
@@ -48,6 +49,7 @@ enum CardStatus: string
             self::Ready => t('label.status_ready', [], 'pilot'),
             self::Running => t('label.status_running', [], 'pilot'),
             self::Done => t('label.status_done', [], 'pilot'),
+            self::Waiting => t('label.status_waiting', [], 'pilot'),
             self::Failed => t('label.status_failed', [], 'pilot'),
             self::Abandoned => t('label.status_abandoned', [], 'pilot'),
         };

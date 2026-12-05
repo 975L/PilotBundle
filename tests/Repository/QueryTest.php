@@ -210,6 +210,22 @@ class QueryTest extends TestCase
         $this->assertCount(3, $repository->search('item', new PilotScope(true)));
     }
 
+    // The cards waiting: for an answer or for a person a step's run asked for, open and seen by the account only
+    public function testFindWaitingTakesTheCardsAStepWaitsOn(): void
+    {
+        $user = new UserFixture();
+        $this->entityManager->persist($user);
+        $answer = $this->card('item-1')->setWaitingOn('Member');
+        $asked = $this->card('item-2')->setStatus(CardStatus::Waiting);
+        $this->card('item-3');
+        $this->card('item-4')->setWaitingOn('Member')->setStatus(CardStatus::Done);
+        $this->entityManager->flush();
+        $repository = new CardRepository($this->registry);
+
+        $this->assertSame([$answer, $asked], $repository->findWaiting(new PilotScope(true)));
+        $this->assertSame([], $repository->findWaiting(new PilotScope(false, [], [(int) $this->project->getId()], $user)));
+    }
+
     // Donovan reads the cards holding any stem, in their steps too, and only those the account sees
     public function testFindHoldingKeepsToTheScope(): void
     {
