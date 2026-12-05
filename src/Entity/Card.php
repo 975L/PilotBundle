@@ -282,7 +282,7 @@ class Card implements \Stringable
 
         $key = self::stepKey($step);
 
-        return [] !== array_filter($template->getSteps(), static fn (array $laid): bool => self::keyFits(self::stepKey(['t' => $laid['title'], 'action' => $laid['action'] ?? '']), $key));
+        return [] !== array_filter($template->getSteps(), static fn (array $laid): bool => self::keyFits(self::stepKey(['t' => $laid['title'], 'action' => $laid['action'] ?? '', 'params' => $laid['params'] ?? []]), $key));
     }
 
     // Whether the card is done
@@ -810,11 +810,40 @@ class Card implements \Stringable
         return $this;
     }
 
-    // A step known by its machine action, or by its text when it names none
-    /** @param array{t: string, action?: string} $step */
+    // A step known by its machine action and the values it gives it, so that one action run with other values is another step, or by its text when it names none
+    /** @param array{t: string, action?: string, params?: array<string, string>} $step */
     public static function stepKey(array $step): string
     {
-        return '' !== ($step['action'] ?? '') ? 'action:' . $step['action'] : 'text:' . $step['t'];
+        if ('' === ($step['action'] ?? '')) {
+            return 'text:' . $step['t'];
+        }
+        $params = $step['params'] ?? [];
+        ksort($params);
+
+        return 'action:' . $step['action'] . ([] === $params ? '' : '?' . implode('&', array_map(static fn (string $name, string $value): string => $name . '=' . $value, array_keys($params), $params)));
+    }
+
+    // Whether a key naming an action without values names a step of that action given values, as a template step giving none to the step a card filled
+    public static function keyWithValues(string $bare, string $key): bool
+    {
+        return str_starts_with($bare, 'action:') && !str_contains($bare, '?') && str_starts_with($key, $bare . '?');
+    }
+
+    // Index of the step a key names among the keys of a card's steps, a key written before the values counted naming the first step of its action, false when none
+    /** @param list<string> $keys */
+    public static function stepByKey(string $key, array $keys): int | false
+    {
+        $index = array_search($key, $keys, true);
+        if (false !== $index) {
+            return $index;
+        }
+        foreach ($keys as $position => $candidate) {
+            if (self::keyWithValues($key, $candidate)) {
+                return $position;
+            }
+        }
+
+        return false;
     }
 
     // Whether a step's key is the one a template step's key names, each {variable} of the template's standing for any words
@@ -825,7 +854,7 @@ class Card implements \Stringable
         }
         $pattern = '/^' . preg_replace('/\\\\\{\w+\\\\\}/', '.+', preg_quote($templateKey, '/')) . '$/su';
 
-        return 1 === preg_match('/\{\w+\}/', $templateKey) && 1 === preg_match($pattern, $key);
+        return (1 === preg_match('/\{\w+\}/', $templateKey) && 1 === preg_match($pattern, $key)) || self::keyWithValues($templateKey, $key);
     }
 
     // Indices of the steps a step waits for: those its "after" names by their key, or, on a card following a template, the step before when it names none; a step of a card taking its steps by hand and a feedback wait for nothing
@@ -842,7 +871,7 @@ class Card implements \Stringable
         }
         $keys = array_map(self::stepKey(...), $this->checklist);
 
-        return array_values(array_filter(array_map(static fn (string $key): int | false => array_search($key, $keys, true), $this->checklist[$index]['after']), static fn (int | false $need): bool => false !== $need && $need !== $index));
+        return array_values(array_filter(array_map(static fn (string $key): int | false => self::stepByKey($key, $keys), $this->checklist[$index]['after']), static fn (int | false $need): bool => false !== $need && $need !== $index));
     }
 
     // Texts of the steps a step still waits for, not ticked yet
@@ -984,7 +1013,11 @@ class Card implements \Stringable
         if ([] !== $params) {
             $step['params'] = array_map(static fn (string $value): string => mb_substr($value, 0, self::FEEDBACK_PASS_LENGTH), $params);
         }
+        $before = self::stepKey($this->checklist[$index]);
         $this->checklist[$index] = $step;
+
+        // The values being part of the step's key, the steps waiting for it keep naming it
+        $this->renameNeed($before, self::stepKey($step));
 
         return $this;
     }

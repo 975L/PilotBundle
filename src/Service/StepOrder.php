@@ -202,11 +202,11 @@ class StepOrder
         return $filled;
     }
 
-    // The first free card key a template key holding {variables} fits, taken from now on; null when it holds none or none fits
+    // The first free card key a template key holding {variables}, or naming an action without values, fits, taken from now on; null when it holds none or none fits
     /** @param array<int, string> $free */
     private static function fitting(string $key, array &$free): ?string
     {
-        if (1 !== preg_match('/\{\w+\}/', $key)) {
+        if (1 !== preg_match('/\{\w+\}/', $key) && !Card::keyWithValues($key, $key . '?')) {
             return null;
         }
         foreach ($free as $index => $candidate) {
@@ -221,27 +221,21 @@ class StepOrder
     }
 
     // Key of a template's step
-    /** @param array{title: string, action?: string} $step */
+    /** @param array{title: string, action?: string, params?: array<string, string>} $step */
     private static function templateKey(array $step): string
     {
-        return self::key($step['action'] ?? null, $step['title']);
+        return Card::stepKey(['t' => $step['title'], 'action' => $step['action'] ?? '', 'params' => $step['params'] ?? []]);
     }
 
     // Keys of a card's steps
     /**
-     * @param list<array{t: string, action?: string}> $steps
+     * @param list<array{t: string, action?: string, params?: array<string, string>}> $steps
      *
      * @return list<string>
      */
     private static function keys(array $steps): array
     {
-        return array_map(static fn (array $step): string => self::key($step['action'] ?? null, $step['t']), $steps);
-    }
-
-    // A step known by its machine action, or by its text when it names none
-    private static function key(?string $action, string $text): string
-    {
-        return Card::stepKey(['t' => $text, 'action' => $action ?? '']);
+        return array_map(Card::stepKey(...), $steps);
     }
 
     // Indices of the given keys put in the order of the reference ones, those the reference lacks kept after, in their own order

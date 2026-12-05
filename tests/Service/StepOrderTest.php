@@ -180,6 +180,21 @@ class StepOrderTest extends TestCase
         return new Card($project, 'item-1')->setChecklist($steps)->placeIn(new Plan($template, $project, 'item-1'), 0);
     }
 
+    // One action run with other values is another step: a template inserting one between them lays each title on its own step, ticks kept, and its "after" names the right one
+    public function testFromTemplateTellsOneActionByItsValues(): void
+    {
+        $project = new Project('catalog', 'Catalog');
+        $previous = [['title' => 'one', 'action' => 'copy', 'params' => ['item' => 'item-1']], ['title' => 'three', 'action' => 'copy', 'params' => ['item' => 'item-3']]];
+        $template = new PlanTemplate('catalog', [['title' => 'one', 'action' => 'copy', 'params' => ['item' => 'item-1']], ['title' => 'two', 'action' => 'copy', 'params' => ['item' => 'item-2']], ['title' => 'three', 'action' => 'copy', 'params' => ['item' => 'item-3'], 'after' => [2]]]);
+        $card = $this->card($project, $template, [['t' => 'one', 'action' => 'copy', 'params' => ['item' => 'item-1'], 'done' => true], ['t' => 'three', 'action' => 'copy', 'params' => ['item' => 'item-3']]]);
+        $this->saveTemplate($card, $template, $previous);
+
+        $this->assertSame(['one', 'two', 'three'], array_column($card->getChecklist(), 't'));
+        $this->assertSame(['item' => 'item-2'], $card->getChecklist()[1]['params'] ?? null);
+        $this->assertTrue($card->getChecklist()[0]['done'] ?? false);
+        $this->assertSame([1], $card->stepNeeds(2));
+    }
+
     // A template saved puts each shared step of its open cards in the group it now names, out of any when it names none
     public function testFromTemplateLaysGroups(): void
     {

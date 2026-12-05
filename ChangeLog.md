@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.20.1
+
+Quality tools updated, steps of one action told by their values
+
+- Quality tools updated to PHPStan 2.4.0 and Rector 2.9.3 (04/12/2026)
+- A step known by its action and the values it gives it, so that one action run on several sites lays and waits right (04/12/2026)
+
 ## v1.20.0
 
 MCP card added in a collection, laid with its template

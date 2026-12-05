@@ -298,6 +298,20 @@ class CardTest extends TestCase
         $this->assertSame(Card::FEEDBACK_PASS_LENGTH, mb_strlen($card->getChecklist()[0]['params']['item']));
     }
 
+    // A step given other values keeps the steps waiting for it, their "after" following its key
+    public function testSetStepParamsKeepsNeeds(): void
+    {
+        $card = new Card(new Project('catalog', 'Catalog'), 'item-1')->setChecklist([
+            ['t' => 'step-1', 'action' => 'copy', 'params' => ['item' => 'item-1']],
+            ['t' => 'step-2', 'action' => 'copy', 'params' => ['item' => 'item-2']],
+            ['t' => 'step-3', 'after' => ['action:copy?item=item-2']],
+        ]);
+
+        $card->setStepParams(1, ['item' => 'item-3']);
+        $this->assertSame(['action:copy?item=item-3'], $card->getChecklist()[2]['after']);
+        $this->assertSame([1], $card->stepNeeds(2));
+    }
+
     // A title is cut to the length of its column
     public function testTitleCut(): void
     {
@@ -366,6 +380,21 @@ class CardTest extends TestCase
         $this->assertSame([0], $card->stepNeeds(2));
         $this->assertSame([], $card->stepNeeds(3));
         $this->assertSame([], $card->stepNeeds(9));
+    }
+
+    // A step given values is known by its action and them, an "after" written before them naming the first step of its action
+    public function testStepNeedsByValues(): void
+    {
+        $card = new Card(new Project('catalog', 'Catalog'), 'item-1')->setChecklist([
+            ['t' => 'first', 'action' => 'copy', 'params' => ['item' => 'item-1']],
+            ['t' => 'second', 'action' => 'copy', 'params' => ['item' => 'item-2']],
+            ['t' => 'third', 'after' => ['action:copy?item=item-2']],
+            ['t' => 'fourth', 'after' => ['action:copy']],
+        ]);
+
+        $this->assertSame('action:copy?item=item-2', Card::stepKey($card->getChecklist()[1]));
+        $this->assertSame([1], $card->stepNeeds(2));
+        $this->assertSame([0], $card->stepNeeds(3));
     }
 
     // On a card taking its steps by hand, each step stands on its own, waiting only for those its "after" names

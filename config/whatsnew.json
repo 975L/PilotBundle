@@ -11,6 +11,11 @@
                 "en": "Pilot: an AI agent can add a card in a collection, its checklist template laying the card's steps as on the page.",
                 "fr": "Pilot : un agent IA peut ajouter une carte dans une collection, son modèle de checklist posant les étapes de la carte comme sur la page.",
                 "es": "Pilot: un agente IA puede añadir una tarjeta en una colección, su plantilla de checklist colocando los pasos de la tarjeta como en la página."
+            },
+            {
+                "en": "Pilot: one machine action given other values on several steps of a template, each is laid on its own step, and the steps waiting for one of them wait for the right one.",
+                "fr": "Pilot : une même action machine donnée avec d'autres valeurs sur plusieurs étapes d'un modèle, chacune est posée sur sa propre étape, et les étapes qui en attendent une attendent la bonne.",
+                "es": "Pilot: una misma acción de máquina dada con otros valores en varios pasos de una plantilla, cada una se coloca en su propio paso, y los pasos que esperan una de ellas esperan la correcta."
             }
         ]
     },
