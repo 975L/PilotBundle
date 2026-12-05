@@ -6,6 +6,11 @@
                 "en": "Pilot: a card following a checklist template takes its steps from it alone, only comments being added to it by hand.",
                 "fr": "Pilot : une carte qui suit un modèle de checklist prend ses étapes de lui seul, on ne lui ajoute à la main que des commentaires.",
                 "es": "Pilot: una tarjeta que sigue una plantilla de checklist toma sus pasos solo de ella, a mano solo se le añaden comentarios."
+            },
+            {
+                "en": "Pilot: a step naming a machine action takes the title its checklist template now gives once the template is saved, its tick kept.",
+                "fr": "Pilot : une étape qui nomme une action machine prend le titre que son modèle de checklist lui donne désormais dès l'enregistrement du modèle, sa coche conservée.",
+                "es": "Pilot: un paso que nombra una acción de máquina toma el título que su plantilla de checklist le da ahora al guardar la plantilla, conservando su marca."
             }
         ]
     },

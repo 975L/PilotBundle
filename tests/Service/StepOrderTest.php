@@ -208,6 +208,36 @@ class StepOrderTest extends TestCase
         $this->assertSame([1], $card->stepNeeds(2));
     }
 
+    // A step naming an action renamed on its template takes the new title on its cards, its tick kept
+    public function testFromTemplateRenamesAnActionStep(): void
+    {
+        $project = new Project('catalog', 'Catalog');
+        $previous = [['title' => 'item-1 (later)', 'action' => 'copy', 'params' => ['item' => 'item-1']], ['title' => 'note']];
+        $template = new PlanTemplate('catalog', [['title' => 'item-1', 'action' => 'copy', 'params' => ['item' => 'item-1']], ['title' => 'note']]);
+        $card = $this->card($project, $template, [['t' => 'item-1 (later)', 'action' => 'copy', 'params' => ['item' => 'item-1'], 'done' => true], ['t' => 'note']]);
+        $this->saveTemplate($card, $template, $previous);
+
+        $this->assertSame(['item-1', 'note'], array_column($card->getChecklist(), 't'));
+        $this->assertTrue($card->getChecklist()[0]['done'] ?? false);
+    }
+
+    // Steps of one action given other values each take the new title filled with their own values, one left with a {variable} unfilled keeping its own
+    public function testFromTemplateRetitlesEachActionStepWithItsOwnValues(): void
+    {
+        $project = new Project('catalog', 'Catalog');
+        $copy = ['title' => 'Copy {item}', 'action' => 'copy', 'params' => ['item' => '{item}']];
+        $previous = [$copy, $copy, ['title' => 'Send', 'action' => 'send', 'params' => ['to' => '{target}']]];
+        $template = new PlanTemplate('catalog', [['title' => 'Copy {item} now'] + $copy, ['title' => 'Copy {item} now'] + $copy, ['title' => 'Send to {target}', 'action' => 'send', 'params' => ['to' => '{target}']]]);
+        $card = $this->card($project, $template, [
+            ['t' => 'Copy item-1', 'action' => 'copy', 'params' => ['item' => 'item-1']],
+            ['t' => 'Copy item-2', 'action' => 'copy', 'params' => ['item' => 'item-2']],
+            ['t' => 'Send', 'action' => 'send', 'params' => ['to' => 'item-3']],
+        ]);
+        $this->saveTemplate($card, $template, $previous);
+
+        $this->assertSame(['Copy item-1 now', 'Copy item-2 now', 'Send'], array_column($card->getChecklist(), 't'));
+    }
+
     // A template saved puts each shared step of its open cards in the group it now names, out of any when it names none
     public function testFromTemplateLaysGroups(): void
     {

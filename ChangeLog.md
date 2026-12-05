@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.20.4
+
+A step naming an action renamed with its template
+
+- A card step naming an action taking the title its template now gives when the template is saved, filled with its own values first (05/12/2026)
+
 ## v1.20.3
 
 No step added by hand to a card following a template
