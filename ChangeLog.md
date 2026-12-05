@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.21.1
+
+A card waiting for a person labelled « À compléter »
+
+- Card waiting for a person and run refused by the machine labelled « À compléter » (05/12/2026)
+
 ## v1.21.0
 
 A card waiting for a person rather than failed, a step's failure cleared

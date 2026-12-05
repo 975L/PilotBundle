@@ -68,7 +68,7 @@
             </trans-unit>
             <trans-unit id="G9tvpkI">
                 <source>description.guided_step_pilot_agent_watch</source>
-                <target>Marca cada paso que termina y comenta lo que hizo; si necesita una decisión, un archivo o un contenido, la tarjeta pasa a «Requiere intervención», la necesidad escrita bajo el paso.</target>
+                <target>Marca cada paso que termina y comenta lo que hizo; si necesita una decisión, un archivo o un contenido, la tarjeta pasa a «Por completar», la necesidad escrita bajo el paso.</target>
             </trans-unit>
             <trans-unit id="8JQiTTn">
                 <source>description.guided_step_pilot_card_close</source>
@@ -1691,7 +1691,7 @@
             </trans-unit>
             <trans-unit id="E0DKyG1">
                 <source>label.run_blocked</source>
-                <target>Requiere intervención</target>
+                <target>Por completar</target>
             </trans-unit>
             <trans-unit id="L_C7OBF">
                 <source>label.run_cancel</source>
@@ -1815,7 +1815,7 @@
             </trans-unit>
             <trans-unit id="BA5bwT2">
                 <source>label.status_waiting</source>
-                <target>Requiere intervención</target>
+                <target>Por completar</target>
             </trans-unit>
             <trans-unit id="zmp1swB">
                 <source>label.step_action</source>

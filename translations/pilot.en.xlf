@@ -68,7 +68,7 @@
             </trans-unit>
             <trans-unit id="G9tvpkI">
                 <source>description.guided_step_pilot_agent_watch</source>
-                <target>It ticks each step it finishes and comments what it did; when it needs a decision, a file or a content, the card turns « Needs a hand », the need written under the step.</target>
+                <target>It ticks each step it finishes and comments what it did; when it needs a decision, a file or a content, the card turns « To complete », the need written under the step.</target>
             </trans-unit>
             <trans-unit id="8JQiTTn">
                 <source>description.guided_step_pilot_card_close</source>
@@ -1691,7 +1691,7 @@
             </trans-unit>
             <trans-unit id="E0DKyG1">
                 <source>label.run_blocked</source>
-                <target>Needs a hand</target>
+                <target>To complete</target>
             </trans-unit>
             <trans-unit id="L_C7OBF">
                 <source>label.run_cancel</source>
@@ -1815,7 +1815,7 @@
             </trans-unit>
             <trans-unit id="BA5bwT2">
                 <source>label.status_waiting</source>
-                <target>Needs a hand</target>
+                <target>To complete</target>
             </trans-unit>
             <trans-unit id="zmp1swB">
                 <source>label.step_action</source>

@@ -21,6 +21,11 @@
                 "en": "Pilot: the failed or waiting result of a step still to do is cleared by its cross, the step left to run later.",
                 "fr": "Pilot : le résultat en échec ou en attente d'une étape encore à faire s'efface par sa croix, l'étape restant à lancer plus tard.",
                 "es": "Pilot: el resultado fallido o en espera de un paso aún por hacer se borra con su cruz, quedando el paso por lanzar más tarde."
+            },
+            {
+                "en": "Pilot: a card whose step waits for something from you (a decision, a file, a content to make) now reads « To complete ».",
+                "fr": "Pilot : une carte dont une étape attend quelque chose de votre part (une décision, un fichier, un contenu à faire) indique désormais « À compléter ».",
+                "es": "Pilot: una tarjeta cuyo paso espera algo de usted (una decisión, un archivo, un contenido por hacer) indica ahora «Por completar»."
             }
         ]
     },
