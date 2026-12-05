@@ -173,23 +173,6 @@ class PilotControllerEditTest extends TestCase
         $this->assertSame(2, $refused);
     }
 
-    // A step is added by hand to a card of its own, in the group typed, never to one following a checklist template
-    public function testStepAddedOnlyWithoutTemplate(): void
-    {
-        $controller = $this->controller($this->createStub(ProjectRepository::class), $this->createStub(PilotAccess::class));
-        $add = new \ReflectionMethod($controller, 'addStep');
-        $card = $this->card();
-
-        $add->invoke($controller, $card, 'step-1', '');
-        $this->assertSame('step-1', $card->getChecklist()[0]['t']);
-        $add->invoke($controller, $card, 'step-2', 'Book');
-        $this->assertSame('Book', $card->getChecklist()[1]['g']);
-
-        $card->follow(new PlanTemplate('catalog', []));
-        $this->expectException(FlowException::class);
-        $add->invoke($controller, $card, 'step-3', '');
-    }
-
     // A step's action and its parameters are edited on its line, the parameters typed as « name=value » split by « ; »
     public function testStepEditedWithItsParameters(): void
     {

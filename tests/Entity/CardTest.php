@@ -69,7 +69,7 @@ class CardTest extends TestCase
 
         $this->assertSame(CardStatus::Ready, $card->markDone(null)->getStatus());
         $this->assertNull($card->getDoneAt());
-        $this->assertSame(CardStatus::Ready, $card->markAbandoned($day)->addStep('step-2')->getStatus());
+        $this->assertSame(CardStatus::Ready, $card->markAbandoned($day)->addFeedback('feedback-1')->getStatus());
     }
 
     // The dialog's tint follows the state: open, every step ticked, done, abandoned
@@ -151,9 +151,19 @@ class CardTest extends TestCase
     {
         $card = new Card(new Project('catalog', 'Catalog'), 'item-1');
         $this->assertTrue($card->takesStepsByHand());
+        $card->addStep('step-1')->addStep('step-2', 'Book');
+        $this->assertSame(['step-1', 'step-2'], array_column($card->getChecklist(), 't'));
+        $this->assertSame('Book', $card->getChecklist()[1]['g']);
 
         $card->follow(new PlanTemplate('catalog', []));
         $this->assertFalse($card->takesStepsByHand());
+
+        // A card following a checklist template takes no step by hand, whatever the way, only comments
+        $this->assertSame($card, $card->addStep(' '));
+        $card->addFeedback('feedback-1');
+        $this->assertCount(1, $card->getFeedback());
+        $this->expectException(FlowException::class);
+        $card->addStep('step-1');
     }
 
     // A step ticked keeps its moment to the minute and who ticked it, unticked loses it, and an index out of the list changes nothing

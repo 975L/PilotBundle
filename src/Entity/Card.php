@@ -544,12 +544,15 @@ class Card implements \Stringable
         return $this->reorderSteps([...$steps, $index]);
     }
 
-    // Adds a step after the last one, before the feedback, in the group named if any (joining its last step, or starting it), an empty text adding nothing, a full checklist refusing it; a done card opens again
+    // Adds a step after the last one, before the feedback, in the group named if any (joining its last step, or starting it), an empty text adding nothing, a full checklist refusing it, as does a card following a checklist template, which takes its steps from it alone; a done card opens again
     public function addStep(string $text, ?string $group = null): static
     {
         $text = self::line($text);
         if ('' === $text) {
             return $this;
+        }
+        if (!$this->takesStepsByHand()) {
+            throw new FlowException(t('flow.template_steps', [], 'pilot'));
         }
         self::expectRoom(\count($this->checklist) + 1);
         $at = array_key_first($this->getFeedback()) ?? \count($this->checklist);

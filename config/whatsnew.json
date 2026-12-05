@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-05",
+        "description": [
+            {
+                "en": "Pilot: a card following a checklist template takes its steps from it alone, only comments being added to it by hand.",
+                "fr": "Pilot : une carte qui suit un modèle de checklist prend ses étapes de lui seul, on ne lui ajoute à la main que des commentaires.",
+                "es": "Pilot: una tarjeta que sigue una plantilla de checklist toma sus pasos solo de ella, a mano solo se le añaden comentarios."
+            }
+        ]
+    },
+    {
         "date": "2026-12-04",
         "description": [
             {

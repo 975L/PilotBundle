@@ -151,6 +151,19 @@ class StepOrderTest extends TestCase
         $this->assertSame(2, $run->getStep());
     }
 
+    // A step laid twice by an earlier template save loses its second copy, a ticked copy kept
+    public function testFromTemplateDropsACopyOfALaidStep(): void
+    {
+        $project = new Project('catalog', 'Catalog');
+        $previous = [['title' => 'a'], ['title' => 'b', 'action' => 'build']];
+        $template = new PlanTemplate('catalog', $previous);
+        $card = $this->card($project, $template, [['t' => 'a'], ['t' => 'b', 'action' => 'build'], ['t' => 'b', 'action' => 'build'], ['t' => 'a', 'done' => true], ['t' => 'mine']]);
+        $this->saveTemplate($card, $template, $previous);
+
+        $this->assertSame(['a', 'b', 'a', 'mine'], array_column($card->getChecklist(), 't'));
+        $this->assertTrue($card->getChecklist()[2]['done'] ?? false);
+    }
+
     // A card outside any template only reorders itself
     public function testReorderWithoutTemplate(): void
     {

@@ -63,7 +63,7 @@ class StepOrder
         return null !== $card->getTemplate();
     }
 
-    // A checklist template saved: each open card takes its steps in the template's order, gains the steps added, those it shares keeping their ticks, loses the ones removed unless ticked, its own steps kept after; the screenshots of the steps lost given back, for the caller to remove once written
+    // A checklist template saved: each open card takes its steps in the template's order, gains the steps added, those it shares keeping their ticks, loses the ones removed and a second copy of one it lays unless ticked, its own steps kept after; the screenshots of the steps lost given back, for the caller to remove once written
     /**
      * @param list<array{title: string, action?: string, params?: array<string, string>, after?: list<int>, group?: string}> $previous
      *
@@ -107,7 +107,7 @@ class StepOrder
             $laid[] = self::grouped(null === $index ? self::fresh($step, $values, $title) : $own[$index], $step);
         }
         foreach ($free as $index => $key) {
-            if (!\in_array($key, $removed, true) || ($own[$index]['done'] ?? false)) {
+            if ((!\in_array($key, $removed, true) && !\in_array($key, $current, true)) || ($own[$index]['done'] ?? false)) {
                 $from[] = $index;
                 $laid[] = $own[$index];
             }

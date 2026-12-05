@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.20.3
+
+No step added by hand to a card following a template
+
+- Card following a checklist template refusing any step added outside it, whatever the way, comments still added (05/12/2026)
+- A step a card holds twice from its template losing its untouched copy when the template is saved again (05/12/2026)
+
 ## v1.20.2
 
 Rector and PHPStan no longer pinned

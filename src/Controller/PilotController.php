@@ -698,7 +698,7 @@ class PilotController extends AbstractController
             'move' => $this->move($card, $request->request->getInt('project')),
             'edit' => $this->edit($card, $request),
             'assign', 'unassign' => $this->assignee($card, $request->request->getInt('member'), 'assign' === $gesture),
-            'stepadd' => $this->addStep($card, $request->request->getString('text'), $request->request->getString('group')),
+            'stepadd' => $card->addStep($request->request->getString('text'), $request->request->getString('group')),
             'feedbackadd' => $this->feedbackAdd($card, $request),
             'feedbackimage' => $this->feedbackImage($card, $request),
             'stepedit' => $this->stepEdit($card, $request),
@@ -725,16 +725,6 @@ class PilotController extends AbstractController
         }
 
         return $given ? $card->addAssignee($member->getUser()) : $card->removeAssignee($member->getUser());
-    }
-
-    // A step added by hand, in the group typed if any, never on a card following a checklist template, which takes its steps from it alone
-    private function addStep(Card $card, string $text, string $group): Card
-    {
-        if (!$card->takesStepsByHand()) {
-            throw new FlowException(t('flow.template_steps', [], 'pilot'));
-        }
-
-        return $card->addStep($text, $group);
     }
 
     // The card moved to another space the account may write to, a card of a plan staying with its plan
