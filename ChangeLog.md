@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.20.2
+
+Rector and PHPStan no longer pinned
+
+- Rector and PHPStan no longer pinned, the CI installing Rector in its latest release again (05/12/2026)
+
 ## v1.20.1
 
 Quality tools updated, steps of one action told by their values
