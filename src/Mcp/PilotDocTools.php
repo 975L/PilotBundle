@@ -35,12 +35,12 @@ class PilotDocTools
     ) {
     }
 
-    // Files whose title or text holds the words, else those of a space, else every file served
+    // Files whose title or text holds the words, else those of a space, else every file served, the archived ones said so
     /**
      * @param ?string $space  slug of a space, to list its files
      * @param ?string $search words looked for in the titles and texts
      *
-     * @return list<array{number: ?int, slug: string, title: string, space: ?string, updated: string}>
+     * @return list<array{number: ?int, slug: string, title: string, space: ?string, updated: string, archived: bool}>
      */
     public function docs(?string $space = null, ?string $search = null): array
     {
@@ -54,6 +54,7 @@ class PilotDocTools
             'title' => $doc->getTitle(),
             'space' => $doc->getProject()?->getSlug(),
             'updated' => $doc->getUpdatedAt()->format('Y-m-d'),
+            'archived' => $doc->isArchived(),
         ], \array_slice($docs, 0, self::LIMIT));
     }
 
@@ -70,26 +71,38 @@ class PilotDocTools
         return ['number' => $found->getId(), 'url' => $this->url($found), 'markdown' => $found->toMarkdown()];
     }
 
-    // A file written: a new one in a space when no slug is given, else the one named, only the floors given changing
+    // A file written: a new one in a space when no slug is given, else the one named, only the floors given changing, archived out of its space's references or brought back
     /**
-     * @param ?string $space   slug of the space of a new file
-     * @param ?string $title   title of the file, needed for a new one
-     * @param ?string $summary short summary for a human, markdown
-     * @param ?string $detail  detail for an agent, markdown
-     * @param ?string $doc     slug or number of the file to rewrite, none to add one
+     * @param ?string $space    slug of the space of a new file
+     * @param ?string $title    title of the file, needed for a new one
+     * @param ?string $summary  short summary for a human, markdown
+     * @param ?string $detail   detail for an agent, markdown
+     * @param ?string $doc      slug or number of the file to rewrite, none to add one
+     * @param ?bool   $archived true to archive it out of its space's references, false to bring it back
      *
      * @return array{number: ?int, slug: string, url: string}
      */
-    public function writeDoc(?string $space = null, ?string $title = null, ?string $summary = null, ?string $detail = null, ?string $doc = null): array
+    public function writeDoc(?string $space = null, ?string $title = null, ?string $summary = null, ?string $detail = null, ?string $doc = null, ?bool $archived = null): array
     {
         $found = null === $this->text($doc) ? $this->newDoc((string) $space, $title) : $this->served((string) $doc);
         if (null !== $this->text($title)) {
             $found->setTitle(mb_substr((string) $this->text($title), 0, 200));
         }
-        $found->write(null === $summary ? $found->getSummary() : $this->text($summary), null === $detail ? $found->getDetail() : $this->text($detail));
+        $this->rewrite($found, $summary, $detail, $archived);
         $this->entityManager->flush();
 
         return ['number' => $found->getId(), 'slug' => $found->getSlug(), 'url' => $this->url($found)];
+    }
+
+    // The floors given written, the date following, and the file archived or brought back; archived alone leaves its text and date
+    private function rewrite(Doc $doc, ?string $summary, ?string $detail, ?bool $archived): void
+    {
+        if (null !== $summary || null !== $detail || null === $archived) {
+            $doc->write(null === $summary ? $doc->getSummary() : $this->text($summary), null === $detail ? $doc->getDetail() : $this->text($detail));
+        }
+        if (null !== $archived) {
+            $doc->setArchived($archived);
+        }
     }
 
     // The repository the spaces are found in

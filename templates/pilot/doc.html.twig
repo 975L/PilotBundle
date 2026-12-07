@@ -54,6 +54,15 @@
             </form>
         </details>
 
+        {# Archived out of its space's references once it serves no more, or brought back, the cards pointing to it keeping it #}
+        {% if doc.project %}
+        <form method="post" action="{{ path('pilot_doc_archive', {slug: doc.slug}) }}" class="pilot-mt-lg pilot-doc-archive">
+            <input type="hidden" name="_token" value="{{ csrf_token('pilot_doc_archive' ~ doc.id) }}">
+            <input type="hidden" name="archived" value="{{ doc.archived ? 0 : 1 }}">
+            <button class="pilot-btn pilot-btn-outline-primary">{{ pilot_icon('box-archive') }}{{ doc.archived ? 'label.doc_unarchive'|trans({}, 'pilot') : 'label.doc_archive'|trans({}, 'pilot') }}</button>
+        </form>
+        {% endif %}
+
         {# Deleted once the browser asked, the cards pointing to it staying without a reference #}
         {% if can_delete %}
         <form method="post" action="{{ path('pilot_doc_delete', {slug: doc.slug}) }}" class="pilot-mt-lg pilot-doc-delete" data-pilot-confirm="{{ 'label.info_doc_delete'|trans({}, 'pilot') }}">

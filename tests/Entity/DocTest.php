@@ -23,6 +23,15 @@ class DocTest extends TestCase
         $this->assertSame("# Catalog\n\n" . Doc::SUMMARY_HEADING . "\n\nShort\n\nLong\n", $doc->toMarkdown());
     }
 
+    // A file starts among its space's references, archived out of them then brought back
+    public function testArchived(): void
+    {
+        $doc = new Doc('catalog-file', 'Catalog');
+        $this->assertFalse($doc->isArchived());
+        $this->assertTrue($doc->setArchived(true)->isArchived());
+        $this->assertFalse($doc->setArchived(false)->isArchived());
+    }
+
     // A file without summary nor detail still downloads its title
     public function testToMarkdownWithoutContent(): void
     {

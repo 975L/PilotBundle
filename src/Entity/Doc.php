@@ -45,6 +45,9 @@ class Doc implements \Stringable
     #[ORM\Column]
     private \DateTimeImmutable $updatedAt;
 
+    #[ORM\Column(options: ['default' => false])]
+    private bool $archived = false;
+
     public function __construct(
         #[ORM\Column(length: 100, unique: true)]
         #[Assert\Length(max: 100)]
@@ -163,5 +166,18 @@ class Doc implements \Stringable
     public function getUpdatedAt(): \DateTimeImmutable
     {
         return $this->updatedAt;
+    }
+
+    public function isArchived(): bool
+    {
+        return $this->archived;
+    }
+
+    // Out of its space's references once it serves no more, its cards keeping it
+    public function setArchived(bool $archived): static
+    {
+        $this->archived = $archived;
+
+        return $this;
     }
 }

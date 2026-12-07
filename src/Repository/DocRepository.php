@@ -79,7 +79,7 @@ class DocRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    // A project's references common to its work: its files but the one that belongs to a single card, open or done (shown on that card, kept with it once done), by title
+    // A project's references common to its work: its files but the one that belongs to a single card, open or done (shown on that card, kept with it once done), by title, the archived ones among them
     /**
      * @return list<Doc>
      */

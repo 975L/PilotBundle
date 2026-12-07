@@ -114,6 +114,10 @@
                 <source>narration.guided_step_pilot_machine_projects</source>
                 <target>Marque los espacios cuyas tarjetas toma.</target>
             </trans-unit>
+            <trans-unit id="9vqGYja">
+                <source>narration.guided_step_pilot_number_archive</source>
+                <target>Una referencia que ya no sirve se archiva desde su página; espera plegada bajo Archivadas.</target>
+            </trans-unit>
             <trans-unit id="ZzinfSm">
                 <source>narration.guided_step_pilot_number_card</source>
                 <target>Haga clic en el mosaico de una tarjeta: se abre sobre la página.</target>

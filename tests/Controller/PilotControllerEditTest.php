@@ -409,6 +409,30 @@ class PilotControllerEditTest extends TestCase
         $this->assertNotNull($card->getDoc());
     }
 
+    // A reference archived from its page leaves the space's tiles, the cards citing it keeping it, then comes back; an expired token leaves it as it was
+    public function testDocArchived(): void
+    {
+        $card = $this->card();
+        $card->getDoc()?->setProject($card->getProject());
+        $doc = $card->getDoc();
+        $controller = $this->routed($this->controller(access: $this->allowing()), true);
+        $request = $this->dialogRequest();
+        $request->request->set('archived', '1');
+
+        $this->assertSame(204, $controller->docArchive($doc, $request)->getStatusCode());
+        $this->assertTrue($doc->isArchived());
+        $this->assertSame($doc, $card->getDoc());
+
+        $request->request->set('archived', '0');
+        $controller->docArchive($doc, $request);
+        $this->assertFalse($doc->isArchived());
+
+        $request->request->set('archived', '1');
+        $expired = $this->routed($this->controller(access: $this->allowing()), false);
+        $this->assertSame(422, $expired->docArchive($doc, $request)->getStatusCode());
+        $this->assertFalse($doc->isArchived());
+    }
+
     // A card downloads as the markdown its steps are handed to an AI with, named after its number
     public function testCardMarkdown(): void
     {

@@ -1,6 +1,6 @@
 {# A file: its title and summary shown, its detail unfolded by a click on them (unfolded from the start when open is true, a charter) #}
 {% set download %}<a href="{{ path('pilot_doc', {slug: doc.slug}) }}" data-pilot-dialog="doc-{{ doc.slug }}" class="pilot-btn pilot-btn-ghost pilot-doc-edit" title="{{ 'label.doc_edit'|trans({}, 'pilot') }}" aria-label="{{ 'label.doc_edit'|trans({}, 'pilot') }}">{{ pilot_icon('pen') }}</a><a href="{{ path('pilot_doc_markdown', {slug: doc.slug}) }}" class="pilot-btn pilot-btn-ghost pilot-doc-download" title="{{ 'label.download_md'|trans({}, 'pilot') }}" aria-label="{{ 'label.download_md'|trans({}, 'pilot') }}">{{ pilot_icon('download') }}</a>{% endset %}
-<div class="pilot-mb">
+<div class="pilot-mb pilot-doc-text">
     {% if doc.detail %}
         <details class="pilot-doc"{{ (open ?? false) ? ' open' }}>
             <summary>

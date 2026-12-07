@@ -680,6 +680,21 @@
     margin: .75em 0 .25em;
 }
 
+// A wide table written in a reference's or a card's markdown scrolls on its own, its long words broken, the dialog keeping the width of the screen
+:is(.pilot-doc-text, .pilot-description) table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+:is(.pilot-doc-text, .pilot-description) {
+    overflow-wrap: anywhere;
+}
+
+:is(.pilot-doc-text, .pilot-description) :is(th, td) {
+    overflow-wrap: normal;
+}
+
 // The guided-project panel and its highlight, as ConfigBundle's management.css draws them in the back office, whose stylesheet these pages do not load
 .guided-highlight {
     position: relative;

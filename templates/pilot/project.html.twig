@@ -116,13 +116,22 @@
     <div class="pilot-mt-lg">{% include '@c975LPilot/pilot/_reports.html.twig' %}</div>
 
 
-    {# The references common to the project, as tiles opening in the dialog; one that belongs to a single card is on that card #}
+    {# The references common to the project, as tiles opening in the dialog; one that belongs to a single card is on that card, the archived ones folded below #}
     {% if references is not empty %}
+        {% set archived = references|filter(doc => doc.archived) %}
         <section class="pilot-mt-lg" data-pilot-fold="docs">
             <h2 class="pilot-title pilot-fold-head">{{ 'label.docs'|trans({}, 'pilot') }}</h2>
             <div class="pilot-cards">
-                {% for doc in references %}{% include '@c975LPilot/pilot/_reference.html.twig' %}{% endfor %}
+                {% for doc in references|filter(doc => not doc.archived) %}{% include '@c975LPilot/pilot/_reference.html.twig' %}{% endfor %}
             </div>
+            {% if archived is not empty %}
+                <details class="pilot-mt pilot-references-archived">
+                    <summary>{{ 'label.docs_archived'|trans({'%count%': archived|length}, 'pilot') }}</summary>
+                    <div class="pilot-cards pilot-mt-sm">
+                        {% for doc in archived %}{% include '@c975LPilot/pilot/_reference.html.twig' %}{% endfor %}
+                    </div>
+                </details>
+            {% endif %}
         </section>
     {% endif %}
 

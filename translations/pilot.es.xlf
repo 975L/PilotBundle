@@ -158,6 +158,10 @@
                 <source>description.guided_step_pilot_machine_projects</source>
                 <target>Solo toma las tarjetas de los espacios marcados aquí.</target>
             </trans-unit>
+            <trans-unit id="Rd__R08">
+                <source>description.guided_step_pilot_number_archive</source>
+                <target>Una referencia que ya no sirve se archiva desde su página: sale de los mosaicos del espacio, plegada bajo «Archivadas», las tarjetas que la citan la conservan y un agente la sigue leyendo por su número.</target>
+            </trans-unit>
             <trans-unit id="suU7fru">
                 <source>description.guided_step_pilot_number_card</source>
                 <target>Su mosaico muestra su número; un clic en él abre la tarjeta sobre la página.</target>
@@ -889,6 +893,10 @@
                 <source>label.demo_waiting_designer</source>
                 <target>El diseñador</target>
             </trans-unit>
+            <trans-unit id="885uE3D">
+                <source>label.doc_archive</source>
+                <target>Archivar la referencia</target>
+            </trans-unit>
             <trans-unit id="11I2KVA">
                 <source>label.doc_delete</source>
                 <target>Eliminar la referencia</target>
@@ -917,9 +925,17 @@
                 <source>label.doc_summary</source>
                 <target>Lo esencial (para una persona)</target>
             </trans-unit>
+            <trans-unit id="YCYsgsr">
+                <source>label.doc_unarchive</source>
+                <target>Desarchivar la referencia</target>
+            </trans-unit>
             <trans-unit id="x65L0pA">
                 <source>label.docs</source>
                 <target>Referencias</target>
+            </trans-unit>
+            <trans-unit id="f7raxCc">
+                <source>label.docs_archived</source>
+                <target>Archivadas (%count%)</target>
             </trans-unit>
             <trans-unit id="Ha6BT7W">
                 <source>label.done</source>
@@ -1152,6 +1168,10 @@
             <trans-unit id="4i09Gyy">
                 <source>label.guided_step_pilot_machine_projects</source>
                 <target>Elija sus espacios</target>
+            </trans-unit>
+            <trans-unit id="1iuvsCq">
+                <source>label.guided_step_pilot_number_archive</source>
+                <target>Archive una referencia</target>
             </trans-unit>
             <trans-unit id="rL_.D1.">
                 <source>label.guided_step_pilot_number_card</source>

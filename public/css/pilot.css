@@ -1268,6 +1268,20 @@ a.pilot-list-item:hover {
   margin: 0.75em 0 0.25em;
 }
 
+:is(.pilot-doc-text, .pilot-description) table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+:is(.pilot-doc-text, .pilot-description) {
+  overflow-wrap: anywhere;
+}
+
+:is(.pilot-doc-text, .pilot-description) :is(th, td) {
+  overflow-wrap: normal;
+}
+
 .guided-highlight {
   position: relative;
   z-index: 2001;

@@ -1,5 +1,20 @@
 [
     {
+        "date": "2026-12-07",
+        "description": [
+            {
+                "en": "Pilot: a reference that serves no more is archived from its page, folded under \"Archived\" in its space, the cards citing it keeping it.",
+                "fr": "Pilot : une référence qui ne sert plus s'archive depuis sa page, repliée sous « Archivées » dans son espace, les cartes qui la citent la gardant.",
+                "es": "Pilot: una referencia que ya no sirve se archiva desde su página, plegada bajo «Archivadas» en su espacio, las tarjetas que la citan la conservan."
+            },
+            {
+                "en": "Pilot: a wide table in a reference or a card scrolls on its own on a phone, the rest of the text staying readable.",
+                "fr": "Pilot : un tableau large dans une référence ou une carte défile seul sur téléphone, le reste du texte restant lisible.",
+                "es": "Pilot: una tabla ancha en una referencia o una tarjeta se desplaza sola en el teléfono, el resto del texto sigue legible."
+            }
+        ]
+    },
+    {
         "date": "2026-12-05",
         "description": [
             {

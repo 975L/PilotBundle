@@ -137,7 +137,7 @@ class PilotGuidedProjectProviderTest extends TestCase
     // Every word a step needs is named after its project and its key
     public function testTheKeysFollowTheProject(): void
     {
-        $step = $this->guidedProjects()[3]['steps'][4];
+        $step = $this->guidedProjects()[3]['steps'][5];
 
         $this->assertSame('label.guided_step_pilot_number_number', $step['label']);
         $this->assertSame('description.guided_step_pilot_number_number', $step['description']);

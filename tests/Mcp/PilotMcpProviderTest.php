@@ -543,6 +543,18 @@ class PilotMcpProviderTest extends TestCase
         $this->assertSame('catalog-file-1', $this->entityManager->find(Card::class, $this->card->getId())->getDoc()?->getSlug());
     }
 
+    // A file archived out of its space's references and brought back by the agent, its text and date left as they were
+    public function testDocArchived(): void
+    {
+        $updated = $this->tool('pilot_docs')[0]['updated'];
+        $this->tool('pilot_write_doc', ['doc' => 'catalog-file-1', 'archived' => true]);
+        $this->assertSame([true, $updated], [$this->tool('pilot_docs')[0]['archived'], $this->tool('pilot_docs')[0]['updated']]);
+        $this->assertStringContainsString('detail-1', $this->tool('pilot_doc', ['doc' => 'catalog-file-1'])['markdown']);
+
+        $this->tool('pilot_write_doc', ['doc' => 'catalog-file-1', 'archived' => false]);
+        $this->assertFalse($this->tool('pilot_docs')[0]['archived']);
+    }
+
     // A guest of a space, seeing it without editing there, opens none of its files, as on their page
     public function testDocsRefusedToAGuest(): void
     {

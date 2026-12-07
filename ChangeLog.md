@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.22.0
+
+References archived, wide tables of a reference kept in the dialog
+
+- A reference archived from its page or by `pilot_write_doc`, folded under « Archived » among its space's references, its cards keeping it (07/12/2026)
+- `pilot_docs` says whether a file is archived (07/12/2026)
+- A wide table of a reference's or a card's markdown scrolling on its own, the dialog keeping the width of the screen (07/12/2026)
+- Added the `box-archive` icon (07/12/2026)
+- Added a step to the guided project of the numbers, archiving a reference (07/12/2026)
+
 ## v1.21.1
 
 A card waiting for a person labelled « À compléter »

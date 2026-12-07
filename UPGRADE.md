@@ -1,5 +1,11 @@
 # UPGRADE
 
+## v1.22.0
+
+References archived.
+
+- Run `doctrine:migrations:diff` then `migrate`, which adds `pilot_doc.archived` (false for every file).
+
 ## v1.19.0
 
 Cards abandoned without being deleted.

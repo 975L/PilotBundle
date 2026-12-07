@@ -158,6 +158,10 @@
                 <source>description.guided_step_pilot_machine_projects</source>
                 <target>It takes only the cards of the spaces ticked here.</target>
             </trans-unit>
+            <trans-unit id="Rd__R08">
+                <source>description.guided_step_pilot_number_archive</source>
+                <target>A reference that serves no more is archived from its page: it leaves the space's tiles, folded under « Archived », the cards citing it keeping it and its number still read by an agent.</target>
+            </trans-unit>
             <trans-unit id="suU7fru">
                 <source>description.guided_step_pilot_number_card</source>
                 <target>Its tile shows its number; a click on it opens the card over the page.</target>
@@ -889,6 +893,10 @@
                 <source>label.demo_waiting_designer</source>
                 <target>The designer</target>
             </trans-unit>
+            <trans-unit id="885uE3D">
+                <source>label.doc_archive</source>
+                <target>Archive the reference</target>
+            </trans-unit>
             <trans-unit id="11I2KVA">
                 <source>label.doc_delete</source>
                 <target>Delete the reference</target>
@@ -917,9 +925,17 @@
                 <source>label.doc_summary</source>
                 <target>The essentials (for a human)</target>
             </trans-unit>
+            <trans-unit id="YCYsgsr">
+                <source>label.doc_unarchive</source>
+                <target>Bring the reference back</target>
+            </trans-unit>
             <trans-unit id="x65L0pA">
                 <source>label.docs</source>
                 <target>References</target>
+            </trans-unit>
+            <trans-unit id="f7raxCc">
+                <source>label.docs_archived</source>
+                <target>Archived (%count%)</target>
             </trans-unit>
             <trans-unit id="Ha6BT7W">
                 <source>label.done</source>
@@ -1152,6 +1168,10 @@
             <trans-unit id="4i09Gyy">
                 <source>label.guided_step_pilot_machine_projects</source>
                 <target>Choose its spaces</target>
+            </trans-unit>
+            <trans-unit id="1iuvsCq">
+                <source>label.guided_step_pilot_number_archive</source>
+                <target>Archive a reference</target>
             </trans-unit>
             <trans-unit id="rL_.D1.">
                 <source>label.guided_step_pilot_number_card</source>

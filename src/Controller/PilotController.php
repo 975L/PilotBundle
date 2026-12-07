@@ -518,6 +518,26 @@ class PilotController extends AbstractController
         return $this->redirect($this->back($request, $this->generateUrl('pilot_doc', ['slug' => $doc->getSlug()])));
     }
 
+    // A reference archived out of its space's tiles, or brought back, the cards citing it keeping it; in the dialog the answer says only whether it was kept
+    #[Route('/pilot/doc/{slug}/archive', name: 'pilot_doc_archive', requirements: ['slug' => '[a-z0-9-]+'], methods: ['POST'])]
+    public function docArchive(#[MapEntity(mapping: ['slug' => 'slug'])] Doc $doc, Request $request): Response
+    {
+        $this->guardDoc($doc, PilotAccess::EDIT);
+        $kept = $this->isCsrfTokenValid('pilot_doc_archive' . $doc->getId(), $request->request->getString('_token'));
+        if ($kept) {
+            $doc->setArchived($request->request->getBoolean('archived'));
+            $this->entityManager->flush();
+        }
+        if ($request->headers->has(self::DIALOG_HEADER)) {
+            return $kept ? new Response(null, Response::HTTP_NO_CONTENT) : new Response($this->translator->trans('label.gesture_expired', [], 'pilot'), Response::HTTP_UNPROCESSABLE_ENTITY);
+        }
+        if (!$kept) {
+            $this->addFlash('danger', $this->translator->trans('label.gesture_expired', [], 'pilot'));
+        }
+
+        return $this->redirectToRoute('pilot_doc', ['slug' => $doc->getSlug()]);
+    }
+
     // A file as one markdown download, to hand over or keep
     #[Route('/pilot/doc/{slug}.md', name: 'pilot_doc_markdown', requirements: ['slug' => '[a-z0-9-]+'])]
     public function markdown(#[MapEntity(mapping: ['slug' => 'slug'])] Doc $doc): Response

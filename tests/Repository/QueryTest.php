@@ -334,12 +334,12 @@ class QueryTest extends TestCase
         $this->assertSame([$own], $repository->findDatedAfter(new \DateTimeImmutable('2026-12-08'), $scope));
     }
 
-    // A file of a single card stays with it, done or not, a file shared by two cards or by none being a reference of the space
+    // A file of a single card stays with it, done or not, a file shared by two cards or by none being a reference of the space, archived or not
     public function testReferencesLeaveAFileOfASingleCard(): void
     {
         $own = new Doc('catalog-item-1', 'item-1')->setProject($this->project);
         $shared = new Doc('catalog-item-2', 'item-2')->setProject($this->project);
-        $free = new Doc('catalog-item-3', 'item-3')->setProject($this->project);
+        $free = new Doc('catalog-item-3', 'item-3')->setProject($this->project)->setArchived(true);
         foreach ([$own, $shared, $free] as $doc) {
             $this->entityManager->persist($doc);
         }

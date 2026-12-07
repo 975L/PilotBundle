@@ -114,6 +114,10 @@
                 <source>narration.guided_step_pilot_machine_projects</source>
                 <target>Tick the spaces whose cards it takes.</target>
             </trans-unit>
+            <trans-unit id="9vqGYja">
+                <source>narration.guided_step_pilot_number_archive</source>
+                <target>A reference that serves no more is archived from its page; it waits folded under Archived.</target>
+            </trans-unit>
             <trans-unit id="ZzinfSm">
                 <source>narration.guided_step_pilot_number_card</source>
                 <target>Click a card's tile: it opens over the page.</target>
