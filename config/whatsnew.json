@@ -3,6 +3,16 @@
         "date": "2026-12-08",
         "description": [
             {
+                "en": "Pilot: a group of steps opened on a card now stays open while one of its steps runs, instead of folding back each time the card refreshes.",
+                "fr": "Pilot : un groupe d'étapes ouvert sur une carte reste désormais ouvert pendant qu'une de ses étapes tourne, au lieu de se replier à chaque rafraîchissement de la carte.",
+                "es": "Pilot: un grupo de pasos abierto en una tarjeta ahora permanece abierto mientras uno de sus pasos se ejecuta, en lugar de plegarse en cada actualización de la tarjeta."
+            }
+        ]
+    },
+    {
+        "date": "2026-12-08",
+        "description": [
+            {
                 "en": "Pilot: a checklist template's step can now carry what it spends of a credit; its cards take it, and the run of such a step takes off that credit what it spent.",
                 "fr": "Pilot : une étape d'un modèle de checklist peut désormais porter ce qu'elle dépense d'un crédit ; ses cartes le reprennent, et le run de cette étape décompte de ce crédit ce qu'il a dépensé.",
                 "es": "Pilot: un paso de una plantilla de checklist ahora puede llevar lo que gasta de un crédito; sus tarjetas lo retoman, y la ejecución de ese paso descuenta de ese crédito lo que gastó."

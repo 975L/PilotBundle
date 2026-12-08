@@ -62,7 +62,7 @@
                 {% if names is empty %}
                     <span class="pilot-step-files{{ stale ? ' pilot-faded' }}">{{ folder_link }}</span>
                 {% else %}
-                    <details class="pilot-step-folder{{ stale ? ' pilot-faded' }}">
+                    <details class="pilot-step-folder{{ stale ? ' pilot-faded' }}" data-pilot-fold-key="folder:{{ index }}">
                         <summary>{{ folder_link }}</summary>
                         <span class="pilot-step-files">
                             {% for name in names %}

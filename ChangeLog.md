@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.24.1
+
+Folds of a card kept while a run works
+
+- A card read again while a run works keeping its groups and folds opened or closed by hand (08/12/2026)
+
 ## v1.24.0
 
 Cost of a step set on its checklist template, laid on its cards

@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// Reads the card again every few seconds while one of its runs waits or works, its content replaced when their state changed; a field being edited is left alone until it is left. On a page listing the runs under way (runs value set), the list is replaced as they move on and the page reloaded once one ends or starts, never under an open card or a field being edited
+// Reads the card again every few seconds while one of its runs waits or works, its content replaced when their state changed, the folds left open or closed as they were; a field being edited is left alone until it is left. On a page listing the runs under way (runs value set), the list is replaced as they move on and the page reloaded once one ends or starts, never under an open card or a field being edited
 export default class extends Controller {
     static values = { url: String, state: String, runs: String, every: { type: Number, default: 5000 } };
 
@@ -49,13 +49,17 @@ export default class extends Controller {
             .finally(() => { this.busy = false; });
     }
 
-    // The card swapped in when its runs changed, the dialog told so that the page behind is reloaded once it closes
+    // The card swapped in when its runs changed, its folds left open or closed as they were and the dialog told so that the page behind is reloaded once it closes
     card(fetched, box) {
         const page = fetched.querySelector(".pilot-dialog-page");
         const watch = page?.querySelector("[data-controller~='pilot-run-watch']");
         if (!page || watch?.dataset.pilotRunWatchStateValue === this.stateValue) return;
         box.dispatchEvent(new CustomEvent("pilot:changed", { bubbles: true }));
+        const folds = new Map([...box.querySelectorAll("details[data-pilot-fold-key]")].map((fold) => [fold.dataset.pilotFoldKey, fold.open]));
         box.replaceChildren(...page.childNodes);
+        box.querySelectorAll("details[data-pilot-fold-key]").forEach((fold) => {
+            if (folds.has(fold.dataset.pilotFoldKey)) fold.open = folds.get(fold.dataset.pilotFoldKey);
+        });
     }
 
     // The list swapped in while the same runs move on, whatever their order, the whole page reloaded once one ended or started, its cards showing it
