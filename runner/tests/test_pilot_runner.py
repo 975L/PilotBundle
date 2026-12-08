@@ -258,6 +258,15 @@ class RunTest(unittest.TestCase):
             self.assertEqual([{'url': 'https://example.com/item-1', 'label': 'item-1'}], said['links'])
             self.assertNotIn('blocked', said)
 
+    # Checks "SPENT" lines add up while a "BALANCE" line keeps the last balance read, neither taken as the reason of a failure
+    def test_spent_and_balance(self):
+        run = {'id': 11, 'card': 8, 'action': 'pay', 'params': {}}
+        action = {'argv': [sys.executable, '-c', 'import sys; print("SPENT item-1 58"); print("BALANCE item-1 942"); print("SPENT item-1 58"); print("BALANCE item-1 884"); sys.exit(1)']}
+        status, message, _, said = runner.execute(self.site, {'pay': action}, run)
+
+        self.assertEqual(('failed', 'Exit code 1'), (status, message))
+        self.assertEqual(({'item-1': 116}, {'item-1': 884}), (said['spent'], said['balance']))
+
     # Checks a timeout that is no number is ignored rather than stopping the run's thread
     def test_timeout_ignored(self):
         run = {'id': 9, 'card': 8, 'action': 'say', 'params': {}}

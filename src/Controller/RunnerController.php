@@ -116,7 +116,7 @@ class RunnerController extends AbstractController
         });
     }
 
-    // End of a held run with its status, message, produced files, the title it gave its card, the feedback it left open, what it spent ({"spent": {"credit-key": 120}}) and the links it leaves under its step ({"links": [{"url": "https://…", "label": "…"}]})
+    // End of a held run with its status, message, produced files, the title it gave its card, the feedback it left open, what it spent ({"spent": {"credit-key": 120}}), the balance it read ({"balance": {"credit-key": 880}}) and the links it leaves under its step ({"links": [{"url": "https://…", "label": "…"}]})
     #[Route('/runs/{id}/finish', name: 'finish', requirements: ['id' => '\d+'])]
     public function finish(Run $run, Request $request): JsonResponse
     {
@@ -127,7 +127,7 @@ class RunnerController extends AbstractController
         }
         $outputs = array_values(array_filter((array) ($payload['outputs'] ?? []), is_string(...)));
 
-        return $this->guard($request, fn (Machine $machine) => $this->runQueue->finish($run, $machine, $status, $this->text($payload['message'] ?? null), $outputs, $this->text($payload['title'] ?? null), $this->left($payload['feedback'] ?? null), $this->text($payload['result'] ?? null), $this->spent($payload['spent'] ?? null), array_values(array_filter((array) ($payload['files'] ?? []), is_string(...))), array_values(array_filter((array) ($payload['links'] ?? []), is_array(...)))));
+        return $this->guard($request, fn (Machine $machine) => $this->runQueue->finish($run, $machine, $status, $this->text($payload['message'] ?? null), $outputs, $this->text($payload['title'] ?? null), $this->left($payload['feedback'] ?? null), $this->text($payload['result'] ?? null), $this->amounts($payload['spent'] ?? null, 1), array_values(array_filter((array) ($payload['files'] ?? []), is_string(...))), array_values(array_filter((array) ($payload['links'] ?? []), is_array(...))), $this->amounts($payload['balance'] ?? null, 0)));
     }
 
     // The feedback the run left open, by its number in the comment it was handed, with the reason: {"2": "reason"}
@@ -144,13 +144,13 @@ class RunnerController extends AbstractController
         return $left;
     }
 
-    // What the run spent by credit key, each amount a positive whole number
+    // What the run spent or read by credit key, each amount a whole number from the least given
     /** @return array<string, int> */
-    private function spent(mixed $spent): array
+    private function amounts(mixed $given, int $least): array
     {
         $amounts = [];
-        foreach (\is_array($spent) ? $spent : [] as $key => $amount) {
-            if (\is_string($key) && 1 === preg_match('/^[a-z0-9-]{1,50}$/', $key) && \is_int($amount) && $amount > 0) {
+        foreach (\is_array($given) ? $given : [] as $key => $amount) {
+            if (\is_string($key) && 1 === preg_match('/^[a-z0-9-]{1,50}$/', $key) && \is_int($amount) && $amount >= $least) {
                 $amounts[$key] = $amount;
             }
         }

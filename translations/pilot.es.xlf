@@ -314,6 +314,10 @@
                 <source>flash.credit_unread</source>
                 <target>No se pudo leer el saldo: compruebe la clave API y la cuenta, el motivo está en el registro.</target>
             </trans-unit>
+            <trans-unit id="gwAgrca">
+                <source>flash.credits_refreshed</source>
+                <target>Los saldos de créditos están actualizados.</target>
+            </trans-unit>
             <trans-unit id="Eah7mrY">
                 <source>flash.machine_created</source>
                 <target>Máquina añadida. Su token, mostrado solo esta vez: %token%</target>

@@ -98,8 +98,9 @@ class RunQueue
      * @param array<string, int>                      $spent
      * @param list<string>                            $files
      * @param list<array{url?: mixed, label?: mixed}> $links
+     * @param array<string, int>                      $balance
      */
-    public function finish(Run $run, Machine $machine, RunStatus $status, ?string $message, array $outputs, ?string $title = null, array $left = [], ?string $result = null, array $spent = [], array $files = [], array $links = []): void
+    public function finish(Run $run, Machine $machine, RunStatus $status, ?string $message, array $outputs, ?string $title = null, array $left = [], ?string $result = null, array $spent = [], array $files = [], array $links = [], array $balance = []): void
     {
         $this->expectHeld($run, $machine);
         if (!$status->isFinished()) {
@@ -121,22 +122,24 @@ class RunQueue
         $this->cardFlow->feedbackSettled($run, $left);
         $this->cardFlow->runFinished($run);
 
-        // What the run spent on the paid services, as the services themselves told it
-        $this->creditRefresher->spend($this->stepSpent($run, $spent));
+        // What the run spent on the paid services, as the services themselves told it, a balance read replacing what was spent on its credit
+        $balance = $this->ofStepCredit($run, $balance);
+        $this->creditRefresher->spend(array_diff_key($this->ofStepCredit($run, $spent), $balance));
+        $this->creditRefresher->balance($balance);
         $this->entityManager->flush();
     }
 
-    // Of what the machine says the run spent, only the credit its step's cost names, so a machine never debits another credit
+    // Of what the machine says of the credits, only the credit its step's cost names, so a machine never touches another credit
     /**
-     * @param array<string, int> $spent
+     * @param array<string, int> $amounts
      *
      * @return array<string, int>
      */
-    private function stepSpent(Run $run, array $spent): array
+    private function ofStepCredit(Run $run, array $amounts): array
     {
         $credit = $run->getStepCredit();
 
-        return null === $credit ? [] : array_intersect_key($spent, [$credit => true]);
+        return null === $credit ? [] : array_intersect_key($amounts, [$credit => true]);
     }
 
     // Refuses news about a run the machine no longer holds, after a lost lease for instance

@@ -75,6 +75,21 @@ class RunnerControllerTest extends TestCase
         $this->assertSame(200, $controller->finish($run, $request)->getStatusCode());
     }
 
+    // A balance a run read reaches the queue by credit key, zero kept, a negative amount, a text or a malformed key dropped
+    public function testFinishCarriesTheBalanceRead(): void
+    {
+        $machines = $this->createStub(MachineRepository::class);
+        $machines->method('findOneByBearer')->willReturn(new Machine('machine-1', ''));
+        $queue = $this->createMock(RunQueue::class);
+        $queue->expects($this->once())->method('finish')->with($this->anything(), $this->anything(), RunStatus::Done, null, [], null, [], null, [], [], [], ['item-1' => 880, 'item-2' => 0]);
+        $controller = new RunnerController($machines, $queue, $this->createStub(RunOutputs::class), $this->createStub(ReportIngester::class), $this->createStub(DocIngester::class), $this->limiter());
+        $controller->setContainer(new Container());
+        $run = new CardFlow(new MockClock('2026-11-20 10:00'))->entrust(new Card(new Project('catalog', 'Catalog'), 'item-1'), 'hello', [], 'Hello');
+        $request = Request::create('/api/pilot/runner/runs/1/finish', 'POST', server: ['HTTP_AUTHORIZATION' => 'Bearer token-1', 'CONTENT_TYPE' => 'application/json'], content: '{"status":"done","balance":{"item-1":880,"item-2":0,"item-3":-5,"Bad Key":3,"item-4":"7"}}');
+
+        $this->assertSame(200, $controller->finish($run, $request)->getStatusCode());
+    }
+
     // An unknown token is answered 401 and counted against its address, which past its ceiling is answered 429, a right token included, without its token looked up
     public function testUnknownTokensCutShort(): void
     {

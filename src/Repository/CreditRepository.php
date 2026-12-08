@@ -43,4 +43,17 @@ class CreditRepository extends ServiceEntityRepository
                 ->execute();
         }
     }
+
+    // What runs read was left set on the balances typed in by hand, a blank one included; a service's balance is left to its refresh
+    /** @param array<string, int> $balance */
+    public function balance(array $balance, \DateTimeImmutable $now): void
+    {
+        foreach ($balance as $key => $amount) {
+            $this->getEntityManager()->createQuery('UPDATE ' . Credit::class . ' c SET c.remaining = :amount, c.updatedAt = :now WHERE c.key = :key AND c.provider IS NULL')
+                ->setParameter('amount', $amount)
+                ->setParameter('now', $now)
+                ->setParameter('key', (string) $key)
+                ->execute();
+        }
+    }
 }

@@ -31,6 +31,7 @@ use c975L\PilotBundle\Service\CardFiller;
 use c975L\PilotBundle\Service\CardFlow;
 use c975L\PilotBundle\Service\CardImages;
 use c975L\PilotBundle\Service\CardMarkdown;
+use c975L\PilotBundle\Service\CreditRefresher;
 use c975L\PilotBundle\Service\StepOrder;
 use c975L\PilotBundle\Tests\Fixtures\Lines;
 use Doctrine\ORM\EntityManagerInterface;
@@ -287,6 +288,28 @@ class PilotControllerEditTest extends TestCase
         $this->assertCount(1, $session->getFlashBag()->peek('danger'));
     }
 
+    // The balances read again say so, a service that could not be read saying it instead
+    public function testCreditsRefreshFlash(): void
+    {
+        foreach ([[[], 'success'], [['item-1'], 'danger']] as [$unread, $type]) {
+            $refresher = $this->createStub(CreditRefresher::class);
+            $refresher->method('refreshAll')->willReturn($unread);
+            $access = $this->createStub(PilotAccess::class);
+            $access->method('isAdmin')->willReturn(true);
+            $session = new Session(new MockArraySessionStorage());
+            $request = new Request(request: ['_token' => 't']);
+            $request->setSession($session);
+            $router = $this->createStub(UrlGeneratorInterface::class);
+            $router->method('generate')->willReturn('/pilot');
+            $controller = $this->routed($this->controller(access: $access), true, new RequestStack([$request]), $router);
+
+            $controller->creditsRefresh($request, $refresher);
+
+            $this->assertCount(1, $session->getFlashBag()->peek($type));
+            $this->assertCount(1, $session->getFlashBag()->all());
+        }
+    }
+
     // A feedback's screenshots added one by one up to the most allowed, a fourth refused before its file is kept, the one named taken off by « remove », a step taking none
     public function testFeedbackImageSetAndRemoved(): void
     {
@@ -466,15 +489,15 @@ class PilotControllerEditTest extends TestCase
         return $request;
     }
 
-    // The controller given a signed-in account, a router, a token checker answering as told and the requests when a test needs their session
-    private function routed(PilotController $controller, bool $validToken, ?RequestStack $requestStack = null): PilotController
+    // The controller given a signed-in account, a router, a token checker answering as told, the requests when a test needs their session and the router when it follows a redirect
+    private function routed(PilotController $controller, bool $validToken, ?RequestStack $requestStack = null, ?UrlGeneratorInterface $router = null): PilotController
     {
         $checker = $this->createStub(AuthorizationCheckerInterface::class);
         $checker->method('isGranted')->willReturn(true);
         $csrf = $this->createStub(CsrfTokenManagerInterface::class);
         $csrf->method('isTokenValid')->willReturn($validToken);
         $container = new Container();
-        $container->set('router', $this->createStub(UrlGeneratorInterface::class));
+        $container->set('router', $router ?? $this->createStub(UrlGeneratorInterface::class));
         $container->set('security.authorization_checker', $checker);
         $container->set('security.csrf.token_manager', $csrf);
         $container->set('request_stack', $requestStack ?? new RequestStack());

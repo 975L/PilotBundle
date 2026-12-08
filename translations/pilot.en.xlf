@@ -314,6 +314,10 @@
                 <source>flash.credit_unread</source>
                 <target>The balance could not be read: check the API key and the account, the reason is in the log.</target>
             </trans-unit>
+            <trans-unit id="gwAgrca">
+                <source>flash.credits_refreshed</source>
+                <target>The credit balances are up to date.</target>
+            </trans-unit>
             <trans-unit id="Eah7mrY">
                 <source>flash.machine_created</source>
                 <target>Machine added. Its token, shown this once only: %token%</target>

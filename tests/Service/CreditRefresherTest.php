@@ -100,4 +100,13 @@ class CreditRefresherTest extends TestCase
 
         new CreditRefresher([], $this->vaultEncryptor, new MockClock('2026-11-20 10:00'), new NullLogger(), $repository)->spend(['item-1' => 30]);
     }
+
+    // A balance a run read is handed to the repository, dated by the clock
+    public function testBalance(): void
+    {
+        $repository = $this->createMock(CreditRepository::class);
+        $repository->expects($this->once())->method('balance')->with(['item-1' => 880], new \DateTimeImmutable('2026-11-20 10:00'));
+
+        new CreditRefresher([], $this->vaultEncryptor, new MockClock('2026-11-20 10:00'), new NullLogger(), $repository)->balance(['item-1' => 880]);
+    }
 }

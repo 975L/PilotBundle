@@ -144,6 +144,18 @@ class RunQueueTest extends TestCase
         $this->queueSpending($creditRefresher)->finish($run, $this->machine, RunStatus::Done, null, [], spent: ['item-1' => 120, 'item-2' => 999999]);
     }
 
+    // A balance read on the step's credit is set in place of what was spent on it, another credit's balance dropped
+    public function testFinishSetsTheBalanceReadOnTheStepCredit(): void
+    {
+        $card = new Card(new Project('catalog', 'Catalog'), 'item-2')->setChecklist([['t' => 'first', 'action' => 'hello', 'cost' => ['credit' => 'item-1', 'amount' => 100]]]);
+        $run = new CardFlow($this->clock)->runStep($card, 0)->claim($this->machine, $this->clock->now());
+        $creditRefresher = $this->createMock(CreditRefresher::class);
+        $creditRefresher->expects($this->once())->method('spend')->with([]);
+        $creditRefresher->expects($this->once())->method('balance')->with(['item-1' => 880]);
+
+        $this->queueSpending($creditRefresher)->finish($run, $this->machine, RunStatus::Done, null, [], spent: ['item-1' => 120], balance: ['item-1' => 880, 'item-2' => 5]);
+    }
+
     // A run whose step names no cost, or the card's own action, debits nothing whatever the machine says
     public function testFinishSpendsNothingWithoutAStepCost(): void
     {

@@ -72,6 +72,24 @@ class QueryTest extends TestCase
         $this->assertSame([50, 0, null, 99], array_map(fn (string $key): ?int => $repository->findOneBy(['key' => $key])?->getRemaining(), ['item-1', 'item-2', 'item-3', 'item-4']));
     }
 
+    // A balance a run read is set on a balance typed in by hand, a blank one included, a service's one and an unknown key left alone
+    public function testCreditBalance(): void
+    {
+        $typed = new Credit('item-1')->setRemaining(100);
+        $blank = new Credit('item-2');
+        $read = new Credit('item-3')->setProvider('catalog')->setRemaining(99);
+        foreach ([$typed, $blank, $read] as $credit) {
+            $this->entityManager->persist($credit->setLabel($credit->getKey()));
+        }
+        $this->entityManager->flush();
+        $repository = new CreditRepository($this->registry);
+
+        $repository->balance(['item-1' => 880, 'item-2' => 0, 'item-3' => 5, 'item-4' => 1], new \DateTimeImmutable('2026-11-21 10:00'));
+        $this->entityManager->clear();
+
+        $this->assertSame([880, 0, 99], array_map(fn (string $key): ?int => $repository->findOneBy(['key' => $key])?->getRemaining(), ['item-1', 'item-2', 'item-3']));
+    }
+
     // One run of a card at a time: the next one waits while one is held or queued before it, other cards' runs being offered
     public function testQueuedIdsOneRunOfACardAtATime(): void
     {

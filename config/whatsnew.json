@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-08",
+        "description": [
+            {
+                "en": "Pilot: a step that spends on a service without an API, read in the browser, now sets its balance on the dashboard to what the service shows at the end of the run.",
+                "fr": "Pilot : une étape qui dépense sur un service sans API, lu dans le navigateur, met désormais son solde du tableau de bord à ce que le service affiche en fin de run.",
+                "es": "Pilot: un paso que gasta en un servicio sin API, leído en el navegador, ahora fija su saldo del panel en lo que el servicio muestra al final de la ejecución."
+            }
+        ]
+    },
+    {
         "date": "2026-12-07",
         "description": [
             {

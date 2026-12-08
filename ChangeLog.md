@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.23.0
+
+Balance read by a run set on its credit, refresh confirmed by a flash
+
+- A flash saying the credit balances are up to date once the dashboard's button read them all (08/12/2026)
+- Runner `BALANCE <credit> <amount>` line setting a balance typed in by hand to what the service shows is left, in place of what the run spent on it (08/12/2026)
+
 ## v1.22.0
 
 References archived, wide tables of a reference kept in the dialog

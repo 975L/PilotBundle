@@ -314,6 +314,10 @@
                 <source>flash.credit_unread</source>
                 <target>Le solde n'a pas pu être lu : vérifiez la clé API et le compte, la raison est dans le journal.</target>
             </trans-unit>
+            <trans-unit id="gwAgrca">
+                <source>flash.credits_refreshed</source>
+                <target>Les soldes de crédits sont à jour.</target>
+            </trans-unit>
             <trans-unit id="Eah7mrY">
                 <source>flash.machine_created</source>
                 <target>Machine ajoutée. Son jeton, affiché cette seule fois : %token%</target>

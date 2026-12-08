@@ -141,7 +141,7 @@ class PilotController extends AbstractController
         ]);
     }
 
-    // The balances of the services read again from the dashboard, the ones that could not be read said so
+    // The balances of the services read again from the dashboard, the page saying it is done or which could not be read
     #[Route('/pilot/credit/refresh', name: 'pilot_credits_refresh', methods: ['POST'])]
     public function creditsRefresh(Request $request, CreditRefresher $creditRefresher): RedirectResponse
     {
@@ -149,6 +149,8 @@ class PilotController extends AbstractController
         if ($this->isCsrfTokenValid('pilot_credits_refresh', $request->request->getString('_token'))) {
             if ([] !== $creditRefresher->refreshAll()) {
                 $this->addFlash('danger', $this->translator->trans('flash.credit_unread', [], 'pilot'));
+            } else {
+                $this->addFlash('success', $this->translator->trans('flash.credits_refreshed', [], 'pilot'));
             }
             $this->entityManager->flush();
         }

@@ -92,4 +92,11 @@ class CreditRefresher
     {
         $this->creditRepository->spend($spent, $this->clock->now());
     }
+
+    // What a run read was left, by credit key: set on a balance typed in by hand, a service's balance left to its refresh; an unknown key is ignored
+    /** @param array<string, int> $balance */
+    public function balance(array $balance): void
+    {
+        $this->creditRepository->balance($balance, $this->clock->now());
+    }
 }
