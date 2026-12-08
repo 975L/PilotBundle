@@ -52,4 +52,15 @@ class PlanStepTest extends TestCase
         $this->assertArrayNotHasKey('group', new PlanStep('Write', group: ' ')->toArray());
         $this->assertSame('Book', PlanStep::fromArray(['title' => 'Write', 'group' => 'Book'])->group);
     }
+
+    // A step's cost is kept with its credit and an amount above zero, dropped otherwise, and read back from the template
+    public function testCost(): void
+    {
+        $this->assertSame(['credit' => 'item-1', 'amount' => 400], new PlanStep('Draw', credit: ' item-1 ', amount: 400)->toArray()['cost']);
+        $this->assertArrayNotHasKey('cost', new PlanStep('Draw', credit: 'item-1')->toArray());
+        $this->assertArrayNotHasKey('cost', new PlanStep('Draw', amount: 400)->toArray());
+        $this->assertArrayNotHasKey('cost', new PlanStep('Draw', credit: 'item-1', amount: 0)->toArray());
+        $step = PlanStep::fromArray(['title' => 'Draw', 'cost' => ['credit' => 'item-1', 'amount' => 400]]);
+        $this->assertSame(['item-1', 400], [$step->credit, $step->amount]);
+    }
 }

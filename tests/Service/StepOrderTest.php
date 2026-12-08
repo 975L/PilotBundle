@@ -249,4 +249,16 @@ class StepOrderTest extends TestCase
 
         $this->assertSame([['t' => 'a', 'done' => true, 'g' => 'Book'], ['t' => 'b'], ['t' => 'c', 'g' => 'Film']], array_map(static fn (array $step): array => array_diff_key($step, ['after' => 1, 'doneAt' => 1]), Lines::bare($card->getChecklist())));
     }
+
+    // A template saved lays its steps' cost on its open cards as an estimate, a step whose template names none keeping the card's own
+    public function testFromTemplateLaysCosts(): void
+    {
+        $project = new Project('catalog', 'Catalog');
+        $previous = [['title' => 'a'], ['title' => 'b']];
+        $template = new PlanTemplate('catalog', [['title' => 'a', 'cost' => ['credit' => 'item-1', 'amount' => 400]], ['title' => 'b']]);
+        $card = $this->card($project, $template, [['t' => 'a'], ['t' => 'b', 'cost' => ['credit' => 'item-2', 'amount' => 12]]]);
+        $this->saveTemplate($card, $template, $previous);
+
+        $this->assertSame([['credit' => 'item-1', 'amount' => 400, 'guess' => true], ['credit' => 'item-2', 'amount' => 12]], array_column($card->getChecklist(), 'cost'));
+    }
 }

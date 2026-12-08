@@ -308,7 +308,7 @@
             </trans-unit>
             <trans-unit id="VGb7YMw">
                 <source>description.guided_step_pilot_template_steps</source>
-                <target>Una línea por paso, quitada o movida en el sitio.</target>
+                <target>Una línea por paso, quitada o movida en el sitio; un paso que gasta un crédito lleva su coste, puesto en las tarjetas.</target>
             </trans-unit>
             <trans-unit id="PJqu.Nl">
                 <source>flash.credit_unread</source>
@@ -1465,6 +1465,10 @@
                 <source>label.info_step_after</source>
                 <target>Números de los pasos que marcar antes de lanzar este, separados por comas; vacío: el paso anterior; « - »: ninguno.</target>
             </trans-unit>
+            <trans-unit id="zY3OBwK">
+                <source>label.info_step_cost</source>
+                <target>Lo que el paso gasta del crédito elegido, puesto en las tarjetas de la plantilla: su ejecución descuenta de ese crédito lo que dice haber gastado; vacío: la tarjeta conserva el suyo.</target>
+            </trans-unit>
             <trans-unit id="oMrXH3_">
                 <source>label.info_step_delete</source>
                 <target>La línea y sus capturas se eliminan, sin vuelta atrás.</target>
@@ -1852,6 +1856,10 @@
             <trans-unit id="z5AwEdT">
                 <source>label.step_after</source>
                 <target>Después de los pasos</target>
+            </trans-unit>
+            <trans-unit id="FFOJvu8">
+                <source>label.step_cost</source>
+                <target>Coste en este crédito</target>
             </trans-unit>
             <trans-unit id="dc7jSBS">
                 <source>label.step_delete</source>

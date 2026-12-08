@@ -79,4 +79,13 @@ class PlanFactoryTest extends TestCase
 
         $this->assertSame([['t' => 'Write', 'g' => 'Book'], ['t' => 'Publish']], Lines::bare($card->getChecklist()));
     }
+
+    // A template step's cost reaches the card's step as an estimate
+    public function testChecklistCosts(): void
+    {
+        $template = new PlanTemplate('catalog', [['title' => 'Draw', 'cost' => ['credit' => 'item-1', 'amount' => 400]], ['title' => 'Publish']]);
+        $card = $this->factory->create($template, new Project('catalog', 'Catalog'), 'Item 1', [])->getCards()->first();
+
+        $this->assertSame([['t' => 'Draw', 'cost' => ['credit' => 'item-1', 'amount' => 400, 'guess' => true]], ['t' => 'Publish']], Lines::bare($card->getChecklist()));
+    }
 }

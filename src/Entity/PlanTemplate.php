@@ -34,8 +34,8 @@ class PlanTemplate implements \Stringable
     #[ORM\JoinTable(name: 'pilot_plan_template_project')]
     private Collection $projects;
 
-    // Each step: title, the machine action it names and that action's params, the steps it waits for and its group
-    /** @param list<array{title: string, action?: string, params?: array<string, string>, after?: list<int>, group?: string}> $steps */
+    // Each step: title, the machine action it names and that action's params, the steps it waits for, its group and what it spends of a credit
+    /** @param list<array{title: string, action?: string, params?: array<string, string>, after?: list<int>, group?: string, cost?: array{credit: string, amount: int}}> $steps */
     public function __construct(
         #[ORM\Column(length: 100, unique: true)]
         #[Assert\NotBlank]
@@ -72,14 +72,14 @@ class PlanTemplate implements \Stringable
     }
 
     // Step definitions
-    /** @return list<array{title: string, action?: string, params?: array<string, string>, after?: list<int>, group?: string}> */
+    /** @return list<array{title: string, action?: string, params?: array<string, string>, after?: list<int>, group?: string, cost?: array{credit: string, amount: int}}> */
     public function getSteps(): array
     {
         return $this->steps;
     }
 
     // Replaces the step definitions
-    /** @param list<array{title: string, action?: string, params?: array<string, string>, after?: list<int>, group?: string}> $steps */
+    /** @param list<array{title: string, action?: string, params?: array<string, string>, after?: list<int>, group?: string, cost?: array{credit: string, amount: int}}> $steps */
     public function setSteps(array $steps): static
     {
         $this->steps = $steps;

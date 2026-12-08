@@ -52,7 +52,7 @@ class PlanFactory
         return $plan;
     }
 
-    // The steps of a template as a card's boxes, their {variables} filled, each naming the machine action it hands the card to and the steps it waits for
+    // The steps of a template as a card's boxes, their {variables} filled, each spending its cost, naming the machine action it hands the card to and the steps it waits for
     /**
      * @param array<string, string> $values
      *
@@ -67,7 +67,7 @@ class PlanFactory
                 $item['action'] = $step['action'];
                 $item['params'] = array_map(fn (string $value): string => $this->fill($value, $values), $step['params'] ?? []);
             }
-            $steps[] = StepOrder::grouped($item, $step);
+            $steps[] = StepOrder::costed(StepOrder::grouped($item, $step), $step);
         }
 
         return StepOrder::linkAfter($steps, $template->getSteps());

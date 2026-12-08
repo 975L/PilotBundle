@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.24.0
+
+Cost of a step set on its checklist template, laid on its cards
+
+- A checklist template's step naming a credit and the amount it spends, on the settings page and through `pilot_template_save`, laid on its cards as an estimate so their run takes off that credit what it spent (08/12/2026)
+
 ## v1.23.0
 
 Balance read by a run set on its credit, refresh confirmed by a flash

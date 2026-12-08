@@ -308,7 +308,7 @@
             </trans-unit>
             <trans-unit id="VGb7YMw">
                 <source>description.guided_step_pilot_template_steps</source>
-                <target>Une ligne par étape, retirée ou déplacée sur place.</target>
+                <target>Une ligne par étape, retirée ou déplacée sur place ; une étape qui dépense un crédit en porte le coût, posé sur les cartes.</target>
             </trans-unit>
             <trans-unit id="PJqu.Nl">
                 <source>flash.credit_unread</source>
@@ -1465,6 +1465,10 @@
                 <source>label.info_step_after</source>
                 <target>Numéros des étapes à cocher avant de lancer celle-ci, séparés par des virgules ; vide : l'étape précédente ; « - » : aucune.</target>
             </trans-unit>
+            <trans-unit id="zY3OBwK">
+                <source>label.info_step_cost</source>
+                <target>Ce que l'étape dépense du crédit choisi, posé sur les cartes du modèle : leur run décompte de ce crédit ce qu'il dit avoir dépensé ; vide : la carte garde le sien.</target>
+            </trans-unit>
             <trans-unit id="oMrXH3_">
                 <source>label.info_step_delete</source>
                 <target>La ligne et ses captures sont supprimées, sans retour possible.</target>
@@ -1852,6 +1856,10 @@
             <trans-unit id="z5AwEdT">
                 <source>label.step_after</source>
                 <target>Après les étapes</target>
+            </trans-unit>
+            <trans-unit id="FFOJvu8">
+                <source>label.step_cost</source>
+                <target>Coût sur ce crédit</target>
             </trans-unit>
             <trans-unit id="dc7jSBS">
                 <source>label.step_delete</source>

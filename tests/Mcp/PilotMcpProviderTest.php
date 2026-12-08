@@ -150,6 +150,24 @@ class PilotMcpProviderTest extends TestCase
         $this->assertTrue($card->getChecklist()[0]['done'] ?? false);
     }
 
+    // A template step costs an amount on a credit of the settings, laid on its open cards as an estimate; an unknown credit or an amount below 1 refused
+    public function testTemplateCost(): void
+    {
+        $this->admin = true;
+        $this->entityManager->persist(new Credit('item-1')->setLabel('Item 1'));
+        $made = $this->tool('pilot_template_save', ['name' => 'Template 1', 'steps' => [['title' => 'step-1']]]);
+        $card = new Card($this->catalog, 'item-3')->follow($this->entityManager->find(PlanTemplate::class, $made['id']))->setChecklist([['t' => 'step-1']]);
+        $this->entityManager->persist($card);
+        $this->entityManager->flush();
+
+        $saved = $this->tool('pilot_template_save', ['template' => 'Template 1', 'steps' => [['title' => 'step-1', 'cost' => ['credit' => ' item-1 ', 'amount' => 400]]]]);
+
+        $this->assertSame(['credit' => 'item-1', 'amount' => 400], $saved['steps'][0]['cost']);
+        $this->assertSame(['credit' => 'item-1', 'amount' => 400, 'guess' => true], $card->getChecklist()[0]['cost']);
+        $this->assertStringContainsString('Step 1 costs', $this->toolError('pilot_template_save', ['template' => 'Template 1', 'steps' => [['title' => 'step-1', 'cost' => ['credit' => 'item-9', 'amount' => 400]]]]));
+        $this->assertStringContainsString('Step 1 costs', $this->toolError('pilot_template_save', ['template' => 'Template 1', 'steps' => [['title' => 'step-1', 'cost' => ['credit' => 'item-1', 'amount' => 0]]]]));
+    }
+
     // The admin offers an action to the spaces given and sets a machine's spaces and runs at once, a machine unknown refused
     public function testActionsAndMachines(): void
     {
@@ -669,7 +687,7 @@ class PilotMcpProviderTest extends TestCase
         $docs = new PilotDocTools(new ProjectRepository($registry), new DocRepository($registry), $this->entityManager, $urls, $access);
         $credits = new PilotCreditTools(new Planning($cards, $this->createStub(ConfigServiceInterface::class), new MockClock('2026-11-20 10:00')), new CreditRepository($registry), new CreditOutlook(), $access, new PilotUrls($urls), $this->entityManager, new MockClock('2026-11-20 10:00'));
 
-        $settings = new PilotSettingsTools(new ProjectRepository($registry), new PlanTemplateRepository($registry), new ActionRepository($registry), new MachineRepository($registry), new CardSetRepository($registry), $cards, new StepOrder($cards, new MockClock('2026-11-20 10:00')), new CardImages(sys_get_temp_dir()), $access, $this->entityManager, new MockClock('2026-11-20 10:00'));
+        $settings = new PilotSettingsTools(new ProjectRepository($registry), new PlanTemplateRepository($registry), new ActionRepository($registry), new MachineRepository($registry), new CardSetRepository($registry), $cards, new StepOrder($cards, new MockClock('2026-11-20 10:00')), new CardImages(sys_get_temp_dir()), $access, $this->entityManager, new MockClock('2026-11-20 10:00'), new CreditRepository($registry));
 
         return new PilotMcpProvider($tools, $docs, $credits, $settings);
     }

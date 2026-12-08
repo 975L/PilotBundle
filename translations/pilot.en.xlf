@@ -308,7 +308,7 @@
             </trans-unit>
             <trans-unit id="VGb7YMw">
                 <source>description.guided_step_pilot_template_steps</source>
-                <target>One line per step, removed or moved in place.</target>
+                <target>One line per step, removed or moved in place; a step spending a credit carries its cost, laid on the cards.</target>
             </trans-unit>
             <trans-unit id="PJqu.Nl">
                 <source>flash.credit_unread</source>
@@ -1465,6 +1465,10 @@
                 <source>label.info_step_after</source>
                 <target>Numbers of the steps to tick before this one can be launched, separated by commas; empty: the previous step; « - »: none.</target>
             </trans-unit>
+            <trans-unit id="zY3OBwK">
+                <source>label.info_step_cost</source>
+                <target>What the step spends of the chosen credit, laid on the template's cards: their run takes off that credit what it says it spent; empty: the card keeps its own.</target>
+            </trans-unit>
             <trans-unit id="oMrXH3_">
                 <source>label.info_step_delete</source>
                 <target>The line and its screenshots are deleted, with no way back.</target>
@@ -1852,6 +1856,10 @@
             <trans-unit id="z5AwEdT">
                 <source>label.step_after</source>
                 <target>After the steps</target>
+            </trans-unit>
+            <trans-unit id="FFOJvu8">
+                <source>label.step_cost</source>
+                <target>Cost on this credit</target>
             </trans-unit>
             <trans-unit id="dc7jSBS">
                 <source>label.step_delete</source>

@@ -65,7 +65,7 @@ class StepOrder
 
     // A checklist template saved: each open card takes its steps in the template's order, gains the steps added, those it shares keeping their ticks, loses the ones removed and a second copy of one it lays unless ticked, its own steps kept after; the screenshots of the steps lost given back, for the caller to remove once written
     /**
-     * @param list<array{title: string, action?: string, params?: array<string, string>, after?: list<int>, group?: string}> $previous
+     * @param list<array{title: string, action?: string, params?: array<string, string>, after?: list<int>, group?: string, cost?: array{credit: string, amount: int}}> $previous
      *
      * @return list<string>
      */
@@ -84,11 +84,11 @@ class StepOrder
         return $dropped;
     }
 
-    // One card laid again after its template: shared steps as they were, one naming an action under its template step's title, in their template step's group (a title holding {variables} known by the text that fills it), new ones filled with the values the card's steps already give, or the card's title on a card laid outside any plan
+    // One card laid again after its template: shared steps as they were, one naming an action under its template step's title, in their template step's group and spending its cost (a title holding {variables} known by the text that fills it), new ones filled with the values the card's steps already give, or the card's title on a card laid outside any plan
     /**
-     * @param list<array{title: string, action?: string, params?: array<string, string>, after?: list<int>, group?: string}> $steps
-     * @param list<string>                                                                                                   $current
-     * @param list<string>                                                                                                   $before
+     * @param list<array{title: string, action?: string, params?: array<string, string>, after?: list<int>, group?: string, cost?: array{credit: string, amount: int}}> $steps
+     * @param list<string>                                                                                                                                              $current
+     * @param list<string>                                                                                                                                              $before
      */
     private function relay(Card $card, array $steps, array $current, array $before): void
     {
@@ -104,7 +104,7 @@ class StepOrder
         foreach ($steps as $position => $step) {
             $index = self::take($free, $current[$position]);
             $from[] = $index;
-            $laid[] = self::grouped(null === $index ? self::fresh($step, $values, $title) : self::retitled($own[$index], $step, $values), $step);
+            $laid[] = self::costed(self::grouped(null === $index ? self::fresh($step, $values, $title) : self::retitled($own[$index], $step, $values), $step), $step);
         }
         foreach ($free as $index => $key) {
             if ((!\in_array($key, $removed, true) && !\in_array($key, $current, true)) || ($own[$index]['done'] ?? false)) {
@@ -133,6 +133,22 @@ class StepOrder
         }
 
         return $laid;
+    }
+
+    // A card's step spending what its template step costs, as an estimate; a template step without a cost leaves the card's own
+    /**
+     * @param array{t: string, cost?: array{credit: string, amount: int, guess?: bool}} $item
+     * @param array{cost?: array{credit: string, amount: int}}                          $step
+     *
+     * @return array{t: string, cost?: array{credit: string, amount: int, guess?: bool}}
+     */
+    public static function costed(array $item, array $step): array
+    {
+        if (isset($step['cost'])) {
+            $item['cost'] = ['credit' => $step['cost']['credit'], 'amount' => $step['cost']['amount'], 'guess' => true];
+        }
+
+        return $item;
     }
 
     // A card's step in the group its template step names, out of any when it names none

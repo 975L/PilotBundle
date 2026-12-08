@@ -12,7 +12,7 @@ namespace c975L\PilotBundle\Form;
 
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
-// One step of a plan template while it is edited, its title naming it in the list of steps, its group gathering it with its neighbours on a card; the template keeps it as a plain array
+// One step of a plan template while it is edited, its title naming it in the list of steps, its group gathering it with its neighbours on a card, its cost what it spends of a credit; the template keeps it as a plain array
 #[Exclude]
 class PlanStep implements \Stringable
 {
@@ -26,6 +26,8 @@ class PlanStep implements \Stringable
         public array $params = [],
         public string $after = '',
         public string $group = '',
+        public string $credit = '',
+        public ?int $amount = null,
     ) {
     }
 
@@ -62,16 +64,16 @@ class PlanStep implements \Stringable
     }
 
     // A step read from the template, the steps it waits for shown as their numbers, « - » for none
-    /** @param array{title?: string, action?: ?string, params?: array<string, string>, after?: list<int>, group?: string} $step */
+    /** @param array{title?: string, action?: ?string, params?: array<string, string>, after?: list<int>, group?: string, cost?: array{credit: string, amount: int}} $step */
     public static function fromArray(array $step): self
     {
         $after = isset($step['after']) ? ([] === $step['after'] ? '-' : implode(', ', $step['after'])) : '';
 
-        return new self($step['title'] ?? '', $step['action'] ?? null, $step['params'] ?? [], $after, $step['group'] ?? '');
+        return new self($step['title'] ?? '', $step['action'] ?? null, $step['params'] ?? [], $after, $step['group'] ?? '', $step['cost']['credit'] ?? '', $step['cost']['amount'] ?? null);
     }
 
-    // The step as the template keeps it, without the empty parts; « after » only when typed, the step before being waited for otherwise
-    /** @return array{title: string, action?: string, params?: array<string, string>, after?: list<int>, group?: string} */
+    // The step as the template keeps it, without the empty parts; « after » only when typed, the step before being waited for otherwise; a cost only with its credit and an amount above zero
+    /** @return array{title: string, action?: string, params?: array<string, string>, after?: list<int>, group?: string, cost?: array{credit: string, amount: int}} */
     public function toArray(): array
     {
         $step = array_filter(['title' => $this->title, 'action' => $this->action, 'params' => $this->params], static fn (mixed $value): bool => null !== $value && [] !== $value);
@@ -83,6 +85,11 @@ class PlanStep implements \Stringable
         $group = trim($this->group);
         if ('' !== $group) {
             $step['group'] = $group;
+        }
+
+        $credit = trim($this->credit);
+        if ('' !== $credit && null !== $this->amount && $this->amount > 0) {
+            $step['cost'] = ['credit' => $credit, 'amount' => $this->amount];
         }
 
         return $step;

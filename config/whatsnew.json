@@ -3,6 +3,16 @@
         "date": "2026-12-08",
         "description": [
             {
+                "en": "Pilot: a checklist template's step can now carry what it spends of a credit; its cards take it, and the run of such a step takes off that credit what it spent.",
+                "fr": "Pilot : une étape d'un modèle de checklist peut désormais porter ce qu'elle dépense d'un crédit ; ses cartes le reprennent, et le run de cette étape décompte de ce crédit ce qu'il a dépensé.",
+                "es": "Pilot: un paso de una plantilla de checklist ahora puede llevar lo que gasta de un crédito; sus tarjetas lo retoman, y la ejecución de ese paso descuenta de ese crédito lo que gastó."
+            }
+        ]
+    },
+    {
+        "date": "2026-12-08",
+        "description": [
+            {
                 "en": "Pilot: a step that spends on a service without an API, read in the browser, now sets its balance on the dashboard to what the service shows at the end of the run.",
                 "fr": "Pilot : une étape qui dépense sur un service sans API, lu dans le navigateur, met désormais son solde du tableau de bord à ce que le service affiche en fin de run.",
                 "es": "Pilot: un paso que gasta en un servicio sin API, leído en el navegador, ahora fija su saldo del panel en lo que el servicio muestra al final de la ejecución."

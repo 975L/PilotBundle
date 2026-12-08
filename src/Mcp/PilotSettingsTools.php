@@ -19,6 +19,7 @@ use c975L\PilotBundle\Form\PlanStep;
 use c975L\PilotBundle\Repository\ActionRepository;
 use c975L\PilotBundle\Repository\CardRepository;
 use c975L\PilotBundle\Repository\CardSetRepository;
+use c975L\PilotBundle\Repository\CreditRepository;
 use c975L\PilotBundle\Repository\MachineRepository;
 use c975L\PilotBundle\Repository\PlanTemplateRepository;
 use c975L\PilotBundle\Repository\ProjectRepository;
@@ -47,6 +48,7 @@ class PilotSettingsTools
         private readonly PilotAccess $pilotAccess,
         private readonly EntityManagerInterface $entityManager,
         private readonly ClockInterface $clock,
+        private readonly CreditRepository $creditRepository,
     ) {
     }
 
@@ -83,9 +85,9 @@ class PilotSettingsTools
      * @param ?string                     $template id or name of the template to change, none to make one
      * @param ?string                     $name     its name, unique
      * @param ?list<string>               $spaces   slugs of the spaces offering it, replacing those it had
-     * @param ?list<array<string, mixed>> $steps    every step in its order, replacing those it had: title, and optionally action (key of a machine action), params (name to value), after (numbers from 1 of the steps to tick before it, [] for none, absent for the step before) and group
+     * @param ?list<array<string, mixed>> $steps    every step in its order, replacing those it had: title, and optionally action (key of a machine action), params (name to value), after (numbers from 1 of the steps to tick before it, [] for none, absent for the step before), group and cost (credit key and amount it spends, laid on the cards as an estimate their run takes off that credit)
      *
-     * @return array{id: ?int, name: string, spaces: list<string>, open: int, steps: list<array{number: int, title: string, action?: string, params?: array<string, string>, after?: list<int>, group?: string}>}
+     * @return array{id: ?int, name: string, spaces: list<string>, open: int, steps: list<array{number: int, title: string, action?: string, params?: array<string, string>, after?: list<int>, group?: string, cost?: array{credit: string, amount: int}}>}
      */
     public function saveTemplate(?string $template = null, ?string $name = null, ?array $spaces = null, ?array $steps = null): array
     {
@@ -274,11 +276,11 @@ class PilotSettingsTools
         return $kept;
     }
 
-    // One step checked: a title, a declared action, named parameters, steps waited for among the others, a short group
+    // One step checked: a title, a declared action, named parameters, steps waited for among the others, a short group, a cost on a known credit
     /**
      * @param array<string, mixed> $step
      *
-     * @return array{title: string, action?: string, params?: array<string, string>, after?: list<int>, group?: string}
+     * @return array{title: string, action?: string, params?: array<string, string>, after?: list<int>, group?: string, cost?: array{credit: string, amount: int}}
      */
     private function step(array $step, int $number, int $count): array
     {
@@ -292,7 +294,25 @@ class PilotSettingsTools
             throw new ToolCallException(sprintf('Step %d names the action "%s", which no machine declares.', $number, $action));
         }
 
-        return new PlanStep($title, '' === $action ? null : $action, self::params($step['params'] ?? null), $this->after($step, $number, $count), $group)->toArray();
+        [$credit, $amount] = $this->cost($step['cost'] ?? null, $number);
+
+        return new PlanStep($title, '' === $action ? null : $action, self::params($step['params'] ?? null), $this->after($step, $number, $count), $group, $credit, $amount)->toArray();
+    }
+
+    // The credit and amount a step spends, none when not given, a credit no one declared or an amount out of range refused
+    /** @return array{string, ?int} */
+    private function cost(mixed $given, int $number): array
+    {
+        if (null === $given) {
+            return ['', null];
+        }
+        $credit = \is_array($given) && \is_string($given['credit'] ?? null) ? trim($given['credit']) : '';
+        $amount = \is_array($given) ? ($given['amount'] ?? null) : null;
+        if (!\is_int($amount) || $amount < 1 || $amount > 999999999 || null === $this->creditRepository->findOneBy(['key' => $credit])) {
+            throw new ToolCallException(sprintf('Step %d costs an amount from 1 on a credit of the settings, given by its key.', $number));
+        }
+
+        return [$credit, $amount];
     }
 
     // The parameters of a step trimmed as the form reads them, a value that is no text or a bad name dropped
