@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-09",
+        "description": [
+            {
+                "en": "Pilot: the picture button of a step or a comment now lets you choose several photos at once, up to three per line.",
+                "fr": "Pilot : le bouton photo d'une étape ou d'un commentaire permet désormais de choisir plusieurs photos d'un coup, jusqu'à trois par ligne.",
+                "es": "Pilot: el botón de foto de un paso o de un comentario ahora permite elegir varias fotos a la vez, hasta tres por línea."
+            }
+        ]
+    },
+    {
         "date": "2026-12-08",
         "description": [
             {

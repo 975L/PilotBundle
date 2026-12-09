@@ -1,4 +1,4 @@
-{# The screenshots of a line, a step or a feedback, small, each opened full size over the page by a click or taken off by its cross, the picture button adding one more while it holds fewer than the most allowed #}
+{# The screenshots of a line, a step or a feedback, small, each opened full size over the page by a click or taken off by its cross, the picture button adding one or several chosen together while it holds fewer than the most allowed #}
 {% for name in step.img ?? [] %}
     {% set shot = path('pilot_feedback_image', {name: name}) %}
     <a href="{{ shot }}" data-pilot-zoom class="pilot-fixed pilot-feedback-shot" title="{{ 'label.feedback_image_view'|trans({}, 'pilot') }}"><img src="{{ shot }}" alt="{{ 'label.feedback_image_view'|trans({}, 'pilot') }}" loading="lazy"></a>
@@ -13,7 +13,7 @@
     <input type="hidden" name="_token" value="{{ token }}">
     <input type="hidden" name="index" value="{{ index }}">
     <label class="pilot-btn pilot-btn-ghost pilot-feedback-shot-send" title="{{ 'label.feedback_image'|trans({}, 'pilot') }}">{{ pilot_icon('image') }}
-        <input type="file" name="image" accept="image/png, image/jpeg, image/webp, image/gif" hidden data-pilot-autosubmit aria-label="{{ 'label.feedback_image'|trans({}, 'pilot') }}">
+        <input type="file" name="image[]" multiple accept="image/png, image/jpeg, image/webp, image/gif" hidden data-pilot-autosubmit aria-label="{{ 'label.feedback_image'|trans({}, 'pilot') }}">
     </label>
 </form>
 {% endif %}

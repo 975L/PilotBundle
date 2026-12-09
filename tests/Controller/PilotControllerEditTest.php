@@ -338,6 +338,28 @@ class PilotControllerEditTest extends TestCase
         new Filesystem()->remove($root);
     }
 
+    // Several screenshots chosen together on a step kept up to the most allowed, written before the others are refused
+    public function testFeedbackImageSeveralChosenTogether(): void
+    {
+        $root = sys_get_temp_dir() . '/pilot-shot-' . bin2hex(random_bytes(4));
+        $entityManager = $this->createMock(EntityManagerInterface::class);
+        $entityManager->expects($this->once())->method('flush');
+        $controller = $this->controller(entityManager: $entityManager, images: new CardImages($root));
+        $card = $this->card()->addStep('step-1');
+        $this->gesture($controller, 'feedbackImage', $card, ['index' => '0'], [$this->png()]);
+
+        try {
+            $this->gesture($controller, 'feedbackImage', $card, ['index' => '0'], [$this->png(), $this->png(), $this->png()]);
+            $this->fail('A step took one screenshot too many.');
+        } catch (FlowException $exception) {
+            $this->assertSame('flow.feedback_images_full', $exception->getMessage());
+        }
+
+        $this->assertCount(Card::MAX_FEEDBACK_IMAGES, $card->getChecklist()[0]['img'] ?? []);
+        $this->assertCount(Card::MAX_FEEDBACK_IMAGES, glob($root . '/' . Card::FEEDBACK_IMAGE_DIRECTORY . '/*') ?: []);
+        new Filesystem()->remove($root);
+    }
+
     // A feedback added with several screenshots keeps the most allowed, the others left aside
     public function testFeedbackAddedWithSeveralScreenshots(): void
     {

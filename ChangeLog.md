@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.24.2
+
+Several screenshots chosen together on a step
+
+- Several screenshots chosen together by the picture button of a step or a comment, the first ones kept up to three and the others refused with a message (09/12/2026)
+
 ## v1.24.1
 
 Folds of a card kept while a run works

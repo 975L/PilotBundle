@@ -692,10 +692,16 @@ class Card implements \Stringable
         return $this->setFeedbackImages($index, array_values(array_diff(self::shots($this->checklist[$index] ?? []), [$name])));
     }
 
+    // How many more screenshots a line may take before it holds MAX_FEEDBACK_IMAGES
+    public function imageRoom(int $index): int
+    {
+        return max(0, self::MAX_FEEDBACK_IMAGES - \count(self::shots($this->checklist[$index] ?? [])));
+    }
+
     // Refuses one more screenshot on a line already holding MAX_FEEDBACK_IMAGES, with the reason to show
     public function expectImageRoom(int $index): void
     {
-        if (\count(self::shots($this->checklist[$index] ?? [])) >= self::MAX_FEEDBACK_IMAGES) {
+        if (0 === $this->imageRoom($index)) {
             throw new FlowException(t('flow.feedback_images_full', ['%max%' => self::MAX_FEEDBACK_IMAGES], 'pilot'));
         }
     }

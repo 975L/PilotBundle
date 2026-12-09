@@ -575,8 +575,10 @@ class CardTest extends TestCase
         $this->assertSame([], $card->duplicate(' (copy)')->getFeedbackImages());
         $card->setFeedbackImages(0, []);
 
+        $this->assertSame(Card::MAX_FEEDBACK_IMAGES - 1, $card->imageRoom(1));
         $card->addFeedbackImage(1, 'item-3.png')->addFeedbackImage(1, 'item-4.png');
         $this->assertSame(['item-2.png', 'item-3.png', 'item-4.png'], $card->getFeedbackImages());
+        $this->assertSame(0, $card->imageRoom(1));
         try {
             $card->addFeedbackImage(1, 'item-5.png');
             $this->fail('A feedback took a fourth screenshot.');

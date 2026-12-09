@@ -767,21 +767,11 @@ class PilotController extends AbstractController
     private function feedbackAdd(Card $card, Request $request): Card
     {
         $text = $request->request->getString('text');
-        $sent = $request->files->get('image');
-        $files = array_slice(array_filter(\is_array($sent) ? $sent : [$sent], static fn (mixed $file): bool => $file instanceof UploadedFile), 0, Card::MAX_FEEDBACK_IMAGES);
+        $files = \array_slice($this->sentImages($request), 0, Card::MAX_FEEDBACK_IMAGES);
         $images = [];
         if ([] !== $files && '' !== trim($text)) {
             Card::expectRoom(\count($card->getChecklist()) + 1);
-            // A picture refused among several takes the ones already kept off the disk
-            foreach ($files as $file) {
-                try {
-                    $images[] = $this->screenshot($file);
-                } catch (FlowException $refusal) {
-                    $this->cardImages->forget($images);
-
-                    throw $refusal;
-                }
-            }
+            $images = $this->screenshots($files);
         }
         $before = array_key_last($card->getChecklist());
         $card->addFeedback($text);
@@ -790,20 +780,60 @@ class PilotController extends AbstractController
         return [] !== $images && $added !== $before ? $card->setFeedbackImages((int) $added, $images) : $card;
     }
 
-    // A screenshot added to a line, a step or a feedback, refused once it holds MAX_FEEDBACK_IMAGES before the file is kept, or the one named taken off by « remove »
+    // Screenshots chosen together added to a line, a step or a feedback up to MAX_FEEDBACK_IMAGES, the first ones kept and written before the others are refused, or the one named taken off by « remove »
     private function feedbackImage(Card $card, Request $request): Card
     {
         $index = $request->request->getInt('index', -1);
-        $file = $request->files->get('image');
         if ($request->request->has('remove')) {
             return $card->removeFeedbackImage($index, $request->request->getString('remove'));
         }
-        if (!$file instanceof UploadedFile || !isset($card->getChecklist()[$index])) {
+        $files = $this->sentImages($request);
+        if ([] === $files || !isset($card->getChecklist()[$index])) {
             return $card;
         }
         $card->expectImageRoom($index);
+        $room = $card->imageRoom($index);
+        foreach ($this->screenshots(\array_slice($files, 0, $room)) as $image) {
+            $card->addFeedbackImage($index, $image);
+        }
+        // The pictures past the most allowed refused once the first ones are written
+        if (\count($files) > $room) {
+            $this->entityManager->flush();
+            $card->expectImageRoom($index);
+        }
 
-        return $card->addFeedbackImage($index, $this->screenshot($file));
+        return $card;
+    }
+
+    // The pictures posted as « image », one or several
+    /** @return list<UploadedFile> */
+    private function sentImages(Request $request): array
+    {
+        $sent = $request->files->get('image');
+
+        return array_values(array_filter(\is_array($sent) ? $sent : [$sent], static fn (mixed $file): bool => $file instanceof UploadedFile));
+    }
+
+    // Screenshots kept, a picture refused among them taking the ones already kept off the disk
+    /**
+     * @param list<UploadedFile> $files
+     *
+     * @return list<string>
+     */
+    private function screenshots(array $files): array
+    {
+        $images = [];
+        foreach ($files as $file) {
+            try {
+                $images[] = $this->screenshot($file);
+            } catch (FlowException $refusal) {
+                $this->cardImages->forget($images);
+
+                throw $refusal;
+            }
+        }
+
+        return $images;
     }
 
     // A screenshot kept, refused when it is no picture or too heavy

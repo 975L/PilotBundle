@@ -328,7 +328,7 @@
             </trans-unit>
             <trans-unit id="pO0Jasn">
                 <source>flow.feedback_images_full</source>
-                <target>Un comentario lleva como máximo %max% capturas.</target>
+                <target>Un paso o un comentario lleva como máximo %max% capturas.</target>
             </trans-unit>
             <trans-unit id="fTDLbj6">
                 <source>flow.feedback_none</source>
@@ -979,7 +979,7 @@
             </trans-unit>
             <trans-unit id="ak7s6JW">
                 <source>label.feedback_image</source>
-                <target>Adjuntar una captura</target>
+                <target>Adjuntar capturas</target>
             </trans-unit>
             <trans-unit id="knyhcYc">
                 <source>label.feedback_image_remove</source>
