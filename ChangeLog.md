@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.24.3
+
+EasyAdmin 5.11 required
+
+- `easycorp/easyadmin-bundle` ^5.11 required (12/12/2026)
+
 ## v1.24.2
 
 Several screenshots chosen together on a step

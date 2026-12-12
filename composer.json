@@ -28,7 +28,7 @@
         "c975l/core-bundle": "^1.107",
         "doctrine/dbal": "^4.4",
         "doctrine/orm": "^3.7",
-        "easycorp/easyadmin-bundle": "^5.7",
+        "easycorp/easyadmin-bundle": "^5.11",
         "league/commonmark": "^2.0",
         "mcp/sdk": "^0.10",
         "nyholm/psr7": "^1.8",
