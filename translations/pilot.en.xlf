@@ -28,11 +28,11 @@
             </trans-unit>
             <trans-unit id="cO..VFR">
                 <source>description.guided_project_pilot_search</source>
-                <target>The dashboard search finds a card by its words, even a done one; Donovan answers a question from the cards and files you see.</target>
+                <target>The dashboard search finds a card by its words or its number, even a done one; Donovan answers a question from the cards and files you see.</target>
             </trans-unit>
             <trans-unit id="r_OFpZK">
                 <source>description.guided_project_pilot_search_cards</source>
-                <target>The dashboard search finds a card by its words, even a done one.</target>
+                <target>The dashboard search finds a card by its words or its number, even a done one.</target>
             </trans-unit>
             <trans-unit id="SzPLCOQ">
                 <source>description.guided_project_pilot_space</source>
@@ -228,7 +228,7 @@
             </trans-unit>
             <trans-unit id="DgZLF4D">
                 <source>description.guided_step_pilot_search_words</source>
-                <target>A few words or a question: the cards holding them, even done, show below as you type.</target>
+                <target>A few words or a card's number: the cards found, even done, show below as you type.</target>
             </trans-unit>
             <trans-unit id="oP7XhMF">
                 <source>description.guided_step_pilot_space_color</source>
@@ -825,6 +825,24 @@
                 <source>label.demo_feedback_photo</source>
                 <target>Add a team photo</target>
             </trans-unit>
+            <trans-unit id="YHr_AnY">
+                <source>label.demo_reference_detail</source>
+                <target>## Tone
+
+- Short sentences
+
+## Colours
+
+- A deep green, a light background</target>
+            </trans-unit>
+            <trans-unit id="pFdlBGg">
+                <source>label.demo_reference_summary</source>
+                <target>The tone and colours to follow on every page.</target>
+            </trans-unit>
+            <trans-unit id="dbg4Lhb">
+                <source>label.demo_reference_title</source>
+                <target>Site style guide</target>
+            </trans-unit>
             <trans-unit id=".mk86Xh">
                 <source>label.demo_run_done</source>
                 <target>Report written</target>
@@ -1243,7 +1261,7 @@
             </trans-unit>
             <trans-unit id="awTe5jo">
                 <source>label.guided_step_pilot_search_words</source>
-                <target>Type your words</target>
+                <target>Type your words or a number</target>
             </trans-unit>
             <trans-unit id="FTS1fZ3">
                 <source>label.guided_step_pilot_space_color</source>
@@ -1459,7 +1477,7 @@
             </trans-unit>
             <trans-unit id="LnVyCF1">
                 <source>label.info_search</source>
-                <target>Find a card, even a done one.</target>
+                <target>Find a card by its words or its number, even a done one.</target>
             </trans-unit>
             <trans-unit id="xe6IW.S">
                 <source>label.info_step_after</source>
@@ -1783,7 +1801,7 @@
             </trans-unit>
             <trans-unit id="wuLVBeQ">
                 <source>label.search_placeholder</source>
-                <target>The words of a card…</target>
+                <target>The words or the number of a card…</target>
             </trans-unit>
             <trans-unit id="sKwVoqy">
                 <source>label.settings</source>

@@ -180,7 +180,7 @@ class CardRepository extends ServiceEntityRepository
             ->setParameter('status', $status);
     }
 
-    // Cards whose title or note holds the words, closed ones included, open ones first
+    // Cards whose title or note holds the words, or whose number they are, closed ones included, the one of that number first, then the open ones
     /**
      * @return list<Card>
      */
@@ -189,14 +189,22 @@ class CardRepository extends ServiceEntityRepository
         return $scope->restrictCards($this->createQueryBuilder('c'))
             ->addSelect('p')
             ->join('c.project', 'p')
-            ->andWhere('c.title LIKE :words OR c.note LIKE :words')
+            ->andWhere('c.title LIKE :words OR c.note LIKE :words OR c.id = :number')
             ->setParameter('words', '%' . addcslashes($words, '%_') . '%')
+            ->setParameter('number', self::number($words))
+            ->addOrderBy('CASE WHEN c.id = :number THEN 0 ELSE 1 END', \SortDirection::Ascending)
             ->addOrderBy('CASE WHEN c.status IN (:closed) THEN 1 ELSE 0 END', \SortDirection::Ascending)
             ->setParameter('closed', CardStatus::closedValues())
             ->addOrderBy('c.id', \SortDirection::Descending)
             ->setMaxResults($limit)
             ->getQuery()
             ->getResult();
+    }
+
+    // The card's number in the words, typed alone, after a # or as the page copies it ("Card no. 1772", "1772.12" for one of its lines), 0 when they name none
+    private static function number(string $words): int
+    {
+        return 1 === preg_match('/^(?:(?:\p{L}+\s+)?(?:#|no?\.?[°º]?)\s*)?(\d{1,9})(?:\.\d+)?$/iu', trim($words), $match) ? (int) $match[1] : 0;
     }
 
     // Cards holding any of the stems in their title, description, steps or feedback, those holding the most first, then the open ones, for Donovan to answer from; the steps read lowercased (their JSON column compares bytes), a stem also looked for as that JSON writes it, its accents escaped

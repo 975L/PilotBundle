@@ -27,7 +27,7 @@ class PilotDemoFixtureProvider implements DemoFixtureProviderInterface
 {
     // Slug, name key, colour, collection name key, then its cards
     private const array SPACES = [
-        ['demo-site', 'label.demo_space_site', '#2F8F83', 'label.demo_collection_tasks', [
+        [self::SITE, 'label.demo_space_site', '#2F8F83', 'label.demo_collection_tasks', [
             ['title' => 'label.demo_card_home', 'due' => 2, 'steps' => ['label.demo_step_outline', 'label.demo_step_texts', 'label.demo_step_review'], 'ticked' => 1, 'feedback' => 'label.demo_feedback_photo'],
             ['title' => 'label.demo_card_contact', 'due' => 9, 'steps' => ['label.demo_step_fields', 'label.demo_step_test']],
             ['title' => 'label.demo_card_domain', 'due' => -1],
@@ -43,6 +43,9 @@ class PilotDemoFixtureProvider implements DemoFixtureProviderInterface
             ['title' => 'label.demo_card_export', 'due' => 3, 'steps' => ['label.demo_step_export', 'label.demo_step_check'], 'actions' => [0 => self::EXPORT]],
         ]],
     ];
+
+    // The space holding a reference common to its cards
+    private const string SITE = 'demo-site';
 
     // The space whose cards a machine works on, and its two actions
     private const string AUTOMATION = 'demo-automation';
@@ -77,6 +80,9 @@ class PilotDemoFixtureProvider implements DemoFixtureProviderInterface
             $set = new CardSet($space, $this->words($collection));
             yield $set;
 
+            if (self::SITE === $slug) {
+                yield $this->reference($space);
+            }
             if (self::AUTOMATION === $slug) {
                 yield from $this->machinery($space, $now);
             }
@@ -89,6 +95,14 @@ class PilotDemoFixtureProvider implements DemoFixtureProviderInterface
                 yield from $card->getRuns();
             }
         }
+    }
+
+    // A reference of the space pointed to by no card, the one belonging to a single card showing on that card alone (see DocRepository::findReferences())
+    private function reference(Project $space): Doc
+    {
+        return new Doc('demo-style', $this->words('label.demo_reference_title'))
+            ->setProject($space)
+            ->write($this->words('label.demo_reference_summary'), $this->words('label.demo_reference_detail'));
     }
 
     // The machine and the actions it declared, offered on the automation space: a token drawn and never shown, so that nothing ever claims a run in its name

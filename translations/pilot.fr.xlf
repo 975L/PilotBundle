@@ -28,11 +28,11 @@
             </trans-unit>
             <trans-unit id="cO..VFR">
                 <source>description.guided_project_pilot_search</source>
-                <target>La recherche du tableau de bord retrouve une carte par ses mots, même terminée ; Donovan répond à une question d'après les cartes et dossiers que vous voyez.</target>
+                <target>La recherche du tableau de bord retrouve une carte par ses mots ou son numéro, même terminée ; Donovan répond à une question d'après les cartes et dossiers que vous voyez.</target>
             </trans-unit>
             <trans-unit id="r_OFpZK">
                 <source>description.guided_project_pilot_search_cards</source>
-                <target>La recherche du tableau de bord retrouve une carte par ses mots, même terminée.</target>
+                <target>La recherche du tableau de bord retrouve une carte par ses mots ou son numéro, même terminée.</target>
             </trans-unit>
             <trans-unit id="SzPLCOQ">
                 <source>description.guided_project_pilot_space</source>
@@ -228,7 +228,7 @@
             </trans-unit>
             <trans-unit id="DgZLF4D">
                 <source>description.guided_step_pilot_search_words</source>
-                <target>Quelques mots ou une question : les cartes qui les contiennent, même terminées, s'affichent dessous à la saisie.</target>
+                <target>Quelques mots ou le numéro d'une carte : les cartes trouvées, même terminées, s'affichent dessous à la saisie.</target>
             </trans-unit>
             <trans-unit id="oP7XhMF">
                 <source>description.guided_step_pilot_space_color</source>
@@ -825,6 +825,24 @@
                 <source>label.demo_feedback_photo</source>
                 <target>Ajouter une photo d'équipe</target>
             </trans-unit>
+            <trans-unit id="YHr_AnY">
+                <source>label.demo_reference_detail</source>
+                <target>## Ton
+
+- Des phrases courtes
+
+## Couleurs
+
+- Un vert profond, un fond clair</target>
+            </trans-unit>
+            <trans-unit id="pFdlBGg">
+                <source>label.demo_reference_summary</source>
+                <target>Le ton et les couleurs à suivre sur chaque page.</target>
+            </trans-unit>
+            <trans-unit id="dbg4Lhb">
+                <source>label.demo_reference_title</source>
+                <target>Charte du site</target>
+            </trans-unit>
             <trans-unit id=".mk86Xh">
                 <source>label.demo_run_done</source>
                 <target>Rapport écrit</target>
@@ -1243,7 +1261,7 @@
             </trans-unit>
             <trans-unit id="awTe5jo">
                 <source>label.guided_step_pilot_search_words</source>
-                <target>Tapez vos mots</target>
+                <target>Tapez vos mots ou un numéro</target>
             </trans-unit>
             <trans-unit id="FTS1fZ3">
                 <source>label.guided_step_pilot_space_color</source>
@@ -1459,7 +1477,7 @@
             </trans-unit>
             <trans-unit id="LnVyCF1">
                 <source>label.info_search</source>
-                <target>Retrouver une carte, même terminée.</target>
+                <target>Retrouver une carte par ses mots ou son numéro, même terminée.</target>
             </trans-unit>
             <trans-unit id="xe6IW.S">
                 <source>label.info_step_after</source>
@@ -1783,7 +1801,7 @@
             </trans-unit>
             <trans-unit id="wuLVBeQ">
                 <source>label.search_placeholder</source>
-                <target>Les mots d'une carte…</target>
+                <target>Les mots ou le numéro d'une carte…</target>
             </trans-unit>
             <trans-unit id="sKwVoqy">
                 <source>label.settings</source>

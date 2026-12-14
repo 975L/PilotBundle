@@ -345,7 +345,7 @@ class PilotController extends AbstractController
         ]);
     }
 
-    // Cards holding the words, from two letters, closed ones included; only the results when fetched while typing
+    // Cards holding the words or of the number typed, from two characters, closed ones included; only the results when fetched while typing
     #[Route('/pilot/search', name: 'pilot_search', methods: ['GET'])]
     public function search(Request $request): Response
     {

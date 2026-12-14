@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-14",
+        "description": [
+            {
+                "en": "Pilot: the dashboard's search now finds a card by its number too, typed alone or pasted as copied from the card.",
+                "fr": "Pilot : la recherche du tableau de bord retrouve désormais aussi une carte par son numéro, tapé seul ou collé tel que copié depuis la carte.",
+                "es": "Pilot: la búsqueda del panel ahora encuentra también una tarjeta por su número, escrito solo o pegado tal como se copia de la tarjeta."
+            }
+        ]
+    },
+    {
         "date": "2026-12-09",
         "description": [
             {

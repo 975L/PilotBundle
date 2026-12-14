@@ -13,6 +13,7 @@ namespace c975L\PilotBundle\Tests\Service;
 use c975L\PilotBundle\Entity\Action;
 use c975L\PilotBundle\Entity\Card;
 use c975L\PilotBundle\Entity\CardSet;
+use c975L\PilotBundle\Entity\Doc;
 use c975L\PilotBundle\Entity\Machine;
 use c975L\PilotBundle\Entity\Project;
 use c975L\PilotBundle\Entity\Run;
@@ -56,6 +57,18 @@ class PilotDemoFixtureProviderTest extends TestCase
         $this->assertSame('label.demo_waiting_designer', $cards['label.demo_card_launch']->getWaitingOn());
         $this->assertTrue($cards['label.demo_card_theme']->isDone());
         $this->assertFalse($home->isDone());
+    }
+
+    // The first space holds a reference no card points to, the only kind its page lists
+    public function testTheFirstSpaceHoldsAReferenceOfItsOwn(): void
+    {
+        $fixtures = $this->fixtures();
+        $attached = array_map(static fn (Card $card): ?Doc => $card->getDoc(), $this->ofClass($fixtures, Card::class));
+        $references = array_values(array_filter($this->ofClass($fixtures, Doc::class), static fn (Doc $doc): bool => !\in_array($doc, $attached, true)));
+
+        $this->assertCount(1, $references);
+        $this->assertSame('label.demo_reference_title', $references[0]->getTitle());
+        $this->assertSame('demo-site', $references[0]->getProject()->getSlug());
     }
 
     // The automation space shows a machine at work that never runs: offline for two days, its run already done with its report and the paths of its files, the other action left to launch

@@ -78,10 +78,10 @@ class PilotTools
         ], $this->projectRepository->findOrdered($scope));
     }
 
-    // Cards whose title or note holds the words, else the open cards of a space, else the open cards due today or late
+    // Cards whose title or note holds the words or whose number they are, else the open cards of a space, else the open cards due today or late
     /**
      * @param ?string $space  slug of a space, to list its open cards
-     * @param ?string $search words looked for in the titles and notes, closed cards included
+     * @param ?string $search words looked for in the titles and notes, or the number of a card, closed cards included
      *
      * @return list<array{id: ?int, title: string, space: string, collection: ?string, status: string, due: ?string, steps: string}>
      */

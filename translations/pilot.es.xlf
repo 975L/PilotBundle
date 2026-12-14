@@ -28,11 +28,11 @@
             </trans-unit>
             <trans-unit id="cO..VFR">
                 <source>description.guided_project_pilot_search</source>
-                <target>La búsqueda del panel encuentra una tarjeta por sus palabras, aunque esté terminada; Donovan responde a una pregunta a partir de las tarjetas y los expedientes que ve.</target>
+                <target>La búsqueda del panel encuentra una tarjeta por sus palabras o su número, aunque esté terminada; Donovan responde a una pregunta a partir de las tarjetas y los expedientes que ve.</target>
             </trans-unit>
             <trans-unit id="r_OFpZK">
                 <source>description.guided_project_pilot_search_cards</source>
-                <target>La búsqueda del panel encuentra una tarjeta por sus palabras, aunque esté terminada.</target>
+                <target>La búsqueda del panel encuentra una tarjeta por sus palabras o su número, aunque esté terminada.</target>
             </trans-unit>
             <trans-unit id="SzPLCOQ">
                 <source>description.guided_project_pilot_space</source>
@@ -228,7 +228,7 @@
             </trans-unit>
             <trans-unit id="DgZLF4D">
                 <source>description.guided_step_pilot_search_words</source>
-                <target>Unas palabras o una pregunta: las tarjetas que las contienen, incluso terminadas, aparecen debajo al escribir.</target>
+                <target>Unas palabras o el número de una tarjeta: las tarjetas encontradas, incluso terminadas, aparecen debajo al escribir.</target>
             </trans-unit>
             <trans-unit id="oP7XhMF">
                 <source>description.guided_step_pilot_space_color</source>
@@ -825,6 +825,24 @@
                 <source>label.demo_feedback_photo</source>
                 <target>Añadir una foto del equipo</target>
             </trans-unit>
+            <trans-unit id="YHr_AnY">
+                <source>label.demo_reference_detail</source>
+                <target>## Tono
+
+- Frases cortas
+
+## Colores
+
+- Un verde profundo, un fondo claro</target>
+            </trans-unit>
+            <trans-unit id="pFdlBGg">
+                <source>label.demo_reference_summary</source>
+                <target>El tono y los colores que seguir en cada página.</target>
+            </trans-unit>
+            <trans-unit id="dbg4Lhb">
+                <source>label.demo_reference_title</source>
+                <target>Guía de estilo del sitio</target>
+            </trans-unit>
             <trans-unit id=".mk86Xh">
                 <source>label.demo_run_done</source>
                 <target>Informe escrito</target>
@@ -1243,7 +1261,7 @@
             </trans-unit>
             <trans-unit id="awTe5jo">
                 <source>label.guided_step_pilot_search_words</source>
-                <target>Escriba sus palabras</target>
+                <target>Escriba sus palabras o un número</target>
             </trans-unit>
             <trans-unit id="FTS1fZ3">
                 <source>label.guided_step_pilot_space_color</source>
@@ -1459,7 +1477,7 @@
             </trans-unit>
             <trans-unit id="LnVyCF1">
                 <source>label.info_search</source>
-                <target>Encontrar una tarjeta, aunque esté terminada.</target>
+                <target>Encontrar una tarjeta por sus palabras o su número, aunque esté terminada.</target>
             </trans-unit>
             <trans-unit id="xe6IW.S">
                 <source>label.info_step_after</source>
@@ -1783,7 +1801,7 @@
             </trans-unit>
             <trans-unit id="wuLVBeQ">
                 <source>label.search_placeholder</source>
-                <target>Las palabras de una tarjeta…</target>
+                <target>Las palabras o el número de una tarjeta…</target>
             </trans-unit>
             <trans-unit id="sKwVoqy">
                 <source>label.settings</source>

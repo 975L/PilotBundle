@@ -228,6 +228,27 @@ class QueryTest extends TestCase
         $this->assertCount(3, $repository->search('item', new PilotScope(true)));
     }
 
+    // A card is found by its number, typed alone or as its page copies it, before the ones whose title holds it, within the scope only
+    public function testSearchFindsACardByItsNumber(): void
+    {
+        $user = new UserFixture();
+        $this->entityManager->persist($user);
+        $card = $this->card('catalog')->markDone(new \DateTimeImmutable('2026-12-14'));
+        $this->entityManager->flush();
+        $id = (int) $card->getId();
+        $holding = $this->card('item ' . $id);
+        $this->entityManager->flush();
+        $repository = new CardRepository($this->registry);
+        $all = new PilotScope(true);
+
+        $this->assertSame([$card, $holding], $repository->search((string) $id, $all));
+        foreach (['#%d', 'n° %d', 'Carte n° %d', 'Card no. %d', 'Tarjeta n.º %d', 'Card no. %d.12', '%d.12'] as $written) {
+            $this->assertSame([$card], $repository->search(sprintf($written, $id), $all), $written);
+        }
+        $this->assertSame([], $repository->search('version ' . $id, $all));
+        $this->assertSame([], $repository->search('#' . $id, new PilotScope(false, [], [(int) $this->project->getId()], $user)));
+    }
+
     // The cards waiting: for an answer or for a person a step's run asked for, open and seen by the account only
     public function testFindWaitingTakesTheCardsAStepWaitsOn(): void
     {

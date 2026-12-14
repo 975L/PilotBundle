@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.24.4
+
+Cards found by their number, a reference in the demo's first space
+
+- Card found by its number in the dashboard's search and by `pilot_cards`, typed alone, after a `#` or as copied from a card (14/12/2026)
+- Demo space holding a reference common to its cards (13/12/2026)
+
 ## v1.24.3
 
 EasyAdmin 5.11 required

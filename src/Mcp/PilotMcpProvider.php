@@ -38,7 +38,7 @@ class PilotMcpProvider implements McpToolProviderInterface
     public function getMcpTools(): iterable
     {
         yield new McpTool('pilot_spaces', 'Spaces', 'The spaces the account sees, with their open cards counted.', $this->pilotTools->spaces(...));
-        yield new McpTool('pilot_cards', 'Cards', 'Cards whose title or note holds the search words, else the open cards of a space, else every open card due today or late.', $this->pilotTools->cards(...));
+        yield new McpTool('pilot_cards', 'Cards', 'Cards whose title or note holds the search words, or whose number they are, else the open cards of a space, else every open card due today or late.', $this->pilotTools->cards(...));
         yield new McpTool('pilot_card', 'Card', 'A card as markdown, with the index of each step and comment, the number naming it whatever its place ("1772.12" is line 12 of card 1772), and a step\'s group and day.', $this->pilotTools->card(...));
         yield new McpTool('pilot_add_card', 'Add a card', 'Adds a card to a space, with an optional note, day (YYYY-MM-DD) and collection, whose checklist template lays its steps.', $this->pilotTools->addCard(...), true);
         yield new McpTool('pilot_tick_step', 'Tick a step', 'Ticks a step or a comment of a card by its index, or by its number given as line, or unticks it with done false; one already in that state is left as it is.', $this->pilotTools->tickStep(...), true);
