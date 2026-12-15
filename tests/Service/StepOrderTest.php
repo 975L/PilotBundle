@@ -261,4 +261,55 @@ class StepOrderTest extends TestCase
 
         $this->assertSame([['credit' => 'item-1', 'amount' => 400, 'guess' => true], ['credit' => 'item-2', 'amount' => 12]], array_column($card->getChecklist(), 'cost'));
     }
+
+    // A step whose text was changed in place on the template keeps its tick and takes the new text filled with the card's value, never laid a second time
+    public function testFromTemplateRetitlesATextStepChangedInPlace(): void
+    {
+        $project = new Project('catalog', 'Catalog');
+        $previous = [['title' => 'Build {item}', 'group' => 'Builds'], ['title' => 'Publish {item}', 'group' => 'Builds'], ['title' => 'Send', 'group' => 'Store']];
+        $template = new PlanTemplate('catalog', [['title' => 'Build {item}, checked', 'group' => 'Builds'], ['title' => 'Publish {item}', 'group' => 'Builds'], ['title' => 'Send', 'group' => 'Store'], ['title' => 'Share {item}', 'group' => 'Store']]);
+        $card = $this->card($project, $template, [['t' => 'Build item one', 'g' => 'Builds', 'done' => true], ['t' => 'Publish item one', 'g' => 'Builds'], ['t' => 'Send', 'g' => 'Store']]);
+        $run = $this->saveTemplate($card, $template, $previous);
+
+        $this->assertSame(['Build item one, checked', 'Publish item one', 'Send', 'Share item one'], array_column($card->getChecklist(), 't'));
+        $this->assertTrue($card->getChecklist()[0]['done'] ?? false);
+        $this->assertSame(1, $run->getStep());
+    }
+
+    // A step changed in place but moved to another group is another step: the new one laid, the ticked old one kept after
+    public function testFromTemplateLaysAStepMovedToAnotherGroup(): void
+    {
+        $project = new Project('catalog', 'Catalog');
+        $previous = [['title' => 'a', 'group' => 'Builds']];
+        $template = new PlanTemplate('catalog', [['title' => 'b', 'group' => 'Store']]);
+        $card = $this->card($project, $template, [['t' => 'a', 'g' => 'Builds', 'done' => true]]);
+        $this->saveTemplate($card, $template, $previous);
+
+        $this->assertSame(['b', 'a'], array_column($card->getChecklist(), 't'));
+    }
+
+    // An action step changed in place on the template is another step: the new one laid, the ticked old one kept after with its own action
+    public function testFromTemplateLaysAnActionStepChangedInPlace(): void
+    {
+        $project = new Project('catalog', 'Catalog');
+        $previous = [['title' => 'Build', 'action' => 'build']];
+        $template = new PlanTemplate('catalog', [['title' => 'Deploy', 'action' => 'deploy']]);
+        $card = $this->card($project, $template, [['t' => 'Build', 'action' => 'build', 'done' => true]]);
+        $this->saveTemplate($card, $template, $previous);
+
+        $this->assertSame(['deploy', 'build'], array_column($card->getChecklist(), 'action'));
+    }
+
+    // A {variable} no regex group can be named after is read as plain text, the step still retitled in place
+    public function testFromTemplateRetitlesAStepWithANumberedVariable(): void
+    {
+        $project = new Project('catalog', 'Catalog');
+        $previous = [['title' => 'Build {1}']];
+        $template = new PlanTemplate('catalog', [['title' => 'Build {1} again']]);
+        $card = $this->card($project, $template, [['t' => 'Build item-1', 'done' => true]]);
+        $this->saveTemplate($card, $template, $previous);
+
+        $this->assertSame(['Build item-1'], array_column($card->getChecklist(), 't'));
+        $this->assertTrue($card->getChecklist()[0]['done'] ?? false);
+    }
 }

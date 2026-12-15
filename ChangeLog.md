@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.24.5
+
+Step changed in place on a template kept on its cards with its tick
+
+- A checklist template step whose text was changed in place, in the same group, retitled on its open cards with its tick instead of laid a second time (15/12/2026)
+- A step added to a checklist template filled with the {variables} its cards' steps already gave in their text, rather than with the card's title (15/12/2026)
+
 ## v1.24.4
 
 Cards found by their number, a reference in the demo's first space

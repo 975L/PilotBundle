@@ -77,34 +77,38 @@ class StepOrder
         $dropped = [];
         foreach ($this->cardRepository->findOpenOfTemplate($template) as $card) {
             $images = $card->getFeedbackImages();
-            $this->relay($card, $steps, $current, $before);
+            $this->relay($card, $steps, $current, $before, $previous);
             $dropped = [...$dropped, ...array_diff($images, $card->getFeedbackImages())];
         }
 
         return $dropped;
     }
 
-    // One card laid again after its template: shared steps as they were, one naming an action under its template step's title, in their template step's group and spending its cost (a title holding {variables} known by the text that fills it), new ones filled with the values the card's steps already give, or the card's title on a card laid outside any plan
+    // One card laid again after its template: shared steps as they were, one naming an action or whose text was changed in place on the template under its template step's title, in their template step's group and spending its cost (a title holding {variables} known by the text that fills it), new ones filled with the values the card's steps already give, or the card's title on a card laid outside any plan
     /**
      * @param list<array{title: string, action?: string, params?: array<string, string>, after?: list<int>, group?: string, cost?: array{credit: string, amount: int}}> $steps
      * @param list<string>                                                                                                                                              $current
      * @param list<string>                                                                                                                                              $before
+     * @param list<array{title: string, action?: string, group?: string}>                                                                                               $previous
      */
-    private function relay(Card $card, array $steps, array $current, array $before): void
+    private function relay(Card $card, array $steps, array $current, array $before, array $previous): void
     {
         $own = $card->getChecklist();
         $keys = self::keys($own);
         $current = self::filled($current, $keys);
-        $removed = array_diff(self::filled($before, $keys), $current);
-        $values = array_merge([], ...array_map(static fn (array $step): array => $step['params'] ?? [], $own));
+        $was = self::filled($before, $keys);
+        $removed = array_diff($was, $current);
+        $values = [...self::captured($previous, $was), ...array_merge([], ...array_map(static fn (array $step): array => $step['params'] ?? [], $own))];
         $title = null === $card->getPlan() ? $card->getTitle() : null;
         $free = $keys;
         $laid = [];
         $from = [];
         foreach ($steps as $position => $step) {
             $index = self::take($free, $current[$position]);
+            $renamed = null === $index ? self::renamed($free, $removed, $was[$position] ?? null, $previous[$position] ?? null, $step) : null;
+            $index ??= $renamed;
             $from[] = $index;
-            $laid[] = self::costed(self::grouped(null === $index ? self::fresh($step, $values, $title) : self::retitled($own[$index], $step, $values), $step), $step);
+            $laid[] = self::costed(self::grouped(null === $index ? self::fresh($step, $values, $title) : self::retitled($own[$index], $step, $values, null !== $renamed), $step), $step);
         }
         foreach ($free as $index => $key) {
             if ((!\in_array($key, $removed, true) && !\in_array($key, $current, true)) || ($own[$index]['done'] ?? false)) {
@@ -168,7 +172,7 @@ class StepOrder
         return $item;
     }
 
-    // A shared step known by its action taking the title its template step now gives, filled with its own values first, then those of the card's steps; a step known by its text, or whose new title keeps a {variable} unfilled, keeps its own
+    // A shared step known by its action, or whose text was changed in place on the template, taking the title its template step now gives, filled with its own values first, then those of the card's steps; a step known by its text, or whose new title keeps a {variable} unfilled, keeps its own
     /**
      * @param array{t: string, action?: string, params?: array<string, string>} $item
      * @param array{title: string, action?: string}                             $step
@@ -176,14 +180,51 @@ class StepOrder
      *
      * @return array{t: string, action?: string, params?: array<string, string>}
      */
-    private static function retitled(array $item, array $step, array $values): array
+    private static function retitled(array $item, array $step, array $values, bool $renamed = false): array
     {
         $title = self::fresh($step, [...$values, ...$item['params'] ?? []])['t'];
-        if ('' !== ($item['action'] ?? '') && 1 !== preg_match('/\{\w+\}/', $title)) {
+        if (('' !== ($item['action'] ?? '') || $renamed) && 1 !== preg_match('/\{\w+\}/', $title)) {
             $item['t'] = $title;
         }
 
         return $item;
+    }
+
+    // Index of the card step the template step at the same place named before, when that one left the template and both are text steps of the same group: a step whose text was changed on the template, taken with its tick; null otherwise
+    /**
+     * @param array<int, string>                          $free
+     * @param array<int, string>                          $removed
+     * @param array{action?: string, group?: string}|null $old
+     * @param array{action?: string, group?: string}      $step
+     */
+    private static function renamed(array &$free, array $removed, ?string $was, ?array $old, array $step): ?int
+    {
+        if (null === $was || null === $old || !\in_array($was, $removed, true) || '' !== ($old['action'] ?? '') . ($step['action'] ?? '') || ($old['group'] ?? '') !== ($step['group'] ?? '')) {
+            return null;
+        }
+
+        return self::take($free, $was);
+    }
+
+    // Values of the {variables} the card's steps gave in their text, read against the titles of the template steps they were laid from; a {variable} no group can be named after is read as plain text
+    /**
+     * @param list<array{title: string}> $previous
+     * @param list<string>               $was
+     *
+     * @return array<string, string>
+     */
+    private static function captured(array $previous, array $was): array
+    {
+        $values = [];
+        foreach ($previous as $position => $step) {
+            $key = $was[$position] ?? '';
+            $pattern = '/^' . preg_replace('/\\\\\{([^\W\d]\w{0,31})\\\\\}/', '(?<$1>.+?)', preg_quote($step['title'], '/')) . '$/Jsu';
+            if (str_starts_with($key, 'text:') && str_contains($step['title'], '{') && 1 === preg_match($pattern, substr($key, 5), $match)) {
+                $values = [...array_filter($match, is_string(...), \ARRAY_FILTER_USE_KEY), ...$values];
+            }
+        }
+
+        return $values;
     }
 
     // Index of the first step of the given key not taken yet, taken from now on, null when none is left

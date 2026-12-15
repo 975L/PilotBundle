@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-15",
+        "description": [
+            {
+                "en": "Pilot: changing the text of a step on a checklist template no longer adds it a second time to its cards: the step takes the new text and keeps its tick.",
+                "fr": "Pilot : modifier le texte d'une étape d'un modèle de checklist ne l'ajoute plus une seconde fois sur ses cartes : l'étape prend le nouveau texte et garde sa coche.",
+                "es": "Pilot: cambiar el texto de un paso de una plantilla de checklist ya no lo añade una segunda vez a sus tarjetas: el paso toma el nuevo texto y conserva su marca."
+            }
+        ]
+    },
+    {
         "date": "2026-12-14",
         "description": [
             {
