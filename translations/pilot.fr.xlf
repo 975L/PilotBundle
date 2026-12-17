@@ -260,7 +260,7 @@
             </trans-unit>
             <trans-unit id="PGIQxDL">
                 <source>description.guided_step_pilot_steps_edit</source>
-                <target>Un double-clic sur une étape modifie son texte, son groupe et son action machine ; un appui long du doigt la copie, et la déplace parmi les étapes si le doigt glisse.</target>
+                <target>Un double-clic sur une étape modifie son texte, son groupe et son action machine ; un appui long du doigt la copie, et la déplace parmi les étapes, jusque dans un autre groupe qu'elle prend, si le doigt glisse.</target>
             </trans-unit>
             <trans-unit id="rlwMvLX">
                 <source>description.guided_step_pilot_steps_feedback</source>

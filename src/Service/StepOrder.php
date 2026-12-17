@@ -24,11 +24,14 @@ class StepOrder
     ) {
     }
 
-    // Puts the card's steps in the given order of their current indices; a card following a checklist template keeps the template's order, changed on the template only
-    /** @param list<int> $order */
-    public function reorder(Card $card, array $order): Card
+    // Puts the card's steps in the given order of their current indices, each taking the group given beside it when groups are given; a card following a checklist template keeps the template's order, changed on the template only
+    /**
+     * @param list<int>    $order
+     * @param list<string> $groups
+     */
+    public function reorder(Card $card, array $order, array $groups = []): Card
     {
-        return self::templated($card) ? $card : $card->reorderSteps($order);
+        return self::templated($card) ? $card : $card->reorderSteps($order, $groups);
     }
 
     // Moves a step one place up, like any new order; a step and a feedback never swap

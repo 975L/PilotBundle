@@ -30,9 +30,9 @@ class StepOrderTest extends TestCase
         $template = new PlanTemplate('catalog', [['title' => 'a'], ['title' => 'b']]);
         $card = new Card($project, 'item-1')->follow($template)->setChecklist([['t' => 'a'], ['t' => 'b']]);
 
-        new StepOrder($this->createStub(CardRepository::class), new MockClock('2026-11-19 10:00'))->reorder($card, [1, 0]);
+        new StepOrder($this->createStub(CardRepository::class), new MockClock('2026-11-19 10:00'))->reorder($card, [1, 0], ['Book', 'Book']);
 
-        $this->assertSame(['a', 'b'], array_column($card->getChecklist(), 't'));
+        $this->assertSame([['t' => 'a'], ['t' => 'b']], Lines::bare($card->getChecklist()));
         $this->assertSame(['a', 'b'], array_column($template->getSteps(), 'title'));
     }
 

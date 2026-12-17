@@ -134,6 +134,20 @@ class PilotControllerEditTest extends TestCase
         $this->assertSame([], $card->getFeedback());
     }
 
+    // Steps reordered by dragging, one dropped from the steps out of any group into a group's list taking its group, the other groups kept
+    public function testStepOrderTakesTheGroupOfItsList(): void
+    {
+        $controller = $this->controller();
+        $apply = new \ReflectionMethod($controller, 'apply');
+        $card = $this->card()->setChecklist([['t' => 'a'], ['t' => 'b', 'g' => 'Book'], ['t' => 'c']]);
+
+        $apply->invoke($controller, $card, 'steporder', new Request(request: ['order' => ['2', '0', '1'], 'group' => ['', '', 'Book']]));
+        $this->assertSame([['t' => 'c'], ['t' => 'a'], ['t' => 'b', 'g' => 'Book']], Lines::bare($card->getChecklist()));
+
+        $apply->invoke($controller, $card, 'steporder', new Request(request: ['order' => ['0', '2', '1'], 'group' => ['', 'Book', 'Book']]));
+        $this->assertSame([['t' => 'c'], ['t' => 'b', 'g' => 'Book'], ['t' => 'a', 'g' => 'Book']], Lines::bare($card->getChecklist()));
+    }
+
     // A group taken apart by its heading, then another removed with its steps
     public function testGroupDelete(): void
     {

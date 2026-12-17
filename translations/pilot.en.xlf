@@ -260,7 +260,7 @@
             </trans-unit>
             <trans-unit id="PGIQxDL">
                 <source>description.guided_step_pilot_steps_edit</source>
-                <target>A double click on a step edits its text, its group and its machine action; a long press of the finger copies it, and moves it among the steps if the finger slides.</target>
+                <target>A double click on a step edits its text, its group and its machine action; a long press of the finger copies it, and moves it among the steps, into another group it then takes, if the finger slides.</target>
             </trans-unit>
             <trans-unit id="rlwMvLX">
                 <source>description.guided_step_pilot_steps_feedback</source>

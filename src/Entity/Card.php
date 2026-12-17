@@ -486,12 +486,10 @@ class Card implements \Stringable
         if (!isset($this->checklist[$index]) || $this->isFeedback($index) || $this->isTemplateStep($index)) {
             return $this;
         }
-        $group = mb_substr(trim((string) $group), 0, 100);
-        unset($this->checklist[$index]['g']);
+        $group = $this->groupStep($index, (string) $group);
         if ('' === $group) {
             return $this;
         }
-        $this->checklist[$index]['g'] = $group;
         $others = array_values(array_diff(array_keys(array_filter($this->getSteps(), static fn (array $step): bool => $group === ($step['g'] ?? null))), [$index]));
         if ([] === $others || \in_array($index + 1, $others, true) || \in_array($index - 1, $others, true)) {
             return $this;
@@ -501,6 +499,18 @@ class Card implements \Stringable
         array_splice($order, (int) array_search($last, $order, true) + 1, 0, [$index]);
 
         return $this->reorderSteps($order);
+    }
+
+    // The step taken into the group named, trimmed and cut to its length, or out of any when empty; the name kept given back
+    private function groupStep(int $index, string $group): string
+    {
+        $group = mb_substr(trim($group), 0, 100);
+        unset($this->checklist[$index]['g']);
+        if ('' !== $group) {
+            $this->checklist[$index]['g'] = $group;
+        }
+
+        return $group;
     }
 
     // A group of steps taken apart, its steps left out of any group, or removed with its steps and their screenshots, never while one of their runs is under way; refused on a card following a checklist template, which takes its steps from it alone
@@ -939,16 +949,25 @@ class Card implements \Stringable
         }
     }
 
-    // Puts the steps in a new order, given as their current indices, the feedback left out of it kept after; the runs follow the step they do; anything but a full reordering is ignored
-    /** @param list<int> $order */
-    public function reorderSteps(array $order): static
+    // Puts the steps in a new order, given as their current indices, the feedback left out of it kept after, each step taking the group given beside it when groups are given for all (dropped in another group's list), a step of the card's template keeping its own; the runs follow the step they do; anything but a full reordering is ignored
+    /**
+     * @param list<int>    $order
+     * @param list<string> $groups
+     */
+    public function reorderSteps(array $order, array $groups = []): static
     {
+        $regroup = [] !== $groups && \count($groups) === \count($order) ? array_combine($order, $groups) : [];
         $order = [...$order, ...array_values(array_diff(array_keys($this->getFeedback()), $order))];
         $indices = array_keys($this->checklist);
         $sorted = $order;
         sort($sorted);
         if ($sorted !== $indices) {
             return $this;
+        }
+        foreach ($regroup as $index => $group) {
+            if (!$this->isFeedback($index) && !$this->isTemplateStep($index)) {
+                $this->groupStep($index, $group);
+            }
         }
         $this->checklist = array_map(fn (int $index): array => $this->checklist[$index], $order);
         $moved = array_flip($order);

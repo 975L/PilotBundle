@@ -260,7 +260,7 @@
             </trans-unit>
             <trans-unit id="PGIQxDL">
                 <source>description.guided_step_pilot_steps_edit</source>
-                <target>Un doble clic en un paso modifica su texto, su grupo y su acción de máquina; una pulsación larga del dedo lo copia, y lo mueve entre los pasos si el dedo se desliza.</target>
+                <target>Un doble clic en un paso modifica su texto, su grupo y su acción de máquina; una pulsación larga del dedo lo copia, y lo mueve entre los pasos, hasta otro grupo que toma, si el dedo se desliza.</target>
             </trans-unit>
             <trans-unit id="rlwMvLX">
                 <source>description.guided_step_pilot_steps_feedback</source>

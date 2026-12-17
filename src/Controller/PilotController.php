@@ -726,7 +726,7 @@ class PilotController extends AbstractController
             'stepedit' => $this->stepEdit($card, $request),
             'stepdue' => $card->setStepDue($request->request->getInt('index', -1), $this->day($request->request->getString('due'))),
             'tostep' => $card->feedbackToStep($request->request->getInt('index', -1)),
-            'steporder' => $this->stepOrder->reorder($card, array_values(array_map(intval(...), array_filter($request->request->all('order'), is_numeric(...))))),
+            'steporder' => $this->stepOrder->reorder($card, array_values(array_map(intval(...), array_filter($request->request->all('order'), is_numeric(...)))), array_values(array_filter($request->request->all('group'), is_string(...)))),
             'groupdelete' => $card->removeStepGroup($request->request->getString('group'), $request->request->getBoolean('steps'), $this->clock->now()),
             'step' => $this->cardFlow->tick($card, $request->request->getInt('index', -1)),
             'runstep' => $this->cardFlow->runStep($card, $request->request->getInt('index', -1)),

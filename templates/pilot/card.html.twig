@@ -228,7 +228,7 @@
                     {% endfor %}
                 {% endif %}
             {% endif %}
-            <ul class="pilot-bare-list pilot-mb-xs">
+            <ul class="pilot-bare-list pilot-mb-xs" data-pilot-step-group="{{ run.group }}">
             {% for part in run.parts %}
                 {% if part.folded %}
                 <li class="pilot-steps-done pilot-mb-xs">

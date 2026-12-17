@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-17",
+        "description": [
+            {
+                "en": "Pilot: a step can now be dragged from one group of a card to another, or out of a group, and takes the group of the place where it is dropped.",
+                "fr": "Pilot : une étape peut désormais être glissée d'un groupe de la carte à un autre, ou hors d'un groupe, et prend le groupe de l'endroit où elle est déposée.",
+                "es": "Pilot: un paso ahora puede arrastrarse de un grupo de la tarjeta a otro, o fuera de un grupo, y toma el grupo del lugar donde se suelta."
+            }
+        ]
+    },
+    {
         "date": "2026-12-15",
         "description": [
             {

@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.24.7
+
+Step dragged into another group of its card
+
+- Step dragged from one list of a card to another, taking the group of the list it is dropped in (17/12/2026)
+
 ## v1.24.6
 
 Fewer queries on the dashboard and the settings

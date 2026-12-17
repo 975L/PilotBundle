@@ -252,6 +252,22 @@ class CardTest extends TestCase
         $this->assertSame(['c', 'a', 'b'], array_column($card->getChecklist(), 't'));
     }
 
+    // Steps reordered with a group given beside each take it, an empty one leaving them out of any; groups not given for all, or a partial order, change no group
+    public function testReorderStepsWithTheirGroups(): void
+    {
+        $card = new Card(new Project('catalog', 'Catalog'), 'item-1')->setChecklist([['t' => 'a'], ['t' => 'b', 'g' => 'Book'], ['t' => 'c'], ['t' => 'feedback-1', 'feedback' => true]]);
+
+        $card->reorderSteps([0, 2, 1], ['', 'Book', ' Book ']);
+        $this->assertSame([['t' => 'a'], ['t' => 'c', 'g' => 'Book'], ['t' => 'b', 'g' => 'Book'], ['t' => 'feedback-1', 'feedback' => true]], Lines::bare($card->getChecklist()));
+
+        $card->reorderSteps([1, 0, 2], ['']);
+        $this->assertSame(['c', 'a', 'b'], array_column(array_values($card->getSteps()), 't'));
+        $this->assertSame('Book', $card->getChecklist()[0]['g']);
+
+        $card->reorderSteps([1, 0], ['Shop', 'Shop']);
+        $this->assertSame([['t' => 'c', 'g' => 'Book'], ['t' => 'a'], ['t' => 'b', 'g' => 'Book']], Lines::bare(array_values($card->getSteps())));
+    }
+
     // A step's machine action is set, changed with its parameters dropped, or removed by an empty value
     public function testSetStepAction(): void
     {
