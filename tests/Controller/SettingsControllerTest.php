@@ -13,6 +13,7 @@ namespace c975L\PilotBundle\Tests\Controller;
 use c975L\ConfigBundle\Service\VaultEncryptor;
 use c975L\PilotBundle\Controller\SettingsController;
 use c975L\PilotBundle\Entity\Credit;
+use c975L\PilotBundle\Entity\PlanTemplate;
 use c975L\PilotBundle\Entity\Project;
 use c975L\PilotBundle\Repository\CardRepository;
 use c975L\PilotBundle\Repository\CreditRepository;
@@ -22,7 +23,9 @@ use c975L\PilotBundle\Service\Credit\ElevenLabsReader;
 use c975L\PilotBundle\Service\CreditRefresher;
 use c975L\PilotBundle\Service\SettingsKinds;
 use c975L\PilotBundle\Tests\Fixtures\PilotTestStubs;
+use c975L\PilotBundle\Tests\Fixtures\TestEntityManager;
 use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 use Symfony\Component\Clock\MockClock;
@@ -40,6 +43,30 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 class SettingsControllerTest extends TestCase
 {
     use PilotTestStubs;
+
+    // A kind offered to some spaces lists its rows with their spaces, no query per row, in its order
+    #[RequiresPhpExtension('pdo_sqlite')]
+    public function testTheRowsComeWithTheirSpaces(): void
+    {
+        $entityManager = TestEntityManager::create(true);
+        $project = new Project('catalog', 'Catalog');
+        $entityManager->persist($project);
+        foreach (['item-2', 'item-1'] as $name) {
+            $template = new PlanTemplate($name, [['title' => 'a']]);
+            $template->addProject($project);
+            $entityManager->persist($template);
+        }
+        $entityManager->flush();
+        $entityManager->clear();
+        $controller = $this->controller($entityManager, $this->createStub(UrlGeneratorInterface::class), new Session(new MockArraySessionStorage()));
+
+        $rows = new \ReflectionMethod(SettingsController::class, 'rows')->invoke($controller, new SettingsKinds()->get('template'));
+
+        $this->assertSame(['item-1', 'item-2'], array_map(static fn (PlanTemplate $template): string => $template->getName(), $rows));
+        foreach ($rows as $template) {
+            $this->assertTrue($template->getProjects()->isInitialized());
+        }
+    }
 
     // A remembered login opens the piloting pages but not the settings, which ask for a login typed in this session
     public function testRememberedLoginKeptOutOfSettings(): void

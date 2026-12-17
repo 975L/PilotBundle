@@ -69,8 +69,27 @@ class SettingsController extends AbstractController
         return $this->page('@c975LPilot/pilot/settings/list.html.twig', [
             'kind' => $kind,
             'settings' => $settings,
-            'rows' => $this->entityManager->getRepository($settings['class'])->findBy([], $settings['sort']),
+            'rows' => $this->rows($settings),
         ]);
+    }
+
+    // The rows of a kind in its order, with the spaces each is offered to read with it when it has any, rather than one query per row
+    /**
+     * @param array{class: class-string, sort: array<string, string>} $settings
+     *
+     * @return list<object>
+     */
+    private function rows(array $settings): array
+    {
+        $builder = $this->entityManager->createQueryBuilder()->select('r')->from($settings['class'], 'r');
+        if ($this->entityManager->getClassMetadata($settings['class'])->hasAssociation('projects')) {
+            $builder->addSelect('rp')->leftJoin('r.projects', 'rp');
+        }
+        foreach ($settings['sort'] as $field => $direction) {
+            $builder->addOrderBy('r.' . $field, 'DESC' === $direction ? \SortDirection::Descending : \SortDirection::Ascending);
+        }
+
+        return $builder->getQuery()->getResult();
     }
 
     // A new row of a kind made here (not an action, which a machine declares); a machine's token shown once

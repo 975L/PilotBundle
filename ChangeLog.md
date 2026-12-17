@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.24.6
+
+Fewer queries on the dashboard and the settings
+
+- Dashboard reading each dated card's plan, template and collection with it (17/12/2026)
+- Settings lists reading each row's spaces with it (17/12/2026)
+
 ## v1.24.5
 
 Step changed in place on a template kept on its cards with its tick

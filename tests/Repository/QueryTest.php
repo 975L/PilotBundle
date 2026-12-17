@@ -177,6 +177,28 @@ class QueryTest extends TestCase
         $this->assertSame(120, $repository->typicalSeconds('build'));
     }
 
+    // The dashboard's dated cards come with their plan, its template and their collection, no query per card as it reads them
+    public function testTheDatedCardsComeWithTheirPlanAndCollection(): void
+    {
+        $template = new PlanTemplate('catalog', [['title' => 'a']]);
+        $cardSet = new CardSet($this->project, 'item-set');
+        $this->entityManager->persist($template);
+        $this->entityManager->persist($cardSet);
+        $planned = $this->card('item-1')->placeIn(new Plan($template, $this->project, 'item-1'), 0)->setDue(new \DateTimeImmutable('2026-11-20'))->setCardSet($cardSet);
+        $this->entityManager->persist($planned->getPlan());
+        $this->entityManager->flush();
+        $this->entityManager->clear();
+
+        $cards = new CardRepository($this->registry)->findDatedUntil(new \DateTimeImmutable('2026-11-30'), new PilotScope(true));
+
+        $this->assertCount(1, $cards);
+        $unitOfWork = $this->entityManager->getUnitOfWork();
+        foreach ([$cards[0]->getPlan(), $cards[0]->getTemplate(), $cards[0]->getCardSet()] as $related) {
+            $this->assertNotNull($related);
+            $this->assertFalse($unitOfWork->isUninitializedObject($related));
+        }
+    }
+
     // The open card of each plan of the template counts as the template's
     public function testFindOpenOfTemplateKeepsThePlansCards(): void
     {

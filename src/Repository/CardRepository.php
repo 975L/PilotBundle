@@ -58,12 +58,16 @@ class CardRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    // Open dated cards with their project, among those the account sees, by date
+    // Open dated cards with their project, among those the account sees, by date - with their plan, template and collection too, which the dashboard reads of every card
     private function dated(PilotScope $scope): QueryBuilder
     {
         return $scope->restrictCards($this->createQueryBuilder('c'))
-            ->addSelect('p')
+            ->addSelect('p', 'datedPlan', 'datedPlanTemplate', 'datedTemplate', 'datedCardSet')
             ->join('c.project', 'p')
+            ->leftJoin('c.plan', 'datedPlan')
+            ->leftJoin('datedPlan.template', 'datedPlanTemplate')
+            ->leftJoin('c.template', 'datedTemplate')
+            ->leftJoin('c.cardSet', 'datedCardSet')
             ->andWhere('c.due IS NOT NULL OR c.stepDue IS NOT NULL')
             ->andWhere('c.status NOT IN (:closed)')
             ->setParameter('closed', CardStatus::closedValues())
