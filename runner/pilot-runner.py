@@ -267,37 +267,45 @@ def execute(site, actions, run):
     params, error = check_params(action, run.get('params') or {})
     if error:
         return 'blocked', error, [], {}
-    workdir = Path(site['workdir']) / f'card-{run["card"]}'
-    workdir.mkdir(parents=True, exist_ok=True)
-
-    # The card's context as {title}, {note}, {due}, {project}, {doc}, a parameter of the same name winning
-    context = {key: str(run.get(key) or '') for key in ('title', 'note', 'due', 'project', 'doc', 'requester')}
-    values = {**context, **params, 'workdir': str(workdir)}
+    workdir, values = workspace(site, run, params)
     outputs = [('?' if o.startswith('?') else '') + os.path.expanduser(fill(o.removeprefix('?'), values)) for o in action.get('outputs', [])]
-
-    # The card's file laid in the work folder, for the action to read it and send it back if it changes it
-    if run.get('doc') and run.get('docMarkdown'):
-        (workdir / f'{run["doc"]}.doc.md').write_text(run['docMarkdown'], encoding='utf-8')
     argv, prompt_path = command(action, values, run, params, workdir)
     if argv is None:
         return 'blocked', 'No agent under agent: in runner.yaml to follow the recipe', [], {}
     start = time.time()
     code, log, said = follow(site, run, argv, prompt_path, workdir, action.get('timeout') or (action.get('agent') or {}).get('timeout'))
-    failed = said.pop('failed', None)
-    if failed:
-        return 'failed', failed, [], said
-    blocked = said.pop('blocked', None)
-    if blocked:
-        return 'blocked', blocked, [], said
-    if code != 0:
-        # The last line the command printed is its reason, shown on the card
-        reason = next((line for line in reversed(log) if line.strip() and not any(pattern.match(line.strip()) for pattern in (PROGRESS, TITLE, RESULT, FEEDBACK, SPENT, BALANCE, FILE, LINK, FAILED, BLOCKED))), f'Exit code {code}')
-        return 'failed', reason[:255], [], said
+    ended = verdict(code, log, said)
+    if ended:
+        return (*ended, [], said)
     found, missing = collect(outputs, workdir, run['id'], start)
     if missing:
         return 'failed', 'Missing output: ' + ', '.join(missing), [], said
     upload(site, run, found)
     return 'done', f'Done in {round(time.time() - start)} s', found, said
+
+
+# The card's folder, made if needed with the card's file laid in it for the action to read it and send it back if it changes it, and the values filling the arguments: the card's {title}, {note}, {due}, {project}, {doc}, {requester}, a parameter of the same name winning, and {workdir}
+def workspace(site, run, params):
+    workdir = Path(site['workdir']) / f'card-{run["card"]}'
+    workdir.mkdir(parents=True, exist_ok=True)
+    context = {key: str(run.get(key) or '') for key in ('title', 'note', 'due', 'project', 'doc', 'requester')}
+    if run.get('doc') and run.get('docMarkdown'):
+        (workdir / f'{run["doc"]}.doc.md').write_text(run['docMarkdown'], encoding='utf-8')
+    return workdir, {**context, **params, 'workdir': str(workdir)}
+
+
+# The (status, message) a command ends with before its outputs are looked at: a "FAILED: reason" or "BLOCKED: reason" line, else a non-zero exit code with the last line it printed as reason; None when it ended well
+def verdict(code, log, said):
+    failed = said.pop('failed', None)
+    if failed:
+        return 'failed', failed
+    blocked = said.pop('blocked', None)
+    if blocked:
+        return 'blocked', blocked
+    if code != 0:
+        reason = next((line for line in reversed(log) if line.strip() and not any(pattern.match(line.strip()) for pattern in (PROGRESS, TITLE, RESULT, FEEDBACK, SPENT, BALANCE, FILE, LINK, FAILED, BLOCKED))), f'Exit code {code}')
+        return 'failed', reason[:255]
+    return None
 
 
 # The command of an action and the file its standard input reads: a script's argv from actions.yaml, or for a recipe the agent's argv from runner.yaml (its browser arguments added when the recipe asks for one) reading the prompt written in the card's folder, never passed as an argument that a long note would overflow; no argv when no agent is set
@@ -327,38 +335,16 @@ def prompt(action, run, params, workdir):
 
 # Runs the command in the card's folder with its sign of life, relaying its progress, the site's address, who asked for the run and the credit its step spends in PILOT_URL, PILOT_REQUESTER and PILOT_CREDIT, stopped past its timeout in seconds when one is valid; returns its exit code (127 when it cannot start), its last lines and what its lines told
 def follow(site, run, argv, prompt_path, workdir, timeout=None):
-    stdin = open(prompt_path, 'rb') if prompt_path else None
     env = {**os.environ, 'PILOT_URL': site['url'], 'PILOT_REQUESTER': str(run.get('requester') or ''), 'PILOT_CREDIT': str(run.get('credit') or '')}
     said = {'title': None, 'result': None, 'feedback': {}, 'spent': {}, 'balance': {}, 'files': [], 'links': [], 'failed': None, 'blocked': None}
-    try:
-        process = subprocess.Popen(argv, cwd=workdir, env=env, start_new_session=True, stdin=stdin, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                   text=True, bufsize=1, preexec_fn=die_with_parent if os.name == 'posix' else None)
-    except OSError as error:
+    process, error = launch(argv, prompt_path, workdir, env)
+    if process is None:
         return 127, [f'Cannot start {argv[0]}: {error}'], said
-    finally:
-        if stdin:
-            stdin.close()
     stop = threading.Event()
     threading.Thread(target=heartbeat, args=(site, run['id'], process, stop), daemon=True).start()
-    log = deque(maxlen=200)
     expired = threading.Event()
-    limit = seconds(timeout)
-
-    # Only a command still running when the time is up counts as stopped, one ending meanwhile keeping its own result
-    def expire():
-        if process.poll() is None:
-            expired.set()
-            stop_group(process)
-    timer = threading.Timer(limit, expire) if limit else None
-    if timer:
-        timer.start()
-    for line in process.stdout:
-        line = line.rstrip('\n')
-        log.append(line)
-        heard(line, said)
-        match = PROGRESS.match(line)
-        if match:
-            api(site, f'/runs/{run["id"]}/progress', {'progress': int(match.group(1)), 'message': match.group(2) or ''})
+    timer = watchdog(process, seconds(timeout), expired)
+    log = relay(site, run, process, said)
     code = process.wait()
     process.stdout.close()
     stop.set()
@@ -370,6 +356,50 @@ def follow(site, run, argv, prompt_path, workdir, timeout=None):
         log.append(f'Stopped after {timeout} s')
         code = code or 1
     return code, log, said
+
+
+# Starts the command as an argument list, never through a shell, its program found by its absolute path when named bare, its standard input reading the prompt; returns (process, None), or (None, error) when it cannot start
+def launch(argv, prompt_path, workdir, env):
+    program = argv[0] if os.sep in argv[0] or (os.altsep and os.altsep in argv[0]) else shutil.which(argv[0], path=env.get('PATH'))
+    if program is None:
+        return None, 'not found in PATH'
+    stdin = open(prompt_path, 'rb') if prompt_path else None
+    try:
+        # The argv comes from actions.yaml or runner.yaml on this machine, the site's values only filling it once checked against their declared pattern (check_params)
+        return subprocess.Popen([program, *argv[1:]], cwd=workdir, env=env, start_new_session=True, stdin=stdin, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,  # nosec B603
+                                text=True, bufsize=1, preexec_fn=die_with_parent if os.name == 'posix' else None), None
+    except OSError as error:
+        return None, error
+    finally:
+        if stdin:
+            stdin.close()
+
+
+# Stops the command past its limit in seconds, only one still running when the time is up counting as stopped, one ending meanwhile keeping its own result; no timer without a valid limit
+def watchdog(process, limit, expired):
+    if not limit:
+        return None
+
+    def expire():
+        if process.poll() is None:
+            expired.set()
+            stop_group(process)
+    timer = threading.Timer(limit, expire)
+    timer.start()
+    return timer
+
+
+# Reads the command's lines to its end, each one heard and its progress relayed to the site; returns its last lines
+def relay(site, run, process, said):
+    log = deque(maxlen=200)
+    for line in process.stdout:
+        line = line.rstrip('\n')
+        log.append(line)
+        heard(line, said)
+        match = PROGRESS.match(line)
+        if match:
+            api(site, f'/runs/{run["id"]}/progress', {'progress': int(match.group(1)), 'message': match.group(2) or ''})
+    return log
 
 
 # What a line of the command tells the site beyond its log: the reason of a "FAILED: reason" or "BLOCKED: reason" line, the card's new title, a feedback it leaves open with the reason, an amount spent on a credit, the balance left on a credit, the last one read kept, a file it wrote (FILE <absolute path>, only named on its step), a link left under its step (LINK <url> [words])
@@ -480,23 +510,29 @@ def claim(site, actions):
     response = api(site, '/claim', {'actions': declared(actions), **({'only': shared} if RUNNING else {})})
     if response is None:
         return False
-    site['parallel'] = max(1, int(response.headers.get('X-Pilot-Parallel', '1') or 1))
-    if response.status_code == 204:
-        return False
-    if response.status_code != 200:
-        print(f'Claim refused ({site["url"]}): HTTP {response.status_code}', flush=True)
-        return False
-    # An answer that is no JSON (a site error, a login page) skips the round instead of stopping the runner
-    try:
-        run = response.json()
-    except ValueError:
-        print(f'Claim unreadable ({site["url"]}): the answer is no JSON', flush=True)
+    run = claimed(site, response)
+    if run is None:
         return False
     print(f'Run {run["id"]} ({site["url"]}): {run["action"]} ({run["title"]})', flush=True)
     thread = threading.Thread(target=carry_out, args=(site, actions, run), daemon=True)
     RUNNING.append((thread, bool((actions.get(run['action']) or {}).get('exclusive'))))
     thread.start()
     return True
+
+
+# The run a claim answer hands over, None when there is none (HTTP 204), the site refused or answered no JSON (a site error, a login page), skipping the round instead of stopping the runner; the parallel runs the site allows this machine kept on the site
+def claimed(site, response):
+    site['parallel'] = max(1, int(response.headers.get('X-Pilot-Parallel', '1') or 1))
+    if response.status_code == 204:
+        return None
+    if response.status_code != 200:
+        print(f'Claim refused ({site["url"]}): HTTP {response.status_code}', flush=True)
+        return None
+    try:
+        return response.json()
+    except ValueError:
+        print(f'Claim unreadable ({site["url"]}): the answer is no JSON', flush=True)
+        return None
 
 
 # A claimed run executed then reported, in its own thread
@@ -544,8 +580,11 @@ Environment=PILOT_HOME={CONFIG}
 [Install]
 WantedBy=default.target
 ''', encoding='utf-8')
-    subprocess.run(['systemctl', '--user', 'daemon-reload'], check=True)
-    subprocess.run(['systemctl', '--user', 'enable', '--now', 'pilot-runner'], check=True)
+    systemctl = shutil.which('systemctl')
+    if systemctl is None:
+        sys.exit(f'Service written to {UNIT}, but no systemctl to start it')
+    subprocess.run([systemctl, '--user', 'daemon-reload'], check=True)  # nosec B603: fixed program and arguments
+    subprocess.run([systemctl, '--user', 'enable', '--now', 'pilot-runner'], check=True)  # nosec B603: fixed program and arguments
     print(f'Service written to {UNIT} and started: journalctl --user -u pilot-runner -f')
 
 

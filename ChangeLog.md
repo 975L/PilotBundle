@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.24.8
+
+Runner programs started by their absolute path, its long functions split
+
+- Runner and opening handler starting their programs by their absolute path, a tool missing on the computer skipped or reported instead of a traceback (18/12/2026)
+- Runner's run, command following and claim split into shorter functions (18/12/2026)
+
 ## v1.24.7
 
 Step dragged into another group of its card

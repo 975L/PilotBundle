@@ -274,6 +274,34 @@ class RunTest(unittest.TestCase):
 
         self.assertEqual('done', runner.execute(self.site, {'say': action}, run)[0])
 
+    # Checks a program named bare is found by its absolute path in PATH, and one found nowhere fails its run with that reason
+    def test_bare_program(self):
+        run = {'id': 12, 'card': 8, 'action': 'bare', 'params': {}}
+        action = {'argv': [Path(sys.executable).name, '-c', 'print("FILE /tmp/bare.txt")']}
+        with mock.patch.dict(os.environ, {'PATH': str(Path(sys.executable).parent)}):
+            status, _, _, said = runner.execute(self.site, {'bare': action}, run)
+        self.assertEqual(('done', ['/tmp/bare.txt']), (status, said['files']))
+
+        status, message, _, _ = runner.execute(self.site, {'gone': {'argv': ['no-such-program-item-1']}}, {**run, 'action': 'gone'})
+        self.assertEqual(('failed', 'Cannot start no-such-program-item-1: not found in PATH'), (status, message))
+
+
+class ClaimTest(unittest.TestCase):
+    # Checks a claim answer gives its run only on HTTP 200 with JSON, the parallel runs the site allows kept on the site
+    def test_claimed(self):
+        site = {'url': 'https://pilot.example.com'}
+        answer = mock.Mock(status_code=200, headers={'X-Pilot-Parallel': '3'})
+        answer.json.return_value = {'id': 1}
+        self.assertEqual({'id': 1}, runner.claimed(site, answer))
+        self.assertEqual(3, site['parallel'])
+
+        with mock.patch('builtins.print'):
+            self.assertIsNone(runner.claimed(site, mock.Mock(status_code=204, headers={})))
+            self.assertIsNone(runner.claimed(site, mock.Mock(status_code=500, headers={})))
+            self.assertEqual(1, site['parallel'])
+            answer.json.side_effect = ValueError
+            self.assertIsNone(runner.claimed(site, answer))
+
 
 if __name__ == '__main__':
     unittest.main()

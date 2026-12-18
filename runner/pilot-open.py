@@ -2,6 +2,7 @@
 # Opening handler of c975l/pilot-bundle: a "pilot-open:///path" link clicked under a step opens that folder in the file manager or that file in its usual application, on the computer of whoever clicks it, only under one of the folders the "open:" list of runner.yaml names, in the pilot home (pilot_home.py: $PILOT_HOME, default ~/Pilot), never a program or a script; --install declares the handler to the desktop for the current user.
 
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -44,10 +45,25 @@ def refusal(path, allowed):
     return None
 
 
-# Hands the folder or the file to the desktop's own opener
+# The desktop's own opener of each system, a fixed name never taken from the link
+OPENERS = {'darwin': 'open', 'win32': 'explorer'}
+
+
+# Hands the folder or the file, a resolved path refusal() let through, to the desktop's opener found by its absolute path
 def open_path(path):
-    opener = {'darwin': ['open'], 'win32': ['explorer']}.get(sys.platform, ['xdg-open'])
-    subprocess.Popen([*opener, str(path)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    opener = shutil.which(OPENERS.get(sys.platform, 'xdg-open'))
+    if opener is None:
+        sys.exit(f'{path} not opened: no opener found on this computer')
+    subprocess.Popen([opener, str(path)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)  # nosec B603: fixed opener, path checked by refusal()
+
+
+# Runs a desktop tool found by its absolute path with fixed arguments; False when the computer lacks it
+def desktop(name, *args, check=False):
+    tool = shutil.which(name)
+    if tool is None:
+        return False
+    subprocess.run([tool, *args], check=check)  # nosec B603: fixed tool, arguments built here
+    return True
 
 
 # Declares the handler of pilot-open:// links for the current user, the configuration folder kept for the clicks to come
@@ -61,8 +77,9 @@ def install():
         'NoDisplay=true',
         f'MimeType=x-scheme-handler/{SCHEME};',
     ]) + '\n', encoding='utf-8')
-    subprocess.run(['xdg-mime', 'default', DESKTOP.name, f'x-scheme-handler/{SCHEME}'], check=True)
-    subprocess.run(['update-desktop-database', str(DESKTOP.parent)], check=False)
+    if not desktop('xdg-mime', 'default', DESKTOP.name, f'x-scheme-handler/{SCHEME}', check=True):
+        sys.exit(f'No xdg-mime to declare the handler written to {DESKTOP}')
+    desktop('update-desktop-database', str(DESKTOP.parent))
     print(f'{SCHEME}:// links now open through {DESKTOP}; list the folders allowed under "open:" in {CONFIG}/runner.yaml')
 
 
@@ -77,7 +94,7 @@ def main():
         sys.exit(f'Not a {SCHEME}:// link: {sys.argv[1]}')
     reason = refusal(path, roots())
     if reason:
-        subprocess.run(['notify-send', 'Pilot', reason], check=False)
+        desktop('notify-send', 'Pilot', reason)
         sys.exit(reason)
     open_path(path)
 
