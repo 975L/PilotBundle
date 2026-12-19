@@ -10,15 +10,17 @@
 
 namespace c975L\PilotBundle\Management;
 
-use c975L\ConfigBundle\Management\GuidedProjectProviderInterface;
+use c975L\ConfigBundle\Management\AbstractGuidedProjectProvider;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\PilotBundle\Controller\PilotController;
 use c975L\PilotBundle\Service\PilotAsk;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 // This bundle's guided projects, in the 12000 block GuidedProjectProviderInterface reserves them, walked on the piloting pages where the layout mounts the panel. Only the opening step carries an url: the space and the card are then the ones the user clicks, a project never guessing which
-class PilotGuidedProjectProvider implements GuidedProjectProviderInterface
+class PilotGuidedProjectProvider extends AbstractGuidedProjectProvider
 {
+    protected const string TRANSLATION_DOMAIN = 'pilot';
+
     // The way into a space from the column of the spaces, its first link standing for whichever the user picks
     private const string SPACE = '.pilot-project-link';
 
@@ -148,30 +150,5 @@ class PilotGuidedProjectProvider implements GuidedProjectProviderInterface
     private function dashboard(): string
     {
         return $this->urlGenerator->generate(PilotController::DASHBOARD_ROUTE);
-    }
-
-    // A project and its steps, every key named after its slug, a null role offering it to whoever opens the projects' page
-    /** @param list<array<string, string>> $steps */
-    private static function project(string $name, int $order, ?string $role, array $steps): array
-    {
-        return [
-            'slug' => str_replace('_', '-', $name),
-            'label' => 'label.guided_project_' . $name,
-            'description' => 'description.guided_project_' . $name,
-            'translation_domain' => 'pilot',
-            'order' => $order,
-            'role' => $role,
-            'steps' => array_map(static function (array $step) use ($name): array {
-                $key = $step['key'];
-                unset($step['key']);
-
-                return [
-                    'label' => 'label.guided_step_' . $name . '_' . $key,
-                    'description' => 'description.guided_step_' . $name . '_' . $key,
-                    'narration' => 'narration.guided_step_' . $name . '_' . $key,
-                    ...$step,
-                ];
-            }, $steps),
-        ];
     }
 }

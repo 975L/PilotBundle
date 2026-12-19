@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.24.9
+
+Guided projects moved onto CoreBundle's base
+
+- Moved the guided projects onto CoreBundle's `AbstractGuidedProjectProvider` (19/12/2026)
+- Required `c975l/core-bundle` ^1.123 (19/12/2026)
+
 ## v1.24.8
 
 Runner programs started by their absolute path, its long functions split
