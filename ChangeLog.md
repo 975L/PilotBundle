@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.24.11
+
+Demo card with grouped steps, actions and a credit, shown in the README
+
+- Demo automation space holding a card whose steps are gathered in groups, five of them leading to a machine action and two spending a nearly used up credit (21/12/2026)
+- README showing a card opened (21/12/2026)
+
 ## v1.24.10
 
 Slogan added to the README

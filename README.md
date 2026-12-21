@@ -22,6 +22,8 @@
 
 > **TL;DR** — PilotBundle adds piloting pages at `/pilot`, outside the back office, where each space gathers its cards with their steps, deadlines and feedback, shared with the members you add. It rests on [CoreBundle](https://github.com/975L/CoreBundle) for the accounts, the back office and the MCP endpoint. Require the package, run the migration, import the routes and open `/pilot`.
 
+<p align="center"><img src=".github/images/card.webp" alt="A card: its steps in groups, the machine action of each and what it spends of a credit" width="520"></p>
+
 ## What you get
 
 - Spaces holding their cards in collections, on pages of their own at `/pilot`.

@@ -13,6 +13,7 @@ namespace c975L\PilotBundle\Tests\Service;
 use c975L\PilotBundle\Entity\Action;
 use c975L\PilotBundle\Entity\Card;
 use c975L\PilotBundle\Entity\CardSet;
+use c975L\PilotBundle\Entity\Credit;
 use c975L\PilotBundle\Entity\Doc;
 use c975L\PilotBundle\Entity\Machine;
 use c975L\PilotBundle\Entity\Project;
@@ -82,8 +83,9 @@ class PilotDemoFixtureProviderTest extends TestCase
         }
 
         $this->assertSame('2026-11-19 10:00', $machine->getLastSeenAt()->format('Y-m-d H:i'));
-        $this->assertSame(['demo-report', 'demo-export'], array_keys($machine->getCapabilities()));
-        $this->assertSame(['demo-report', 'demo-export'], array_map(static fn (Action $action): string => $action->getKey(), $this->ofClass($fixtures, Action::class)));
+        $actions = ['demo-report', 'demo-export', 'demo-layout', 'demo-files', 'demo-publish', 'demo-audio', 'demo-shop'];
+        $this->assertSame($actions, array_keys($machine->getCapabilities()));
+        $this->assertSame($actions, array_map(static fn (Action $action): string => $action->getKey(), $this->ofClass($fixtures, Action::class)));
 
         $report = $cards['label.demo_card_report'];
         $run = $this->ofClass($fixtures, Run::class)[0];
@@ -98,6 +100,29 @@ class PilotDemoFixtureProviderTest extends TestCase
         $this->assertSame('demo-export', $export->getSteps()[0]['action']);
         $this->assertCount(0, $export->getRuns());
         $this->assertCount(1, $this->ofClass($fixtures, Run::class));
+    }
+
+    // The edition card shows a full checklist: steps gathered in groups, machine actions, and voiced steps spending a credit nearly used up
+    public function testTheEditionCardGroupsItsStepsAndSpendsACredit(): void
+    {
+        $fixtures = $this->fixtures();
+        $cards = [];
+        foreach ($this->ofClass($fixtures, Card::class) as $card) {
+            $cards[$card->getTitle()] = $card;
+        }
+        $steps = $cards['label.demo_card_edition']->getSteps();
+        $credit = $this->ofClass($fixtures, Credit::class)[0];
+
+        $this->assertCount(10, $steps);
+        $this->assertSame(['label.demo_group_content', 'label.demo_group_publication', 'label.demo_group_audio', 'label.demo_group_shops'], array_values(array_unique(array_column($steps, 'g'))));
+        $this->assertSame('label.demo_group_content', $steps[3]['g']);
+        $this->assertSame('label.demo_group_publication', $steps[4]['g']);
+        $this->assertTrue($steps[0]['done']);
+        $this->assertSame('demo-layout', $steps[1]['action']);
+        $this->assertSame(['credit' => 'demo-voice', 'amount' => 4800], $steps[6]['cost']);
+        $this->assertSame(['credit' => 'demo-voice', 'amount' => 600], $steps[9]['cost']);
+        $this->assertSame('demo-voice', $credit->getKey());
+        $this->assertSame(18, $credit->getRemaining());
     }
 
     // The provider, its words left as their keys and its day fixed

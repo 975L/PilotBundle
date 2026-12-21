@@ -742,13 +742,33 @@
                 <source>label.credits_refresh</source>
                 <target>Mettre à jour les soldes</target>
             </trans-unit>
+            <trans-unit id="JLzQxa3">
+                <source>label.demo_action_audio</source>
+                <target>Enregistrer la voix</target>
+            </trans-unit>
             <trans-unit id="N86zpT2">
                 <source>label.demo_action_export</source>
                 <target>Exporter les fiches</target>
             </trans-unit>
+            <trans-unit id="csBlcAf">
+                <source>label.demo_action_files</source>
+                <target>Exporter les fichiers</target>
+            </trans-unit>
+            <trans-unit id="DPleXq8">
+                <source>label.demo_action_layout</source>
+                <target>Mettre en pages</target>
+            </trans-unit>
+            <trans-unit id="kgz9845">
+                <source>label.demo_action_publish</source>
+                <target>Publier</target>
+            </trans-unit>
             <trans-unit id="kUYOwKX">
                 <source>label.demo_action_report</source>
                 <target>Construire le rapport</target>
+            </trans-unit>
+            <trans-unit id="f01lNDt">
+                <source>label.demo_action_shop</source>
+                <target>Mettre en vente</target>
             </trans-unit>
             <trans-unit id="w8P9WZl">
                 <source>label.demo_card_contact</source>
@@ -757,6 +777,10 @@
             <trans-unit id="wgRNw9b">
                 <source>label.demo_card_domain</source>
                 <target>Renouveler le nom de domaine</target>
+            </trans-unit>
+            <trans-unit id="6QJe9Np">
+                <source>label.demo_card_edition</source>
+                <target>Publier item-1 en anglais</target>
             </trans-unit>
             <trans-unit id="UZoRPYK">
                 <source>label.demo_card_export</source>
@@ -798,6 +822,10 @@
                 <source>label.demo_collection_tasks</source>
                 <target>Tâches</target>
             </trans-unit>
+            <trans-unit id="e4XInNe">
+                <source>label.demo_credit_voice</source>
+                <target>Voix IA</target>
+            </trans-unit>
             <trans-unit id="tzZ1lsO">
                 <source>label.demo_doc_detail</source>
                 <target>## Fermées
@@ -824,6 +852,22 @@
             <trans-unit id="4OICjkr">
                 <source>label.demo_feedback_photo</source>
                 <target>Ajouter une photo d'équipe</target>
+            </trans-unit>
+            <trans-unit id="EvB6Vrm">
+                <source>label.demo_group_audio</source>
+                <target>Audio</target>
+            </trans-unit>
+            <trans-unit id="O4Gl5AI">
+                <source>label.demo_group_content</source>
+                <target>Contenu</target>
+            </trans-unit>
+            <trans-unit id="qJdVOkR">
+                <source>label.demo_group_publication</source>
+                <target>Publication</target>
+            </trans-unit>
+            <trans-unit id="XB_jqSz">
+                <source>label.demo_group_shops</source>
+                <target>Boutiques</target>
             </trans-unit>
             <trans-unit id="YHr_AnY">
                 <source>label.demo_reference_detail</source>
@@ -875,9 +919,21 @@
                 <source>label.demo_step_fields</source>
                 <target>Choisir les champs</target>
             </trans-unit>
+            <trans-unit id="1sPBvcl">
+                <source>label.demo_step_files</source>
+                <target>Exporter le PDF et l'EPUB</target>
+            </trans-unit>
             <trans-unit id="2.VqRZJ">
                 <source>label.demo_step_gather</source>
                 <target>Rassembler les chiffres</target>
+            </trans-unit>
+            <trans-unit id="Ekby9CI">
+                <source>label.demo_step_layout</source>
+                <target>Mettre en pages</target>
+            </trans-unit>
+            <trans-unit id="aV9OupL">
+                <source>label.demo_step_layout_check</source>
+                <target>Relire la mise en pages</target>
             </trans-unit>
             <trans-unit id="WVqhQRz">
                 <source>label.demo_step_outline</source>
@@ -891,9 +947,25 @@
                 <source>label.demo_step_photos</source>
                 <target>Photos</target>
             </trans-unit>
+            <trans-unit id="l8NkfKO">
+                <source>label.demo_step_podcast</source>
+                <target>Programmer l'épisode du podcast</target>
+            </trans-unit>
             <trans-unit id="ORWUYAm">
                 <source>label.demo_step_price</source>
                 <target>Prix</target>
+            </trans-unit>
+            <trans-unit id="GyDCgUy">
+                <source>label.demo_step_print</source>
+                <target>Envoyer à l'impression</target>
+            </trans-unit>
+            <trans-unit id="E0sX9Mr">
+                <source>label.demo_step_publish</source>
+                <target>Publier la fiche sur le site</target>
+            </trans-unit>
+            <trans-unit id="9jZDCvk">
+                <source>label.demo_step_quiz</source>
+                <target>Doubler le quiz</target>
             </trans-unit>
             <trans-unit id="fb5rVTh">
                 <source>label.demo_step_read</source>
@@ -903,6 +975,10 @@
                 <source>label.demo_step_review</source>
                 <target>Relire</target>
             </trans-unit>
+            <trans-unit id="RJM5D_U">
+                <source>label.demo_step_shop</source>
+                <target>Mettre en vente dans la boutique</target>
+            </trans-unit>
             <trans-unit id="KV0bqiF">
                 <source>label.demo_step_test</source>
                 <target>Envoyer un message d'essai</target>
@@ -910,6 +986,14 @@
             <trans-unit id="e6XfVjR">
                 <source>label.demo_step_texts</source>
                 <target>Écrire les textes</target>
+            </trans-unit>
+            <trans-unit id="LuksI5R">
+                <source>label.demo_step_translate</source>
+                <target>Traduire le texte</target>
+            </trans-unit>
+            <trans-unit id="kjZM5o.">
+                <source>label.demo_step_voice</source>
+                <target>Enregistrer la voix</target>
             </trans-unit>
             <trans-unit id="8KdIXb_">
                 <source>label.demo_waiting_designer</source>
