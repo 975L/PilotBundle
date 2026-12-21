@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.24.10
+
+Slogan added to the README
+
+- Added the "Trello meets Notion, on steroids" slogan to the README (21/12/2026)
+
 ## v1.24.9
 
 Guided projects moved onto CoreBundle's base

@@ -8,6 +8,8 @@
 
 <p align="center"><img src=".github/images/PilotBundle.svg" alt="PilotBundle"></p>
 
+## Trello meets Notion, on steroids
+
 **Your site keeps its own projects as cards, shared between the members of each space, with steps, deadlines and feedback, and steps a machine of yours can carry out.**
 
 **[Bundle page](https://bundles.975l.com/en/pages/pilot-bundle) · [Tutorials](https://bundles.975l.com/en/tutoriels/pilot-bundle) · [Live demo](https://bundles.975l.com/demo/) · [Demo back-office](https://bundles.975l.com/demo/login)**
