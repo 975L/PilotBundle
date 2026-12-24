@@ -141,8 +141,6 @@ def recipe_of(path, agent):
     if error:
         return None, error
     label = head.get('label') or path.stem
-    if len(str(label)) > LABEL_MAX or len(str(head.get('help') or '')) > HELP_MAX:
-        return None, f'label over {LABEL_MAX} or help over {HELP_MAX} characters'
     params = {**(head.get('params') or {}), 'comment': '.{0,2000}'}
     return {**head, 'label': label, 'card': head.get('card', True), 'exclusive': head.get('exclusive', bool(head.get('browser'))), 'params': params,
             'recipe': parts.group(2).strip(), 'agent': agent or {}}, None
@@ -446,10 +444,15 @@ def upload(site, run, paths):
             print(f'Could not send {path}: {error}', flush=True)
 
 
+# A text cut to the length the site keeps, one too long never costing its action
+def cut(text, limit):
+    return text if text is None or len(str(text)) <= limit else str(text)[:limit - 1].rstrip() + '…'
+
+
 # Actions declared to the site in the file's order: label, parameters given by the step naming the action (the comment coming only from the card's open feedback), card: true for one working on the card itself, help shown on hover; the site chooses on which projects each one is offered
 def declared(actions):
-    return {key: {'label': action.get('label', key), 'params': [name for name in action.get('params', {}) if name != 'comment'],
-                  'card': bool(action.get('card')), 'help': action.get('help')}
+    return {key: {'label': cut(action.get('label', key), LABEL_MAX), 'params': [name for name in action.get('params', {}) if name != 'comment'],
+                  'card': bool(action.get('card')), 'help': cut(action.get('help'), HELP_MAX)}
             for key, action in actions.items()}
 
 

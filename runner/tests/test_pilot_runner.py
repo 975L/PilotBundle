@@ -74,7 +74,6 @@ class RecipesTest(unittest.TestCase):
             (Path(folder) / 'no-head.md').write_text('Just text\n')
             (Path(folder) / 'Bad_Name.md').write_text(RECIPE)
             (Path(folder) / 'item-build.md').write_text(RECIPE)
-            (Path(folder) / 'too-long.md').write_text('---\nlabel: ' + 'x' * 101 + '\n---\nText\n')
             found = runner.recipes(folder, taken={'item-build'}, agent={'argv': ['agent']})
 
         self.assertEqual(['item-review'], list(found))
@@ -84,6 +83,16 @@ class RecipesTest(unittest.TestCase):
         self.assertEqual({'item': 'item-\\d+', 'comment': '.{0,2000}'}, recipe['params'])
         self.assertEqual('Read the sheet of the item.', recipe['recipe'])
         self.assertEqual({'label': 'Review the item', 'params': ['item'], 'card': True, 'help': None}, runner.declared(found)['item-review'])
+
+    # Checks a label or a help over what the site keeps is cut, its action still declared, one at the limit staying whole
+    def test_recipe_too_long(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / 'item-long.md').write_text('---\nlabel: ' + 'x' * 101 + '\nhelp: ' + 'y' * 256 + '\n---\nText\n')
+            (Path(folder) / 'item-limit.md').write_text('---\nlabel: ' + 'x' * 100 + '\nhelp: ' + 'y' * 255 + '\n---\nText\n')
+            found = runner.declared(runner.recipes(folder))
+
+        self.assertEqual(('x' * 99 + '…', 'y' * 254 + '…'), (found['item-long']['label'], found['item-long']['help']))
+        self.assertEqual(('x' * 100, 'y' * 255), (found['item-limit']['label'], found['item-limit']['help']))
 
     # Checks a recipe left aside is reported once, not at every round
     def test_recipes_reported_once(self):

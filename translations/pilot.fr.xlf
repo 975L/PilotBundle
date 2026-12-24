@@ -1849,7 +1849,7 @@
             </trans-unit>
             <trans-unit id="9afTgjT">
                 <source>label.run_no_machine</source>
-                <target>aucune machine en ligne</target>
+                <target>aucune machine en ligne pour cette action</target>
             </trans-unit>
             <trans-unit id="6VKEpHg">
                 <source>label.run_queued</source>

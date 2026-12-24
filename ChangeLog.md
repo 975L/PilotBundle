@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.24.13
+
+Recipe kept when its label or help is too long
+
+- Reference runner cutting a label or a help over the length the site keeps, instead of leaving the recipe aside (24/12/2026)
+- Step waiting for a machine telling that none online runs its action (24/12/2026)
+
 ## v1.24.12
 
 Under development warning and Composer stability settings removed

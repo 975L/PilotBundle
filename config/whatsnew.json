@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-24",
+        "description": [
+            {
+                "en": "Pilot: a step waiting for a machine now says that no machine online runs its action, instead of suggesting that every machine is off.",
+                "fr": "Pilot : une étape qui attend une machine dit maintenant qu'aucune machine en ligne ne fait son action, au lieu de laisser croire que toutes sont éteintes.",
+                "es": "Pilot: un paso que espera una máquina indica ahora que ninguna máquina en línea realiza su acción, en lugar de dar a entender que todas están apagadas."
+            }
+        ]
+    },
+    {
         "date": "2026-12-17",
         "description": [
             {
