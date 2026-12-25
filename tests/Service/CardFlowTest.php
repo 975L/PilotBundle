@@ -23,6 +23,7 @@ use c975L\PilotBundle\Exception\FlowException;
 use c975L\PilotBundle\Repository\ActionRepository;
 use c975L\PilotBundle\Service\CardFlow;
 use c975L\PilotBundle\Tests\Fixtures\Lines;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Clock\MockClock;
@@ -375,6 +376,70 @@ class CardFlowTest extends TestCase
         $this->assertSame([['t' => 'Study', 'action' => 'study']], Lines::bare($this->card->getSteps()));
     }
 
+    // After a run, another action chosen takes the feedback on its own step, the one an earlier hand-over left used again, while the last action or none takes the last run up again
+    public function testTreatFeedbackByAnotherActionThanTheLastRun(): void
+    {
+        $project = $this->card->getProject();
+        $actions = $this->createStub(ActionRepository::class);
+        $actions->method('findOneBy')->willReturnCallback(static fn (array $criteria): Action => new Action($criteria['key'])->declare(ucfirst((string) $criteria['key']), [])->addProject($project));
+        $flow = new CardFlow(new MockClock('2026-11-17 10:00'), null, $actions);
+        $this->card->addFeedback('Image 3');
+
+        $steps = [];
+        foreach (['study', 'work', '', 'work', 'study'] as $action) {
+            $run = $flow->treatFeedback($this->card, null, $action);
+            $steps[] = [$run->getAction(), $run->getStep()];
+            $this->finish($run, RunStatus::Done);
+            $flow->runFinished($run);
+        }
+
+        $this->assertSame([['study', 0], ['work', 1], ['work', 1], ['work', 1], ['study', 0]], $steps);
+        $this->assertCount(2, $this->card->getSteps());
+    }
+
+    // A step planned with the action chosen but never run keeps its work to do, the feedback going on a step of its own
+    public function testTreatFeedbackLeavesAPlannedStepToDo(): void
+    {
+        $this->card->setChecklist([['t' => 'Work', 'action' => 'work']])->addFeedback('Image 3');
+
+        $run = $this->flowLabelling('Work')->treatFeedback($this->card, null, 'work');
+        $this->finish($run, RunStatus::Done);
+        $this->flow->runFinished($run);
+
+        $this->assertSame(1, $run->getStep());
+        $this->assertSame([false, true], array_map(static fn (array $step): bool => $step['done'] ?? false, $this->card->getSteps()));
+    }
+
+    // A label declared with spaces around it finds its step again, a blank one names the step after the action's key and leaves the other steps alone
+    #[TestWith([' Work ', 'Work', 'Work'])]
+    #[TestWith([' ', 'work', 'copy'])]
+    public function testTreatFeedbackByAnActionLabelledWithSpaces(string $label, string $work, string $copy): void
+    {
+        $this->card->setChecklist([['t' => 'first', 'action' => 'hello'], ['t' => 'second', 'action' => 'copy']])->addFeedback('Image 3');
+        $flow = $this->flowLabelling($label);
+        foreach (['work', 'copy', 'work'] as $action) {
+            $run = $flow->treatFeedback($this->card, null, $action);
+            $this->finish($run, RunStatus::Done);
+            $flow->runFinished($run);
+        }
+
+        $steps = array_values(array_map(static fn (array $step): array => [$step['t'], $step['action'] ?? null], $this->card->getSteps()));
+        $this->assertSame([['first', 'hello'], ['second', 'copy'], [$work, 'work'], [$copy, 'copy']], $steps);
+    }
+
+    // On a card following a template, another action than the last run's is refused, even one a step of the template names
+    public function testTreatFeedbackByAnotherActionRefusedOnATemplate(): void
+    {
+        $this->card->follow(new PlanTemplate('catalog-checklist', []))->setChecklist([['t' => 'first', 'action' => 'hello'], ['t' => 'copy', 'action' => 'copy']]);
+        $run = $this->flow->runStep($this->card, 0);
+        $this->finish($run, RunStatus::Done);
+        $this->flow->runFinished($run);
+        $this->card->addFeedback('Image 3');
+
+        $this->expectException(FlowException::class);
+        $this->flow->treatFeedback($this->card, null, 'copy');
+    }
+
     // A failed run ticks nothing of the feedback it was handed
     public function testFeedbackSettledByAFailedRun(): void
     {
@@ -477,6 +542,16 @@ class CardFlowTest extends TestCase
         $run = $this->flow->entrust($this->card, 'hello', [], 'Hello');
         $this->finish($run, RunStatus::Done);
         $this->flow->runFinished($run);
+    }
+
+    // A flow whose card's space is offered any action asked for, under the label given
+    private function flowLabelling(string $label): CardFlow
+    {
+        $project = $this->card->getProject();
+        $actions = $this->createStub(ActionRepository::class);
+        $actions->method('findOneBy')->willReturnCallback(static fn (array $criteria): Action => new Action($criteria['key'])->declare($label, [])->addProject($project));
+
+        return new CardFlow(new MockClock('2026-11-17 10:00'), null, $actions);
     }
 
     // Two machine steps queued on the card, one after the other, the second needing nothing

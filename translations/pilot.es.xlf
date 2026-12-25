@@ -200,7 +200,7 @@
             </trans-unit>
             <trans-unit id="4ls75K7">
                 <source>description.guided_step_pilot_run_feedback</source>
-                <target>Tras la ejecución, los comentarios abiertos vuelven a la máquina, todos o los de un mismo origen, y ella marca los que trató; el mensaje de un visitante espera antes a ser aceptado.</target>
+                <target>Tras la ejecución, los comentarios abiertos vuelven a la máquina, todos o los de un mismo origen, con la misma acción u otra, y ella marca los que trató; el mensaje de un visitante espera antes a ser aceptado.</target>
             </trans-unit>
             <trans-unit id="c67Awuv">
                 <source>description.guided_step_pilot_run_finished</source>
@@ -1545,7 +1545,7 @@
             </trans-unit>
             <trans-unit id="vULSJYl">
                 <source>label.info_feedback_run</source>
-                <target>La máquina retoma la última acción de la tarjeta haciendo solo lo que piden los comentarios abiertos, marca los que trató y dice por qué deja los demás</target>
+                <target>La máquina ejecuta la acción elegida, por defecto la última de la tarjeta, haciendo solo lo que piden los comentarios abiertos, marca los que trató y dice por qué deja los demás</target>
             </trans-unit>
             <trans-unit id="yWLyDrm">
                 <source>label.info_group_delete</source>

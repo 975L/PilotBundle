@@ -16,6 +16,11 @@
                 "en": "Pilot: cards and references now share one sequence of numbers, so a number alone names one or the other, for an agent as in the dashboard's search. Cards keep their numbers, references take new ones.",
                 "fr": "Pilot : les cartes et les références partagent désormais une seule suite de numéros : un numéro seul désigne l'une ou l'autre, pour un agent comme dans la recherche du tableau de bord. Les cartes gardent leur numéro, les références en prennent un nouveau.",
                 "es": "Pilot: las tarjetas y las referencias comparten ahora una sola serie de números: un número basta para designar una u otra, para un agente y en la búsqueda del panel. Las tarjetas conservan su número y las referencias reciben uno nuevo."
+            },
+            {
+                "en": "Pilot: when handing comments to a machine, the action can now be chosen on a card already run too, to have work done after a study for instance.",
+                "fr": "Pilot : en confiant les commentaires à une machine, l'action se choisit désormais aussi sur une carte déjà traitée, par exemple pour faire travailler après une étude.",
+                "es": "Pilot: al confiar los comentarios a una máquina, la acción ahora también se elige en una tarjeta ya tratada, por ejemplo para hacer el trabajo tras un estudio."
             }
         ]
     },

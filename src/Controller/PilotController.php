@@ -486,11 +486,11 @@ class PilotController extends AbstractController
         ]);
     }
 
-    // The actions the feedback can be handed to on a card without a run to take up again: those asking for no value, none on a card taking its steps from a template
+    // The actions the feedback can be handed to: those asking for no value, none on a card taking its steps from a template, left to its last run's action
     /** @return array<string, string> label by key */
     private function feedbackActions(Card $card, ActionOffer $actionOffer): array
     {
-        if (0 === $card->getFeedbackReady() || null !== $card->getFeedbackRun() || !$card->takesStepsByHand()) {
+        if (0 === $card->getFeedbackReady() || !$card->takesStepsByHand()) {
             return [];
         }
 

@@ -260,7 +260,7 @@
         {% endif %}
         {% endif %}
 
-        {# The feedback on the card (a fix, an idea), ticked once dealt with; a box to tick opens a done card again; the open lines handed to the machine at once, to the action of its last run or, without one, to the action chosen, all of them or those of one origin, each ticked once done or kept with the machine's reason #}
+        {# The feedback on the card (a fix, an idea), ticked once dealt with; a box to tick opens a done card again; the open lines handed to the machine at once, to the action chosen, the one of its last run first, all of them or those of one origin, each ticked once done or kept with the machine's reason #}
         {% set feedback_run = can.run and card.feedbackReady > 0 and card.status.value != 'running' and not card.closed and (card.feedbackRun or feedback_actions is not empty) %}
         <div class="pilot-row pilot-mt-sm pilot-mb-sm">
             <h2 class="pilot-subtitle pilot-muted pilot-upper pilot-m0 pilot-feedback-count">{{ 'label.feedback'|trans({}, 'pilot') }}{% if card.feedback is not empty %} ({{ card.feedback|length }}){% endif %}</h2>
@@ -273,9 +273,12 @@
                         {% for origin in card.feedbackOrigins %}<option value="{{ origin.value }}">{{ origin.label|trans }}</option>{% endfor %}
                     </select>
                     {% endif %}
-                    {% if not card.feedbackRun %}
-                    <select name="action" class="pilot-auto" aria-label="{{ 'label.feedback_action'|trans({}, 'pilot') }}" required>
-                        {% for key, label in feedback_actions %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+                    {% if feedback_actions is not empty %}
+                    {% set last_run = card.feedbackRun %}
+                    <select name="action" class="pilot-auto" aria-label="{{ 'label.feedback_action'|trans({}, 'pilot') }}">
+                        {# The last run's action not among those offered (it asks for values, already given) taken up again under its step's name #}
+                        {% if last_run and feedback_actions[last_run.action] is not defined %}<option value="">{{ card.checklist[last_run.step].t }}</option>{% endif %}
+                        {% for key, label in feedback_actions %}<option value="{{ key }}"{% if last_run and last_run.action == key %} selected{% endif %}>{{ label }}</option>{% endfor %}
                     </select>
                     {% endif %}
                     <button class="pilot-btn pilot-btn-primary pilot-feedback-run" title="{{ 'label.info_feedback_run'|trans({}, 'pilot') }}">{{ pilot_icon('gears') }}{{ 'label.feedback_run'|trans({}, 'pilot') }}</button>

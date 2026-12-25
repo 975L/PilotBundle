@@ -200,7 +200,7 @@
             </trans-unit>
             <trans-unit id="4ls75K7">
                 <source>description.guided_step_pilot_run_feedback</source>
-                <target>After the run, the open feedback goes back to the machine, all of it or that of one origin, and it ticks what it handled; a visitor's message first waits to be accepted.</target>
+                <target>After the run, the open feedback goes back to the machine, all of it or that of one origin, by the same action or another, and it ticks what it handled; a visitor's message first waits to be accepted.</target>
             </trans-unit>
             <trans-unit id="c67Awuv">
                 <source>description.guided_step_pilot_run_finished</source>
@@ -1545,7 +1545,7 @@
             </trans-unit>
             <trans-unit id="vULSJYl">
                 <source>label.info_feedback_run</source>
-                <target>The machine takes the card's last action again, doing only what the open comments ask, ticks those it handled and says why it leaves the others</target>
+                <target>The machine runs the action chosen, the card's last one by default, doing only what the open comments ask, ticks those it handled and says why it leaves the others</target>
             </trans-unit>
             <trans-unit id="yWLyDrm">
                 <source>label.info_group_delete</source>

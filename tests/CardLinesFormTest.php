@@ -11,6 +11,8 @@
 namespace c975L\PilotBundle\Tests;
 
 use PHPUnit\Framework\TestCase;
+use Twig\Environment;
+use Twig\Loader\ArrayLoader;
 
 // The lines of a card take their pictures while they are added and are moved by their handle
 class CardLinesFormTest extends TestCase
@@ -41,6 +43,22 @@ class CardLinesFormTest extends TestCase
         $this->assertMatchesRegularExpression("/pilot-step-handle.*\{% if to_step %\}\s*<form [^\n]*gesture: 'tostep'/s", $feedback);
         $this->assertStringContainsString('pilot-step-handle', $this->template('_step'));
         $this->assertStringContainsString('querySelector(".pilot-step-handle")', (string) file_get_contents(__DIR__ . '/../assets/js/pilot-step-sort.js'));
+    }
+
+    // The feedback's action stays to choose on a card already run, the last one selected, or taken up again under its step's name when it is not offered
+    public function testFeedbackActionIsChosenAfterARun(): void
+    {
+        $card = $this->template('card');
+
+        $this->assertSame(1, preg_match('/\{% if feedback_actions is not empty %\}.*?<select name="action".*?<\/select>/s', $card, $select));
+        $select = strstr($select[0], '<select');
+        $twig = new Environment(new ArrayLoader(['select' => str_replace("|trans({}, 'pilot')", '', '{% set last_run = card.feedbackRun %}' . $select)]), ['strict_variables' => true]);
+        $actions = ['study' => 'Study', 'work' => 'Work'];
+        $checklist = [['t' => 'Page 12']];
+
+        $this->assertStringNotContainsString('selected', $twig->render('select', ['feedback_actions' => $actions, 'card' => ['feedbackRun' => null, 'checklist' => $checklist]]));
+        $this->assertStringContainsString('<option value="study" selected>', $twig->render('select', ['feedback_actions' => $actions, 'card' => ['feedbackRun' => ['action' => 'study', 'step' => 0], 'checklist' => $checklist]]));
+        $this->assertStringContainsString('<option value="">Page 12</option>', $twig->render('select', ['feedback_actions' => $actions, 'card' => ['feedbackRun' => ['action' => 'build', 'step' => 0], 'checklist' => $checklist]]));
     }
 
     // The source of one of the card's templates

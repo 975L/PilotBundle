@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.26.1
+
+Choose the action the comments go to on a card already run
+
+- Action chosen when handing the comments to a machine on a card already run, the last one selected (25/12/2026)
+- Step named after the action used again by the next hand-over instead of a new one each time (25/12/2026)
+
 ## v1.26.0
 
 One sequence of numbers for the cards and the references

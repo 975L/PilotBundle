@@ -13,11 +13,13 @@ namespace c975L\PilotBundle\Tests\Controller;
 use c975L\PilotBundle\Controller\PilotController;
 use c975L\PilotBundle\Entity\Card;
 use c975L\PilotBundle\Entity\Doc;
+use c975L\PilotBundle\Entity\Machine;
 use c975L\PilotBundle\Entity\Plan;
 use c975L\PilotBundle\Entity\PlanTemplate;
 use c975L\PilotBundle\Entity\Project;
 use c975L\PilotBundle\Entity\Report;
 use c975L\PilotBundle\Entity\Run;
+use c975L\PilotBundle\Enum\RunStatus;
 use c975L\PilotBundle\Exception\FlowException;
 use c975L\PilotBundle\Repository\ActionRepository;
 use c975L\PilotBundle\Repository\CardRepository;
@@ -27,6 +29,7 @@ use c975L\PilotBundle\Repository\MemberRepository;
 use c975L\PilotBundle\Repository\ProjectRepository;
 use c975L\PilotBundle\Repository\ReportRepository;
 use c975L\PilotBundle\Security\PilotAccess;
+use c975L\PilotBundle\Service\ActionOffer;
 use c975L\PilotBundle\Service\CardFiller;
 use c975L\PilotBundle\Service\CardFlow;
 use c975L\PilotBundle\Service\CardImages;
@@ -339,6 +342,27 @@ class PilotControllerEditTest extends TestCase
         new \ReflectionMethod($controller, 'reportCard')->invoke($controller, $this->report($project, ['site-1']), $project, ['action' => 'build', 'label' => 'Build', 'params' => [], 'ask' => [], 'if' => null], null, $request);
 
         $this->assertCount(1, $session->getFlashBag()->peek('danger'));
+    }
+
+    // The feedback of a card already run is handed to any offered action asking for no value, none without feedback nor on a card following a template
+    public function testFeedbackActions(): void
+    {
+        $card = $this->card();
+        $offer = $this->createStub(ActionOffer::class);
+        $offer->method('on')->willReturn([['key' => 'study', 'label' => 'Study', 'params' => []], ['key' => 'build', 'label' => 'Build', 'params' => ['item']]]);
+        $controller = $this->controller();
+        $feedbackActions = new \ReflectionMethod($controller, 'feedbackActions');
+
+        $this->assertSame([], $feedbackActions->invoke($controller, $card, $offer));
+
+        $card->addStep('Study')->addFeedback('Image 3');
+        $now = new \DateTimeImmutable('2026-11-17 10:00');
+        new Run($card, 'study', [], 0)->claim(new Machine('machine-1', str_repeat('a', 64)), $now)->finish(RunStatus::Done, null, [], $now);
+        $this->assertNotNull($card->getFeedbackRun());
+        $this->assertSame(['study' => 'Study'], $feedbackActions->invoke($controller, $card, $offer));
+
+        $card->follow(new PlanTemplate('catalog-checklist', []));
+        $this->assertSame([], $feedbackActions->invoke($controller, $card, $offer));
     }
 
     // The balances read again say so, a service that could not be read saying it instead

@@ -81,7 +81,7 @@ class CardFlow
         return $this->runStep($card, $index);
     }
 
-    // Hands the open feedback to the machine as one numbered comment: the action of the last run is queued again on its step, the machine doing only what the feedback asks; without such a run, the action given is queued on a new step. Of one origin when given
+    // Hands the open feedback to the machine as one numbered comment: the action of the last run is queued again on its step, the machine doing only what the feedback asks; without such a run, or when another action is given, that action is queued on a step of its own. Of one origin when given
     public function treatFeedback(Card $card, ?FeedbackOrigin $origin = null, string $action = ''): Run
     {
         $comment = $this->feedbackComment($card, $origin);
@@ -89,8 +89,8 @@ class CardFlow
         if (CardStatus::Running === $card->getStatus() || $card->isClosed() || (null === $last && '' === $action)) {
             throw new FlowException(t('flow.not_now', [], 'pilot'));
         }
-        if (null === $last) {
-            return $this->feedbackOnNewStep($card, $action, $comment);
+        if (null === $last || !\in_array($action, ['', $last->getAction()], true)) {
+            return $this->feedbackOnActionStep($card, $action, $comment);
         }
         $params = $last->getParams();
         unset($params['comment']);
@@ -98,16 +98,22 @@ class CardFlow
         return $this->queue($card, (string) $last->getAction(), ['comment' => $comment] + $params, (int) $last->getStep());
     }
 
-    // The feedback handed to an action the card never ran, through a new step named after it; one asking for values refused, nobody having given them
-    private function feedbackOnNewStep(Card $card, string $action, string $comment): Run
+    // The feedback handed to the action chosen, on the step named after it that already ran, else on a new one, a step planned and never run not being ticked for it; one asking for values refused, nobody having given them
+    private function feedbackOnActionStep(Card $card, string $action, string $comment): Run
     {
+        $card->expectStepsByHand();
         $offered = $this->expectOffered($card, $action);
         if ([] !== ($offered?->getParams() ?? [])) {
             throw new FlowException(t('flow.not_now', [], 'pilot'));
         }
-        $card->addStep($offered?->getLabel() ?? $action);
-        $index = (int) array_key_last($card->getSteps());
-        $card->setStepAction($index, $action);
+        $label = trim($offered?->getLabel() ?? '');
+        $label = '' !== $label ? $label : $action;
+        $index = array_find_key($card->getSteps(), static fn (array $step, int $at): bool => $label === $step['t'] && $action === ($step['action'] ?? null) && null !== $card->stepRun($at));
+        if (null === $index) {
+            $card->addStep($label);
+            $index = (int) array_key_last($card->getSteps());
+            $card->setStepAction($index, $action);
+        }
 
         return $this->queue($card, $action, ['comment' => $comment], $index);
     }

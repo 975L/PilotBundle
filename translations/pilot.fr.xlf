@@ -200,7 +200,7 @@
             </trans-unit>
             <trans-unit id="4ls75K7">
                 <source>description.guided_step_pilot_run_feedback</source>
-                <target>Après l'exécution, les retours ouverts repartent à la machine, tous ou ceux d'une même origine, et elle coche ceux qu'elle a traités ; le message d'un visiteur attend d'abord d'être accepté.</target>
+                <target>Après l'exécution, les retours ouverts repartent à la machine, tous ou ceux d'une même origine, par la même action ou une autre, et elle coche ceux qu'elle a traités ; le message d'un visiteur attend d'abord d'être accepté.</target>
             </trans-unit>
             <trans-unit id="c67Awuv">
                 <source>description.guided_step_pilot_run_finished</source>
@@ -1545,7 +1545,7 @@
             </trans-unit>
             <trans-unit id="vULSJYl">
                 <source>label.info_feedback_run</source>
-                <target>La machine reprend la dernière action de la carte en ne faisant que ce que demandent les commentaires ouverts, coche ceux qu'elle a traités et dit pourquoi elle laisse les autres</target>
+                <target>La machine lance l'action choisie, la dernière de la carte par défaut, en ne faisant que ce que demandent les commentaires ouverts, coche ceux qu'elle a traités et dit pourquoi elle laisse les autres</target>
             </trans-unit>
             <trans-unit id="yWLyDrm">
                 <source>label.info_group_delete</source>
