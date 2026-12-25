@@ -16,6 +16,7 @@ use c975L\PilotBundle\Enum\FeedbackOrigin;
 use c975L\PilotBundle\Enum\RunStatus;
 use c975L\PilotBundle\Exception\FlowException;
 use c975L\PilotBundle\Repository\CardRepository;
+use c975L\PilotBundle\Service\NumberGenerator;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
@@ -52,7 +53,8 @@ class Card implements \Stringable
     public const int LINE_LENGTH = 1500;
 
     #[ORM\Id]
-    #[ORM\GeneratedValue]
+    #[ORM\GeneratedValue(strategy: 'CUSTOM')]
+    #[ORM\CustomIdGenerator(class: NumberGenerator::class)]
     #[ORM\Column]
     private ?int $id = null;
 

@@ -426,6 +426,10 @@ class QueryTest extends TestCase
         $this->assertSame($file, $repository->findByKey('catalog-item-1'));
         $this->assertSame($digits, $repository->findByKey('2026'));
         $this->assertNull($repository->findByKey('catalog-item-9'));
+        $this->assertSame($file, $repository->findNumbered('Reference no. ' . $file->getId()));
+        $this->assertNull($repository->findNumbered('catalog-item-1'));
+        $this->assertSame([$file], $repository->search('#' . $file->getId(), new PilotScope(true)));
+        $this->assertSame([], $repository->search('#' . $file->getId(), new PilotScope(false, [], [], new UserFixture())));
     }
 
     private function card(string $title): Card

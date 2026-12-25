@@ -11,6 +11,7 @@
 namespace c975L\PilotBundle\Service;
 
 use c975L\PilotBundle\Entity\Card;
+use c975L\PilotBundle\Entity\Doc;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 // The addresses of the piloting pages following their levels: /pilot/{space}, then a card under its space
@@ -34,6 +35,12 @@ class PilotUrls
     public function shared(Card $card): string
     {
         return $this->inSpace($card, UrlGeneratorInterface::ABSOLUTE_URL);
+    }
+
+    // A reference's page as an absolute address, for an agent to hand it on
+    public function doc(Doc $doc): string
+    {
+        return $this->urlGenerator->generate('pilot_doc', ['slug' => $doc->getSlug()], UrlGeneratorInterface::ABSOLUTE_URL);
     }
 
     // A card on its space's page, opened there in its dialog: /pilot/{space}#card-{id}

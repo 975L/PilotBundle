@@ -1,5 +1,21 @@
 # UPGRADE
 
+## v1.26.0
+
+One sequence of numbers for the cards and the references.
+
+- Run `doctrine:migrations:diff` then `migrate`, which adds the table `pilot_number` and takes `AUTO_INCREMENT` off `pilot_card.id` and `pilot_doc.id`, their numbers now given by `NumberGenerator`: a row inserted in SQL has to be given its `id`, itself added to `pilot_number`.
+- The references written before keep their number, which a card may have too. To give each one the next free number, add these statements to the migration, between its `CREATE TABLE` and its `ALTER TABLE` (a link to a reference holds its slug and does not change; a number written in a text does not follow):
+
+```sql
+SET FOREIGN_KEY_CHECKS = 0;
+UPDATE pilot_card c JOIN (SELECT id, (SELECT GREATEST((SELECT COALESCE(MAX(id), 0) FROM pilot_card), (SELECT MAX(id) FROM pilot_doc))) + ROW_NUMBER() OVER (ORDER BY id) AS number FROM pilot_doc) n ON n.id = c.doc_id SET c.doc_id = n.number;
+UPDATE pilot_doc d JOIN (SELECT id, (SELECT GREATEST((SELECT COALESCE(MAX(id), 0) FROM pilot_card), (SELECT MAX(id) FROM pilot_doc))) + ROW_NUMBER() OVER (ORDER BY id) AS number FROM pilot_doc) n ON n.id = d.id SET d.id = n.number;
+SET FOREIGN_KEY_CHECKS = 1;
+```
+
+- `PilotDocTools`'s constructor takes the `CardRepository` third, and `PilotController::permalink()` the number instead of the `Card`.
+
 ## v1.22.0
 
 References archived.

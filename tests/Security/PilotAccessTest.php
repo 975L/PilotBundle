@@ -12,6 +12,7 @@ namespace c975L\PilotBundle\Tests\Security;
 
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\PilotBundle\Entity\Card;
+use c975L\PilotBundle\Entity\Doc;
 use c975L\PilotBundle\Entity\Project;
 use c975L\PilotBundle\Enum\MemberRole;
 use c975L\PilotBundle\Repository\MemberRepository;
@@ -77,6 +78,21 @@ class PilotAccessTest extends TestCase
         $this->assertTrue($this->access(false, [1 => MemberRole::Editor])->can(new Card($this->space, 'item-1'), PilotAccess::DELETE));
         $this->assertTrue($this->access(false, [1 => MemberRole::Owner])->can($this->space, PilotAccess::MANAGE));
         $this->assertTrue($this->access(true, [])->can($this->other, PilotAccess::MANAGE));
+    }
+
+    // A file is its space's contributors' to read and write, its editors' to delete, never a guest's; one of no space the admin's
+    public function testFile(): void
+    {
+        $file = new Doc('file-1', 'File 1')->setProject($this->space);
+        $contributor = $this->access(false, [1 => MemberRole::Contributor]);
+
+        $this->assertTrue($contributor->can($file, PilotAccess::EDIT));
+        $this->assertFalse($contributor->can($file, PilotAccess::DELETE));
+        $this->assertTrue($this->access(false, [1 => MemberRole::Editor])->can($file, PilotAccess::DELETE));
+        $this->assertFalse($this->access(false, [1 => MemberRole::Guest])->can($file, PilotAccess::VIEW));
+        $this->assertFalse($this->access(false, [2 => MemberRole::Owner])->can($file, PilotAccess::EDIT));
+        $this->assertFalse($this->access(false, [1 => MemberRole::Owner])->can(new Doc('file-2', 'File 2'), PilotAccess::EDIT));
+        $this->assertTrue($this->access(true, [])->can(new Doc('file-2', 'File 2'), PilotAccess::DELETE));
     }
 
     // The admin's scope is everything, a member's the spaces it works in whole apart from those it is a guest of

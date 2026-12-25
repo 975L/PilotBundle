@@ -12,6 +12,7 @@ namespace c975L\PilotBundle\Repository;
 
 use c975L\PilotBundle\Entity\Card;
 use c975L\PilotBundle\Entity\Doc;
+use c975L\PilotBundle\Entity\Number;
 use c975L\PilotBundle\Entity\Project;
 use c975L\PilotBundle\Security\PilotScope;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
@@ -31,19 +32,26 @@ class DocRepository extends ServiceEntityRepository
     // A file by its number, the one its page shows, else by its slug, an imported or ingested slug of digits alone still found when no file has that number
     public function findByKey(string $key): ?Doc
     {
-        $key = ltrim(trim($key), '#');
-
-        return (ctype_digit($key) ? $this->find((int) $key) : null) ?? $this->findOneBy(['slug' => $key]);
+        return $this->findNumbered($key) ?? $this->findOneBy(['slug' => ltrim(trim($key), '#')]);
     }
 
-    // Files whose title or text holds the words, among those of the spaces the account works in whole
+    // The file whose number the words are, typed alone or as its page copies it, null when they name none
+    public function findNumbered(string $words): ?Doc
+    {
+        $number = Number::in($words);
+
+        return 0 < $number ? $this->find($number) : null;
+    }
+
+    // Files whose title or text holds the words, or whose number they are, among those of the spaces the account works in whole
     /**
      * @return list<Doc>
      */
     public function search(string $words, PilotScope $scope, int $limit = 20): array
     {
         return $scope->restrictProjects($this->createQueryBuilder('d'), 'IDENTITY(d.project)')
-            ->andWhere('d.title LIKE :words OR d.summary LIKE :words OR d.detail LIKE :words')
+            ->andWhere('d.title LIKE :words OR d.summary LIKE :words OR d.detail LIKE :words OR d.id = :number')
+            ->setParameter('number', Number::in($words))
             ->setParameter('words', '%' . addcslashes($words, '%_') . '%')
             ->orderBy('d.title', \SortDirection::Ascending)
             ->setMaxResults($limit)

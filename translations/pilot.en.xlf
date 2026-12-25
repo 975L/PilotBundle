@@ -184,7 +184,7 @@
             </trans-unit>
             <trans-unit id="jkelm0i">
                 <source>description.guided_step_pilot_number_reference</source>
-                <target>A reference has its number too, on its tile and at the top of its page where a click copies it; an agent reads it by that number as by its slug.</target>
+                <target>A reference has its number too, taken from the same sequence as the cards, on its tile and at the top of its page where a click copies it; an agent reads it by that number as by its slug.</target>
             </trans-unit>
             <trans-unit id="R2_PFTN">
                 <source>description.guided_step_pilot_number_space</source>
@@ -1027,10 +1027,6 @@
                 <source>label.doc_number_copy</source>
                 <target>Copy the reference's number</target>
             </trans-unit>
-            <trans-unit id="pIi4.Tq">
-                <source>label.doc_number_short</source>
-                <target>ref. no. %id%</target>
-            </trans-unit>
             <trans-unit id="PkNfbLn">
                 <source>label.doc_summary</source>
                 <target>The essentials (for a human)</target>
@@ -1601,7 +1597,7 @@
             </trans-unit>
             <trans-unit id="LnVyCF1">
                 <source>label.info_search</source>
-                <target>Find a card by its words or its number, even a done one.</target>
+                <target>Find a card by its words or its number, even a done one, or a reference by its number.</target>
             </trans-unit>
             <trans-unit id="xe6IW.S">
                 <source>label.info_step_after</source>

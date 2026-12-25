@@ -13,6 +13,7 @@ namespace c975L\PilotBundle\Security;
 use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\ConfigBundle\Service\ConfigServiceInterface;
 use c975L\PilotBundle\Entity\Card;
+use c975L\PilotBundle\Entity\Doc;
 use c975L\PilotBundle\Entity\Project;
 use c975L\PilotBundle\Enum\MemberRole;
 use c975L\PilotBundle\Repository\MemberRepository;
@@ -78,10 +79,13 @@ class PilotAccess
         return $this->roles()[(int) $project->getId()] ?? null;
     }
 
-    // Whether the account may do something on a space or a card: a guest only on the cards given to it
-    public function can(Project | Card $subject, string $level): bool
+    // Whether the account may do something on a space, a card or a file: a guest only on the cards given to it, a file of no space the admin's
+    public function can(Project | Card | Doc $subject, string $level): bool
     {
-        $project = $subject instanceof Card ? $subject->getProject() : $subject;
+        $project = $subject instanceof Project ? $subject : $subject->getProject();
+        if (null === $project) {
+            return $this->isAdmin();
+        }
         $role = $this->role($project);
         $needed = self::LEVELS[$level] ?? MemberRole::Owner;
         if (null === $role || !$role->holds($needed)) {
@@ -92,7 +96,7 @@ class PilotAccess
         }
         $user = $this->user();
 
-        return $subject instanceof Project || (null !== $user && $subject->isAssignedTo($user));
+        return $subject instanceof Project || ($subject instanceof Card && null !== $user && $subject->isAssignedTo($user));
     }
 
     // What the account sees, for the lists of the piloting pages

@@ -98,17 +98,22 @@ class PilotTools
         return array_map($this->summary(...), \array_slice($cards, 0, self::LIMIT));
     }
 
-    // A card as markdown, with the index of each step and comment to tick one or answer it, the number naming it whatever its place ("1772.12" for line 12 of card 1772), a step's group and day, the machine action a step names and where its last run stands
+    // A card, or the reference of that number, as markdown, a card with the index of each step and comment to tick one or answer it, the number naming it whatever its place ("1772.12" for line 12 of card 1772), a step's group and day, the machine action a step names and where its last run stands
     /**
-     * @param int $card id of the card
+     * @param int $card number of the card, or of a reference, both sharing one sequence
      *
-     * @return array{url: string, markdown: string, steps: list<array{index: int, text: string, done: bool, number?: int, group?: string, due?: string, action?: string, run?: string, message?: string}>, comments: list<array{index: int, text: string, done: bool, number?: int, origin?: string}>}
+     * @return array{kind: 'reference', number: ?int, url: string, markdown: string}|array{kind: 'card', url: string, markdown: string, steps: list<array{index: int, text: string, done: bool, number?: int, group?: string, due?: string, action?: string, run?: string, message?: string}>, comments: list<array{index: int, text: string, done: bool, number?: int, origin?: string}>}
      */
     public function card(int $card): array
     {
+        $doc = $this->reference($card);
+        if ($doc instanceof Doc) {
+            return ['kind' => 'reference', 'number' => $doc->getId(), 'url' => $this->pilotUrls->doc($doc), 'markdown' => $doc->toMarkdown()];
+        }
         $found = $this->served($card);
 
         return [
+            'kind' => 'card',
             'url' => $this->url($found),
             'markdown' => $this->cardMarkdown->write($found),
             'steps' => $this->withRuns($found, $this->indexed($found->getSteps())),
@@ -564,6 +569,10 @@ class PilotTools
     {
         $card = $this->cardRepository->find($id);
         if (!$card instanceof Card || !$this->pilotAccess->can($card, PilotAccess::VIEW)) {
+            if ($this->reference($id) instanceof Doc) {
+                throw new ToolCallException(sprintf('%d is a reference, not a card: write it with pilot_write_doc.', $id));
+            }
+
             throw new ToolCallException(sprintf('No card %d.', $id));
         }
         if (!$this->pilotAccess->can($card, $level)) {
@@ -571,6 +580,14 @@ class PilotTools
         }
 
         return $card;
+    }
+
+    // The reference of a number, when no card has it and the account may open it
+    private function reference(int $number): ?Doc
+    {
+        $doc = null === $this->cardRepository->find($number) ? $this->docRepository->find($number) : null;
+
+        return null !== $doc && $this->pilotAccess->can($doc, PilotAccess::EDIT) ? $doc : null;
     }
 
     // A gesture of the piloting run, its refusal given back to the agent in the site's words

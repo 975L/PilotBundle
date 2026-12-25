@@ -10,7 +10,10 @@
 
 namespace c975L\PilotBundle\Mcp;
 
+use c975L\PilotBundle\Entity\Card;
 use c975L\PilotBundle\Entity\Doc;
+use c975L\PilotBundle\Entity\Number;
+use c975L\PilotBundle\Repository\CardRepository;
 use c975L\PilotBundle\Repository\DocRepository;
 use c975L\PilotBundle\Repository\ProjectRepository;
 use c975L\PilotBundle\Security\PilotAccess;
@@ -29,6 +32,7 @@ class PilotDocTools
     public function __construct(
         private readonly ProjectRepository $projectRepository,
         private readonly DocRepository $docRepository,
+        private readonly CardRepository $cardRepository,
         private readonly EntityManagerInterface $entityManager,
         private readonly UrlGeneratorInterface $urlGenerator,
         private readonly PilotAccess $pilotAccess,
@@ -38,7 +42,7 @@ class PilotDocTools
     // Files whose title or text holds the words, else those of a space, else every file served, the archived ones said so
     /**
      * @param ?string $space  slug of a space, to list its files
-     * @param ?string $search words looked for in the titles and texts
+     * @param ?string $search words looked for in the titles and texts, or the number of a file
      *
      * @return list<array{number: ?int, slug: string, title: string, space: ?string, updated: string, archived: bool}>
      */
@@ -128,12 +132,16 @@ class PilotDocTools
         return $this->docRepository->newFile($project, (string) $this->text($title));
     }
 
-    // A file by its slug or number, as its page guards it: one of a space for a contributor there at least, a guest seeing only its cards, one of no space for the admin only; any other refused as unknown
+    // A file by its slug or number, as its page guards it: one of a space for a contributor there at least, a guest seeing only its cards, one of no space for the admin only; any other refused as unknown, the number of a card the account sees told as such
     private function served(string $slug): Doc
     {
         $doc = $this->docRepository->findByKey($slug);
-        $project = $doc?->getProject();
-        if (!$doc instanceof Doc || !(null === $project ? $this->pilotAccess->isAdmin() : $this->pilotAccess->can($project, PilotAccess::EDIT))) {
+        if (!$doc instanceof Doc || !$this->pilotAccess->can($doc, PilotAccess::EDIT)) {
+            $card = $this->cardRepository->find(Number::in($slug));
+            if ($card instanceof Card && $this->pilotAccess->can($card, PilotAccess::VIEW)) {
+                throw new ToolCallException(sprintf('%d is a card, not a file: read it with pilot_card.', $card->getId()));
+            }
+
             throw new ToolCallException(sprintf('No file "%s".', $slug));
         }
 

@@ -347,15 +347,17 @@ class PilotController extends AbstractController
         ]);
     }
 
-    // Cards holding the words or of the number typed, from two characters, closed ones included; only the results when fetched while typing
+    // Cards holding the words or of the number typed, and the reference of that number, from two characters, closed ones included; only the results when fetched while typing
     #[Route('/pilot/search', name: 'pilot_search', methods: ['GET'])]
     public function search(Request $request): Response
     {
         $this->denyAccess();
         $words = trim($request->query->getString('q'));
+        $reference = mb_strlen($words) >= 2 ? $this->docRepository->findNumbered($words) : null;
         $parameters = [
             'words' => $words,
             'cards' => mb_strlen($words) >= 2 ? $this->cardRepository->search($words, $this->pilotAccess->scope()) : [],
+            'reference' => null !== $reference && $this->pilotAccess->can($reference, PilotAccess::EDIT) ? $reference : null,
         ];
 
         return $request->isXmlHttpRequest()
@@ -429,10 +431,17 @@ class PilotController extends AbstractController
         return new Response(null, Response::HTTP_NO_CONTENT);
     }
 
-    // A card by its number alone, sent to its space's page where its dialog opens, or to its own address for the dialog reading it
+    // A card by its number alone, sent to its space's page where its dialog opens, or to its own address for the dialog reading it; a reference's number sent to its page
     #[Route('/pilot/card/{id}', name: 'pilot_card', requirements: ['id' => '\d+'])]
-    public function permalink(Card $card, PilotUrls $pilotUrls, Request $request): RedirectResponse
+    public function permalink(int $id, PilotUrls $pilotUrls, Request $request): RedirectResponse
     {
+        $card = $this->cardRepository->find($id);
+        if (!$card instanceof Card) {
+            $doc = $this->docRepository->find($id) ?? throw $this->createNotFoundException();
+            $this->guardDoc($doc, PilotAccess::EDIT);
+
+            return $this->redirectToRoute('pilot_doc', ['slug' => $doc->getSlug()]);
+        }
         $this->guard($card, PilotAccess::VIEW);
 
         return $this->redirect(self::fromDialog($request) ? $pilotUrls->card($card) : $pilotUrls->inSpace($card));
@@ -509,7 +518,7 @@ class PilotController extends AbstractController
         $this->guardDoc($doc, PilotAccess::EDIT);
 
         $project = $doc->getProject();
-        $canDelete = null === $project ? $this->pilotAccess->isAdmin() : $this->pilotAccess->can($project, PilotAccess::DELETE);
+        $canDelete = $this->pilotAccess->can($doc, PilotAccess::DELETE);
 
         return $this->page('@c975LPilot/pilot/doc.html.twig', ['doc' => $doc, 'project' => $project, 'cards' => $this->cardRepository->findOfDoc($doc), 'can_delete' => $canDelete]);
     }

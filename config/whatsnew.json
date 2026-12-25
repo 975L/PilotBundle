@@ -11,6 +11,11 @@
                 "en": "Pilot: a comment can now come from a site's health check or from a visitor, with a tag telling which. It ticks itself once the problem is gone, a visitor's message waits to be accepted, and the comments go to a machine all together or by origin, even on a card no machine ran yet.",
                 "fr": "Pilot : un commentaire peut désormais venir du contrôle de santé d'un site ou d'un visiteur, une étiquette le dit. Il se coche seul quand le problème a disparu, le message d'un visiteur attend d'être accepté, et les commentaires se confient à une machine tous ensemble ou par origine, même sur une carte qu'aucune machine n'a encore traitée.",
                 "es": "Pilot: un comentario puede venir ahora del control de salud de un sitio o de un visitante, y una etiqueta lo indica. Se marca solo cuando el problema ha desaparecido, el mensaje de un visitante espera ser aceptado, y los comentarios se confían a una máquina todos juntos o por origen, incluso en una tarjeta que ninguna máquina ha tratado aún."
+            },
+            {
+                "en": "Pilot: cards and references now share one sequence of numbers, so a number alone names one or the other, for an agent as in the dashboard's search. Cards keep their numbers, references take new ones.",
+                "fr": "Pilot : les cartes et les références partagent désormais une seule suite de numéros : un numéro seul désigne l'une ou l'autre, pour un agent comme dans la recherche du tableau de bord. Les cartes gardent leur numéro, les références en prennent un nouveau.",
+                "es": "Pilot: las tarjetas y las referencias comparten ahora una sola serie de números: un número basta para designar una u otra, para un agente y en la búsqueda del panel. Las tarjetas conservan su número y las referencias reciben uno nuevo."
             }
         ]
     },

@@ -13,6 +13,7 @@ namespace c975L\PilotBundle\Repository;
 use c975L\PilotBundle\Entity\Card;
 use c975L\PilotBundle\Entity\CardSet;
 use c975L\PilotBundle\Entity\Doc;
+use c975L\PilotBundle\Entity\Number;
 use c975L\PilotBundle\Entity\PlanTemplate;
 use c975L\PilotBundle\Entity\Project;
 use c975L\PilotBundle\Enum\CardStatus;
@@ -195,7 +196,7 @@ class CardRepository extends ServiceEntityRepository
             ->join('c.project', 'p')
             ->andWhere('c.title LIKE :words OR c.note LIKE :words OR c.id = :number')
             ->setParameter('words', '%' . addcslashes($words, '%_') . '%')
-            ->setParameter('number', self::number($words))
+            ->setParameter('number', Number::in($words))
             ->addOrderBy('CASE WHEN c.id = :number THEN 0 ELSE 1 END', \SortDirection::Ascending)
             ->addOrderBy('CASE WHEN c.status IN (:closed) THEN 1 ELSE 0 END', \SortDirection::Ascending)
             ->setParameter('closed', CardStatus::closedValues())
@@ -203,12 +204,6 @@ class CardRepository extends ServiceEntityRepository
             ->setMaxResults($limit)
             ->getQuery()
             ->getResult();
-    }
-
-    // The card's number in the words, typed alone, after a # or as the page copies it ("Card no. 1772", "1772.12" for one of its lines), 0 when they name none
-    private static function number(string $words): int
-    {
-        return 1 === preg_match('/^(?:(?:\p{L}+\s+)?(?:#|no?\.?[°º]?)\s*)?(\d{1,9})(?:\.\d+)?$/iu', trim($words), $match) ? (int) $match[1] : 0;
     }
 
     // Cards holding any of the stems in their title, description, steps or feedback, those holding the most first, then the open ones, for Donovan to answer from; the steps read lowercased (their JSON column compares bytes), a stem also looked for as that JSON writes it, its accents escaped

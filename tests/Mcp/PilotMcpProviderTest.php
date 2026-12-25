@@ -601,6 +601,25 @@ class PilotMcpProviderTest extends TestCase
         $this->assertSame('catalog-file-1', $this->entityManager->find(Card::class, $this->card->getId())->getDoc()?->getSlug());
     }
 
+    // A number names a card or a reference: pilot_card reads both and says which, the tools of the one name those of the other, nothing told of what the account does not see
+    public function testOneNumberForCardsAndReferences(): void
+    {
+        $number = $this->tool('pilot_docs')[0]['number'];
+        $card = (int) $this->card->getId();
+        $this->assertNotSame($number, $card);
+        $read = $this->tool('pilot_card', ['card' => $number]);
+        $this->assertSame(['reference', $number], [$read['kind'], $read['number']]);
+        $this->assertStringContainsString('detail-1', $read['markdown']);
+        $this->assertSame('card', $this->tool('pilot_card', ['card' => $card])['kind']);
+        $this->assertSame([$number], array_column($this->tool('pilot_docs', ['search' => '#' . $number]), 'number'));
+        $this->assertSame($number . ' is a reference, not a card: write it with pilot_write_doc.', $this->toolError('pilot_comment', ['card' => $number, 'text' => 'comment-1']));
+        $this->assertSame($card . ' is a card, not a file: read it with pilot_card.', $this->toolError('pilot_doc', ['doc' => (string) $card]));
+        $this->assertSame('No file "' . $this->hidden->getId() . '".', $this->toolError('pilot_doc', ['doc' => (string) $this->hidden->getId()]));
+
+        $this->denied = [PilotAccess::EDIT];
+        $this->assertSame('No card ' . $number . '.', $this->toolError('pilot_card', ['card' => $number]));
+    }
+
     // A file archived out of its space's references and brought back by the agent, its text and date left as they were
     public function testDocArchived(): void
     {
@@ -704,7 +723,7 @@ class PilotMcpProviderTest extends TestCase
         $access = $this->createStub(PilotAccess::class);
         $access->method('isAdmin')->willReturnCallback(fn (): bool => $this->admin);
         $access->method('scope')->willReturnCallback(fn (): PilotScope => new PilotScope($this->admin, [(int) $this->catalog->getId()]));
-        $access->method('can')->willReturnCallback(fn (Project | Card $subject, string $level): bool => $this->admin || (($subject instanceof Card ? $subject->getProject() : $subject)->getId() === $this->catalog->getId() && !\in_array($level, $this->denied, true)));
+        $access->method('can')->willReturnCallback(fn (Project | Card | Doc $subject, string $level): bool => $this->admin || (($subject instanceof Project ? $subject : $subject->getProject())?->getId() === $this->catalog->getId() && !\in_array($level, $this->denied, true)));
 
         return $access;
     }
@@ -724,7 +743,7 @@ class PilotMcpProviderTest extends TestCase
         $removal = new CardRemoval($this->entityManager, new CardImages($root), new RunOutputs($root));
         $access = $this->access();
         $tools = new PilotTools(new ProjectRepository($registry), $cards, new CardFiller(new PlanFactory($flow)), $flow, new CardMarkdown($urls), new PilotUrls($urls), $this->entityManager, new MockClock('2026-11-20 10:00'), new CardSetRepository($registry), $removal, $translator, new DocRepository($registry), $access, new ActionRepository($registry), new RunOrder(new RunRepository($registry), $access), new RunRepository($registry));
-        $docs = new PilotDocTools(new ProjectRepository($registry), new DocRepository($registry), $this->entityManager, $urls, $access);
+        $docs = new PilotDocTools(new ProjectRepository($registry), new DocRepository($registry), $cards, $this->entityManager, $urls, $access);
         $credits = new PilotCreditTools(new Planning($cards, $this->createStub(ConfigServiceInterface::class), new MockClock('2026-11-20 10:00')), new CreditRepository($registry), new CreditOutlook(), $access, new PilotUrls($urls), $this->entityManager, new MockClock('2026-11-20 10:00'));
 
         $settings = new PilotSettingsTools(new ProjectRepository($registry), new PlanTemplateRepository($registry), new ActionRepository($registry), new MachineRepository($registry), new CardSetRepository($registry), $cards, new StepOrder($cards, new MockClock('2026-11-20 10:00')), new CardImages(sys_get_temp_dir()), $access, $this->entityManager, new MockClock('2026-11-20 10:00'), new CreditRepository($registry));

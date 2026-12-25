@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.26.0
+
+One sequence of numbers for the cards and the references
+
+- [BC-Break] One sequence of numbers for the cards and the references, given by `NumberGenerator` and kept in the table `pilot_number` (see UPGRADE.md) (25/12/2026)
+- MCP tool `pilot_card` reading a reference by its number too, its `kind` telling which it is (25/12/2026)
+- Reference found by its number from the dashboard's search, `pilot_docs` and `/pilot/card/{number}` (25/12/2026)
+
 ## v1.25.0
 
 Comments an application leaves on a card, tagged with their origin

@@ -12,6 +12,7 @@ namespace c975L\PilotBundle\Entity;
 
 use c975L\PilotBundle\Enum\DocKind;
 use c975L\PilotBundle\Repository\DocRepository;
+use c975L\PilotBundle\Service\NumberGenerator;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -25,7 +26,8 @@ class Doc implements \Stringable
     public const string SUMMARY_HEADING = "## L'essentiel";
 
     #[ORM\Id]
-    #[ORM\GeneratedValue]
+    #[ORM\GeneratedValue(strategy: 'CUSTOM')]
+    #[ORM\CustomIdGenerator(class: NumberGenerator::class)]
     #[ORM\Column]
     private ?int $id = null;
 

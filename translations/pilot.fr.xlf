@@ -184,7 +184,7 @@
             </trans-unit>
             <trans-unit id="jkelm0i">
                 <source>description.guided_step_pilot_number_reference</source>
-                <target>Une référence a aussi son numéro, sur sa tuile et en haut de sa page où un clic le copie ; un agent la lit par ce numéro comme par son slug.</target>
+                <target>Une référence a aussi son numéro, pris dans la même suite que les cartes, sur sa tuile et en haut de sa page où un clic le copie ; un agent la lit par ce numéro comme par son slug.</target>
             </trans-unit>
             <trans-unit id="R2_PFTN">
                 <source>description.guided_step_pilot_number_space</source>
@@ -1027,10 +1027,6 @@
                 <source>label.doc_number_copy</source>
                 <target>Copier le numéro de la référence</target>
             </trans-unit>
-            <trans-unit id="pIi4.Tq">
-                <source>label.doc_number_short</source>
-                <target>réf. n° %id%</target>
-            </trans-unit>
             <trans-unit id="PkNfbLn">
                 <source>label.doc_summary</source>
                 <target>L'essentiel (pour toi)</target>
@@ -1601,7 +1597,7 @@
             </trans-unit>
             <trans-unit id="LnVyCF1">
                 <source>label.info_search</source>
-                <target>Retrouver une carte par ses mots ou son numéro, même terminée.</target>
+                <target>Retrouver une carte par ses mots ou son numéro, même terminée, ou une référence par son numéro.</target>
             </trans-unit>
             <trans-unit id="xe6IW.S">
                 <source>label.info_step_after</source>
