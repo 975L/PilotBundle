@@ -5,47 +5,54 @@
  * This source file is subject to the MIT license that is bundled
  * with this source code in the file LICENSE.
  */
-import { Controller } from "@hotwired/stimulus";
-import { addSortGesture } from "@c975l/ui-bundle/pointer-sort.js";
+import PilotStepSort from "./pilot-step-sort.js";
 
-// Makes a feedback a step by dragging it onto the card's steps, by its handle with the mouse, anywhere on the line with a finger held still on it: the steps lit while it is over them, its form sent on the drop
-export default class extends Controller {
-    static targets = ["steps", "line", "form"];
+// Orders a card's feedback by dragging it as its steps are, or makes one a step by dropping it on the steps, on a card taking them by hand: the steps lit and the line back in its place while it is over them, its form sent on the drop
+export default class extends PilotStepSort {
+    static targets = ["steps", "form"];
 
-    lineTargetConnected(line) {
-        const handle = line.querySelector("[data-pilot-to-step-handle]");
-        if (!handle) return;
-
-        const gesture = {
-            item: line,
-            onStart: () => line.classList.add("pilot-faded"),
-            onMove: (_line, x, y) => this.over(x, y),
-            onDrop: () => this.drop(line),
-            onCancel: () => this.reset(line),
-        };
-        addSortGesture(handle, gesture);
-        addSortGesture(line, { ...gesture, hold: true, mouse: false, ignore: "input, textarea, button, a, .pilot-step-tools" });
+    // The drag of a line, following the pointer across too, to tell when it is over the steps
+    gesture(item) {
+        return { ...super.gesture(item), onMove: (dragged, x, y) => this.follow(dragged, x, y) };
     }
 
-    // The steps lit while the pointer is over them
-    over(x, y) {
-        if (!this.hasStepsTarget) return;
+    // Over the steps the line waits in its place, elsewhere it goes among the feedback
+    follow(dragged, x, y) {
+        this.light(this.toStepForm(dragged) && this.overSteps(x, y));
+        if (this.inside) this.originList.insertBefore(dragged, this.origin);
+        else this.moveTo(dragged, y);
+    }
 
+    // Whether the pointer is over the card's steps
+    overSteps(x, y) {
+        if (!this.hasStepsTarget) return false;
         const box = this.stepsTarget.getBoundingClientRect();
-        this.inside = x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
-        this.stepsTarget.classList.toggle("pilot-drop-over", this.inside);
+
+        return x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
     }
 
-    // Dropped on the steps, the line's form is sent, the card's dialog reading the card again; elsewhere nothing changes
-    drop(line) {
-        const inside = this.inside;
-        this.reset(line);
-        if (inside) line.querySelector("[data-pilot-to-step-target='form']")?.requestSubmit();
+    // The form making a line a step, none on a card following a checklist template
+    toStepForm(item) {
+        return this.formTargets.find((form) => item.contains(form));
     }
 
-    reset(line) {
-        this.inside = false;
-        line.classList.remove("pilot-faded");
-        if (this.hasStepsTarget) this.stepsTarget.classList.remove("pilot-drop-over");
+    // The steps lit while a line that can become one is over them
+    light(inside) {
+        this.inside = Boolean(inside);
+        if (this.hasStepsTarget) this.stepsTarget.classList.toggle("pilot-drop-over", this.inside);
+    }
+
+    // Dropped on the steps, the line's form is sent, the card's dialog reading the card again; among the feedback its order is saved
+    drop(item) {
+        const form = this.inside ? this.toStepForm(item) : null;
+        this.light(false);
+        super.drop(item);
+        form?.requestSubmit();
+    }
+
+    // A drag given up puts the line back, the steps no longer lit
+    revert(item) {
+        this.light(false);
+        super.revert(item);
     }
 }

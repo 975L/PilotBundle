@@ -271,6 +271,14 @@ class Card implements \Stringable
         return null === $this->getTemplate();
     }
 
+    // Refuses a card following a checklist template, with the reason to show
+    public function expectStepsByHand(): void
+    {
+        if (!$this->takesStepsByHand()) {
+            throw new FlowException(t('flow.template_steps', [], 'pilot'));
+        }
+    }
+
     // Whether a step was laid by the checklist template the card follows: its text, machine action and parameters are then set on the template, never on the card
     public function isTemplateStep(int $index): bool
     {
@@ -516,9 +524,7 @@ class Card implements \Stringable
     // A group of steps taken apart, its steps left out of any group, or removed with its steps and their screenshots, never while one of their runs is under way; refused on a card following a checklist template, which takes its steps from it alone
     public function removeStepGroup(string $group, bool $withSteps, \DateTimeImmutable $now): static
     {
-        if (!$this->takesStepsByHand()) {
-            throw new FlowException(t('flow.template_steps', [], 'pilot'));
-        }
+        $this->expectStepsByHand();
         $members = array_keys(array_filter($this->getSteps(), static fn (array $step): bool => $group === ($step['g'] ?? null)));
         if (!$withSteps) {
             foreach ($members as $index) {
@@ -541,9 +547,7 @@ class Card implements \Stringable
         if (!$this->isFeedback($index)) {
             return $this;
         }
-        if (!$this->takesStepsByHand()) {
-            throw new FlowException(t('flow.template_steps', [], 'pilot'));
-        }
+        $this->expectStepsByHand();
         $shots = self::shots($this->checklist[$index]);
         unset($this->checklist[$index]['feedback'], $this->checklist[$index]['r'], $this->checklist[$index]['img']);
         if ([] !== $shots) {
@@ -561,9 +565,7 @@ class Card implements \Stringable
         if ('' === $text) {
             return $this;
         }
-        if (!$this->takesStepsByHand()) {
-            throw new FlowException(t('flow.template_steps', [], 'pilot'));
-        }
+        $this->expectStepsByHand();
         self::expectRoom(\count($this->checklist) + 1);
         $at = array_key_first($this->getFeedback()) ?? \count($this->checklist);
         array_splice($this->checklist, $at, 0, [['t' => $text]]);
@@ -978,6 +980,13 @@ class Card implements \Stringable
         }
 
         return $this;
+    }
+
+    // Puts the feedback in a new order, given as its current indices, the steps kept before it, on a card following a checklist template too; anything but feedback ignored
+    /** @param list<int> $order */
+    public function reorderFeedback(array $order): static
+    {
+        return $this->reorderSteps([...array_keys($this->getSteps()), ...$order]);
     }
 
     // Lays new steps, each given with the index it had or null for a new one; the runs follow their step, one whose step left leaving it (withdrawn while under way), the card back to do once nothing runs or once a done one gets a box to tick

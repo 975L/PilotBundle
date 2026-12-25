@@ -268,6 +268,45 @@ class PilotControllerEditTest extends TestCase
         new Filesystem()->remove($root);
     }
 
+    // Feedback reordered by dragging, the steps left where they are
+    public function testFeedbackOrder(): void
+    {
+        $controller = $this->controller();
+        $card = $this->card()->setChecklist([['t' => 'step-1'], ['t' => 'a', 'feedback' => true], ['t' => 'b', 'feedback' => true]]);
+
+        new \ReflectionMethod($controller, 'apply')->invoke($controller, $card, 'feedbackorder', new Request(request: ['order' => ['2', '1']]));
+
+        $this->assertSame(['step-1', 'b', 'a'], array_column($card->getChecklist(), 't'));
+    }
+
+    // A step added with its screenshots keeps them wherever its group places it, the other lines none; a picture refused adds no step, a card following a template refuses it before any file is kept
+    public function testStepAddedWithItsScreenshots(): void
+    {
+        $root = sys_get_temp_dir() . '/pilot-shot-' . bin2hex(random_bytes(4));
+        $controller = $this->controller(images: new CardImages($root));
+        $card = $this->card()->setChecklist([['t' => 'a', 'g' => 'Book'], ['t' => 'b'], ['t' => 'feedback-1', 'feedback' => true]]);
+        $files = static fn (): array => glob($root . '/' . Card::FEEDBACK_IMAGE_DIRECTORY . '/*') ?: [];
+
+        $this->gesture($controller, 'stepAdd', $card, ['text' => 'c', 'group' => 'Book'], [$this->png(), $this->png()]);
+        $this->assertSame(['a', 'c', 'b', 'feedback-1'], array_column($card->getChecklist(), 't'));
+        $this->assertCount(2, $card->getChecklist()[1]['img'] ?? []);
+        $this->assertCount(1, array_column($card->getChecklist(), 'img'));
+
+        $refusals = [];
+        foreach ([new UploadedFile(__FILE__, 'item-1.png', null, null, true), $this->png()] as $file) {
+            try {
+                $this->gesture($controller, 'stepAdd', $card, ['text' => 'd'], $file);
+            } catch (FlowException $exception) {
+                $refusals[] = $exception->getMessage();
+            }
+            $card->follow(new PlanTemplate('catalog', [['title' => 'a']]));
+        }
+        $this->assertSame(['label.card_image_refused', 'flow.template_steps'], $refusals);
+        $this->assertCount(4, $card->getChecklist());
+        $this->assertCount(2, $files());
+        new Filesystem()->remove($root);
+    }
+
     // A full checklist refuses a feedback sent with its screenshot before the file is kept
     public function testFullChecklistKeepsNoScreenshot(): void
     {

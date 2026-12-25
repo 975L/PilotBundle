@@ -53,7 +53,7 @@ export default class extends PilotListSort {
 
     // Each step grabbed by its handle with the mouse, its text and buttons keeping their own click; by a finger held still on its line, a finger lifted where it was copying it instead (pilot-hold-copy.js)
     itemTargetConnected(item) {
-        const handle = item.querySelector("[data-pilot-step-sort-handle]");
+        const handle = item.querySelector(".pilot-step-handle");
         if (!handle) return;
 
         addSortGesture(handle, this.gesture(item));

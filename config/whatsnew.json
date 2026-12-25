@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-25",
+        "description": [
+            {
+                "en": "Pilot: the comments of a card can now be moved by dragging, with the mouse or a long press of the finger, and pictures can be joined to a step while it is being added.",
+                "fr": "Pilot : les commentaires d'une carte se déplacent désormais par glisser-déposer, à la souris ou par un appui long du doigt, et des images peuvent être jointes à une étape dès son ajout.",
+                "es": "Pilot: los comentarios de una tarjeta ahora se mueven arrastrándolos, con el ratón o con una pulsación larga del dedo, y se pueden añadir imágenes a un paso mientras se crea."
+            }
+        ]
+    },
+    {
         "date": "2026-12-24",
         "description": [
             {

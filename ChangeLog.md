@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.24.14
+
+Comments moved by dragging and screenshots joined to a new step
+
+- Comments of a card reordered by dragging them by their handle, or by a long press of a finger, on a card following a template too (25/12/2026)
+- Screenshots pasted, dropped or chosen in the form adding a step, as in the one adding a comment (25/12/2026)
+- MCP tool `pilot_move_line` moving a step or a comment (25/12/2026)
+- Contact address of the 975L Community author given in `composer.json` (25/12/2026)
+
 ## v1.24.13
 
 Recipe kept when its label or help is too long

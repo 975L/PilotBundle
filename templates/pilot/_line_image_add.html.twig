@@ -1,0 +1,5 @@
+{# The screenshots joined to a line being added, a step or a feedback, shown small beside its picture button, inside a form carrying the pilot-paste-image controller #}
+<span hidden class="pilot-row pilot-row-nowrap pilot-fixed" data-pilot-paste-image-target="preview" data-alt="{{ 'label.feedback_image_view'|trans({}, 'pilot') }}"></span>
+<label class="pilot-btn pilot-btn-icon pilot-fixed" title="{{ 'label.feedback_image'|trans({}, 'pilot') }}">{{ pilot_icon('image') }}
+    <input type="file" name="image[]" multiple accept="image/png, image/jpeg, image/webp, image/gif" hidden data-pilot-paste-image-target="file" data-action="change->pilot-paste-image#chosen" aria-label="{{ 'label.feedback_image'|trans({}, 'pilot') }}">
+</label>

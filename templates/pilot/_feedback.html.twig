@@ -1,12 +1,14 @@
-{# A feedback line of a card's page: its handle making it a step once dropped on the steps, its box, its text edited in place by a double click and copied by a long press, its number left of its box, why the machine left it open, its screenshots, its bin and its robot button #}
-<li class="pilot-step-line" data-pilot-to-step-target="line">
-    {# Dragged onto the steps it becomes the last of them, on a card taking its steps by hand #}
-    {% if can.edit and card.takesStepsByHand and not (step.done ?? false) %}
-        <span class="pilot-sort-handle pilot-step-handle" data-pilot-to-step-handle title="{{ 'label.feedback_to_step'|trans({}, 'pilot') }}" aria-hidden="true">{{ pilot_icon('grip-vertical', 'pilot-icon-sm') }}</span>
+{# A feedback line of a card's page: its handle moving it among the feedback, or making it a step once dropped on the steps, its box, its text edited in place by a double click and copied by a long press, its number left of its box, why the machine left it open, its screenshots, its bin and its robot button #}
+<li class="pilot-step-line" data-pilot-to-step-target="item" data-index="{{ index }}">
+    {# Moved among the feedback on any card, dragged onto the steps it becomes the last of them on a card taking its steps by hand #}
+    {% if can.edit and not (step.done ?? false) %}
+        <span class="pilot-sort-handle pilot-step-handle" data-pilot-to-step-handle title="{{ card.takesStepsByHand ? 'label.feedback_to_step'|trans({}, 'pilot') : 'label.feedback_move'|trans({}, 'pilot') }}" aria-hidden="true">{{ pilot_icon('grip-vertical', 'pilot-icon-sm') }}</span>
+        {% if card.takesStepsByHand %}
         <form method="post" action="{{ path('pilot_card_gesture', {id: card.id, gesture: 'tostep'}) }}" hidden data-pilot-to-step-target="form">
             <input type="hidden" name="_token" value="{{ token }}">
             <input type="hidden" name="index" value="{{ index }}">
         </form>
+        {% endif %}
     {% endif %}
     {# Its number left of its box #}
     {% include '@c975LPilot/pilot/_line_number.html.twig' %}

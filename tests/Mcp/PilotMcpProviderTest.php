@@ -116,7 +116,7 @@ class PilotMcpProviderTest extends TestCase
         $this->assertStringContainsString('Cards are tasks grouped in spaces', $initialized['result']['instructions']);
 
         $tools = array_column($this->call(['jsonrpc' => '2.0', 'id' => 2, 'method' => 'tools/list'])['result']['tools'], null, 'name');
-        $this->assertSame(['pilot_spaces', 'pilot_cards', 'pilot_card', 'pilot_add_card', 'pilot_tick_step', 'pilot_comment', 'pilot_edit_card', 'pilot_add_steps', 'pilot_edit_step', 'pilot_delete_line', 'pilot_delete_group', 'pilot_close_card', 'pilot_run_step', 'pilot_cancel_run', 'pilot_order_runs', 'pilot_finished_runs', 'pilot_merge_cards', 'pilot_delete_card', 'pilot_docs', 'pilot_doc', 'pilot_write_doc', 'pilot_templates', 'pilot_template', 'pilot_template_save', 'pilot_actions', 'pilot_action_offer', 'pilot_machines', 'pilot_machine_edit', 'pilot_collection_save', 'pilot_credit_outlook', 'pilot_credit_set'], array_keys($tools));
+        $this->assertSame(['pilot_spaces', 'pilot_cards', 'pilot_card', 'pilot_add_card', 'pilot_tick_step', 'pilot_comment', 'pilot_edit_card', 'pilot_add_steps', 'pilot_edit_step', 'pilot_move_line', 'pilot_delete_line', 'pilot_delete_group', 'pilot_close_card', 'pilot_run_step', 'pilot_cancel_run', 'pilot_order_runs', 'pilot_finished_runs', 'pilot_merge_cards', 'pilot_delete_card', 'pilot_docs', 'pilot_doc', 'pilot_write_doc', 'pilot_templates', 'pilot_template', 'pilot_template_save', 'pilot_actions', 'pilot_action_offer', 'pilot_machines', 'pilot_machine_edit', 'pilot_collection_save', 'pilot_credit_outlook', 'pilot_credit_set'], array_keys($tools));
         $this->assertTrue($tools['pilot_card']['annotations']['readOnlyHint']);
         $this->assertFalse($tools['pilot_add_card']['annotations']['readOnlyHint']);
         $this->assertFalse($tools['pilot_edit_card']['annotations']['destructiveHint']);
@@ -469,6 +469,32 @@ class PilotMcpProviderTest extends TestCase
         $this->card->follow($template);
         $this->entityManager->flush();
         $this->assertSame('This step comes from the checklist template the card follows: it is removed on the template.', $this->toolError('pilot_delete_line', ['card' => $id, 'step' => 0]));
+    }
+
+    // A comment and a step moved before another of their kind or last, the step taking the group it lands in; a line of the other kind, an unknown one and the steps of a card following a template refused, its comments still moving
+    public function testMoveLine(): void
+    {
+        $id = (int) $this->card->getId();
+        $this->tool('pilot_add_steps', ['card' => $id, 'steps' => ['step-3'], 'group' => 'group-1']);
+        foreach (['comment-1', 'comment-2', 'comment-3'] as $text) {
+            $this->tool('pilot_comment', ['card' => $id, 'text' => $text]);
+        }
+        $card = $this->tool('pilot_card', ['card' => $id]);
+        $numbers = array_column([...$card['steps'], ...$card['comments']], 'number', 'text');
+
+        $this->assertSame(['comment-3', 'comment-1', 'comment-2'], $this->tool('pilot_move_line', ['card' => $id, 'line' => $numbers['comment-3'], 'before' => $numbers['comment-1']])['comments']);
+        $this->assertSame(['comment-1', 'comment-2', 'comment-3'], $this->tool('pilot_move_line', ['card' => $id, 'line' => $numbers['comment-3']])['comments']);
+        $this->assertSame(['step-2', 'step-1', 'step-3'], $this->tool('pilot_move_line', ['card' => $id, 'line' => $numbers['step-1'], 'before' => $numbers['step-3']])['steps']);
+        $this->assertSame('group-1', $this->card->getChecklist()[1]['g']);
+        $this->assertSame('A step only goes before a step, a comment before a comment.', $this->toolError('pilot_move_line', ['card' => $id, 'line' => $numbers['step-1'], 'before' => $numbers['comment-1']]));
+        $this->assertSame('The card has no step or comment 9.', $this->toolError('pilot_move_line', ['card' => $id, 'step' => 9]));
+
+        $template = new PlanTemplate('catalog', [['title' => 'step-2']]);
+        $this->entityManager->persist($template);
+        $this->card->follow($template);
+        $this->entityManager->flush();
+        $this->toolError('pilot_move_line', ['card' => $id, 'line' => $numbers['step-1']]);
+        $this->assertSame(['comment-2', 'comment-3', 'comment-1'], $this->tool('pilot_move_line', ['card' => $id, 'line' => $numbers['comment-1']])['comments']);
     }
 
     // A group taken apart keeps its steps out of any group, one deleted with its steps leaves the others; a group the card lacks and a card following a template refused

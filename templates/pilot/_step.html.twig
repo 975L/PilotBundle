@@ -10,7 +10,7 @@
 <li class="pilot-step-line" data-pilot-step-sort-target="item" data-index="{{ index }}">
     {# Moved by hand only while open and on a card of its own, a template setting the order of the cards following it; a ticked step keeps the handle's room so its box lines up with the others #}
     {% if not card.template %}
-        {% if step.done ?? false %}<span class="pilot-sort-handle pilot-invisible" aria-hidden="true">{{ pilot_icon('grip-vertical', 'pilot-icon-sm') }}</span>{% else %}<span class="pilot-sort-handle pilot-step-handle" data-pilot-step-sort-handle title="{{ 'label.step_move'|trans({}, 'pilot') }}" aria-hidden="true">{{ pilot_icon('grip-vertical', 'pilot-icon-sm') }}</span>{% endif %}
+        {% if step.done ?? false %}<span class="pilot-sort-handle pilot-invisible" aria-hidden="true">{{ pilot_icon('grip-vertical', 'pilot-icon-sm') }}</span>{% else %}<span class="pilot-sort-handle pilot-step-handle" title="{{ 'label.step_move'|trans({}, 'pilot') }}" aria-hidden="true">{{ pilot_icon('grip-vertical', 'pilot-icon-sm') }}</span>{% endif %}
     {% endif %}
     {# Its number left of its box #}
     {% include '@c975LPilot/pilot/_line_number.html.twig' %}

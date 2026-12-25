@@ -284,11 +284,11 @@
             </trans-unit>
             <trans-unit id="_D0Y6Dk">
                 <source>description.guided_step_pilot_steps_step</source>
-                <target>Una línea por paso, colocada en un grupo de la tarjeta o uno nuevo con el campo Grupo a su lado; un paso puede nombrar una acción de máquina, lanzada con su botón, y los valores que pide, con un clic en su texto; ninguna acción sale de otro sitio. En una tarjeta que sigue una plantilla, los pasos vienen de la plantilla.</target>
+                <target>Una línea por paso, colocada en un grupo de la tarjeta o uno nuevo con el campo Grupo a su lado, con hasta tres capturas añadidas con su botón de imagen o pegadas en el campo; un paso puede nombrar una acción de máquina, lanzada con su botón, y los valores que pide, con un clic en su texto; ninguna acción sale de otro sitio. En una tarjeta que sigue una plantilla, los pasos vienen de la plantilla.</target>
             </trans-unit>
             <trans-unit id="ko9pEDa">
                 <source>description.guided_step_pilot_steps_tostep</source>
-                <target>Un comentario arrastrado por su asa, o con una pulsación larga del dedo, sobre los pasos se convierte en el último de ellos, con sus capturas.</target>
+                <target>Un comentario arrastrado por su asa, o con una pulsación larga del dedo, cambia de lugar entre los demás; soltado sobre los pasos, se convierte en el último de ellos, con sus capturas.</target>
             </trans-unit>
             <trans-unit id="IIwzwob">
                 <source>description.guided_step_pilot_template_done</source>
@@ -1091,6 +1091,10 @@
                 <source>label.feedback_image_view</source>
                 <target>Captura</target>
             </trans-unit>
+            <trans-unit id="EbwJrxB">
+                <source>label.feedback_move</source>
+                <target>Arrastrar para moverlo</target>
+            </trans-unit>
             <trans-unit id="xnLpcyM">
                 <source>label.feedback_run</source>
                 <target>Confiar a la máquina</target>
@@ -1101,7 +1105,7 @@
             </trans-unit>
             <trans-unit id="335Uih5">
                 <source>label.feedback_to_step</source>
-                <target>Arrastrar sobre los pasos para convertirlo en paso</target>
+                <target>Arrastrar para moverlo, o sobre los pasos para convertirlo en paso</target>
             </trans-unit>
             <trans-unit id="_J1nX.h">
                 <source>label.gesture_expired</source>
@@ -1405,7 +1409,7 @@
             </trans-unit>
             <trans-unit id="veSSrkh">
                 <source>label.guided_step_pilot_steps_tostep</source>
-                <target>Convierta un comentario en paso</target>
+                <target>Mueva un comentario o conviértalo en paso</target>
             </trans-unit>
             <trans-unit id="_OHs855">
                 <source>label.guided_step_pilot_template_done</source>

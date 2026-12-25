@@ -284,6 +284,52 @@ class PilotTools
         return ['index' => $step, 'text' => $edited['t'], 'action' => $edited['action'] ?? null, 'params' => $edited['params'] ?? [], 'group' => $edited['g'] ?? null, 'due' => $edited['due'] ?? null];
     }
 
+    // A step or a comment moved before another of its kind, or last, as dragging it does: a step takes the group of the one it goes beside, on a card following a checklist template only the comments move
+    /**
+     * @param int  $card   id of the card
+     * @param int  $step   index of the step or comment, as the card tool gives it
+     * @param ?int $line   number of the step or comment instead of its index (12 for "1772.12")
+     * @param ?int $before number of the step or comment it goes before, none to put it last
+     *
+     * @return array{steps: list<string>, comments: list<string>}
+     */
+    public function moveLine(int $card, int $step = -1, ?int $line = null, ?int $before = null): array
+    {
+        $found = $this->served($card, PilotAccess::EDIT);
+        $step = $this->lineAt($found, $step, $line);
+        if (!isset($found->getChecklist()[$step])) {
+            throw new ToolCallException(sprintf('The card has no step or comment %d.', $step));
+        }
+        $kind = $found->isFeedback($step) ? $found->getFeedback() : $found->getSteps();
+        $target = null === $before ? null : $this->lineAt($found, -1, $before);
+        if (null !== $target && !isset($kind[$target])) {
+            throw new ToolCallException('A step only goes before a step, a comment before a comment.');
+        }
+        $this->flow(fn (): Card => $this->placed($found, $step, $target, $kind));
+        $this->entityManager->flush();
+
+        return ['steps' => array_column($found->getSteps(), 't'), 'comments' => array_column($found->getFeedback(), 't')];
+    }
+
+    // A line placed before another of its kind, or last, a step taking the group of its new neighbour
+    /** @param array<int, array{t: string, g?: string}> $kind */
+    private function placed(Card $card, int $index, ?int $target, array $kind): Card
+    {
+        $others = array_values(array_diff(array_keys($kind), [$index]));
+        if ([] === $others || $index === $target) {
+            return $card;
+        }
+        $order = $others;
+        array_splice($order, null === $target ? \count($order) : (int) array_search($target, $order, true), 0, [$index]);
+        if ($card->isFeedback($index)) {
+            return $card->reorderFeedback($order);
+        }
+        $card->expectStepsByHand();
+        $kind[$index]['g'] = $kind[$target ?? $others[\count($others) - 1]]['g'] ?? '';
+
+        return $card->reorderSteps($order, array_map(static fn (int $line): string => $kind[$line]['g'] ?? '', $order));
+    }
+
     // A step or a comment deleted with its screenshots, as its bin on the card's page deletes it; a step laid by the checklist template, or one whose run is under way, refused
     /**
      * @param int  $card id of the card

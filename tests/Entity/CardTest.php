@@ -252,6 +252,23 @@ class CardTest extends TestCase
         $this->assertSame(['c', 'a', 'b'], array_column($card->getChecklist(), 't'));
     }
 
+    // Feedback reordered after the steps, its runs following it, on a card following a checklist template too; one left out kept after, a step among them ignored
+    public function testReorderFeedback(): void
+    {
+        $card = new Card(new Project('catalog', 'Catalog'), 'item-1')->setChecklist([['t' => 'step-1'], ['t' => 'a', 'feedback' => true], ['t' => 'b', 'feedback' => true, 'done' => true], ['t' => 'c', 'feedback' => true]]);
+        $run = new Run($card, 'copy', [], 3);
+
+        $card->reorderFeedback([3, 1, 2]);
+        $this->assertSame(['step-1', 'c', 'a', 'b'], array_column($card->getChecklist(), 't'));
+        $this->assertSame(1, $run->getStep());
+
+        $card->follow(new PlanTemplate('catalog', [['title' => 'step-1']]))->reorderFeedback([2]);
+        $this->assertSame(['step-1', 'a', 'c', 'b'], array_column($card->getChecklist(), 't'));
+
+        $card->reorderFeedback([0, 3, 2, 1]);
+        $this->assertSame(['step-1', 'a', 'c', 'b'], array_column($card->getChecklist(), 't'));
+    }
+
     // Steps reordered with a group given beside each take it, an empty one leaving them out of any; groups not given for all, or a partial order, change no group
     public function testReorderStepsWithTheirGroups(): void
     {

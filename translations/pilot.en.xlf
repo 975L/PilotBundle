@@ -284,11 +284,11 @@
             </trans-unit>
             <trans-unit id="_D0Y6Dk">
                 <source>description.guided_step_pilot_steps_step</source>
-                <target>One line per step, put in a group of the card or a new one by the Group field beside it; a step can name a machine action, launched by its button, and the values it asks, by a click on its text; no action leaves from anywhere else. On a card following a template, the steps come from the template.</target>
+                <target>One line per step, put in a group of the card or a new one by the Group field beside it, up to three screenshots joined by its picture button or pasted on the field; a step can name a machine action, launched by its button, and the values it asks, by a click on its text; no action leaves from anywhere else. On a card following a template, the steps come from the template.</target>
             </trans-unit>
             <trans-unit id="ko9pEDa">
                 <source>description.guided_step_pilot_steps_tostep</source>
-                <target>A comment dragged by its handle, or held still under a finger then moved, onto the steps becomes the last of them, its screenshots kept.</target>
+                <target>A comment dragged by its handle, or held still under a finger then moved, changes place among the others; dropped on the steps, it becomes the last of them, its screenshots kept.</target>
             </trans-unit>
             <trans-unit id="IIwzwob">
                 <source>description.guided_step_pilot_template_done</source>
@@ -1091,6 +1091,10 @@
                 <source>label.feedback_image_view</source>
                 <target>Screenshot</target>
             </trans-unit>
+            <trans-unit id="EbwJrxB">
+                <source>label.feedback_move</source>
+                <target>Drag to move it</target>
+            </trans-unit>
             <trans-unit id="xnLpcyM">
                 <source>label.feedback_run</source>
                 <target>Hand to the machine</target>
@@ -1101,7 +1105,7 @@
             </trans-unit>
             <trans-unit id="335Uih5">
                 <source>label.feedback_to_step</source>
-                <target>Drag onto the steps to make it a step</target>
+                <target>Drag to move it, or onto the steps to make it a step</target>
             </trans-unit>
             <trans-unit id="_J1nX.h">
                 <source>label.gesture_expired</source>
@@ -1405,7 +1409,7 @@
             </trans-unit>
             <trans-unit id="veSSrkh">
                 <source>label.guided_step_pilot_steps_tostep</source>
-                <target>Make a comment a step</target>
+                <target>Move a comment or make it a step</target>
             </trans-unit>
             <trans-unit id="_OHs855">
                 <source>label.guided_step_pilot_template_done</source>

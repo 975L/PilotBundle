@@ -2,7 +2,7 @@
 
 {% block pilot %}
     {# Wrapped so the dialog of the listing pages takes this content alone, and the tint of its tile: its space's colour while open, grey once done or every step ticked, pale brick once abandoned #}
-    <div class="pilot-dialog-page" data-controller="pilot-to-step pilot-hold-copy" data-pilot-tint="pilot-ink-{{ card.project.slug }} pilot-tint-{{ card.tint }}">
+    <div class="pilot-dialog-page" data-controller="pilot-to-step pilot-hold-copy" data-pilot-to-step-url-value="{{ path('pilot_card_gesture', {id: card.id, gesture: 'feedbackorder'}) }}" data-pilot-to-step-token-value="{{ token }}" data-pilot-to-step-failed-label-value="{{ 'label.order_failed'|trans({}, 'pilot') }}" data-pilot-tint="pilot-ink-{{ card.project.slug }} pilot-tint-{{ card.tint }}">
         {% import '@c975LPilot/pilot/_due.html.twig' as due %}
         {% set token = csrf_token('pilot_card_gesture' ~ card.id) %}
         {# Read again every few seconds while a run waits or works, so its progress and its end show without reloading (pilot-run-watch) #}
@@ -249,11 +249,12 @@
         </div>
         {# A card following a checklist template takes its steps from it alone, none added by hand #}
         {% if can.edit and card.takesStepsByHand %}
-        <form method="post" action="{{ path('pilot_card_gesture', {id: card.id, gesture: 'stepadd'}) }}" class="pilot-mb pilot-row pilot-row-nowrap pilot-step-add">
+        <form method="post" action="{{ path('pilot_card_gesture', {id: card.id, gesture: 'stepadd'}) }}" enctype="multipart/form-data" class="pilot-mb pilot-row pilot-step-add" data-controller="pilot-paste-image" data-pilot-paste-image-max-value="{{ constant('c975L\\PilotBundle\\Entity\\Card::MAX_FEEDBACK_IMAGES') }}">
             <input type="hidden" name="_token" value="{{ token }}">
-            <input name="text" maxlength="{{ constant('c975L\\PilotBundle\\Entity\\Card::LINE_LENGTH') }}" placeholder="{{ 'label.step_add'|trans({}, 'pilot') }}" aria-label="{{ 'label.step_add'|trans({}, 'pilot') }}" class="pilot-grow" required data-pilot-refocus>
+            <input name="text" maxlength="{{ constant('c975L\\PilotBundle\\Entity\\Card::LINE_LENGTH') }}" placeholder="{{ 'label.step_add'|trans({}, 'pilot') }}" aria-label="{{ 'label.step_add'|trans({}, 'pilot') }}" class="pilot-grow" required data-pilot-refocus data-action="paste->pilot-paste-image#paste drop->pilot-paste-image#drop dragover->pilot-paste-image#over">
             {# The group it goes in, one of the card's or a new one typed, none when left empty #}
             <input name="group" maxlength="100" list="pilot-step-groups-{{ card.id }}" class="pilot-step-add-group" placeholder="{{ 'label.step_group'|trans({}, 'pilot') }}" aria-label="{{ 'label.step_group'|trans({}, 'pilot') }}" title="{{ 'label.info_step_group'|trans({}, 'pilot') }}">
+            {% include '@c975LPilot/pilot/_line_image_add.html.twig' %}
             <button class="pilot-btn pilot-btn-icon pilot-fixed" title="{{ 'label.step_add'|trans({}, 'pilot') }}" aria-label="{{ 'label.step_add'|trans({}, 'pilot') }}">{{ pilot_icon('plus') }}</button>
         </form>
         {% endif %}
@@ -294,10 +295,7 @@
         <form method="post" action="{{ path('pilot_card_gesture', {id: card.id, gesture: 'feedbackadd'}) }}" enctype="multipart/form-data" class="pilot-mb pilot-row pilot-row-nowrap pilot-feedback-add" data-controller="pilot-paste-image" data-pilot-paste-image-max-value="{{ constant('c975L\\PilotBundle\\Entity\\Card::MAX_FEEDBACK_IMAGES') }}">
             <input type="hidden" name="_token" value="{{ token }}">
             <input name="text" maxlength="{{ constant('c975L\\PilotBundle\\Entity\\Card::LINE_LENGTH') }}" class="pilot-grow" placeholder="{{ 'label.info_feedback_add'|trans({}, 'pilot') }}" aria-label="{{ 'label.feedback_add'|trans({}, 'pilot') }}" required data-pilot-refocus data-action="paste->pilot-paste-image#paste drop->pilot-paste-image#drop dragover->pilot-paste-image#over">
-            <span hidden class="pilot-row pilot-row-nowrap pilot-fixed" data-pilot-paste-image-target="preview" data-alt="{{ 'label.feedback_image_view'|trans({}, 'pilot') }}"></span>
-            <label class="pilot-btn pilot-btn-icon pilot-fixed" title="{{ 'label.feedback_image'|trans({}, 'pilot') }}">{{ pilot_icon('image') }}
-                <input type="file" name="image[]" multiple accept="image/png, image/jpeg, image/webp, image/gif" hidden data-pilot-paste-image-target="file" data-action="change->pilot-paste-image#chosen" aria-label="{{ 'label.feedback_image'|trans({}, 'pilot') }}">
-            </label>
+            {% include '@c975LPilot/pilot/_line_image_add.html.twig' %}
         </form>
 
         {% if card.doc %}
