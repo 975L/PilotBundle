@@ -200,7 +200,7 @@
             </trans-unit>
             <trans-unit id="4ls75K7">
                 <source>description.guided_step_pilot_run_feedback</source>
-                <target>Tras la ejecución, los comentarios abiertos vuelven a la máquina, que marca los que trató.</target>
+                <target>Tras la ejecución, los comentarios abiertos vuelven a la máquina, todos o los de un mismo origen, y ella marca los que trató; el mensaje de un visitante espera antes a ser aceptado.</target>
             </trans-unit>
             <trans-unit id="c67Awuv">
                 <source>description.guided_step_pilot_run_finished</source>
@@ -333,6 +333,10 @@
             <trans-unit id="fTDLbj6">
                 <source>flow.feedback_none</source>
                 <target>Ningún comentario abierto que confiar a la máquina.</target>
+            </trans-unit>
+            <trans-unit id="4OwrGBl">
+                <source>flow.feedback_unaccepted</source>
+                <target>Acepta primero este mensaje de visitante, solo después se convierte en etapa.</target>
             </trans-unit>
             <trans-unit id="Kkrj897">
                 <source>flow.file_refused</source>
@@ -1071,6 +1075,14 @@
                 <source>label.feedback</source>
                 <target>Comentarios</target>
             </trans-unit>
+            <trans-unit id="pjWn7cs">
+                <source>label.feedback_accept</source>
+                <target>Aceptar</target>
+            </trans-unit>
+            <trans-unit id="jXt_B5E">
+                <source>label.feedback_action</source>
+                <target>Acción a ejecutar</target>
+            </trans-unit>
             <trans-unit id="qh.MEKz">
                 <source>label.feedback_add</source>
                 <target>Añadir un comentario</target>
@@ -1095,6 +1107,22 @@
                 <source>label.feedback_move</source>
                 <target>Arrastrar para moverlo</target>
             </trans-unit>
+            <trans-unit id="qCaB_2h">
+                <source>label.feedback_origin</source>
+                <target>Comentarios a confiar</target>
+            </trans-unit>
+            <trans-unit id="Jq5KaAy">
+                <source>label.feedback_origin_all</source>
+                <target>Todos los comentarios</target>
+            </trans-unit>
+            <trans-unit id="WfHPIwh">
+                <source>label.feedback_origin_health</source>
+                <target>Control de salud</target>
+            </trans-unit>
+            <trans-unit id="0pltH__">
+                <source>label.feedback_origin_visitor</source>
+                <target>Visitante</target>
+            </trans-unit>
             <trans-unit id="xnLpcyM">
                 <source>label.feedback_run</source>
                 <target>Confiar a la máquina</target>
@@ -1106,6 +1134,10 @@
             <trans-unit id="335Uih5">
                 <source>label.feedback_to_step</source>
                 <target>Arrastrar para moverlo, o sobre los pasos para convertirlo en paso</target>
+            </trans-unit>
+            <trans-unit id="0zR92Bc">
+                <source>label.feedback_unaccepted</source>
+                <target>por aceptar</target>
             </trans-unit>
             <trans-unit id="_J1nX.h">
                 <source>label.gesture_expired</source>
@@ -1506,6 +1538,10 @@
             <trans-unit id="4BsAj9K">
                 <source>label.info_doc_delete</source>
                 <target>La referencia se elimina sin vuelta atrás, las tarjetas que la citan se quedan, sin referencia.</target>
+            </trans-unit>
+            <trans-unit id="uDhjiNw">
+                <source>label.info_feedback_accept</source>
+                <target>Mensaje de un visitante: una vez aceptado, puede confiarse a una máquina y leerlo los agentes</target>
             </trans-unit>
             <trans-unit id="Qjf4vqF">
                 <source>label.info_feedback_add</source>

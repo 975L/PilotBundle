@@ -15,6 +15,7 @@ use c975L\PilotBundle\Entity\Card;
 use c975L\PilotBundle\Entity\Plan;
 use c975L\PilotBundle\Entity\Run;
 use c975L\PilotBundle\Enum\CardStatus;
+use c975L\PilotBundle\Enum\FeedbackOrigin;
 use c975L\PilotBundle\Enum\RunStatus;
 use c975L\PilotBundle\Exception\FlowException;
 use c975L\PilotBundle\Repository\ActionRepository;
@@ -80,25 +81,41 @@ class CardFlow
         return $this->runStep($card, $index);
     }
 
-    // Hands the open feedback to the machine as one numbered comment: the action of the last run is queued again on its step, the machine doing only what the feedback asks
-    public function treatFeedback(Card $card): Run
+    // Hands the open feedback to the machine as one numbered comment: the action of the last run is queued again on its step, the machine doing only what the feedback asks; without such a run, the action given is queued on a new step. Of one origin when given
+    public function treatFeedback(Card $card, ?FeedbackOrigin $origin = null, string $action = ''): Run
     {
-        $comment = $this->feedbackComment($card);
-        $last = $card->lastRun();
-        $step = $last?->getStep();
-        if (null === $last || null === $step || !isset($card->getChecklist()[$step]) || $last->getStatus()->isActive() || CardStatus::Running === $card->getStatus() || $card->isClosed()) {
+        $comment = $this->feedbackComment($card, $origin);
+        $last = $card->getFeedbackRun();
+        if (CardStatus::Running === $card->getStatus() || $card->isClosed() || (null === $last && '' === $action)) {
             throw new FlowException(t('flow.not_now', [], 'pilot'));
+        }
+        if (null === $last) {
+            return $this->feedbackOnNewStep($card, $action, $comment);
         }
         $params = $last->getParams();
         unset($params['comment']);
 
-        return $this->queue($card, (string) $last->getAction(), ['comment' => $comment] + $params, $step);
+        return $this->queue($card, (string) $last->getAction(), ['comment' => $comment] + $params, (int) $last->getStep());
+    }
+
+    // The feedback handed to an action the card never ran, through a new step named after it; one asking for values refused, nobody having given them
+    private function feedbackOnNewStep(Card $card, string $action, string $comment): Run
+    {
+        $offered = $this->expectOffered($card, $action);
+        if ([] !== ($offered?->getParams() ?? [])) {
+            throw new FlowException(t('flow.not_now', [], 'pilot'));
+        }
+        $card->addStep($offered?->getLabel() ?? $action);
+        $index = (int) array_key_last($card->getSteps());
+        $card->setStepAction($index, $action);
+
+        return $this->queue($card, $action, ['comment' => $comment], $index);
     }
 
     // The feedback still open, numbered one per line, whole lines within what a runner takes as a parameter; none open refused
-    private function feedbackComment(Card $card): string
+    private function feedbackComment(Card $card, ?FeedbackOrigin $origin): string
     {
-        $lines = $card->feedbackToHand();
+        $lines = $card->feedbackToHand($origin);
         if ([] === $lines) {
             throw new FlowException(t('flow.feedback_none', [], 'pilot'));
         }
@@ -118,7 +135,7 @@ class CardFlow
         }
         $card = $run->getCard();
         foreach ($card->getFeedback() as $index => $feedback) {
-            $number = $handed[str_replace(["\r", "\n"], ' ', $feedback['t'])] ?? null;
+            $number = $handed[Card::agentText($feedback)] ?? null;
             if (null === $number || ($feedback['done'] ?? false)) {
                 continue;
             }
@@ -267,16 +284,18 @@ class CardFlow
         return self::displayName($this->security?->getUser()?->getUserIdentifier());
     }
 
-    // Refuses an action the card's space is not offered, whoever names it (a step written by hand, a link, an agent, a report), so no machine runs what the admin kept for other spaces
-    private function expectOffered(Card $card, string $action): void
+    // Refuses an action the card's space is not offered, whoever names it (a step written by hand, a link, an agent, a report), so no machine runs what the admin kept for other spaces; the action given back, null when none can be read
+    private function expectOffered(Card $card, string $action): ?Action
     {
         if (null === $this->actionRepository) {
-            return;
+            return null;
         }
         $offered = $this->actionRepository->findOneBy(['key' => $action]);
         if (!$offered instanceof Action || !$offered->isOfferedTo($card->getProject())) {
             throw new FlowException(t('flow.not_offered', [], 'pilot'));
         }
+
+        return $offered;
     }
 
     // Marks a card done on the day

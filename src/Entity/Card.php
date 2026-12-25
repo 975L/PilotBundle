@@ -12,6 +12,7 @@ namespace c975L\PilotBundle\Entity;
 
 use c975L\ConfigBundle\Contract\UserInterface;
 use c975L\PilotBundle\Enum\CardStatus;
+use c975L\PilotBundle\Enum\FeedbackOrigin;
 use c975L\PilotBundle\Enum\RunStatus;
 use c975L\PilotBundle\Exception\FlowException;
 use c975L\PilotBundle\Repository\CardRepository;
@@ -30,6 +31,8 @@ use function Symfony\Component\Translation\t;
 #[ORM\HasLifecycleCallbacks]
 class Card implements \Stringable
 {
+    use ReportedFeedbackTrait;
+
     // Where the pictures of the cards are kept, from the project's root
     public const string IMAGE_DIRECTORY = 'private/pilot/cards';
 
@@ -79,7 +82,7 @@ class Card implements \Stringable
     private CardStatus $status = CardStatus::Ready;
 
     // Sub-steps ticked one by one: text, the group gathering it with its neighbours, done and the day it was, what a step spends of a credit (its key, the amount, whether it is a guess), the machine action a step leaves for once the one before is ticked; the feedback (a fix, an idea, the file name of a screenshot, why the machine left it open) after the steps
-    /** @var list<array{t: string, done?: bool, doneAt?: string, doneBy?: string, cost?: array{credit: string, amount: int, guess?: bool}, action?: string, params?: array<string, string>, after?: list<string>, feedback?: bool, g?: string, img?: string|list<string>, r?: string, s?: bool, n?: int, due?: string}> */
+    /** @var list<array{t: string, done?: bool, doneAt?: string, doneBy?: string, cost?: array{credit: string, amount: int, guess?: bool}, action?: string, params?: array<string, string>, after?: list<string>, feedback?: bool, g?: string, img?: string|list<string>, r?: string, s?: bool, n?: int, due?: string, o?: string, k?: string, w?: bool, c?: bool}> */
     #[ORM\Column(type: Types::JSON)]
     private array $checklist = [];
 
@@ -388,7 +391,7 @@ class Card implements \Stringable
     }
 
     /**
-     * @return list<array{t: string, done?: bool, doneAt?: string, doneBy?: string, cost?: array{credit: string, amount: int, guess?: bool}, action?: string, params?: array<string, string>, after?: list<string>, feedback?: bool, g?: string, img?: string|list<string>, r?: string, s?: bool, n?: int, due?: string}>
+     * @return list<array{t: string, done?: bool, doneAt?: string, doneBy?: string, cost?: array{credit: string, amount: int, guess?: bool}, action?: string, params?: array<string, string>, after?: list<string>, feedback?: bool, g?: string, img?: string|list<string>, r?: string, s?: bool, n?: int, due?: string, o?: string, k?: string, w?: bool, c?: bool}>
      */
     public function getChecklist(): array
     {
@@ -396,7 +399,7 @@ class Card implements \Stringable
     }
 
     /**
-     * @param list<array{t: string, done?: bool, doneAt?: string, doneBy?: string, cost?: array{credit: string, amount: int, guess?: bool}, action?: string, params?: array<string, string>, after?: list<string>, feedback?: bool, g?: string, img?: string|list<string>, r?: string, s?: bool, n?: int, due?: string}> $checklist
+     * @param list<array{t: string, done?: bool, doneAt?: string, doneBy?: string, cost?: array{credit: string, amount: int, guess?: bool}, action?: string, params?: array<string, string>, after?: list<string>, feedback?: bool, g?: string, img?: string|list<string>, r?: string, s?: bool, n?: int, due?: string, o?: string, k?: string, w?: bool, c?: bool}> $checklist
      */
     public function setChecklist(array $checklist): static
     {
@@ -541,13 +544,16 @@ class Card implements \Stringable
         return [] === $members ? $this : $this->restep(array_values($kept), array_keys($kept), $now);
     }
 
-    // A feedback turned into a step, the last one, its screenshots kept; refused on a card following a checklist template, which takes its steps from it alone
+    // A feedback turned into a step, the last one, its screenshots kept; refused on one waiting to be accepted, and on a card following a checklist template, which takes its steps from it alone
     public function feedbackToStep(int $index): static
     {
         if (!$this->isFeedback($index)) {
             return $this;
         }
         $this->expectStepsByHand();
+        if (self::isUnaccepted($this->checklist[$index])) {
+            throw new FlowException(t('flow.feedback_unaccepted', [], 'pilot'));
+        }
         $shots = self::shots($this->checklist[$index]);
         unset($this->checklist[$index]['feedback'], $this->checklist[$index]['r'], $this->checklist[$index]['img']);
         if ([] !== $shots) {
@@ -614,7 +620,7 @@ class Card implements \Stringable
     }
 
     // The steps of the checklist, the feedback left out, by their index in it
-    /** @return array<int, array{t: string, done?: bool, doneAt?: string, doneBy?: string, cost?: array{credit: string, amount: int, guess?: bool}, action?: string, params?: array<string, string>, after?: list<string>, feedback?: bool, g?: string, img?: string|list<string>, r?: string, s?: bool, n?: int, due?: string}> */
+    /** @return array<int, array{t: string, done?: bool, doneAt?: string, doneBy?: string, cost?: array{credit: string, amount: int, guess?: bool}, action?: string, params?: array<string, string>, after?: list<string>, feedback?: bool, g?: string, img?: string|list<string>, r?: string, s?: bool, n?: int, due?: string, o?: string, k?: string, w?: bool, c?: bool}> */
     public function getSteps(): array
     {
         return array_filter($this->checklist, static fn (array $step): bool => !($step['feedback'] ?? false));
@@ -751,7 +757,7 @@ class Card implements \Stringable
     }
 
     // The feedback of the checklist, by its index in it, its screenshots always a list
-    /** @return array<int, array{t: string, done?: bool, doneAt?: string, doneBy?: string, cost?: array{credit: string, amount: int, guess?: bool}, action?: string, params?: array<string, string>, after?: list<string>, feedback?: bool, g?: string, img?: list<string>, r?: string, s?: bool, n?: int, due?: string}> */
+    /** @return array<int, array{t: string, done?: bool, doneAt?: string, doneBy?: string, cost?: array{credit: string, amount: int, guess?: bool}, action?: string, params?: array<string, string>, after?: list<string>, feedback?: bool, g?: string, img?: list<string>, r?: string, s?: bool, n?: int, due?: string, o?: string, k?: string, w?: bool, c?: bool}> */
     public function getFeedback(): array
     {
         $feedback = array_filter($this->checklist, static fn (array $step): bool => $step['feedback'] ?? false);
@@ -771,17 +777,30 @@ class Card implements \Stringable
         return self::stepParts($this->getFeedback(), true);
     }
 
-    // The open feedback handed to a machine in one pass, numbered one per line, whole lines only within what a runner takes as one parameter, the rest waiting for the next pass
+    // The feedback a machine can be handed: open, and accepted when its words come from outside; of one origin when given
+    /** @return list<array{t: string, o?: string, w?: bool, ...}> */
+    private function openFeedback(?FeedbackOrigin $origin = null): array
+    {
+        return array_values(array_filter(
+            $this->getFeedback(),
+            static fn (array $line): bool => !($line['done'] ?? false) && !self::isUnaccepted($line) && (null === $origin || $origin->value === ($line['o'] ?? null)),
+        ));
+    }
+
+    // How many feedback lines a machine can be handed
+    public function getFeedbackReady(): int
+    {
+        return \count($this->openFeedback());
+    }
+
+    // The open feedback handed to a machine in one pass, of one origin when given, numbered one per line, whole lines only within what a runner takes as one parameter, the rest waiting for the next pass
     /** @return list<string> */
-    public function feedbackToHand(): array
+    public function feedbackToHand(?FeedbackOrigin $origin = null): array
     {
         $lines = [];
         $length = 0;
-        foreach ($this->getFeedback() as $feedback) {
-            if ($feedback['done'] ?? false) {
-                continue;
-            }
-            $line = (\count($lines) + 1) . '. ' . str_replace(["\r", "\n"], ' ', $feedback['t']);
+        foreach ($this->openFeedback($origin) as $feedback) {
+            $line = (\count($lines) + 1) . '. ' . self::agentText($feedback);
             if ($length + mb_strlen($line) > self::FEEDBACK_PASS_LENGTH) {
                 break;
             }
@@ -795,7 +814,7 @@ class Card implements \Stringable
     // How many open feedback lines wait for a pass after the next one, too long to go with it
     public function getFeedbackHeldOver(): int
     {
-        return \count(array_filter($this->getFeedback(), static fn (array $feedback): bool => !($feedback['done'] ?? false))) - \count($this->feedbackToHand());
+        return $this->getFeedbackReady() - \count($this->feedbackToHand());
     }
 
     // A closed card, done or abandoned, opened again once one of its boxes is to tick
@@ -991,8 +1010,8 @@ class Card implements \Stringable
 
     // Lays new steps, each given with the index it had or null for a new one; the runs follow their step, one whose step left leaving it (withdrawn while under way), the card back to do once nothing runs or once a done one gets a box to tick
     /**
-     * @param list<array{t: string, done?: bool, doneAt?: string, doneBy?: string, cost?: array{credit: string, amount: int, guess?: bool}, action?: string, params?: array<string, string>, after?: list<string>, feedback?: bool, g?: string, img?: string|list<string>, r?: string, s?: bool, n?: int, due?: string}> $steps
-     * @param list<?int>                                                                                                                                                                                                                                                                                                 $from
+     * @param list<array{t: string, done?: bool, doneAt?: string, doneBy?: string, cost?: array{credit: string, amount: int, guess?: bool}, action?: string, params?: array<string, string>, after?: list<string>, feedback?: bool, g?: string, img?: string|list<string>, r?: string, s?: bool, n?: int, due?: string, o?: string, k?: string, w?: bool, c?: bool}> $steps
+     * @param list<?int>                                                                                                                                                                                                                                                                                                                                             $from
      */
     public function restep(array $steps, array $from, \DateTimeImmutable $now): static
     {
@@ -1176,8 +1195,8 @@ class Card implements \Stringable
     public function duplicate(string $suffix): self
     {
         $steps = array_map(static function (array $step): array {
-            // A screenshot belongs to the card it was sent on, the copy never sharing its file, nor who ticked a step or why a machine left a feedback open
-            unset($step['done'], $step['doneAt'], $step['doneBy'], $step['img'], $step['r'], $step['s']);
+            // A screenshot belongs to the card it was sent on, the copy never sharing its file, nor who ticked a step, why a machine left a feedback open or the problem a report follows
+            unset($step['done'], $step['doneAt'], $step['doneBy'], $step['img'], $step['r'], $step['s'], $step['k'], $step['c']);
 
             return $step;
         }, $this->checklist);
@@ -1266,6 +1285,14 @@ class Card implements \Stringable
         $last = $this->runs->last();
 
         return false === $last ? null : $last;
+    }
+
+    // The last run when the feedback can be handed back to its action: ended, on a step still on the card
+    public function getFeedbackRun(): ?Run
+    {
+        $last = $this->lastRun();
+
+        return null !== $last && !$last->getStatus()->isActive() && isset($this->checklist[$last->getStep() ?? Run::LEFT_STEP]) ? $last : null;
     }
 
     // Runs waiting in the queue or held by a machine, oldest first

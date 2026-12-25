@@ -23,6 +23,7 @@ use c975L\PilotBundle\Entity\Machine;
 use c975L\PilotBundle\Entity\PlanTemplate;
 use c975L\PilotBundle\Entity\Project;
 use c975L\PilotBundle\Entity\Run;
+use c975L\PilotBundle\Enum\FeedbackOrigin;
 use c975L\PilotBundle\Enum\RunStatus;
 use c975L\PilotBundle\Mcp\PilotCreditTools;
 use c975L\PilotBundle\Mcp\PilotDocTools;
@@ -252,8 +253,7 @@ class PilotMcpProviderTest extends TestCase
         $this->assertSame('https://site.example/pilot/catalog#card-' . $this->card->getId(), $read['url']);
         $this->assertSame([0, 1], array_column($read['steps'], 'index'));
 
-        $this->assertSame(['done' => true], $this->tool('pilot_tick_step', ['card' => $this->card->getId(), 'step' => 1]));
-        $this->assertSame(['done' => true], $this->tool('pilot_tick_step', ['card' => $this->card->getId(), 'step' => 1]));
+        $this->assertSame([['done' => true], ['done' => true]], [$this->tool('pilot_tick_step', ['card' => $this->card->getId(), 'step' => 1]), $this->tool('pilot_tick_step', ['card' => $this->card->getId(), 'step' => 1])]);
         $this->assertSame(['done' => false], $this->tool('pilot_tick_step', ['card' => $this->card->getId(), 'step' => 0, 'done' => false]));
         $this->assertSame(['index' => 2], $this->tool('pilot_comment', ['card' => $this->card->getId(), 'text' => 'comment-1']));
         $this->assertSame(['done' => true], $this->tool('pilot_tick_step', ['card' => $this->card->getId(), 'step' => 2]));
@@ -469,6 +469,20 @@ class PilotMcpProviderTest extends TestCase
         $this->card->follow($template);
         $this->entityManager->flush();
         $this->assertSame('This step comes from the checklist template the card follows: it is removed on the template.', $this->toolError('pilot_delete_line', ['card' => $id, 'step' => 0]));
+    }
+
+    // A visitor's comment tells its origin and keeps its words from every tool until a member accepted them
+    public function testUnacceptedReportWithheld(): void
+    {
+        $this->card->addReport(FeedbackOrigin::Visitor, '1:1', 'words-1');
+        $this->entityManager->flush();
+        $id = (int) $this->card->getId();
+        $card = $this->tool('pilot_card', ['card' => $id]);
+        $index = $card['comments'][0]['index'];
+
+        $this->assertSame('visitor', $card['comments'][0]['origin']);
+        $answers = [$card, $this->tool('pilot_move_line', ['card' => $id, 'step' => $index]), $this->toolError('pilot_edit_step', ['card' => $id, 'step' => $index, 'toStep' => true]), $this->tool('pilot_delete_line', ['card' => $id, 'step' => $index])];
+        $this->assertStringNotContainsString('words-1', (string) json_encode($answers));
     }
 
     // A comment and a step moved before another of their kind or last, the step taking the group it lands in; a line of the other kind, an unknown one and the steps of a card following a template refused, its comments still moving

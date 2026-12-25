@@ -10,6 +10,8 @@
 
 namespace c975L\PilotBundle\Tests\Twig;
 
+use c975L\PilotBundle\Entity\Card;
+use c975L\PilotBundle\Entity\Project;
 use c975L\PilotBundle\Twig\PilotIconExtension;
 use PHPUnit\Framework\TestCase;
 use Symfony\Bridge\Twig\Extension\TranslationExtension;
@@ -39,7 +41,7 @@ class AiShareTemplateTest extends TestCase
         $translator = new Translator('en');
         $translator->addLoader('array', new ArrayLoader());
         $translator->addResource('array', ['label.ai_task' => '« %step% »'], 'en', 'pilot');
-        $html = $this->twig($translator)->render('@c975LPilot/pilot/_ai_share.html.twig', ['step' => ['t' => 'item-1'], 'card' => ['id' => 7], 'ai_image' => 'https://example.com/pilot/share/image/item-1.png']);
+        $html = $this->twig($translator)->render('@c975LPilot/pilot/_ai_share.html.twig', ['step' => ['t' => 'item-1'], 'card' => $this->card(), 'ai_image' => 'https://example.com/pilot/share/image/item-1.png']);
 
         $this->assertStringContainsString('« item-1 — https://example.com/pilot/share/image/item-1.png »', html_entity_decode($html));
     }
@@ -54,7 +56,16 @@ class AiShareTemplateTest extends TestCase
     /** @param array<string, mixed> $step */
     private function render(array $step): string
     {
-        return $this->twig(new IdentityTranslator())->render('@c975LPilot/pilot/_ai_share.html.twig', ['step' => $step, 'card' => ['id' => 7]]);
+        return $this->twig(new IdentityTranslator())->render('@c975LPilot/pilot/_ai_share.html.twig', ['step' => $step, 'card' => $this->card()]);
+    }
+
+    // The card the step belongs to, saved under a number
+    private function card(): Card
+    {
+        $card = new Card(new Project('catalog', 'Catalog'), 'item-1');
+        new \ReflectionProperty(Card::class, 'id')->setValue($card, 7);
+
+        return $card;
     }
 
     // The bundle's templates read with the given translator and its icons, an unknown variable refused

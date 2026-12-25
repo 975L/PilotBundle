@@ -102,7 +102,7 @@ class PilotTools
     /**
      * @param int $card id of the card
      *
-     * @return array{url: string, markdown: string, steps: list<array{index: int, text: string, done: bool, number?: int, group?: string, due?: string, action?: string, run?: string, message?: string}>, comments: list<array{index: int, text: string, done: bool, number?: int}>}
+     * @return array{url: string, markdown: string, steps: list<array{index: int, text: string, done: bool, number?: int, group?: string, due?: string, action?: string, run?: string, message?: string}>, comments: list<array{index: int, text: string, done: bool, number?: int, origin?: string}>}
      */
     public function card(int $card): array
     {
@@ -281,7 +281,7 @@ class PilotTools
         $this->entityManager->flush();
         $edited = $found->getChecklist()[$step];
 
-        return ['index' => $step, 'text' => $edited['t'], 'action' => $edited['action'] ?? null, 'params' => $edited['params'] ?? [], 'group' => $edited['g'] ?? null, 'due' => $edited['due'] ?? null];
+        return ['index' => $step, 'text' => Card::agentText($edited), 'action' => $edited['action'] ?? null, 'params' => $edited['params'] ?? [], 'group' => $edited['g'] ?? null, 'due' => $edited['due'] ?? null];
     }
 
     // A step or a comment moved before another of its kind, or last, as dragging it does: a step takes the group of the one it goes beside, on a card following a checklist template only the comments move
@@ -308,7 +308,7 @@ class PilotTools
         $this->flow(fn (): Card => $this->placed($found, $step, $target, $kind));
         $this->entityManager->flush();
 
-        return ['steps' => array_column($found->getSteps(), 't'), 'comments' => array_column($found->getFeedback(), 't')];
+        return ['steps' => array_values(array_map(Card::agentText(...), $found->getSteps())), 'comments' => array_values(array_map(Card::agentText(...), $found->getFeedback()))];
     }
 
     // A line placed before another of its kind, or last, a step taking the group of its new neighbour
@@ -342,8 +342,8 @@ class PilotTools
     {
         $found = $this->served($card, PilotAccess::EDIT);
         $step = $this->lineAt($found, $step, $line);
-        $text = $found->getChecklist()[$step]['t'] ?? null;
-        if (null === $text) {
+        $deleted = $found->getChecklist()[$step] ?? null;
+        if (null === $deleted) {
             throw new ToolCallException(sprintf('The card has no step or comment %d.', $step));
         }
         if ($found->isTemplateStep($step)) {
@@ -354,7 +354,7 @@ class PilotTools
         }
         $this->cardRemoval->removeLine($found, $step, $this->clock->now());
 
-        return ['deleted' => $text];
+        return ['deleted' => Card::agentText($deleted)];
     }
 
     // A group of steps taken apart, its steps kept out of any group, or deleted with its steps and their screenshots, as the buttons of its heading on the card's page do
@@ -368,7 +368,7 @@ class PilotTools
     public function deleteGroup(int $card, string $group, bool $steps = false): array
     {
         $found = $this->served($card, PilotAccess::EDIT);
-        $texts = array_values(array_map(static fn (array $step): string => $step['t'], array_filter($found->getSteps(), static fn (array $step): bool => $group === ($step['g'] ?? null))));
+        $texts = array_values(array_map(Card::agentText(...), array_filter($found->getSteps(), static fn (array $step): bool => $group === ($step['g'] ?? null))));
         if ([] === $texts) {
             throw new ToolCallException(sprintf('The card has no group "%s".', $group));
         }
@@ -655,17 +655,17 @@ class PilotTools
         ], static fn (mixed $value): bool => null !== $value), $steps);
     }
 
-    // Lines of a checklist with their index in it, their number, and a step's group and day when it has them
+    // Lines of a checklist with their index in it, their number, a step's group and day when it has them, and the origin of a comment the application left
     /**
-     * @param array<int, array{t: string, done?: bool, s?: bool, n?: int, g?: string, due?: string}> $lines
+     * @param array<int, array{t: string, done?: bool, s?: bool, n?: int, g?: string, due?: string, o?: string, w?: bool}> $lines
      *
-     * @return list<array{index: int, text: string, done: bool, number?: int, group?: string, due?: string}>
+     * @return list<array{index: int, text: string, done: bool, number?: int, group?: string, due?: string, origin?: string}>
      */
     private function indexed(array $lines): array
     {
         $indexed = [];
         foreach ($lines as $index => $line) {
-            $indexed[] = ['index' => $index, 'text' => $line['t'], 'done' => $line['done'] ?? false] + array_filter(['number' => $line['n'] ?? null, 'group' => $line['g'] ?? null, 'due' => $line['due'] ?? null], static fn (mixed $value): bool => null !== $value);
+            $indexed[] = ['index' => $index, 'text' => Card::agentText($line), 'done' => $line['done'] ?? false] + array_filter(['number' => $line['n'] ?? null, 'group' => $line['g'] ?? null, 'due' => $line['due'] ?? null, 'origin' => $line['o'] ?? null], static fn (mixed $value): bool => null !== $value);
         }
 
         return $indexed;

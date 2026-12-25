@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.25.0
+
+Comments an application leaves on a card, tagged with their origin
+
+- Origin of a comment left by the application, `FeedbackOrigin` (health check or visitor), shown as a tag on its line and given by the MCP tool `pilot_card` (25/12/2026)
+- `Card::syncReports()` keeping one comment per problem of an application: added, ticked once the problem is gone, opened again when it comes back (25/12/2026)
+- `Card::addReport()` leaving a visitor's words, 20 waiting at most, withheld from machines and agents until a member accepts them on the card (25/12/2026)
+- Open comments handed to a machine all together or those of one origin (25/12/2026)
+- Open comments handed to an action chosen on a card no machine ran yet (25/12/2026)
+
 ## v1.24.14
 
 Comments moved by dragging and screenshots joined to a new step

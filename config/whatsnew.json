@@ -6,6 +6,11 @@
                 "en": "Pilot: the comments of a card can now be moved by dragging, with the mouse or a long press of the finger, and pictures can be joined to a step while it is being added.",
                 "fr": "Pilot : les commentaires d'une carte se déplacent désormais par glisser-déposer, à la souris ou par un appui long du doigt, et des images peuvent être jointes à une étape dès son ajout.",
                 "es": "Pilot: los comentarios de una tarjeta ahora se mueven arrastrándolos, con el ratón o con una pulsación larga del dedo, y se pueden añadir imágenes a un paso mientras se crea."
+            },
+            {
+                "en": "Pilot: a comment can now come from a site's health check or from a visitor, with a tag telling which. It ticks itself once the problem is gone, a visitor's message waits to be accepted, and the comments go to a machine all together or by origin, even on a card no machine ran yet.",
+                "fr": "Pilot : un commentaire peut désormais venir du contrôle de santé d'un site ou d'un visiteur, une étiquette le dit. Il se coche seul quand le problème a disparu, le message d'un visiteur attend d'être accepté, et les commentaires se confient à une machine tous ensemble ou par origine, même sur une carte qu'aucune machine n'a encore traitée.",
+                "es": "Pilot: un comentario puede venir ahora del control de salud de un sitio o de un visitante, y una etiqueta lo indica. Se marca solo cuando el problema ha desaparecido, el mensaje de un visitante espera ser aceptado, y los comentarios se confían a una máquina todos juntos o por origen, incluso en una tarjeta que ninguna máquina ha tratado aún."
             }
         ]
     },

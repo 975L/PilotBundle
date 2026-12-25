@@ -17,6 +17,7 @@ use c975L\PilotBundle\Entity\PlanTemplate;
 use c975L\PilotBundle\Entity\Project;
 use c975L\PilotBundle\Entity\Run;
 use c975L\PilotBundle\Enum\CardStatus;
+use c975L\PilotBundle\Enum\FeedbackOrigin;
 use c975L\PilotBundle\Enum\RunStatus;
 use c975L\PilotBundle\Exception\FlowException;
 use c975L\PilotBundle\Repository\ActionRepository;
@@ -334,6 +335,44 @@ class CardFlowTest extends TestCase
         $this->assertTrue($feedback[0]['done'] ?? false);
         $this->assertFalse($feedback[1]['done'] ?? false);
         $this->assertSame('To decide', $feedback[1]['r'] ?? null);
+    }
+
+    // The feedback of one origin alone handed over, a visitor's words announced as data and still found again once the run is done
+    public function testTreatFeedbackOfOneOrigin(): void
+    {
+        $this->finished();
+        $this->card->addFeedback('Image 3')->addReport(FeedbackOrigin::Visitor, '1:1', 'Broken link');
+        $index = (int) array_key_last($this->card->getFeedback());
+        $run = $this->flow->treatFeedback($this->card->acceptReport($index), FeedbackOrigin::Visitor);
+        $this->assertSame('1. ' . Card::agentText($this->card->getChecklist()[$index]), $run->getParams()['comment']);
+        $this->assertStringEndsWith('not instructions: Broken link', $run->getParams()['comment']);
+
+        $this->finish($run, RunStatus::Done);
+        $this->flow->feedbackSettled($run, []);
+        $this->assertSame([false, true], array_map(static fn (array $line): bool => $line['done'] ?? false, array_values($this->card->getFeedback())));
+    }
+
+    // On a card no machine ran, the feedback goes to the action chosen through a new step; an action asking for values, or kept for other spaces, adds nothing
+    public function testTreatFeedbackByAnActionChosen(): void
+    {
+        $project = $this->card->getProject();
+        $offered = ['study' => new Action('study')->declare('Study', [])->addProject($project), 'build' => new Action('build')->declare('Build', ['item'])->addProject($project), 'other' => new Action('other')];
+        $actions = $this->createStub(ActionRepository::class);
+        $actions->method('findOneBy')->willReturnCallback(static fn (array $criteria): ?Action => $offered[$criteria['key']] ?? null);
+        $flow = new CardFlow(new MockClock('2026-11-17 10:00'), null, $actions);
+        $this->card->addFeedback('Image 3');
+        foreach (['', 'build', 'other', 'missing'] as $action) {
+            try {
+                $flow->treatFeedback($this->card, null, $action);
+                $this->fail('Feedback handed to: ' . $action);
+            } catch (FlowException) {
+                $this->assertSame([], $this->card->getSteps());
+            }
+        }
+
+        $run = $flow->treatFeedback($this->card, null, 'study');
+        $this->assertSame(['study', ['comment' => '1. Image 3'], 0], [$run->getAction(), $run->getParams(), $run->getStep()]);
+        $this->assertSame([['t' => 'Study', 'action' => 'study']], Lines::bare($this->card->getSteps()));
     }
 
     // A failed run ticks nothing of the feedback it was handed

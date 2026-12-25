@@ -265,8 +265,7 @@ class CardTest extends TestCase
         $card->follow(new PlanTemplate('catalog', [['title' => 'step-1']]))->reorderFeedback([2]);
         $this->assertSame(['step-1', 'a', 'c', 'b'], array_column($card->getChecklist(), 't'));
 
-        $card->reorderFeedback([0, 3, 2, 1]);
-        $this->assertSame(['step-1', 'a', 'c', 'b'], array_column($card->getChecklist(), 't'));
+        $this->assertSame(['step-1', 'a', 'c', 'b'], array_column($card->reorderFeedback([0, 3, 2, 1])->getChecklist(), 't'));
     }
 
     // Steps reordered with a group given beside each take it, an empty one leaving them out of any; groups not given for all, or a partial order, change no group

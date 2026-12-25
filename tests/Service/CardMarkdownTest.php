@@ -13,6 +13,7 @@ namespace c975L\PilotBundle\Tests\Service;
 use c975L\PilotBundle\Entity\Card;
 use c975L\PilotBundle\Entity\Doc;
 use c975L\PilotBundle\Entity\Project;
+use c975L\PilotBundle\Enum\FeedbackOrigin;
 use c975L\PilotBundle\Service\CardMarkdown;
 use c975L\PilotBundle\Tests\Fixtures\PilotTestStubs;
 use PHPUnit\Framework\TestCase;
@@ -47,6 +48,17 @@ class CardMarkdownTest extends TestCase
         detail-1
 
         MD;
+
+    // A visitor's words withheld from the agents until accepted
+    public function testUnacceptedReportWithheld(): void
+    {
+        $card = new Card(new Project('catalog', 'Catalog'), 'item-1');
+        $card->addReport(FeedbackOrigin::Visitor, '1:1', 'words-1');
+        $writer = $this->markdown();
+
+        $this->assertStringNotContainsString('words-1', $writer->write($card));
+        $this->assertStringContainsString('words-1', $writer->write($card->acceptReport(0)));
+    }
 
     // The whole card: header, note, steps ticked or not, the reference with both floors
     public function testWrite(): void

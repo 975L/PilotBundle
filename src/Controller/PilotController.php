@@ -18,6 +18,7 @@ use c975L\PilotBundle\Entity\Project;
 use c975L\PilotBundle\Entity\Report;
 use c975L\PilotBundle\Entity\Run;
 use c975L\PilotBundle\Enum\CardStatus;
+use c975L\PilotBundle\Enum\FeedbackOrigin;
 use c975L\PilotBundle\Enum\RunStatus;
 use c975L\PilotBundle\Exception\FlowException;
 use c975L\PilotBundle\Form\PlanStep;
@@ -97,6 +98,7 @@ class PilotController extends AbstractController
         'runstep' => PilotAccess::RUN,
         'cancel' => PilotAccess::RUN,
         'feedbackrun' => PilotAccess::RUN,
+        'feedbackaccept' => PilotAccess::RUN,
     ];
     public const string CARDS_ORDER_ROUTE = 'pilot_cards_order';
 
@@ -470,8 +472,20 @@ class PilotController extends AbstractController
             'credits' => [] === $keys || !$this->pilotAccess->isAdmin() ? [] : array_column(array_map(static fn (Credit $credit): array => [$credit->getKey(), $credit], $creditRepository->findBy(['key' => $keys])), 1, 0),
             'can' => $can,
             'online_actions' => $this->onlineActions($card, $machineRepository),
+            'feedback_actions' => $can[PilotAccess::RUN] ? $this->feedbackActions($card, $actionOffer) : [],
             'markdown' => $cardMarkdown->write($card),
         ]);
+    }
+
+    // The actions the feedback can be handed to on a card without a run to take up again: those asking for no value, none on a card taking its steps from a template
+    /** @return array<string, string> label by key */
+    private function feedbackActions(Card $card, ActionOffer $actionOffer): array
+    {
+        if (0 === $card->getFeedbackReady() || null !== $card->getFeedbackRun() || !$card->takesStepsByHand()) {
+            return [];
+        }
+
+        return array_column(array_filter($actionOffer->on($card->getProject()), static fn (array $action): bool => [] === $action['params']), 'label', 'key');
     }
 
     // The actions of the card's queued runs an online machine serving its space can take now, so a run no machine will take says so
@@ -608,8 +622,8 @@ class PilotController extends AbstractController
         return new BinaryFileResponse($path, Response::HTTP_OK, $headers, true, null === $media ? ResponseHeaderBag::DISPOSITION_ATTACHMENT : null);
     }
 
-    // Done, abandoned, back to do, a date (empty sends it back to the backlog), another space, its title and note, a step or a feedback added (with its screenshots), a line's screenshot set or removed, a step's day, a feedback made a step, its steps or its feedback reordered, a group of steps taken apart or removed, a step ticked or run, or a machine gesture; then back where the gesture came from
-    #[Route('/pilot/card/{id}/{gesture}', name: 'pilot_card_gesture', requirements: ['id' => '\d+', 'gesture' => 'done|abandon|reopen|schedule|move|edit|assign|unassign|stepadd|feedbackadd|feedbackimage|stepedit|stepdue|tostep|steporder|feedbackorder|groupdelete|step|runstep|cancel|feedbackrun'], methods: ['POST'])]
+    // Done, abandoned, back to do, a date (empty sends it back to the backlog), another space, its title and note, a step or a feedback added (with its screenshots), a line's screenshot set or removed, a step's day, a feedback made a step, a visitor's one accepted, its steps or its feedback reordered, a group of steps taken apart or removed, a step ticked or run, or a machine gesture; then back where the gesture came from
+    #[Route('/pilot/card/{id}/{gesture}', name: 'pilot_card_gesture', requirements: ['id' => '\d+', 'gesture' => 'done|abandon|reopen|schedule|move|edit|assign|unassign|stepadd|feedbackadd|feedbackimage|stepedit|stepdue|tostep|steporder|feedbackorder|groupdelete|step|runstep|cancel|feedbackrun|feedbackaccept'], methods: ['POST'])]
     public function gesture(Card $card, string $gesture, Request $request): Response
     {
         $this->guard($card, PilotAccess::VIEW);
@@ -732,7 +746,8 @@ class PilotController extends AbstractController
             'step' => $this->cardFlow->tick($card, $request->request->getInt('index', -1)),
             'runstep' => $this->cardFlow->runStep($card, $request->request->getInt('index', -1)),
             'cancel' => $this->cardFlow->cancel($card, $request->request->has('run') ? $request->request->getInt('run') : null),
-            default => $this->cardFlow->treatFeedback($card),
+            'feedbackaccept' => $card->acceptReport($request->request->getInt('index', -1)),
+            default => $this->cardFlow->treatFeedback($card, FeedbackOrigin::tryFrom($request->request->getString('origin')), $request->request->getString('action')),
         };
         if ($run instanceof Run) {
             $this->entityManager->persist($run);

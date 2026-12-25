@@ -67,7 +67,7 @@ class CardMarkdown
                     $group = $step['g'] ?? null;
                     array_push($lines, '', '### ' . ($group ?? '-'), '');
                 }
-                $lines[] = '- [' . (($step['done'] ?? false) ? 'x' : ' ') . '] ' . $step['t'] . (isset($step['action']) ? ' `' . $step['action'] . '`' : '');
+                $lines[] = '- [' . (($step['done'] ?? false) ? 'x' : ' ') . '] ' . Card::agentText($step) . (isset($step['action']) ? ' `' . $step['action'] . '`' : '');
                 foreach ((array) ($step['img'] ?? []) as $name) {
                     $lines[] = '  ![screenshot](' . $this->imageUrl($name) . ')';
                 }

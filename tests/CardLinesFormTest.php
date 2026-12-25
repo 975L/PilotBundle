@@ -30,14 +30,15 @@ class CardLinesFormTest extends TestCase
         $this->assertStringContainsString('name="image[]" multiple', $this->template('_line_image_add'));
     }
 
-    // A feedback carries its index and a handle, the form making it a step left out on a card following a template; steps and feedback share the handle the drag looks for
+    // A feedback carries its index and a handle, the form making it a step left out on a card following a template or while the line waits to be accepted; steps and feedback share the handle the drag looks for
     public function testFeedbackIsMovedByItsHandle(): void
     {
         $feedback = $this->template('_feedback');
 
+        $this->assertStringContainsString('{% set to_step = card.takesStepsByHand and not unaccepted %}', $feedback);
         $this->assertStringContainsString("gesture: 'feedbackorder'", $this->template('card'));
         $this->assertStringContainsString('data-pilot-to-step-target="item" data-index="{{ index }}"', $feedback);
-        $this->assertMatchesRegularExpression("/pilot-step-handle.*\{% if card\.takesStepsByHand %\}\s*<form [^\n]*gesture: 'tostep'/s", $feedback);
+        $this->assertMatchesRegularExpression("/pilot-step-handle.*\{% if to_step %\}\s*<form [^\n]*gesture: 'tostep'/s", $feedback);
         $this->assertStringContainsString('pilot-step-handle', $this->template('_step'));
         $this->assertStringContainsString('querySelector(".pilot-step-handle")', (string) file_get_contents(__DIR__ . '/../assets/js/pilot-step-sort.js'));
     }
