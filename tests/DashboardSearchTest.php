@@ -12,7 +12,7 @@ namespace c975L\PilotBundle\Tests;
 
 use PHPUnit\Framework\TestCase;
 
-// The search is asked from the dashboard, its results drawn there while typing, not from an entry of its own in the column
+// The search is asked from the dashboard or a space's page, its results drawn there while typing, not from an entry of its own in the column
 class DashboardSearchTest extends TestCase
 {
     // The dashboard and the results page draw the same field, sent to the search page
@@ -25,6 +25,19 @@ class DashboardSearchTest extends TestCase
         $this->assertStringContainsString("'@c975LPilot/pilot/_search.html.twig' with {words: '', focus: false}", $this->template('dashboard.html.twig'));
         $this->assertStringContainsString("<h2 class=\"pilot-title\">{{ pilot_icon('magnifying-glass', 'pilot-icon-before') }}{{ 'label.search'|trans({}, 'pilot') }}</h2>", $this->template('dashboard.html.twig'));
         $this->assertStringContainsString("'@c975LPilot/pilot/_search.html.twig'", $this->template('search.html.twig'));
+    }
+
+    // Each space's page draws the same field, its collections refusing the tiles of another space it finds
+    public function testSpacePageHoldsTheSearchField(): void
+    {
+        $page = $this->template('project.html.twig');
+        $drag = (string) file_get_contents(__DIR__ . '/../assets/js/pilot-card-drag.js');
+
+        $this->assertStringContainsString("'@c975LPilot/pilot/_search.html.twig' with {words: '', focus: false}", $page);
+        $this->assertStringContainsString('pilot-tabs" data-project-id="{{ project.id }}"', $page);
+        $this->assertStringContainsString('item.closest(".pilot-tabs")?.dataset.projectId', $drag);
+        $this->assertSame(2, substr_count($drag, 'this.takes(item, dragged)'));
+        $this->assertStringContainsString('tile !== card && tile.dataset.cardId === card.dataset.cardId', $drag);
     }
 
     // The results are drawn under the field while typing, by a controller the bundle's script registers, the dashboard left as it is

@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.26.2
+
+Search field on each space's page
+
+- Search field on each space's page, looking through every space as the dashboard's does (25/12/2026)
+- Collections of a space's page refusing a tile of another space, found by the search there (25/12/2026)
+- Tile dragged from the search's results replacing the one already shown, not doubling it (25/12/2026)
+
 ## v1.26.1
 
 Choose the action the comments go to on a card already run

@@ -44,17 +44,13 @@ export default class extends Controller {
         if (this.space) return;
 
         // So is the tab of another collection of the space
-        this.set = this.setTargets.find((item) => this.under(item, x, y) && item.dataset.collection !== this.origin.parent.dataset.collection) || null;
+        this.set = this.setTargets.find((item) => this.under(item, x, y) && this.takes(item, dragged) && item.dataset.collection !== this.origin.parent.dataset.collection) || null;
         this.setTargets.forEach((item) => {
             item.classList.toggle("pilot-drop-over", item === this.set);
         });
         if (this.set) return;
 
-        const zone = this.zoneTargets.find((item) => {
-            const box = item.getBoundingClientRect();
-
-            return x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
-        });
+        const zone = this.zoneTargets.find((item) => this.under(item, x, y) && this.takes(item, dragged));
         if (!zone) return;
 
         const before = [...zone.children].find((tile) => {
@@ -77,6 +73,9 @@ export default class extends Controller {
 
             return;
         }
+
+        // A tile dragged from the search's results takes the place of the one the zones already show
+        this.zoneTargets.flatMap((item) => [...item.children]).filter((tile) => tile !== card && tile.dataset.cardId === card.dataset.cardId).forEach((tile) => { tile.remove(); });
 
         // A space's page sorts its cards by collection, the dashboard by day
         const zone = card.parentElement;
@@ -121,6 +120,13 @@ export default class extends Controller {
         panel.addEventListener("toggle", clear);
         panel.open = true;
         setTimeout(() => panel.querySelector("input[name='name']").focus(), 50);
+    }
+
+    // The collections of a space's page only take its own cards, one of another space found by the search there keeping its collection
+    takes(item, card) {
+        const space = item.closest(".pilot-tabs")?.dataset.projectId;
+
+        return !space || space === card.dataset.projectId;
     }
 
     under(item, x, y) {

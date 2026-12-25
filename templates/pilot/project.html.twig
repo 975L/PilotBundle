@@ -25,6 +25,9 @@
     {% endif %}
     <p class="pilot-muted">{{ 'label.info_project'|trans({}, 'pilot') }}</p>
 
+    {# The same search as the dashboard's, over every space, so finding a card never asks to go back there #}
+    {% include '@c975LPilot/pilot/_search.html.twig' with {words: '', focus: false} %}
+
     {# The machine work under way on the project first #}
     {% include '@c975LPilot/pilot/_runs.html.twig' %}
     {% include '@c975LPilot/pilot/_runs_finished.html.twig' %}
@@ -72,7 +75,7 @@
     {% if card_sets is empty or own_cards is not empty %}
         {% set panes = panes|merge([{key: 'cards', set: null, name: card_sets is empty ? 'label.cards'|trans({}, 'pilot') : 'label.cards_other'|trans({}, 'pilot'), cards: own_cards, done: done[0] ?? 0, abandoned: abandoned[0] ?? 0}]) %}
     {% endif %}
-    <div class="pilot-mt-lg pilot-tabs" data-controller="pilot-tabs">
+    <div class="pilot-mt-lg pilot-tabs" data-project-id="{{ project.id }}" data-controller="pilot-tabs">
         {# The collection tabs dragged into a new order and renamed by a double click, for the space's owner #}
         <ul class="pilot-tab-list pilot-tabs-nav" role="tablist"{% if can_manage %} data-controller="pilot-tab-sort" data-pilot-tab-sort-target="list" data-pilot-tab-sort-url-value="{{ path('pilot_collections_order', {slug: project.slug}) }}" data-pilot-tab-sort-token-value="{{ csrf_token('pilot_collections_order' ~ project.id) }}" data-pilot-tab-sort-failed-label-value="{{ 'label.order_failed'|trans({}, 'pilot') }}"{% endif %}>
             {% for pane in panes %}

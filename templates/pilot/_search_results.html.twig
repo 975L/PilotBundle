@@ -1,4 +1,4 @@
-{# The results of a search, drawn on its page or fetched while typing on the dashboard: the cards holding the words or of the number typed, the reference of that number, the other files reached through their cards and their space #}
+{# The results of a search, drawn on its page or fetched while typing on the dashboard or a space's page: the cards holding the words or of the number typed, the reference of that number, the other files reached through their cards and their space #}
 {% if cards is not empty or reference %}
     <div class="pilot-cards pilot-mb-lg">
         {% if reference %}{% include '@c975LPilot/pilot/_reference.html.twig' with {doc: reference} %}{% endif %}

@@ -28,11 +28,11 @@
             </trans-unit>
             <trans-unit id="cO..VFR">
                 <source>description.guided_project_pilot_search</source>
-                <target>La búsqueda del panel encuentra una tarjeta por sus palabras o su número, aunque esté terminada; Donovan responde a una pregunta a partir de las tarjetas y los expedientes que ve.</target>
+                <target>La búsqueda del panel o de un espacio encuentra una tarjeta por sus palabras o su número, aunque esté terminada; Donovan responde a una pregunta a partir de las tarjetas y los expedientes que ve.</target>
             </trans-unit>
             <trans-unit id="r_OFpZK">
                 <source>description.guided_project_pilot_search_cards</source>
-                <target>La búsqueda del panel encuentra una tarjeta por sus palabras o su número, aunque esté terminada.</target>
+                <target>La búsqueda del panel o de un espacio encuentra una tarjeta por sus palabras o su número, aunque esté terminada.</target>
             </trans-unit>
             <trans-unit id="SzPLCOQ">
                 <source>description.guided_project_pilot_space</source>
@@ -224,7 +224,7 @@
             </trans-unit>
             <trans-unit id="XHbWEA5">
                 <source>description.guided_step_pilot_search_open</source>
-                <target>El panel lleva la búsqueda arriba de la página.</target>
+                <target>El panel lleva la búsqueda arriba de la página, como cada espacio.</target>
             </trans-unit>
             <trans-unit id="DgZLF4D">
                 <source>description.guided_step_pilot_search_words</source>

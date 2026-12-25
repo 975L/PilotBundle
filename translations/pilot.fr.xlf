@@ -28,11 +28,11 @@
             </trans-unit>
             <trans-unit id="cO..VFR">
                 <source>description.guided_project_pilot_search</source>
-                <target>La recherche du tableau de bord retrouve une carte par ses mots ou son numéro, même terminée ; Donovan répond à une question d'après les cartes et dossiers que vous voyez.</target>
+                <target>La recherche du tableau de bord ou d'un espace retrouve une carte par ses mots ou son numéro, même terminée ; Donovan répond à une question d'après les cartes et dossiers que vous voyez.</target>
             </trans-unit>
             <trans-unit id="r_OFpZK">
                 <source>description.guided_project_pilot_search_cards</source>
-                <target>La recherche du tableau de bord retrouve une carte par ses mots ou son numéro, même terminée.</target>
+                <target>La recherche du tableau de bord ou d'un espace retrouve une carte par ses mots ou son numéro, même terminée.</target>
             </trans-unit>
             <trans-unit id="SzPLCOQ">
                 <source>description.guided_project_pilot_space</source>
@@ -224,7 +224,7 @@
             </trans-unit>
             <trans-unit id="XHbWEA5">
                 <source>description.guided_step_pilot_search_open</source>
-                <target>Le tableau de bord porte la recherche en haut de page.</target>
+                <target>Le tableau de bord porte la recherche en haut de page, comme chaque espace.</target>
             </trans-unit>
             <trans-unit id="DgZLF4D">
                 <source>description.guided_step_pilot_search_words</source>

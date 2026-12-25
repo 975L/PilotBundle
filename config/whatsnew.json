@@ -21,6 +21,11 @@
                 "en": "Pilot: when handing comments to a machine, the action can now be chosen on a card already run too, to have work done after a study for instance.",
                 "fr": "Pilot : en confiant les commentaires à une machine, l'action se choisit désormais aussi sur une carte déjà traitée, par exemple pour faire travailler après une étude.",
                 "es": "Pilot: al confiar los comentarios a una máquina, la acción ahora también se elige en una tarjeta ya tratada, por ejemplo para hacer el trabajo tras un estudio."
+            },
+            {
+                "en": "Pilot: the search is now at the top of each space too, and looks through every space.",
+                "fr": "Pilot : la recherche est désormais aussi en haut de chaque espace, et porte sur tous les espaces.",
+                "es": "Pilot: la búsqueda está ahora también arriba de cada espacio, y abarca todos los espacios."
             }
         ]
     },

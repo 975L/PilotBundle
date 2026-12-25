@@ -28,11 +28,11 @@
             </trans-unit>
             <trans-unit id="cO..VFR">
                 <source>description.guided_project_pilot_search</source>
-                <target>The dashboard search finds a card by its words or its number, even a done one; Donovan answers a question from the cards and files you see.</target>
+                <target>The search of the dashboard or of a space finds a card by its words or its number, even a done one; Donovan answers a question from the cards and files you see.</target>
             </trans-unit>
             <trans-unit id="r_OFpZK">
                 <source>description.guided_project_pilot_search_cards</source>
-                <target>The dashboard search finds a card by its words or its number, even a done one.</target>
+                <target>The search of the dashboard or of a space finds a card by its words or its number, even a done one.</target>
             </trans-unit>
             <trans-unit id="SzPLCOQ">
                 <source>description.guided_project_pilot_space</source>
@@ -224,7 +224,7 @@
             </trans-unit>
             <trans-unit id="XHbWEA5">
                 <source>description.guided_step_pilot_search_open</source>
-                <target>The dashboard carries the search at the top of the page.</target>
+                <target>The dashboard carries the search at the top of the page, as each space does.</target>
             </trans-unit>
             <trans-unit id="DgZLF4D">
                 <source>description.guided_step_pilot_search_words</source>
