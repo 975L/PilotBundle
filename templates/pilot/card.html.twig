@@ -199,7 +199,7 @@
             {% set step_runs = card.stepRuns %}
             {% set stale_steps = card.staleSteps %}
             {# The ticked steps stay in their place, struck through, those the list starts with, when several, gathered under a heading that folds them, folded from the start and kept so when a step is ticked #}
-            {% if step_groups|filter(group => group.group)|length > 1 %}
+            {% if step_groups|length > 1 %}
                 <div class="pilot-row pilot-row-end pilot-steps-fold-all" data-pilot-fold-all-target="bar">
                     <button type="button" class="pilot-btn pilot-btn-ghost pilot-small" data-action="pilot-fold-all#toggle">
                         <span data-pilot-fold-all-target="fold">{{ pilot_icon('angles-up', 'pilot-icon-before') }}{{ 'label.steps_fold_all'|trans({}, 'pilot') }}</span>
@@ -208,17 +208,19 @@
                 </div>
             {% endif %}
             {% for run in step_groups %}
-            {% if run.group %}
-            {% set group_done = run.steps|filter(step => step.done ?? false)|length %}
+            {# The steps out of any group come under a heading of their own when the card has groups, last, or in their place on a card following a checklist template #}
+            {% set headed = run.group is not null or step_groups|length > 1 %}
+            {% if headed %}
+            {% set group_done = run.steps|filter(step => (step.done ?? false))|length %}
             <details class="pilot-step-group pilot-mb-xs" data-pilot-fold-key="group:{{ loop.index }}:{{ run.group }}"{% if group_done == run.steps|length %} data-pilot-fold-all-finished{% else %} open{% endif %}>
-                <summary class="pilot-step-group-head">{{ run.group }} <span class="pilot-step-group-count">{{ group_done }}/{{ run.steps|length }}</span>
+                <summary class="pilot-step-group-head">{{ run.group ?? 'label.steps_ungrouped'|trans({}, 'pilot') }} <span class="pilot-step-group-count">{{ group_done }}/{{ run.steps|length }}</span>
                     {# Taken apart, its steps kept out of any group, or deleted with its steps once confirmed, on a card taking its steps by hand #}
-                    {% if can.edit and card.takesStepsByHand %}<span class="pilot-step-group-tools">
+                    {% if run.group is not null and can.edit and card.takesStepsByHand %}<span class="pilot-step-group-tools">
                         <button class="pilot-btn pilot-btn-ghost pilot-group-ungroup" form="pilot-group-ungroup-{{ card.id }}-{{ loop.index }}" title="{{ 'label.group_ungroup'|trans({}, 'pilot') }}" aria-label="{{ 'label.group_ungroup'|trans({}, 'pilot') }}">{{ pilot_icon('object-ungroup') }}</button>
                         <button class="pilot-btn pilot-btn-ghost pilot-btn-delete pilot-group-delete" form="pilot-group-delete-{{ card.id }}-{{ loop.index }}" title="{{ 'label.group_delete'|trans({}, 'pilot') }}" aria-label="{{ 'label.group_delete'|trans({}, 'pilot') }}">{{ pilot_icon('trash') }}</button>
                     </span>{% endif %}
                 </summary>
-                {% if can.edit and card.takesStepsByHand %}
+                {% if run.group is not null and can.edit and card.takesStepsByHand %}
                     {% for with_steps in [false, true] %}
                         <form method="post" action="{{ path('pilot_card_gesture', {id: card.id, gesture: 'groupdelete'}) }}" id="pilot-group-{{ with_steps ? 'delete' : 'ungroup' }}-{{ card.id }}-{{ loop.parent.loop.index }}" hidden{% if with_steps %} data-pilot-confirm="{{ 'label.info_group_delete'|trans({}, 'pilot') }}"{% endif %}>
                             <input type="hidden" name="_token" value="{{ token }}">
@@ -244,7 +246,7 @@
                 {% endif %}
             {% endfor %}
             </ul>
-            {% if run.group %}</details>{% endif %}
+            {% if headed %}</details>{% endif %}
             {% endfor %}
         </div>
         {# A card following a checklist template takes its steps from it alone, none added by hand #}

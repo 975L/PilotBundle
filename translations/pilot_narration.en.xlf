@@ -234,6 +234,10 @@
                 <source>narration.guided_step_pilot_steps_open</source>
                 <target>Open the Pilot pages, on their dashboard.</target>
             </trans-unit>
+            <trans-unit id="LK9fw5l">
+                <source>narration.guided_step_pilot_steps_relaunch</source>
+                <target>On the card's page, this button starts a new pass: steps unticked, day moved to the next month.</target>
+            </trans-unit>
             <trans-unit id="pSDowMm">
                 <source>narration.guided_step_pilot_steps_space</source>
                 <target>Click the space of the card, in the left column.</target>

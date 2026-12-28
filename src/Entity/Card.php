@@ -628,24 +628,31 @@ class Card implements \Stringable
         return array_filter($this->checklist, static fn (array $step): bool => !($step['feedback'] ?? false));
     }
 
-    // The steps gathered as they follow each other: each run of steps of one group, a step out of any group in a run without a name, cut into its parts, never folded on a card following a checklist template so its ticked steps stay in sight
+    // The steps gathered as they follow each other: each run of steps of one group, not cut by a step out of any group, then the steps out of any group together in a last run without a name, cut into its parts; on a card following a checklist template, whose steps wait for the one before, those out of any group keep their place in runs without a name and none is folded, its ticked steps staying in sight
     /** @return list<array{group: ?string, steps: array<int, array{t: string, done?: bool, g?: string}>, parts: list<array{folded: bool, steps: array<int, array{t: string, done?: bool, g?: string}>}>}> */
     public function getStepGroups(): array
     {
         $groups = [];
+        $ungrouped = [];
         $last = false;
+        $byHand = $this->takesStepsByHand();
         foreach ($this->getSteps() as $index => $step) {
             $group = $step['g'] ?? null;
+            if ($byHand && null === $group) {
+                $ungrouped[$index] = $step;
+                continue;
+            }
             if ($group !== $last) {
                 $groups[] = ['group' => $group, 'steps' => []];
                 $last = $group;
             }
             $groups[\count($groups) - 1]['steps'][$index] = $step;
         }
+        if ([] !== $ungrouped) {
+            $groups[] = ['group' => null, 'steps' => $ungrouped];
+        }
 
-        $fold = null === $this->getTemplate();
-
-        return array_map(static fn (array $group): array => $group + ['parts' => self::stepParts($group['steps'], $fold)], $groups);
+        return array_map(static fn (array $group): array => $group + ['parts' => self::stepParts($group['steps'], $byHand)], $groups);
     }
 
     // Steps in their order, cut where they change between ticked and open: the run of several ticked opening the steps folded when folding is asked, any other ticked one left in its place among the others
@@ -1211,6 +1218,53 @@ class Card implements \Stringable
             ->setCardSet($this->cardSet)
             ->follow($this->template)
             ->setChecklist($steps);
+    }
+
+    // Whether the card can start a new pass: at least one of its steps ticked, a card of a plan playing its part once
+    public function isRelaunchable(): bool
+    {
+        return null === $this->plan && [] !== array_filter($this->getSteps(), static fn (array $step): bool => $step['done'] ?? false);
+    }
+
+    // The same card for a new pass: its steps unticked, its comments left as they are, the runs of the last pass off its steps, back to do on its next month
+    public function relaunch(\DateTimeImmutable $now): static
+    {
+        $lines = array_map(static function (array $line): array {
+            if (!($line['feedback'] ?? false)) {
+                unset($line['done'], $line['doneAt'], $line['doneBy']);
+            }
+
+            return $line;
+        }, $this->checklist);
+
+        return $this->restep($lines, [], $now)->markDone(null)->toNextMonth($now);
+    }
+
+    // The card's day and those of its steps moved by the same number of months: one, or as many as bring it to the current month; a card without any day keeps none
+    private function toNextMonth(\DateTimeImmutable $now): static
+    {
+        $days = array_column($this->getSteps(), 'due');
+        $from = $this->due ?? ([] === $days ? null : new \DateTimeImmutable(min($days)));
+        if (null === $from) {
+            return $this;
+        }
+        $months = max(1, 12 * ((int) $now->format('Y') - (int) $from->format('Y')) + (int) $now->format('n') - (int) $from->format('n'));
+        $this->due = null === $this->due ? null : self::monthsLater($this->due, $months);
+        foreach ($this->checklist as $index => $line) {
+            if (isset($line['due'])) {
+                $this->checklist[$index]['due'] = self::monthsLater(new \DateTimeImmutable($line['due']), $months)->format('Y-m-d');
+            }
+        }
+
+        return $this->settle();
+    }
+
+    // The same day some months later, or the last day of that month when it is shorter
+    private static function monthsLater(\DateTimeImmutable $day, int $months): \DateTimeImmutable
+    {
+        $month = $day->modify('first day of +' . $months . ' months');
+
+        return $month->setDate((int) $month->format('Y'), (int) $month->format('n'), min((int) $day->format('j'), (int) $month->format('t')));
     }
 
     public function getImage(): ?string

@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.27.0
+
+Relaunch a card used again and again for a new pass
+
+- « Relaunch » button on a card's page and `pilot_relaunch_card` MCP tool: steps unticked and brought up to date with the template, comments kept, days moved to the next month (28/12/2026)
+- Steps out of any group shown after the groups, under a « No group » heading folding as theirs (28/12/2026)
+- Steps out of any group kept in their place, under the same heading, on a card following a checklist template (28/12/2026)
+
 ## v1.26.3
 
 CI no longer failing on an outage of Codacy

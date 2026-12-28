@@ -1,5 +1,20 @@
 [
     {
+        "date": "2026-12-28",
+        "description": [
+            {
+                "en": "Pilot: on a card, the steps without a group now come after the groups, under a heading of their own that folds, instead of seeming to belong to the group above. On a card following a template, they keep their place.",
+                "fr": "Pilot : sur une carte, les étapes sans groupe s'affichent désormais après les groupes, sous leur propre titre repliable, au lieu de sembler appartenir au groupe du dessus. Sur une carte qui suit un modèle, elles gardent leur place.",
+                "es": "Pilot: en una tarjeta, los pasos sin grupo aparecen ahora después de los grupos, bajo su propio título plegable, en lugar de parecer parte del grupo anterior. En una tarjeta que sigue una plantilla, conservan su lugar."
+            },
+            {
+                "en": "Pilot: a card that comes back every month no longer has to be made again. Once a step is ticked, the « Relaunch » button on its page unticks its steps, keeps its comments and moves its date to the next month.",
+                "fr": "Pilot : une carte qui revient chaque mois n'est plus à recréer. Dès qu'une étape est cochée, le bouton « Relancer » de sa page décoche ses étapes, garde ses commentaires et passe sa date au mois suivant.",
+                "es": "Pilot: una tarjeta que vuelve cada mes ya no hay que crearla de nuevo. En cuanto un paso está marcado, el botón « Volver a lanzar » de su página desmarca sus pasos, conserva sus comentarios y pasa su fecha al mes siguiente."
+            }
+        ]
+    },
+    {
         "date": "2026-12-25",
         "description": [
             {

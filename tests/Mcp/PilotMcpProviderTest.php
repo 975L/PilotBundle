@@ -117,7 +117,7 @@ class PilotMcpProviderTest extends TestCase
         $this->assertStringContainsString('Cards are tasks grouped in spaces', $initialized['result']['instructions']);
 
         $tools = array_column($this->call(['jsonrpc' => '2.0', 'id' => 2, 'method' => 'tools/list'])['result']['tools'], null, 'name');
-        $this->assertSame(['pilot_spaces', 'pilot_cards', 'pilot_card', 'pilot_add_card', 'pilot_tick_step', 'pilot_comment', 'pilot_edit_card', 'pilot_add_steps', 'pilot_edit_step', 'pilot_move_line', 'pilot_delete_line', 'pilot_delete_group', 'pilot_close_card', 'pilot_run_step', 'pilot_cancel_run', 'pilot_order_runs', 'pilot_finished_runs', 'pilot_merge_cards', 'pilot_delete_card', 'pilot_docs', 'pilot_doc', 'pilot_write_doc', 'pilot_templates', 'pilot_template', 'pilot_template_save', 'pilot_actions', 'pilot_action_offer', 'pilot_machines', 'pilot_machine_edit', 'pilot_collection_save', 'pilot_credit_outlook', 'pilot_credit_set'], array_keys($tools));
+        $this->assertSame(['pilot_spaces', 'pilot_cards', 'pilot_card', 'pilot_add_card', 'pilot_tick_step', 'pilot_comment', 'pilot_edit_card', 'pilot_add_steps', 'pilot_edit_step', 'pilot_move_line', 'pilot_delete_line', 'pilot_delete_group', 'pilot_close_card', 'pilot_relaunch_card', 'pilot_run_step', 'pilot_cancel_run', 'pilot_order_runs', 'pilot_finished_runs', 'pilot_merge_cards', 'pilot_delete_card', 'pilot_docs', 'pilot_doc', 'pilot_write_doc', 'pilot_templates', 'pilot_template', 'pilot_template_save', 'pilot_actions', 'pilot_action_offer', 'pilot_machines', 'pilot_machine_edit', 'pilot_collection_save', 'pilot_credit_outlook', 'pilot_credit_set'], array_keys($tools));
         $this->assertTrue($tools['pilot_card']['annotations']['readOnlyHint']);
         $this->assertFalse($tools['pilot_add_card']['annotations']['readOnlyHint']);
         $this->assertFalse($tools['pilot_edit_card']['annotations']['destructiveHint']);
@@ -327,6 +327,9 @@ class PilotMcpProviderTest extends TestCase
         $this->assertSame('Book', $this->tool('pilot_add_steps', ['card' => $id, 'steps' => ['step-4'], 'group' => 'Book'])['steps'][3]['group'] ?? null);
         $this->assertSame(['status' => 'done'], $this->tool('pilot_close_card', ['card' => $id]));
         $this->assertSame(['status' => 'ready'], $this->tool('pilot_close_card', ['card' => $id, 'done' => false]));
+        $this->tool('pilot_edit_card', ['card' => $id, 'due' => '2026-11-01']);
+        $this->tool('pilot_tick_step', ['card' => $id, 'step' => 0]);
+        $this->assertSame(['status' => 'ready', 'due' => '2026-12-01'], $this->tool('pilot_relaunch_card', ['card' => $id]));
         $this->assertSame(['status' => 'abandoned'], $this->tool('pilot_close_card', ['card' => $id, 'abandoned' => true]));
         $this->assertSame(['status' => 'ready'], $this->tool('pilot_close_card', ['card' => $id, 'done' => false]));
     }
@@ -742,7 +745,7 @@ class PilotMcpProviderTest extends TestCase
         $root = sys_get_temp_dir() . '/pilot-mcp';
         $removal = new CardRemoval($this->entityManager, new CardImages($root), new RunOutputs($root));
         $access = $this->access();
-        $tools = new PilotTools(new ProjectRepository($registry), $cards, new CardFiller(new PlanFactory($flow)), $flow, new CardMarkdown($urls), new PilotUrls($urls), $this->entityManager, new MockClock('2026-11-20 10:00'), new CardSetRepository($registry), $removal, $translator, new DocRepository($registry), $access, new ActionRepository($registry), new RunOrder(new RunRepository($registry), $access), new RunRepository($registry));
+        $tools = new PilotTools(new ProjectRepository($registry), $cards, new CardFiller(new PlanFactory($flow)), $flow, new CardMarkdown($urls), new PilotUrls($urls), $this->entityManager, new MockClock('2026-11-20 10:00'), new CardSetRepository($registry), $removal, $translator, new DocRepository($registry), $access, new ActionRepository($registry), new RunOrder(new RunRepository($registry), $access), new RunRepository($registry), new StepOrder($cards, new MockClock('2026-11-20 10:00')));
         $docs = new PilotDocTools(new ProjectRepository($registry), new DocRepository($registry), $cards, $this->entityManager, $urls, $access);
         $credits = new PilotCreditTools(new Planning($cards, $this->createStub(ConfigServiceInterface::class), new MockClock('2026-11-20 10:00')), new CreditRepository($registry), new CreditOutlook(), $access, new PilotUrls($urls), $this->entityManager, new MockClock('2026-11-20 10:00'));
 

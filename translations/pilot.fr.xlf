@@ -278,6 +278,10 @@
                 <source>description.guided_step_pilot_steps_open</source>
                 <target>Le tableau de bord : les cartes en retard, puis les jours qui viennent.</target>
             </trans-unit>
+            <trans-unit id="wK67Y4v">
+                <source>description.guided_step_pilot_steps_relaunch</source>
+                <target>Sur la page d'une carte réutilisable, dès qu'une étape est cochée : ce bouton décoche ses étapes, reprend celles du modèle, garde les commentaires et avance sa date au mois suivant.</target>
+            </trans-unit>
             <trans-unit id="ARWAGGA">
                 <source>description.guided_step_pilot_steps_space</source>
                 <target>Cliquez sur l'espace de la carte, dans la colonne de gauche.</target>
@@ -569,6 +573,10 @@
             <trans-unit id="mRnVWm0">
                 <source>label.card_previous</source>
                 <target>Carte précédente</target>
+            </trans-unit>
+            <trans-unit id="sAUBZPH">
+                <source>label.card_relaunch</source>
+                <target>Relancer la carte pour un nouveau passage</target>
             </trans-unit>
             <trans-unit id="vaqVCcB">
                 <source>label.card_result</source>
@@ -1427,6 +1435,10 @@
                 <source>label.guided_step_pilot_steps_open</source>
                 <target>Ouvrez Pilot</target>
             </trans-unit>
+            <trans-unit id="hC4jcNO">
+                <source>label.guided_step_pilot_steps_relaunch</source>
+                <target>Relancez la carte</target>
+            </trans-unit>
             <trans-unit id="BP1WJOd">
                 <source>label.guided_step_pilot_steps_space</source>
                 <target>Ouvrez un espace</target>
@@ -1494,6 +1506,10 @@
             <trans-unit id="EG_indX">
                 <source>label.info_card_note</source>
                 <target>Description en markdown : titres, listes, liens, cases à cocher</target>
+            </trans-unit>
+            <trans-unit id="OcYukTU">
+                <source>label.info_card_relaunch</source>
+                <target>Relancer cette carte pour un nouveau passage ? Ses étapes sont décochées, les résultats du dernier passage les quittent et sa date, si elle en a une, passe au mois suivant.</target>
             </trans-unit>
             <trans-unit id="YUG81Yr">
                 <source>label.info_card_waiting_on</source>
@@ -2070,6 +2086,10 @@
             <trans-unit id="31pCLFf">
                 <source>label.steps_unfold_all</source>
                 <target>Tout déplier</target>
+            </trans-unit>
+            <trans-unit id="e0CR4eI">
+                <source>label.steps_ungrouped</source>
+                <target>Sans groupe</target>
             </trans-unit>
             <trans-unit id="3C4wOwQ">
                 <source>label.template</source>

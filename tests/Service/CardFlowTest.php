@@ -150,6 +150,33 @@ class CardFlowTest extends TestCase
         $this->assertFirstTickedAndIdle();
     }
 
+    // A closed card relaunched is back to do, one running or with nothing ticked refused
+    public function testRelaunch(): void
+    {
+        $this->card->setChecklist([['t' => 'step-1', 'done' => true]]);
+        $this->flow->complete($this->card);
+        $this->assertSame(CardStatus::Ready, $this->flow->relaunch($this->card)->getStatus());
+        $this->assertRelaunchRefused();
+
+        $this->card->toggleStep(0, new \DateTimeImmutable('2026-11-17'));
+        $this->flow->entrust($this->card, 'hello', [], 'Hello');
+        $this->assertRelaunchRefused();
+        $this->assertTrue($this->card->getChecklist()[0]['done'] ?? false);
+    }
+
+    // Asserts the card is not relaunched
+    private function assertRelaunchRefused(): void
+    {
+        try {
+            $this->flow->relaunch($this->card);
+        } catch (FlowException) {
+            $this->addToAssertionCount(1);
+
+            return;
+        }
+        $this->fail('The card is not to be relaunched.');
+    }
+
     // A card abandoned by hand on the day, refused while a machine works on it, then neither handed to a machine nor run
     public function testAbandon(): void
     {

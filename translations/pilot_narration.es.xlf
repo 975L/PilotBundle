@@ -234,6 +234,10 @@
                 <source>narration.guided_step_pilot_steps_open</source>
                 <target>Abra las páginas de Pilot, en su panel.</target>
             </trans-unit>
+            <trans-unit id="LK9fw5l">
+                <source>narration.guided_step_pilot_steps_relaunch</source>
+                <target>En la página de la tarjeta, este botón la relanza: pasos desmarcados, fecha pasada al mes siguiente.</target>
+            </trans-unit>
             <trans-unit id="pSDowMm">
                 <source>narration.guided_step_pilot_steps_space</source>
                 <target>Haga clic en el espacio de la tarjeta, en la columna de la izquierda.</target>

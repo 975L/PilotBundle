@@ -69,6 +69,7 @@ class PilotGuidedProjectProvider extends AbstractGuidedProjectProvider
                 ['key' => 'group', 'highlight' => '.pilot-step-group-tools'],
                 ['key' => 'feedback', 'highlight' => '.pilot-feedback-add'],
                 ['key' => 'tostep', 'highlight' => '[data-pilot-to-step-handle]'],
+                ['key' => 'relaunch', 'highlight' => '.pilot-relaunch'],
             ]),
             self::project('pilot_number', 12040, null, [
                 ['key' => 'open', 'url' => $this->dashboard()],

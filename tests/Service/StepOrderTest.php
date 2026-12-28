@@ -54,6 +54,18 @@ class StepOrderTest extends TestCase
         $this->assertSame(['Write item-1', 'Build', 'Clip item-1'], array_column($card->getChecklist(), 't'));
     }
 
+    // A card closed while its template gained a step takes it when refreshed, one without a template left as it is
+    public function testRefresh(): void
+    {
+        $project = new Project('catalog', 'Catalog');
+        $template = new PlanTemplate('catalog', [['title' => 'a'], ['title' => 'c'], ['title' => 'b']]);
+        $order = new StepOrder($this->createStub(CardRepository::class), new MockClock('2026-11-19 10:00'));
+        $card = new Card($project, 'item-1')->follow($template)->setChecklist([['t' => 'a'], ['t' => 'b'], ['t' => 'own'], ['t' => 'note', 'feedback' => true]]);
+
+        $this->assertSame(['a', 'c', 'b', 'own', 'note'], array_column($order->refresh($card)->getChecklist(), 't'));
+        $this->assertSame(['x'], array_column($order->refresh(new Card($project, 'item-2')->setChecklist([['t' => 'x']]))->getChecklist(), 't'));
+    }
+
     // A step moved one place up; the first one stays
     public function testUp(): void
     {

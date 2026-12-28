@@ -1,4 +1,4 @@
-{# A card's tools, the same on its tile and on its page: its day picked from the calendar and saved at once (cleared back to the backlog), a copy, its markdown and its print; read only, the markdown and the print alone. On a tile the print opens the card in the dialog, then prints it #}
+{# A card's tools, the same on its tile and on its page: its day picked from the calendar and saved at once (cleared back to the backlog), a copy, its markdown and its print, and on its page a new pass once a step is ticked; read only, the markdown and the print alone. On a tile the print opens the card in the dialog, then prints it #}
 {% set tools_page = tools_page ?? false %}
 {% set tools_token = csrf_token('pilot_card_gesture' ~ card.id) %}
 {% if tools_edit ?? true %}
@@ -11,6 +11,12 @@
         <input type="hidden" name="_token" value="{{ tools_token }}">
         <button class="pilot-btn pilot-btn-icon pilot-duplicate" title="{{ 'label.card_duplicate'|trans({}, 'pilot') }}" aria-label="{{ 'label.card_duplicate'|trans({}, 'pilot') }}">{{ pilot_icon('clone') }}</button>
     </form>
+    {% if tools_page and card.relaunchable and card.status.value != 'running' %}
+        <form method="post" action="{{ path('pilot_card_gesture', {id: card.id, gesture: 'relaunch'}) }}" class="pilot-card-gesture" data-pilot-confirm="{{ 'label.info_card_relaunch'|trans({}, 'pilot') }}">
+            <input type="hidden" name="_token" value="{{ tools_token }}">
+            <button class="pilot-btn pilot-btn-icon pilot-relaunch" title="{{ 'label.card_relaunch'|trans({}, 'pilot') }}" aria-label="{{ 'label.card_relaunch'|trans({}, 'pilot') }}">{{ pilot_icon('rotate') }}</button>
+        </form>
+    {% endif %}
 {% endif %}
 <a href="{{ path('pilot_card_markdown', {id: card.id}) }}" draggable="false" class="pilot-btn pilot-btn-icon pilot-card-gesture pilot-card-markdown" title="{{ 'label.download_md'|trans({}, 'pilot') }}" aria-label="{{ 'label.download_md'|trans({}, 'pilot') }}">{{ pilot_icon('download') }}</a>
 {% if tools_page %}

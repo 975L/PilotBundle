@@ -234,6 +234,10 @@
                 <source>narration.guided_step_pilot_steps_open</source>
                 <target>Ouvrez les pages de Pilot, sur leur tableau de bord.</target>
             </trans-unit>
+            <trans-unit id="LK9fw5l">
+                <source>narration.guided_step_pilot_steps_relaunch</source>
+                <target>Sur la page de la carte, ce bouton la relance : étapes décochées, date avancée au mois suivant.</target>
+            </trans-unit>
             <trans-unit id="pSDowMm">
                 <source>narration.guided_step_pilot_steps_space</source>
                 <target>Cliquez sur l'espace de la carte, dans la colonne de gauche.</target>

@@ -87,6 +87,18 @@ class StepOrder
         return $dropped;
     }
 
+    // A card following a checklist template given its steps as they are now, those added while it was closed included; one the template lost meanwhile stays as the card's own
+    public function refresh(Card $card): Card
+    {
+        $steps = $card->getTemplate()?->getSteps() ?? [];
+        if ([] !== $steps) {
+            $keys = array_map(self::templateKey(...), $steps);
+            $this->relay($card, $steps, $keys, $keys, $steps);
+        }
+
+        return $card;
+    }
+
     // One card laid again after its template: shared steps as they were, one naming an action or whose text was changed in place on the template under its template step's title, in their template step's group and spending its cost (a title holding {variables} known by the text that fills it), new ones filled with the values the card's steps already give, or the card's title on a card laid outside any plan
     /**
      * @param list<array{title: string, action?: string, params?: array<string, string>, after?: list<int>, group?: string, cost?: array{credit: string, amount: int}}> $steps

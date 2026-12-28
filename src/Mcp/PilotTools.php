@@ -30,6 +30,7 @@ use c975L\PilotBundle\Service\CardMarkdown;
 use c975L\PilotBundle\Service\CardRemoval;
 use c975L\PilotBundle\Service\PilotUrls;
 use c975L\PilotBundle\Service\RunOrder;
+use c975L\PilotBundle\Service\StepOrder;
 use Doctrine\ORM\EntityManagerInterface;
 use Mcp\Server\Exception\ToolCallException;
 use Psr\Clock\ClockInterface;
@@ -60,6 +61,7 @@ class PilotTools
         private readonly ActionRepository $actionRepository,
         private readonly RunOrder $runOrder,
         private readonly RunRepository $runRepository,
+        private readonly StepOrder $stepOrder,
     ) {
     }
 
@@ -438,6 +440,21 @@ class PilotTools
         $this->entityManager->flush();
 
         return ['status' => $found->getStatus()->value];
+    }
+
+    // A card started on a new pass as its page does, its steps unticked and its day moved to its next month
+    /**
+     * @param int $card id of the card
+     *
+     * @return array{status: string, due: ?string}
+     */
+    public function relaunchCard(int $card): array
+    {
+        $found = $this->served($card, PilotAccess::EDIT);
+        $this->flow(fn (): Card => $this->stepOrder->refresh($this->cardFlow->relaunch($found)));
+        $this->entityManager->flush();
+
+        return ['status' => $found->getStatus()->value, 'due' => $found->getDue()?->format('Y-m-d')];
     }
 
     // The machine action a step names queued for a machine of its space, after any run already queued; refused while a step it waits for is still to tick

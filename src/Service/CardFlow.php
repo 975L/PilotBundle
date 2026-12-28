@@ -59,7 +59,18 @@ class CardFlow
         return $card->markAbandoned($this->clock->now()->setTime(0, 0));
     }
 
-    // A card a machine works on is closed only once its run is stopped
+    // Starts a card used again and again on its next pass, closed or not, refused on one with nothing ticked or belonging to a plan
+    public function relaunch(Card $card): Card
+    {
+        $this->expectIdle($card);
+        if (!$card->isRelaunchable()) {
+            throw new FlowException(t('flow.not_now', [], 'pilot'));
+        }
+
+        return $card->relaunch($this->clock->now());
+    }
+
+    // A card a machine works on is closed, or relaunched, only once its run is stopped
     private function expectIdle(Card $card): void
     {
         if (CardStatus::Running === $card->getStatus()) {

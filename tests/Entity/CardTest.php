@@ -22,6 +22,7 @@ use c975L\PilotBundle\Enum\CardStatus;
 use c975L\PilotBundle\Enum\RunStatus;
 use c975L\PilotBundle\Exception\FlowException;
 use c975L\PilotBundle\Tests\Fixtures\Lines;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 
 class CardTest extends TestCase
@@ -207,6 +208,58 @@ class CardTest extends TestCase
         $this->assertNull($copy->getWaitingOn());
         $this->assertNull($copy->getDoneAt());
         $this->assertNotSame('done', $copy->getStatus()->value);
+    }
+
+    // A card relaunched has its steps unticked, its comments kept, its last runs off its steps, and is back to do even after a failure
+    public function testRelaunch(): void
+    {
+        $card = new Card(new Project('catalog', 'Catalog'), 'item-1')->setChecklist([
+            ['t' => 'step-1', 'done' => true, 'doneAt' => '2026-12-01 10:00', 'doneBy' => 'AB', 'action' => 'build'],
+            ['t' => 'step-2'],
+            ['t' => 'feedback-1', 'feedback' => true, 'done' => true],
+        ]);
+        $run = new Run($card, 'build', [], 0);
+        $card->setStatus(CardStatus::Failed);
+        $this->assertTrue($card->isRelaunchable());
+
+        $card->relaunch(new \DateTimeImmutable('2026-12-28 10:00'));
+
+        $this->assertSame([['t' => 'step-1', 'action' => 'build'], ['t' => 'step-2'], ['t' => 'feedback-1', 'feedback' => true, 'done' => true]], Lines::bare($card->getChecklist()));
+        $this->assertSame(CardStatus::Ready, $card->getStatus());
+        $this->assertNull($card->getDue());
+        $this->assertSame(Run::LEFT_STEP, $run->getStep());
+        $this->assertSame([], $card->stepRuns());
+        $this->assertFalse($card->isRelaunchable());
+    }
+
+    // The day moves by a month at least, further to reach the current one, to the last day of a shorter month, a step's day with it
+    #[TestWith(['2026-12-01', '2026-12-28', '2027-01-01', '2027-01-10'])]
+    #[TestWith(['2026-09-01', '2026-12-28', '2026-12-01', '2026-12-10'])]
+    #[TestWith(['2027-01-31', '2027-01-31', '2027-02-28', '2027-02-10'])]
+    #[TestWith(['2027-02-01', '2026-12-28', '2027-03-01', '2027-03-10'])]
+    public function testRelaunchMovesTheDays(string $due, string $now, string $next, string $step): void
+    {
+        $card = new Card(new Project('catalog', 'Catalog'), 'item-1')
+            ->setDue(new \DateTimeImmutable($due))
+            ->setChecklist([['t' => 'step-1', 'done' => true, 'due' => substr($due, 0, 8) . '10']])
+            ->markDone(new \DateTimeImmutable($now));
+
+        $card->relaunch(new \DateTimeImmutable($now));
+
+        $this->assertSame($next, $card->getDue()?->format('Y-m-d'));
+        $this->assertSame($step, $card->getStepDue()?->format('Y-m-d'));
+        $this->assertNull($card->getDoneAt());
+    }
+
+    // A card without a day has the days of its steps moved alone
+    public function testRelaunchMovesTheStepDaysAlone(): void
+    {
+        $card = new Card(new Project('catalog', 'Catalog'), 'item-1')->setChecklist([['t' => 'step-1', 'done' => true, 'due' => '2026-12-05'], ['t' => 'step-2', 'due' => '2026-12-20']]);
+
+        $card->relaunch(new \DateTimeImmutable('2026-12-28'));
+
+        $this->assertNull($card->getDue());
+        $this->assertSame(['2027-01-05', '2027-01-20'], array_column($card->getSteps(), 'due'));
     }
 
     // The open feedback goes to a machine in whole lines within one pass, the lines that do not fit waiting for the next one
@@ -564,15 +617,38 @@ class CardTest extends TestCase
         $this->assertSame(CardStatus::Done, $ticked->toggleStep(0, $day)->getStatus());
     }
 
-    // The steps gathered in runs of one group as they follow each other, the feedback left out, each step keeping its index
+    // The steps gathered in runs of one group as they follow each other, those out of any group together at the end, the feedback left out, each step keeping its index
     public function testStepGroups(): void
     {
-        $card = new Card($this->project, 'item-1')->setChecklist([['t' => 'step-1', 'g' => 'Book'], ['t' => 'step-2', 'g' => 'Book'], ['t' => 'step-3'], ['t' => 'step-4', 'g' => 'Film']])->addFeedback('feedback-1');
+        $card = new Card($this->project, 'item-1')->setChecklist([['t' => 'step-1', 'g' => 'Book'], ['t' => 'step-2', 'g' => 'Book'], ['t' => 'step-3'], ['t' => 'step-4', 'g' => 'Film'], ['t' => 'step-5']])->addFeedback('feedback-1');
         $groups = $card->getStepGroups();
 
-        $this->assertSame(['Book', null, 'Film'], array_column($groups, 'group'));
+        $this->assertSame(['Book', 'Film', null], array_column($groups, 'group'));
         $this->assertSame([0, 1], array_keys($groups[0]['steps']));
-        $this->assertSame([3], array_keys($groups[2]['steps']));
+        $this->assertSame([3], array_keys($groups[1]['steps']));
+        $this->assertSame([2, 4], array_keys($groups[2]['steps']));
+    }
+
+    // A step taken out of the middle of a group leaves it in one run, and a card without groups holds a single run without a name
+    public function testStepGroupsNotCutByAnUngroupedStep(): void
+    {
+        $card = new Card($this->project, 'item-1')->setChecklist([['t' => 'step-1', 'g' => 'Book'], ['t' => 'step-2', 'g' => 'Book'], ['t' => 'step-3', 'g' => 'Book']])->setStepGroup(1, '');
+        $groups = $card->getStepGroups();
+
+        $this->assertSame(['Book', null], array_column($groups, 'group'));
+        $this->assertSame([[0, 2], [1]], array_map(static fn (array $group): array => array_keys($group['steps']), $groups));
+        $this->assertSame([null], array_column(new Card($this->project, 'item-2')->setChecklist([['t' => 'step-1'], ['t' => 'step-2']])->getStepGroups(), 'group'));
+    }
+
+    // A card following a checklist template keeps its order, each run of steps out of any group in its place
+    public function testStepGroupsInPlaceOnTemplate(): void
+    {
+        $card = new Card($this->project, 'item-1')->setChecklist([['t' => 'step-1'], ['t' => 'step-2', 'g' => 'Book'], ['t' => 'step-3'], ['t' => 'step-4'], ['t' => 'step-5', 'g' => 'Book']]);
+        $card->follow(new PlanTemplate('catalog-checklist', []));
+        $groups = $card->getStepGroups();
+
+        $this->assertSame([null, 'Book', null, 'Book'], array_column($groups, 'group'));
+        $this->assertSame([[0], [1], [2, 3], [4]], array_map(static fn (array $group): array => array_keys($group['steps']), $groups));
     }
 
     // Ticked steps kept in their order: those the list starts with folded, a lone one or several further down left among the open ones

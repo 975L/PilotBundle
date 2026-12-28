@@ -278,6 +278,10 @@
                 <source>description.guided_step_pilot_steps_open</source>
                 <target>El panel: las tarjetas atrasadas y luego los próximos días.</target>
             </trans-unit>
+            <trans-unit id="wK67Y4v">
+                <source>description.guided_step_pilot_steps_relaunch</source>
+                <target>En la página de una tarjeta reutilizable, en cuanto un paso está marcado: este botón desmarca sus pasos, retoma los de la plantilla, conserva los comentarios y pasa su fecha al mes siguiente.</target>
+            </trans-unit>
             <trans-unit id="ARWAGGA">
                 <source>description.guided_step_pilot_steps_space</source>
                 <target>Haga clic en el espacio de la tarjeta, en la columna de la izquierda.</target>
@@ -569,6 +573,10 @@
             <trans-unit id="mRnVWm0">
                 <source>label.card_previous</source>
                 <target>Tarjeta anterior</target>
+            </trans-unit>
+            <trans-unit id="sAUBZPH">
+                <source>label.card_relaunch</source>
+                <target>Volver a lanzar la tarjeta</target>
             </trans-unit>
             <trans-unit id="vaqVCcB">
                 <source>label.card_result</source>
@@ -1427,6 +1435,10 @@
                 <source>label.guided_step_pilot_steps_open</source>
                 <target>Abra Pilot</target>
             </trans-unit>
+            <trans-unit id="hC4jcNO">
+                <source>label.guided_step_pilot_steps_relaunch</source>
+                <target>Relance la tarjeta</target>
+            </trans-unit>
             <trans-unit id="BP1WJOd">
                 <source>label.guided_step_pilot_steps_space</source>
                 <target>Abra un espacio</target>
@@ -1494,6 +1506,10 @@
             <trans-unit id="EG_indX">
                 <source>label.info_card_note</source>
                 <target>Descripción en markdown: títulos, listas, enlaces, casillas</target>
+            </trans-unit>
+            <trans-unit id="OcYukTU">
+                <source>label.info_card_relaunch</source>
+                <target>¿Volver a lanzar esta tarjeta? Sus pasos se desmarcan, los resultados de la última pasada los abandonan y su fecha, si la tiene, pasa al mes siguiente.</target>
             </trans-unit>
             <trans-unit id="YUG81Yr">
                 <source>label.info_card_waiting_on</source>
@@ -2070,6 +2086,10 @@
             <trans-unit id="31pCLFf">
                 <source>label.steps_unfold_all</source>
                 <target>Desplegar todo</target>
+            </trans-unit>
+            <trans-unit id="e0CR4eI">
+                <source>label.steps_ungrouped</source>
+                <target>Sin grupo</target>
             </trans-unit>
             <trans-unit id="3C4wOwQ">
                 <source>label.template</source>

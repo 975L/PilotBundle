@@ -61,6 +61,17 @@ class CardTileTemplateTest extends TestCase
         $this->assertStringNotContainsString('https://example.com/result', $html);
     }
 
+    // The page of a card offers a new pass once a step is ticked, never while a machine works on it nor on its tile
+    public function testRelaunchOnThePage(): void
+    {
+        $tools = fn (bool $page, bool $relaunchable, string $status = 'ready'): string => $this->twig()->render('@c975LPilot/pilot/_card_tools.html.twig', ['tools_page' => $page, 'card' => ['id' => 7, 'due' => null, 'relaunchable' => $relaunchable, 'status' => ['value' => $status]]]);
+
+        $this->assertStringContainsString('pilot-relaunch', $tools(true, true));
+        $this->assertStringNotContainsString('pilot-relaunch', $tools(true, false));
+        $this->assertStringNotContainsString('pilot-relaunch', $tools(true, true, 'running'));
+        $this->assertStringNotContainsString('pilot-relaunch', $tools(false, true));
+    }
+
     // An open tile offers the cross abandoning it beside the tick; an abandoned one is tinted, named so and only put back to do
     public function testTileAbandoned(): void
     {
@@ -86,22 +97,7 @@ class CardTileTemplateTest extends TestCase
      */
     private function render(bool $sheet, ?array $offer = null, ?array $dated = null, bool $kept = false, string $status = 'ready'): string
     {
-        $translator = new Translator('en');
-        $translator->addLoader('array', new ArrayLoader());
-        $translator->addResource('array', ['label.card_number_short' => 'No. %id%', 'label.outlook_awaits' => 'First: %steps%', 'label.next' => 'Next'], 'en', 'pilot');
-
-        $loader = new FilesystemLoader();
-        $loader->addPath(\dirname(__DIR__, 2) . '/templates', 'c975LPilot');
-        $twig = new Environment($loader, ['strict_variables' => true]);
-        $twig->addExtension(new TranslationExtension($translator));
-        $twig->addFunction(new TwigFunction('pilot_icon', new PilotIconExtension()->icon(...), ['is_safe' => ['html']]));
-        $twig->addFunction(new TwigFunction('path', static fn (string $route): string => '/' . $route));
-        $twig->addFunction(new TwigFunction('csrf_token', static fn (string $id): string => 'token'));
-        $twig->addFilter(new TwigFilter('format_date', static fn (mixed $date): string => 'date'));
-        $twig->addFilter(new TwigFilter('format_number', static fn (int $number): string => (string) $number));
-        $twig->addFunction(new TwigFunction('pilot_card_path', static fn (array $card): string => '/card/' . $card['id']));
-
-        return $twig->render('@c975LPilot/pilot/_card.html.twig', (null === $offer ? [] : ['offer' => $offer]) + ['card' => [
+        return $this->twig()->render('@c975LPilot/pilot/_card.html.twig', (null === $offer ? [] : ['offer' => $offer]) + ['card' => [
             'id' => 7,
             'title' => 'item-1',
             'sheet' => $sheet,
@@ -122,5 +118,26 @@ class CardTileTemplateTest extends TestCase
             'status' => ['value' => $status, 'label' => 'status.' . $status],
             'project' => ['id' => 1, 'slug' => 'catalog', 'name' => 'Catalog'],
         ]]);
+    }
+
+    // The templates of the bundle, their words given as keys
+    private function twig(): Environment
+    {
+        $translator = new Translator('en');
+        $translator->addLoader('array', new ArrayLoader());
+        $translator->addResource('array', ['label.card_number_short' => 'No. %id%', 'label.outlook_awaits' => 'First: %steps%', 'label.next' => 'Next'], 'en', 'pilot');
+
+        $loader = new FilesystemLoader();
+        $loader->addPath(\dirname(__DIR__, 2) . '/templates', 'c975LPilot');
+        $twig = new Environment($loader, ['strict_variables' => true]);
+        $twig->addExtension(new TranslationExtension($translator));
+        $twig->addFunction(new TwigFunction('pilot_icon', new PilotIconExtension()->icon(...), ['is_safe' => ['html']]));
+        $twig->addFunction(new TwigFunction('path', static fn (string $route): string => '/' . $route));
+        $twig->addFunction(new TwigFunction('csrf_token', static fn (string $id): string => 'token'));
+        $twig->addFilter(new TwigFilter('format_date', static fn (mixed $date): string => 'date'));
+        $twig->addFilter(new TwigFilter('format_number', static fn (int $number): string => (string) $number));
+        $twig->addFunction(new TwigFunction('pilot_card_path', static fn (array $card): string => '/card/' . $card['id']));
+
+        return $twig;
     }
 }
