@@ -11,6 +11,7 @@
 namespace c975L\PilotBundle\Controller;
 
 use c975L\PilotBundle\Entity\Card;
+use c975L\PilotBundle\Entity\CardSet;
 use c975L\PilotBundle\Entity\Credit;
 use c975L\PilotBundle\Entity\Doc;
 use c975L\PilotBundle\Entity\Machine;
@@ -520,7 +521,7 @@ class PilotController extends AbstractController
         $project = $doc->getProject();
         $canDelete = $this->pilotAccess->can($doc, PilotAccess::DELETE);
 
-        return $this->page('@c975LPilot/pilot/doc.html.twig', ['doc' => $doc, 'project' => $project, 'cards' => $this->cardRepository->findOfDoc($doc), 'can_delete' => $canDelete]);
+        return $this->page('@c975LPilot/pilot/doc.html.twig', ['doc' => $doc, 'project' => $project, 'cards' => $this->cardRepository->findOfDoc($doc), 'card_sets' => $project instanceof Project ? $this->cardSetRepository->findOfProject($project) : [], 'can_delete' => $canDelete]);
     }
 
     // A file's title and two floors written on its page; in the dialog the answer says only whether it was kept
@@ -553,6 +554,29 @@ class PilotController extends AbstractController
             $doc->setArchived($request->request->getBoolean('archived'));
             $this->entityManager->flush();
         }
+
+        return $this->docAnswer($doc, $request, $kept);
+    }
+
+    // The collections of its space ticked on a reference's page, whose tabs show it, none leaving it at the bottom of the space's page; in the dialog the answer says only whether it was kept
+    #[Route('/pilot/doc/{slug}/collections', name: 'pilot_doc_collections', requirements: ['slug' => '[a-z0-9-]+'], methods: ['POST'])]
+    public function docCollections(#[MapEntity(mapping: ['slug' => 'slug'])] Doc $doc, Request $request): Response
+    {
+        $this->guardDoc($doc, PilotAccess::EDIT);
+        $kept = $this->isCsrfTokenValid('pilot_doc_collections' . $doc->getId(), $request->request->getString('_token'));
+        $project = $doc->getProject();
+        if ($kept && $project instanceof Project) {
+            $ticked = $request->request->all('collections');
+            $doc->setCardSets(array_filter($this->cardSetRepository->findOfProject($project), static fn (CardSet $cardSet): bool => \in_array((string) $cardSet->getId(), $ticked, true)));
+            $this->entityManager->flush();
+        }
+
+        return $this->docAnswer($doc, $request, $kept);
+    }
+
+    // The answer to a gesture made on a reference's page: in the dialog whether it was kept, else its page again
+    private function docAnswer(Doc $doc, Request $request, bool $kept): Response
+    {
         if ($request->headers->has(self::DIALOG_HEADER)) {
             return $kept ? new Response(null, Response::HTTP_NO_CONTENT) : new Response($this->translator->trans('label.gesture_expired', [], 'pilot'), Response::HTTP_UNPROCESSABLE_ENTITY);
         }

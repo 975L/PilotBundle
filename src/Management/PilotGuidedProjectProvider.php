@@ -24,8 +24,14 @@ class PilotGuidedProjectProvider extends AbstractGuidedProjectProvider
     // The way into a space from the column of the spaces, its first link standing for whichever the user picks
     private const string SPACE = '.pilot-project-link';
 
-    // A card's tile, opening its dialog; never its stretched title link, which the highlight's own positioning would shrink to its text
-    private const string CARD = '.pilot-card';
+    // Outside a tab left hidden, an element there being outlined where nobody sees it
+    private const string SHOWN = ':not([hidden] *)';
+
+    // A card's tile, not a reference's, opening its dialog; never its stretched title link, which the highlight's own positioning would shrink to its text
+    private const string CARD = '.pilot-card:not(.pilot-reference)' . self::SHOWN;
+
+    // A reference's tile, left once its page is open: the dialog comes after the tiles, the first match being the one outlined
+    private const string REFERENCE = 'body:not(:has(.pilot-doc-archive)) .pilot-reference' . self::SHOWN;
 
     // The save button of a settings form
     private const string SAVE = '.pilot-settings-form .pilot-btn-primary';
@@ -74,8 +80,9 @@ class PilotGuidedProjectProvider extends AbstractGuidedProjectProvider
             self::project('pilot_number', 12040, null, [
                 ['key' => 'open', 'url' => $this->dashboard()],
                 ['key' => 'space', 'highlight' => self::SPACE],
-                ['key' => 'reference', 'highlight' => '.pilot-reference-number'],
-                ['key' => 'archive', 'highlight' => '.pilot-reference'],
+                ['key' => 'reference', 'highlight' => '.pilot-reference-number' . self::SHOWN],
+                ['key' => 'collection', 'highlight' => '.pilot-doc-collections, ' . self::REFERENCE],
+                ['key' => 'archive', 'highlight' => '.pilot-doc-archive, ' . self::REFERENCE],
                 ['key' => 'card', 'highlight' => self::CARD],
                 ['key' => 'number', 'highlight' => '.pilot-card-number'],
                 ['key' => 'line', 'highlight' => '.pilot-line-number'],

@@ -122,6 +122,10 @@
                 <source>narration.guided_step_pilot_number_card</source>
                 <target>Haga clic en el mosaico de una tarjeta: se abre sobre la página.</target>
             </trans-unit>
+            <trans-unit id="vj4EQGx">
+                <source>narration.guided_step_pilot_number_collection</source>
+                <target>Abra una referencia y marque sus colecciones: aparece en sus pestañas, bajo las tarjetas.</target>
+            </trans-unit>
             <trans-unit id=".BRDQZW">
                 <source>narration.guided_step_pilot_number_line</source>
                 <target>Haga clic en el pequeño número a la izquierda de la casilla de un paso: se copia, tarjeta y línea.</target>

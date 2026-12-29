@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.28.0
+
+References shown in the tabs of their collections
+
+- Collections of a reference ticked on its page, none, one or several, its tile shown under the cards of each tab (29/12/2026)
+- References without a collection kept at the bottom of the space's page (29/12/2026)
+- `collections` given by `pilot_docs` and `pilot_doc`, and written by `pilot_write_doc` (29/12/2026)
+- Guided project on numbers: step putting a reference in its collections, no element of a hidden tab outlined (29/12/2026)
+- New table `pilot_doc_card_set`, see UPGRADE.md (29/12/2026)
+
 ## v1.27.0
 
 Relaunch a card used again and again for a new pass

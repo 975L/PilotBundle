@@ -166,6 +166,10 @@
                 <source>description.guided_step_pilot_number_card</source>
                 <target>Its tile shows its number; a click on it opens the card over the page.</target>
             </trans-unit>
+            <trans-unit id="uMRevR5">
+                <source>description.guided_step_pilot_number_collection</source>
+                <target>On its page, tick one or several collections: its tile shows in the tab of each one, under the cards. Without any, it stays at the bottom of the space's page.</target>
+            </trans-unit>
             <trans-unit id="06e0IzC">
                 <source>description.guided_step_pilot_number_line</source>
                 <target>Each step and comment has its number left of its box, kept whatever its place; a click copies it, the card's number with it.</target>
@@ -1015,6 +1019,10 @@
                 <source>label.doc_archive</source>
                 <target>Archive the reference</target>
             </trans-unit>
+            <trans-unit id="8ZMUEQU">
+                <source>label.doc_collections</source>
+                <target>Collections</target>
+            </trans-unit>
             <trans-unit id="11I2KVA">
                 <source>label.doc_delete</source>
                 <target>Delete the reference</target>
@@ -1323,6 +1331,10 @@
                 <source>label.guided_step_pilot_number_card</source>
                 <target>Open a card</target>
             </trans-unit>
+            <trans-unit id="gcG5tSx">
+                <source>label.guided_step_pilot_number_collection</source>
+                <target>Put a reference in a collection</target>
+            </trans-unit>
             <trans-unit id="yNycQnd">
                 <source>label.guided_step_pilot_number_line</source>
                 <target>Copy a line's number</target>
@@ -1517,7 +1529,7 @@
             </trans-unit>
             <trans-unit id="5ZJ5EkM">
                 <source>label.info_collection_delete</source>
-                <target>The collection is deleted, its cards stay in the space.</target>
+                <target>The collection is deleted, its cards and references stay in the space.</target>
             </trans-unit>
             <trans-unit id="aYuNaN1">
                 <source>label.info_collection_sheets</source>
@@ -1546,6 +1558,10 @@
             <trans-unit id="FiOXjyB">
                 <source>label.info_credits</source>
                 <target>The balances of the paid services, shown on the dashboard: a service with an API read with your account's key, the others typed in on the dashboard then lowered by what the runs spend.</target>
+            </trans-unit>
+            <trans-unit id="IkiiqEe">
+                <source>label.info_doc_collections</source>
+                <target>Its tile shows in the tab of each collection ticked, and at the bottom of the space's page when none is.</target>
             </trans-unit>
             <trans-unit id="4BsAj9K">
                 <source>label.info_doc_delete</source>

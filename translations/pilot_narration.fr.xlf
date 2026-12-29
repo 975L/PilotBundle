@@ -122,6 +122,10 @@
                 <source>narration.guided_step_pilot_number_card</source>
                 <target>Cliquez sur la tuile d'une carte : elle s'ouvre par-dessus la page.</target>
             </trans-unit>
+            <trans-unit id="vj4EQGx">
+                <source>narration.guided_step_pilot_number_collection</source>
+                <target>Ouvrez une référence et cochez ses collections : elle s'affiche dans leurs onglets, sous les cartes.</target>
+            </trans-unit>
             <trans-unit id=".BRDQZW">
                 <source>narration.guided_step_pilot_number_line</source>
                 <target>Cliquez sur le petit numéro à gauche de la case d'une étape : il est copié, carte et ligne.</target>

@@ -87,15 +87,17 @@ class DocRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    // A project's references common to its work: its files but the one that belongs to a single card, open or done (shown on that card, kept with it once done), by title, the archived ones among them
+    // A project's references common to its work, with their collections: its files but the one of no collection that belongs to a single card, open or done (shown on that card, kept with it once done), by title, the archived ones among them
     /**
      * @return list<Doc>
      */
     public function findReferences(Project $project): array
     {
         return $this->createQueryBuilder('d')
+            ->addSelect('s')
+            ->leftJoin('d.cardSets', 's')
             ->where('d.project = :project')
-            ->andWhere('d.id NOT IN (SELECT IDENTITY(c.doc) FROM ' . Card::class . ' c WHERE c.doc IS NOT NULL GROUP BY c.doc HAVING COUNT(c.id) = 1)')
+            ->andWhere('s.id IS NOT NULL OR d.id NOT IN (SELECT IDENTITY(c.doc) FROM ' . Card::class . ' c WHERE c.doc IS NOT NULL GROUP BY c.doc HAVING COUNT(c.id) = 1)')
             ->setParameter('project', $project)
             ->orderBy('d.title', \SortDirection::Ascending)
             ->getQuery()
@@ -112,6 +114,25 @@ class DocRepository extends ServiceEntityRepository
             ->where('d.project = :project')
             ->setParameter('project', $project)
             ->orderBy('d.title', \SortDirection::Ascending)
+            ->getQuery()
+            ->getResult();
+    }
+
+    // The collections of the files given read in one query, instead of one per file
+    /**
+     * @param list<Doc> $docs
+     */
+    public function loadCardSets(array $docs): void
+    {
+        if ([] === $docs) {
+            return;
+        }
+
+        $this->createQueryBuilder('d')
+            ->addSelect('s')
+            ->leftJoin('d.cardSets', 's')
+            ->where('d IN (:docs)')
+            ->setParameter('docs', $docs)
             ->getQuery()
             ->getResult();
     }

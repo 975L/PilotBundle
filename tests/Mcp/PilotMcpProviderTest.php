@@ -635,6 +635,30 @@ class PilotMcpProviderTest extends TestCase
         $this->assertFalse($this->tool('pilot_docs')[0]['archived']);
     }
 
+    // A file shown in the tabs of several collections by their names, its text and date left as they were, an unknown one refused, an empty list taking it out of them all, and one of no space having none
+    public function testDocCollections(): void
+    {
+        $doc = $this->entityManager->createQuery('SELECT d FROM ' . Doc::class . " d WHERE d.slug = 'catalog-file-1'")->getSingleResult();
+        $updated = $doc->getUpdatedAt();
+        $this->assertSame([], $this->tool('pilot_docs')[0]['collections']);
+        $this->assertEqualsCanonicalizing(['Stories', 'Replies'], $this->tool('pilot_write_doc', ['doc' => 'catalog-file-1', 'collections' => ['stories', 'Replies']])['collections']);
+        $this->assertSame($updated, $doc->getUpdatedAt());
+        $this->entityManager->clear();
+        $this->assertEqualsCanonicalizing(['Stories', 'Replies'], $this->tool('pilot_docs')[0]['collections']);
+        $this->assertStringStartsWith('No collection "Pages" in this space, only: ', $this->toolError('pilot_write_doc', ['doc' => 'catalog-file-1', 'collections' => ['Pages']]));
+
+        $this->tool('pilot_write_doc', ['doc' => 'catalog-file-1', 'detail' => 'detail-9']);
+        $this->assertCount(2, $this->tool('pilot_doc', ['doc' => 'catalog-file-1'])['collections']);
+        $this->tool('pilot_write_doc', ['doc' => 'catalog-file-1', 'collections' => []]);
+        $this->assertSame([], $this->tool('pilot_doc', ['doc' => 'catalog-file-1'])['collections']);
+        $this->assertSame(['Stories'], $this->tool('pilot_write_doc', ['space' => 'catalog', 'title' => 'file-4', 'collections' => ['Stories']])['collections']);
+
+        $this->admin = true;
+        $this->entityManager->persist(new Doc('free-file', 'free-file'));
+        $this->entityManager->flush();
+        $this->assertSame('A file of no space has no collection.', $this->toolError('pilot_write_doc', ['doc' => 'free-file', 'collections' => ['Stories']]));
+    }
+
     // A guest of a space, seeing it without editing there, opens none of its files, as on their page
     public function testDocsRefusedToAGuest(): void
     {
@@ -746,7 +770,7 @@ class PilotMcpProviderTest extends TestCase
         $removal = new CardRemoval($this->entityManager, new CardImages($root), new RunOutputs($root));
         $access = $this->access();
         $tools = new PilotTools(new ProjectRepository($registry), $cards, new CardFiller(new PlanFactory($flow)), $flow, new CardMarkdown($urls), new PilotUrls($urls), $this->entityManager, new MockClock('2026-11-20 10:00'), new CardSetRepository($registry), $removal, $translator, new DocRepository($registry), $access, new ActionRepository($registry), new RunOrder(new RunRepository($registry), $access), new RunRepository($registry), new StepOrder($cards, new MockClock('2026-11-20 10:00')));
-        $docs = new PilotDocTools(new ProjectRepository($registry), new DocRepository($registry), $cards, $this->entityManager, $urls, $access);
+        $docs = new PilotDocTools(new ProjectRepository($registry), new DocRepository($registry), $cards, $this->entityManager, $urls, $access, new CardSetRepository($registry));
         $credits = new PilotCreditTools(new Planning($cards, $this->createStub(ConfigServiceInterface::class), new MockClock('2026-11-20 10:00')), new CreditRepository($registry), new CreditOutlook(), $access, new PilotUrls($urls), $this->entityManager, new MockClock('2026-11-20 10:00'));
 
         $settings = new PilotSettingsTools(new ProjectRepository($registry), new PlanTemplateRepository($registry), new ActionRepository($registry), new MachineRepository($registry), new CardSetRepository($registry), $cards, new StepOrder($cards, new MockClock('2026-11-20 10:00')), new CardImages(sys_get_temp_dir()), $access, $this->entityManager, new MockClock('2026-11-20 10:00'), new CreditRepository($registry));

@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-29",
+        "description": [
+            {
+                "en": "Pilot: a reference can now be shown in the tab of a collection, under its cards. Open it and tick its collections, one or several. A reference without a collection stays at the bottom of the space's page.",
+                "fr": "Pilot : une référence peut désormais s'afficher dans l'onglet d'une collection, sous ses cartes. Ouvrez-la et cochez ses collections, une ou plusieurs. Une référence sans collection reste en bas de la page de l'espace.",
+                "es": "Pilot: una referencia puede mostrarse ahora en la pestaña de una colección, bajo sus tarjetas. Ábrala y marque sus colecciones, una o varias. Una referencia sin colección se queda al final de la página del espacio."
+            }
+        ]
+    },
+    {
         "date": "2026-12-28",
         "description": [
             {

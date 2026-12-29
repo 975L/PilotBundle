@@ -31,6 +31,7 @@ use c975L\PilotBundle\Security\PilotScope;
 use c975L\PilotBundle\Tests\Fixtures\TestEntityManager;
 use c975L\PilotBundle\Tests\Fixtures\UserFixture;
 use Doctrine\ORM\EntityManager;
+use Doctrine\ORM\PersistentCollection;
 use Doctrine\Persistence\ManagerRegistry;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
@@ -410,6 +411,61 @@ class QueryTest extends TestCase
         $this->entityManager->flush();
 
         $this->assertSame(['item-2', 'item-3'], array_map(static fn (Doc $doc): string => $doc->getTitle(), new DocRepository($this->registry)->findReferences($this->project)));
+    }
+
+    // A file of a single card put in collections is a reference of the space too, given once with them all, read back in the order of their tabs
+    public function testReferencesKeepAFileInACollection(): void
+    {
+        $second = new CardSet($this->project, 'Replies')->setPosition(2);
+        $first = new CardSet($this->project, 'Stories')->setPosition(1);
+        $own = new Doc('catalog-item-1', 'item-1')->setProject($this->project)->setCardSets([$second, $first]);
+        $free = new Doc('catalog-item-2', 'item-2')->setProject($this->project);
+        foreach ([$second, $first, $own, $free] as $entity) {
+            $this->entityManager->persist($entity);
+        }
+        $this->card('item-1')->setDoc($own);
+        $this->entityManager->flush();
+        $this->entityManager->clear();
+        $repository = new DocRepository($this->registry);
+
+        $references = $repository->findReferences($this->entityManager->find(Project::class, $this->project->getId()));
+        $this->assertSame([['item-1', ['Stories', 'Replies']], ['item-2', []]], $this->withCardSets($references));
+
+        $this->entityManager->clear();
+        $docs = $repository->search('item', new PilotScope(true));
+        $repository->loadCardSets($docs);
+        foreach ($docs as $doc) {
+            $cardSets = $doc->getCardSets();
+            $this->assertTrue($cardSets instanceof PersistentCollection && $cardSets->isInitialized());
+        }
+        $this->assertSame([['item-1', ['Stories', 'Replies']], ['item-2', []]], $this->withCardSets($docs));
+    }
+
+    // A collection deleted takes its line off its files, which stay in the space, the database cascading as in production
+    public function testACollectionDeletedLeavesItsFiles(): void
+    {
+        $this->entityManager->getConnection()->executeStatement('PRAGMA foreign_keys = ON');
+        $cardSet = new CardSet($this->project, 'Stories');
+        $this->entityManager->persist($cardSet);
+        $this->entityManager->persist(new Doc('catalog-item-1', 'item-1')->setProject($this->project)->setCardSets([$cardSet]));
+        $this->entityManager->flush();
+
+        $this->entityManager->remove($cardSet);
+        $this->entityManager->flush();
+        $this->entityManager->clear();
+
+        $this->assertSame([['item-1', []]], $this->withCardSets(new DocRepository($this->registry)->findReferences($this->entityManager->find(Project::class, $this->project->getId()))));
+    }
+
+    // Each file's title with the names of its collections
+    /**
+     * @param list<Doc> $docs
+     *
+     * @return list<array{string, list<string>}>
+     */
+    private function withCardSets(array $docs): array
+    {
+        return array_map(static fn (Doc $doc): array => [$doc->getTitle(), array_values($doc->getCardSets()->map(static fn (CardSet $cardSet): string => $cardSet->getName())->toArray())], $docs);
     }
 
     // A file is found by its number, by its slug, and by a slug of digits alone no number takes

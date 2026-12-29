@@ -137,7 +137,7 @@ class PilotGuidedProjectProviderTest extends TestCase
     // Every word a step needs is named after its project and its key
     public function testTheKeysFollowTheProject(): void
     {
-        $step = $this->guidedProjects()[3]['steps'][5];
+        $step = $this->guidedProjects()[3]['steps'][6];
 
         $this->assertSame('label.guided_step_pilot_number_number', $step['label']);
         $this->assertSame('description.guided_step_pilot_number_number', $step['description']);
@@ -151,7 +151,16 @@ class PilotGuidedProjectProviderTest extends TestCase
         $step = $this->guidedProjects()[3]['steps'][2];
 
         $this->assertSame('label.guided_step_pilot_number_reference', $step['label']);
-        $this->assertSame('.pilot-reference-number', $step['highlight']);
+        $this->assertSame('.pilot-reference-number:not([hidden] *)', $step['highlight']);
+    }
+
+    // The number project then ticks a reference's collections, on its page once open, else from its tile, never one of a hidden tab
+    public function testTheNumberProjectPutsAReferenceInACollection(): void
+    {
+        $step = $this->guidedProjects()[3]['steps'][3];
+
+        $this->assertSame('label.guided_step_pilot_number_collection', $step['label']);
+        $this->assertSame('.pilot-doc-collections, body:not(:has(.pilot-doc-archive)) .pilot-reference:not([hidden] *)', $step['highlight']);
     }
 
     // The card's number project ends on the arrow going to the card beside

@@ -1,5 +1,12 @@
 # UPGRADE
 
+## v1.28.0
+
+References in the tabs of their collections.
+
+- Run `doctrine:migrations:diff` then `migrate`, which adds the table `pilot_doc_card_set` (empty: every reference stays at the bottom of its space's page until a collection is ticked on its page).
+- `PilotDocTools`'s constructor takes the `CardSetRepository` last.
+
 ## v1.26.0
 
 One sequence of numbers for the cards and the references.

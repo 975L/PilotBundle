@@ -54,6 +54,22 @@
             </form>
         </details>
 
+        {# The collections of its space whose tab shows it among their cards, saved as soon as one is ticked #}
+        {% if card_sets is not empty %}
+        <form method="post" action="{{ path('pilot_doc_collections', {slug: doc.slug}) }}" class="pilot-mt-lg pilot-doc-collections">
+            <input type="hidden" name="_token" value="{{ csrf_token('pilot_doc_collections' ~ doc.id) }}">
+            <fieldset class="pilot-fieldset">
+                <legend class="pilot-title">{{ 'label.doc_collections'|trans({}, 'pilot') }}</legend>
+                <p class="pilot-small pilot-muted pilot-m0">{{ 'label.info_doc_collections'|trans({}, 'pilot') }}</p>
+                <div class="pilot-row pilot-mt-xs">
+                    {% for set in card_sets %}
+                        <label class="pilot-row pilot-row-tight pilot-small"><input type="checkbox" name="collections[]" value="{{ set.id }}"{{ set in doc.cardSets ? ' checked' }} data-pilot-autosubmit>{{ set.name }}</label>
+                    {% endfor %}
+                </div>
+            </fieldset>
+        </form>
+        {% endif %}
+
         {# Archived out of its space's references once it serves no more, or brought back, the cards pointing to it keeping it #}
         {% if doc.project %}
         <form method="post" action="{{ path('pilot_doc_archive', {slug: doc.slug}) }}" class="pilot-mt-lg pilot-doc-archive">

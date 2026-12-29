@@ -12,6 +12,7 @@ namespace c975L\PilotBundle\Tests\Controller;
 
 use c975L\PilotBundle\Controller\PilotController;
 use c975L\PilotBundle\Entity\Card;
+use c975L\PilotBundle\Entity\CardSet;
 use c975L\PilotBundle\Entity\Doc;
 use c975L\PilotBundle\Entity\Machine;
 use c975L\PilotBundle\Entity\Plan;
@@ -555,6 +556,34 @@ class PilotControllerEditTest extends TestCase
         $this->assertFalse($doc->isArchived());
     }
 
+    // The collections of its space ticked on a reference's page are those it shows in, several at once, one of another space ignored; none ticked empties them, an expired token leaves them
+    public function testDocCollections(): void
+    {
+        $card = $this->card();
+        $doc = $card->getDoc()?->setProject($card->getProject());
+        $sets = [];
+        foreach ([3 => 'Stories', 4 => 'Replies', 5 => 'Pages'] as $id => $name) {
+            $sets[$id] = new CardSet($card->getProject(), $name);
+            new \ReflectionProperty(CardSet::class, 'id')->setValue($sets[$id], $id);
+        }
+        $cardSets = $this->createStub(CardSetRepository::class);
+        $cardSets->method('findOfProject')->willReturn(array_values($sets));
+        $controller = $this->routed($this->controller(access: $this->allowing(), cardSets: $cardSets), true);
+        $request = $this->dialogRequest();
+        $request->request->set('collections', ['3', '5', '99']);
+
+        $this->assertSame(204, $controller->docCollections($doc, $request)->getStatusCode());
+        $this->assertSame([$sets[3], $sets[5]], array_values($doc->getCardSets()->toArray()));
+
+        $request->request->remove('collections');
+        $expired = $this->routed($this->controller(access: $this->allowing(), cardSets: $cardSets), false);
+        $this->assertSame(422, $expired->docCollections($doc, $request)->getStatusCode());
+        $this->assertCount(2, $doc->getCardSets());
+
+        $controller->docCollections($doc, $request);
+        $this->assertCount(0, $doc->getCardSets());
+    }
+
     // A card downloads as the markdown its steps are handed to an AI with, named after its number
     public function testCardMarkdown(): void
     {
@@ -614,7 +643,7 @@ class PilotControllerEditTest extends TestCase
     }
 
     // The controller on stubs, the spaces, the access, the entity manager, the cards and the flow given when a test needs them
-    private function controller(?ProjectRepository $projects = null, ?PilotAccess $access = null, ?EntityManagerInterface $entityManager = null, ?CardImages $images = null, ?CardRepository $cards = null, ?CardFlow $cardFlow = null): PilotController
+    private function controller(?ProjectRepository $projects = null, ?PilotAccess $access = null, ?EntityManagerInterface $entityManager = null, ?CardImages $images = null, ?CardRepository $cards = null, ?CardFlow $cardFlow = null, ?CardSetRepository $cardSets = null): PilotController
     {
         return new PilotController(
             $entityManager ?? $this->createStub(EntityManagerInterface::class),
@@ -630,7 +659,7 @@ class PilotControllerEditTest extends TestCase
             $this->createStub(CardFiller::class),
             $access ?? $this->createStub(PilotAccess::class),
             $this->createStub(MemberRepository::class),
-            $this->createStub(CardSetRepository::class),
+            $cardSets ?? $this->createStub(CardSetRepository::class),
             $images ?? new CardImages(sys_get_temp_dir()),
         );
     }

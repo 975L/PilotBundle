@@ -10,7 +10,9 @@
 
 namespace c975L\PilotBundle\Tests\Entity;
 
+use c975L\PilotBundle\Entity\CardSet;
 use c975L\PilotBundle\Entity\Doc;
+use c975L\PilotBundle\Entity\Project;
 use PHPUnit\Framework\TestCase;
 
 class DocTest extends TestCase
@@ -30,6 +32,23 @@ class DocTest extends TestCase
         $this->assertFalse($doc->isArchived());
         $this->assertTrue($doc->setArchived(true)->isArchived());
         $this->assertFalse($doc->setArchived(false)->isArchived());
+    }
+
+    // A file takes several collections of its space, never one of another space, its date unchanged; moved to another space it leaves them
+    public function testCardSetsOfItsSpaceOnly(): void
+    {
+        $catalog = new Project('catalog', 'Catalog');
+        $first = new CardSet($catalog, 'Stories');
+        $second = new CardSet($catalog, 'Replies');
+        $other = new Project('other', 'Other');
+        $doc = new Doc('catalog-file', 'Catalog')->setProject($catalog);
+        $updated = $doc->getUpdatedAt();
+
+        $this->assertSame([$first, $second], array_values($doc->setCardSets([$first, $second, new CardSet($other, 'Stories'), $first])->getCardSets()->toArray()));
+        $this->assertSame([$second], array_values($doc->setCardSets([$second])->getCardSets()->toArray()));
+        $this->assertSame($updated, $doc->getUpdatedAt());
+        $this->assertCount(1, $doc->setProject($catalog)->getCardSets());
+        $this->assertCount(0, $doc->setProject($other)->getCardSets());
     }
 
     // A file without summary nor detail still downloads its title

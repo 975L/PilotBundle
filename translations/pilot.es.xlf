@@ -166,6 +166,10 @@
                 <source>description.guided_step_pilot_number_card</source>
                 <target>Su mosaico muestra su número; un clic en él abre la tarjeta sobre la página.</target>
             </trans-unit>
+            <trans-unit id="uMRevR5">
+                <source>description.guided_step_pilot_number_collection</source>
+                <target>En su página, marque una o varias colecciones: su mosaico aparece en la pestaña de cada una, bajo las tarjetas. Sin colección, se queda al final de la página del espacio.</target>
+            </trans-unit>
             <trans-unit id="06e0IzC">
                 <source>description.guided_step_pilot_number_line</source>
                 <target>Cada paso y comentario tiene su número a la izquierda de su casilla, conservado sea cual sea su lugar; un clic lo copia, con el número de la tarjeta.</target>
@@ -1015,6 +1019,10 @@
                 <source>label.doc_archive</source>
                 <target>Archivar la referencia</target>
             </trans-unit>
+            <trans-unit id="8ZMUEQU">
+                <source>label.doc_collections</source>
+                <target>Colecciones</target>
+            </trans-unit>
             <trans-unit id="11I2KVA">
                 <source>label.doc_delete</source>
                 <target>Eliminar la referencia</target>
@@ -1323,6 +1331,10 @@
                 <source>label.guided_step_pilot_number_card</source>
                 <target>Abra una tarjeta</target>
             </trans-unit>
+            <trans-unit id="gcG5tSx">
+                <source>label.guided_step_pilot_number_collection</source>
+                <target>Ponga una referencia en una colección</target>
+            </trans-unit>
             <trans-unit id="yNycQnd">
                 <source>label.guided_step_pilot_number_line</source>
                 <target>Copie el número de una línea</target>
@@ -1517,7 +1529,7 @@
             </trans-unit>
             <trans-unit id="5ZJ5EkM">
                 <source>label.info_collection_delete</source>
-                <target>La colección se elimina, sus tarjetas se quedan en el espacio.</target>
+                <target>La colección se elimina, sus tarjetas y referencias se quedan en el espacio.</target>
             </trans-unit>
             <trans-unit id="aYuNaN1">
                 <source>label.info_collection_sheets</source>
@@ -1546,6 +1558,10 @@
             <trans-unit id="FiOXjyB">
                 <source>label.info_credits</source>
                 <target>Los saldos de los servicios de pago, mostrados en el panel: un servicio con API leído con la clave de su cuenta, los demás introducidos en el panel y luego reducidos por lo que gastan las ejecuciones.</target>
+            </trans-unit>
+            <trans-unit id="IkiiqEe">
+                <source>label.info_doc_collections</source>
+                <target>Su mosaico aparece en la pestaña de cada colección marcada, y al final de la página del espacio si no hay ninguna.</target>
             </trans-unit>
             <trans-unit id="4BsAj9K">
                 <source>label.info_doc_delete</source>

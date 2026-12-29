@@ -40,6 +40,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 class PilotTools
 {
     use AccountTools;
+    use CollectionTools;
 
     // Cards a search or a list gives at most
     public const int LIMIT = 50;
@@ -140,7 +141,7 @@ class PilotTools
         if ('' === $title) {
             throw new ToolCallException('The title is empty.');
         }
-        $cardSet = null === $this->text($collection) ? null : $this->collection($project, (string) $collection);
+        $cardSet = null === $this->text($collection) ? null : $this->collection($this->cardSetRepository->findOfProject($project), (string) $collection);
         $card = $this->cardFiller->card($project, $title, $cardSet)->setNote($this->text($note))->setDue($this->day($due));
         $this->entityManager->persist($card);
         $this->entityManager->flush();
@@ -219,7 +220,7 @@ class PilotTools
             $this->move($found, $this->space((string) $space, PilotAccess::EDIT));
         }
         if (null !== $this->text($collection)) {
-            $found->setCardSet($this->collection($found->getProject(), (string) $collection));
+            $found->setCardSet($this->collection($this->cardSetRepository->findOfProject($found->getProject()), (string) $collection));
         }
         if (null !== $doc) {
             $found->setDoc($this->file($found, $doc));
@@ -638,19 +639,6 @@ class PilotTools
         }
 
         return $doc;
-    }
-
-    // A collection of the space by its name, the names there given back when none matches
-    private function collection(Project $project, string $name): CardSet
-    {
-        $collections = $this->cardSetRepository->findOfProject($project);
-        foreach ($collections as $cardSet) {
-            if (0 === strcasecmp($cardSet->getName(), trim($name))) {
-                return $cardSet;
-            }
-        }
-
-        throw new ToolCallException(sprintf('No collection "%s" in this space, only: %s.', $name, implode(', ', array_map(static fn (CardSet $cardSet): string => $cardSet->getName(), $collections))));
     }
 
     // A card in a list: its state and how many of its steps are ticked

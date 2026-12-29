@@ -13,6 +13,8 @@ namespace c975L\PilotBundle\Entity;
 use c975L\PilotBundle\Enum\DocKind;
 use c975L\PilotBundle\Repository\DocRepository;
 use c975L\PilotBundle\Service\NumberGenerator;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -50,6 +52,13 @@ class Doc implements \Stringable
     #[ORM\Column(options: ['default' => false])]
     private bool $archived = false;
 
+    // The collections of its space whose tab shows it, none leaving it among the space's own references
+    /** @var Collection<int, CardSet> */
+    #[ORM\ManyToMany(targetEntity: CardSet::class)]
+    #[ORM\JoinTable(name: 'pilot_doc_card_set')]
+    #[ORM\OrderBy(['position' => \SortDirection::Ascending, 'name' => \SortDirection::Ascending])]
+    private Collection $cardSets;
+
     public function __construct(
         #[ORM\Column(length: 100, unique: true)]
         #[Assert\Length(max: 100)]
@@ -59,6 +68,7 @@ class Doc implements \Stringable
         private string $title,
     ) {
         $this->updatedAt = new \DateTimeImmutable();
+        $this->cardSets = new ArrayCollection();
     }
 
     public function __toString(): string
@@ -93,9 +103,35 @@ class Doc implements \Stringable
         return $this->project;
     }
 
+    // Its space, the collections of another one left behind
     public function setProject(?Project $project): static
     {
         $this->project = $project;
+
+        return $this->setCardSets($this->cardSets->toArray());
+    }
+
+    /** @return Collection<int, CardSet> */
+    public function getCardSets(): Collection
+    {
+        return $this->cardSets;
+    }
+
+    // Shown in the tab of each of these collections, those of another space left out, its date unchanged
+    /** @param array<CardSet> $cardSets */
+    public function setCardSets(array $cardSets): static
+    {
+        $kept = array_filter($cardSets, fn (CardSet $cardSet): bool => $cardSet->getProject() === $this->project);
+        foreach ($this->cardSets->toArray() as $cardSet) {
+            if (!\in_array($cardSet, $kept, true)) {
+                $this->cardSets->removeElement($cardSet);
+            }
+        }
+        foreach ($kept as $cardSet) {
+            if (!$this->cardSets->contains($cardSet)) {
+                $this->cardSets->add($cardSet);
+            }
+        }
 
         return $this;
     }

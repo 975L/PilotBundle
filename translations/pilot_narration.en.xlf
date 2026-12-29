@@ -122,6 +122,10 @@
                 <source>narration.guided_step_pilot_number_card</source>
                 <target>Click a card's tile: it opens over the page.</target>
             </trans-unit>
+            <trans-unit id="vj4EQGx">
+                <source>narration.guided_step_pilot_number_collection</source>
+                <target>Open a reference and tick its collections: it shows in their tabs, under the cards.</target>
+            </trans-unit>
             <trans-unit id=".BRDQZW">
                 <source>narration.guided_step_pilot_number_line</source>
                 <target>Click the faint number left of a step's box: it is copied, card and line.</target>

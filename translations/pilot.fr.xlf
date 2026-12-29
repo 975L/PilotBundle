@@ -166,6 +166,10 @@
                 <source>description.guided_step_pilot_number_card</source>
                 <target>Sa tuile montre son numéro ; un clic dessus ouvre la carte par-dessus la page.</target>
             </trans-unit>
+            <trans-unit id="uMRevR5">
+                <source>description.guided_step_pilot_number_collection</source>
+                <target>Sur sa page, cochez une ou plusieurs collections : sa tuile s'affiche dans l'onglet de chacune, sous les cartes. Sans collection, elle reste en bas de la page de l'espace.</target>
+            </trans-unit>
             <trans-unit id="06e0IzC">
                 <source>description.guided_step_pilot_number_line</source>
                 <target>Chaque étape et commentaire a son numéro à gauche de sa case, gardé quelle que soit sa place ; un clic le copie, avec le numéro de la carte.</target>
@@ -1015,6 +1019,10 @@
                 <source>label.doc_archive</source>
                 <target>Archiver la référence</target>
             </trans-unit>
+            <trans-unit id="8ZMUEQU">
+                <source>label.doc_collections</source>
+                <target>Collections</target>
+            </trans-unit>
             <trans-unit id="11I2KVA">
                 <source>label.doc_delete</source>
                 <target>Supprimer la référence</target>
@@ -1323,6 +1331,10 @@
                 <source>label.guided_step_pilot_number_card</source>
                 <target>Ouvrez une carte</target>
             </trans-unit>
+            <trans-unit id="gcG5tSx">
+                <source>label.guided_step_pilot_number_collection</source>
+                <target>Rangez une référence dans une collection</target>
+            </trans-unit>
             <trans-unit id="yNycQnd">
                 <source>label.guided_step_pilot_number_line</source>
                 <target>Copiez le numéro d'une ligne</target>
@@ -1517,7 +1529,7 @@
             </trans-unit>
             <trans-unit id="5ZJ5EkM">
                 <source>label.info_collection_delete</source>
-                <target>La collection est supprimée, ses cartes restent dans l'espace.</target>
+                <target>La collection est supprimée, ses cartes et ses références restent dans l'espace.</target>
             </trans-unit>
             <trans-unit id="aYuNaN1">
                 <source>label.info_collection_sheets</source>
@@ -1546,6 +1558,10 @@
             <trans-unit id="FiOXjyB">
                 <source>label.info_credits</source>
                 <target>Les soldes des services payants, montrés sur le tableau de bord : un service à API relu avec la clé de votre compte, les autres saisis sur le tableau de bord puis diminués de ce que les exécutions dépensent.</target>
+            </trans-unit>
+            <trans-unit id="IkiiqEe">
+                <source>label.info_doc_collections</source>
+                <target>Sa tuile s'affiche dans l'onglet de chaque collection cochée, et en bas de la page de l'espace si aucune ne l'est.</target>
             </trans-unit>
             <trans-unit id="4BsAj9K">
                 <source>label.info_doc_delete</source>
