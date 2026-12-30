@@ -12,7 +12,7 @@ namespace c975L\PilotBundle\Entity;
 
 use c975L\PilotBundle\Enum\FeedbackOrigin;
 
-// The feedback an application leaves on a card by itself: its origin (o), the key naming it there (k), whether it waits for a member to accept it (w), whether its problem was seen gone since it was ticked (c)
+// Feedback an application reports by itself: its origin (o), its key there (k), awaiting acceptance (w), seen gone since ticked (c)
 trait ReportedFeedbackTrait
 {
     // Most reports waiting on a card to be accepted, so that no visitor fills it
@@ -41,7 +41,7 @@ trait ReportedFeedbackTrait
             && (!$origin->needsAcceptance() || \count(array_filter($this->checklist, static fn (array $line): bool => self::isUnaccepted($line) && !($line['done'] ?? false))) < self::MAX_WAITING_REPORTS);
     }
 
-    // Lays the problems found now in a scope of an origin, one line per key: a new one added, one gone ticked, one back after it was seen gone opened again; one ticked while its problem still stands is left ticked, a fix not yet online looking just so
+    // Lays current problems per key: new added, gone ticked, returning reopened, ticked ones still failing kept ticked
     /** @param array<string, string> $problems text by key */
     public function syncReports(FeedbackOrigin $origin, string $scope, array $problems, \DateTimeImmutable $now): static
     {

@@ -16,7 +16,7 @@ use c975L\PilotBundle\Repository\CardRepository;
 use c975L\PilotBundle\Security\PilotScope;
 use Psr\Clock\ClockInterface;
 
-// The planning: open dated cards, late ones first, the coming days holding a card, one by one up to the horizon set in days (config "pilot-horizon-days"), then the later ones by month, never limited in number
+// Planning: late then coming days up to "pilot-horizon-days", then later months without limit
 class Planning
 {
     public const string HORIZON_KEY = 'pilot-horizon-days';

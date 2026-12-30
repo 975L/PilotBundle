@@ -1,4 +1,4 @@
-{# The machine work under way: held by a machine with its progress, then the queue in the order the machines take it, reordered by dragging (pilot-run-sort); one still waiting withdrawn, one taken stopped #}
+{# Machine work under way: held runs with progress, then queue reordered by drag, waiting withdrawn or taken stopped #}
 {% if runs is not empty %}
     <section class="pilot-mb-lg pilot-runs" data-pilot-fold="runs">
         <h2 class="pilot-title pilot-fold-head">{{ 'label.runs_active'|trans({}, 'pilot') }}</h2>

@@ -1,3 +1,9 @@
+// (c) 2026: 975L <contact@975l.com>
+// (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+//
+// This source file is subject to the MIT license that is bundled
+// with this source code in the file LICENSE.
+
 // The piloting pages themselves: the shell, the spaces' menu, the cards and their dialog, the steps and the files they made
 .pilot-shell {
     display: grid;
@@ -146,7 +152,7 @@
     font-size: 1.25rem;
 }
 
-// Donovan's panel over the right of every page, the back office's markup (UiBundle's ai-assistant.js) drawn with this shell's tokens: the whole width on a phone, the question field right under the conversation
+// Donovan's right-side panel with back office markup (ai-assistant.js), full width on phones
 .ai-assistant-panel__body {
     position: fixed;
     inset: 0 0 0 auto;

@@ -380,8 +380,7 @@ class QueryTest extends TestCase
         $this->assertSame('machine-2', $repository->findOneBy(['key' => 'other'])?->getMachine()?->getName());
     }
 
-    // A card of the project, persisted
-    // A card comes up on its own day or on its nearest open step's when sooner, in that order; a card with neither stays out
+    // Cards ordered by their own day or their nearest open step's when sooner, one with neither left out
     public function testDatedByTheirStepsToo(): void
     {
         $own = $this->card('item-1')->setDue(new \DateTimeImmutable('2026-12-10'));
@@ -488,6 +487,7 @@ class QueryTest extends TestCase
         $this->assertSame([], $repository->search('#' . $file->getId(), new PilotScope(false, [], [], new UserFixture())));
     }
 
+    // A card of the project, persisted
     private function card(string $title): Card
     {
         $card = new Card($this->project, $title);

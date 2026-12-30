@@ -80,7 +80,7 @@ class RunOutputs
         }
     }
 
-    // Files of each step from its last run that produced any, a failed or withdrawn one or one whose step left the checklist left aside, with the run they belong to, by name and kind without reading them; a markdown answer is the machine's account of its work, not a file it made, and is left out
+    // Files per step from its last producing run, failed, withdrawn and markdown answers left out
     /** @return array<int, array{run: Run, files: list<array{name: string, kind: string}>}> */
     public function ofSteps(Card $card): array
     {

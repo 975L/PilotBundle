@@ -14,7 +14,7 @@ use Symfony\Contracts\Translation\TranslatableInterface;
 
 use function Symfony\Component\Translation\t;
 
-// What a member may do in a space, each role holding the ones below it: a guest sees and ticks the cards assigned to it, a contributor works on every card, an editor launches the machines, an owner sets the space up and chooses its members
+// Space roles, cumulative: guest ticks assigned cards, contributor edits, editor runs machines, owner manages
 enum MemberRole: string
 {
     case Guest = 'guest';

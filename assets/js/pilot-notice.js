@@ -6,7 +6,7 @@
  * with this source code in the file LICENSE.
  */
 
-// A refusal or a failure said in the layout's notice dialog, over the page or the card's dialog, as the back office says it; the browser's alert where the page has no such dialog. Resolved once closed, so a reload waits for the message to be read
+// Shows refusals in the layout's notice dialog or browser alert, resolving on close so reloads wait
 export function notice(message) {
     const dialog = document.querySelector("dialog.pilot-notice");
     if (!dialog) {

@@ -68,7 +68,7 @@
         </p>
     {% endif %}
 
-    {# The open cards as tiles, the dated ones first, in tabs: one per collection then the cards of the space itself, each with its done ones folded below, and a + adding a collection; the + of a tab adds a card there, a tile dropped on another tab changes its collection #}
+    {# Open cards as tiles, dated first, in collection tabs with done folded and + to add collections or cards #}
     {% set own_cards = cards|filter(card => not card.cardSet) %}
     {% set panes = card_sets|map(set => {key: 'collection-' ~ set.id, set: set, name: set.name, cards: cards|filter(card => card.cardSet and card.cardSet.id == set.id), done: done[set.id] ?? 0, abandoned: abandoned[set.id] ?? 0}) %}
     {# Every card lives in a collection: a tab of the space itself only for a space without any yet (its first card making one), or for cards a collection was taken from #}

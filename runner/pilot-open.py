@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-# Opening handler of c975l/pilot-bundle: a "pilot-open:///path" link clicked under a step opens that folder in the file manager or that file in its usual application, on the computer of whoever clicks it, only under one of the folders the "open:" list of runner.yaml names, in the pilot home (pilot_home.py: $PILOT_HOME, default ~/Pilot), never a program or a script; --install declares the handler to the desktop for the current user.
+# (c) 2026: 975L <contact@975l.com>
+# (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+#
+# This source file is subject to the MIT license that is bundled
+# with this source code in the file LICENSE.
+
+# Handles "pilot-open:///path" links, only under runner.yaml "open:" folders in $PILOT_HOME, never programs
 
 import os
 import shutil

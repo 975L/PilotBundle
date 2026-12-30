@@ -179,7 +179,7 @@
         <textarea id="pilot-ai-brief-{{ card.id }}" hidden>{{ '# ' ~ card.title ~ (card.note ? "\n\n" ~ card.note : '') }}</textarea>
         {# A sheet has no steps nor machine work, only its pitch, its picture and its feedback #}
         {% if not card.sheet %}
-        {# The steps, ticked, their text edited in place (emptied to remove one) and added here, each group folding under its name, folded from the start once all its steps are ticked. Dragged by their handle into a new order within their group, carried to the card's checklist template and its other open cards #}
+        {# Steps ticked, edited and added, groups folded when all done, drag order carried to the template and other cards #}
         {# Every group of steps folded or unfolded at once, when there are several #}
         {% set step_groups = card.stepGroups %}
         {# The names of the card's groups, offered to a step being edited #}
@@ -262,7 +262,7 @@
         {% endif %}
         {% endif %}
 
-        {# The feedback on the card (a fix, an idea), ticked once dealt with; a box to tick opens a done card again; the open lines handed to the machine at once, to the action chosen, the one of its last run first, all of them or those of one origin, each ticked once done or kept with the machine's reason #}
+        {# Card feedback ticked when dealt, reopening done cards, open lines handed to a chosen machine action #}
         {% set feedback_run = can.run and card.feedbackReady > 0 and card.status.value != 'running' and not card.closed and (card.feedbackRun or feedback_actions is not empty) %}
         <div class="pilot-row pilot-mt-sm pilot-mb-sm">
             <h2 class="pilot-subtitle pilot-muted pilot-upper pilot-m0 pilot-feedback-count">{{ 'label.feedback'|trans({}, 'pilot') }}{% if card.feedback is not empty %} ({{ card.feedback|length }}){% endif %}</h2>

@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-30",
+        "description": [
+            {
+                "en": "Pilot: a guest can still add screenshots to a card, but no longer take them off. Contributors, editors and owners still can.",
+                "fr": "Pilot : un invité peut toujours joindre des captures à une carte, mais plus les retirer. Les contributeurs, éditeurs et propriétaires le peuvent toujours.",
+                "es": "Pilot: un invitado puede seguir añadiendo capturas a una tarjeta, pero ya no quitarlas. Los colaboradores, editores y propietarios pueden seguir haciéndolo."
+            }
+        ]
+    },
+    {
         "date": "2026-12-29",
         "description": [
             {

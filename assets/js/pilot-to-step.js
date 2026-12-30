@@ -7,7 +7,7 @@
  */
 import PilotStepSort from "./pilot-step-sort.js";
 
-// Orders a card's feedback by dragging it as its steps are, or makes one a step by dropping it on the steps, on a card taking them by hand: the steps lit and the line back in its place while it is over them, its form sent on the drop
+// Drags feedback to reorder or onto steps to make it one, on manual cards only, submitted on drop
 export default class extends PilotStepSort {
     static targets = ["steps", "form"];
 

@@ -1,4 +1,4 @@
-{# A feedback line of a card's page: its handle moving it among the feedback, or making it a step once dropped on the steps, its box, its text edited in place by a double click and copied by a long press, its number left of its box, where it comes from when the application left it, why the machine left it open, its screenshots, its bin and its robot button #}
+{# Feedback line: drag handle, box, editable and copyable text, number, origin, machine reason, screenshots, actions #}
 <li class="pilot-step-line" data-pilot-to-step-target="item" data-index="{{ index }}">
     {# Moved among the feedback on any card, dragged onto the steps it becomes the last of them on a card taking its steps by hand, once accepted #}
     {% set unaccepted = card.isUnaccepted(step) %}

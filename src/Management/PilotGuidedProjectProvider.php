@@ -16,7 +16,7 @@ use c975L\PilotBundle\Controller\PilotController;
 use c975L\PilotBundle\Service\PilotAsk;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-// This bundle's guided projects, in the 12000 block GuidedProjectProviderInterface reserves them, walked on the piloting pages where the layout mounts the panel. Only the opening step carries an url: the space and the card are then the ones the user clicks, a project never guessing which
+// Guided projects in the 12000 block on piloting pages, only the first step carrying a url
 class PilotGuidedProjectProvider extends AbstractGuidedProjectProvider
 {
     protected const string TRANSLATION_DOMAIN = 'pilot';

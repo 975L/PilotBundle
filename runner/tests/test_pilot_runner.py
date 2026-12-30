@@ -221,6 +221,41 @@ class RunTest(unittest.TestCase):
 
         self.assertEqual(('done', ['/tmp/said.txt']), (status, said['files']))
 
+    # Checks a value of the card never opens an argument as an option nor moves an output, a plain one passing and one inside an argument kept
+    def test_card_values_checked(self):
+        run = {'id': 4, 'card': 8, 'action': 'say', 'params': {}, 'title': '--exec=item-1', 'project': '../item-1'}
+        script = [sys.executable, '-c', 'print("done")']
+
+        self.assertEqual('blocked', runner.execute(self.site, {'say': {'argv': [*script, '{title}']}}, run)[0])
+        self.assertEqual('blocked', runner.execute(self.site, {'say': {'argv': [*script, '{due}{title}']}}, run)[0])
+        self.assertEqual('blocked', runner.execute(self.site, {'say': {'argv': script, 'outputs': ['?{workdir}/{project}.txt']}}, run)[0])
+        self.assertEqual('blocked', runner.execute(self.site, {'item-review': self.recipe({'argv': [*AGENT, '{title}']})}, {**run, 'action': 'item-review', 'params': {'item': 'item-1'}})[0])
+        self.assertEqual('done', runner.execute(self.site, {'say': {'argv': [*script, 'Title: {title}'], 'outputs': ['?{workdir}/{title}.txt']}}, run)[0])
+
+    # Checks the name of the card's file never leaves the card's folder, refused before anything is written
+    def test_card_file_name_checked(self):
+        run = {'id': 4, 'card': 9, 'action': 'say', 'params': {}, 'doc': '../item-1', 'docMarkdown': 'Text'}
+
+        self.assertEqual('blocked', runner.execute(self.site, {'say': {'argv': [sys.executable, '-c', '']}}, run)[0])
+        self.assertFalse((Path(self.site['workdir']) / 'item-1.doc.md').exists())
+
+    # Checks a title is taken literally in an output, neither matching another file nor missing its own
+    def test_card_value_literal_in_output(self):
+        run = {'id': 4, 'card': 10, 'action': 'say', 'params': {}}
+        action = {'argv': [sys.executable, '-c', 'open("[a] item.txt", "w").close()'], 'outputs': ['{workdir}/{title}.txt']}
+
+        self.assertEqual('failed', runner.execute(self.site, {'say': action}, {**run, 'title': '*'})[0])
+        with mock.patch.object(runner, 'upload'):
+            self.assertEqual('done', runner.execute(self.site, {'say': action}, {**run, 'title': '[a] item'})[0])
+
+    # Checks the agent's browser arguments count only for a recipe asking for a browser
+    def test_browser_arguments_checked_when_used(self):
+        run = {'id': 4, 'card': 11, 'action': 'item-review', 'params': {'item': 'item-1'}, 'title': '--item'}
+        recipe = self.recipe({'argv': AGENT, 'browser': ['{title}']})
+
+        self.assertEqual('blocked', runner.execute(self.site, {'item-review': {**recipe, 'browser': True}}, run)[0])
+        self.assertNotIn('Refused value', runner.execute(self.site, {'item-review': {**recipe, 'browser': False}}, run)[1])
+
     # Checks a script reads the site's address, who asked for the run and the credit its step spends in its environment
     def test_environment(self):
         run = {'id': 5, 'card': 8, 'action': 'env', 'params': {}, 'requester': 'Member', 'credit': 'credit-1'}

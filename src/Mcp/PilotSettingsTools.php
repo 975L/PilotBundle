@@ -31,7 +31,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Mcp\Server\Exception\ToolCallException;
 use Psr\Clock\ClockInterface;
 
-// The piloting settings as MCP tools, as their pages set them: the checklist templates, the spaces offering each machine action, the machines for the admin, and the collections of a space for whoever manages it
+// Piloting settings as MCP tools: checklist templates, action spaces, machines and collections
 class PilotSettingsTools
 {
     use AccountTools;
@@ -189,7 +189,7 @@ class PilotSettingsTools
         return self::machine($found, $this->clock->now());
     }
 
-    // A collection of a space made, or the one named changed in what is given only, as its tab's gear sets it: its name, its word for a card, its template among those the space offers, whether its cards show as sheets
+    // Creates or edits a space collection with only given fields: name, card word, template, sheet display
     /**
      * @param string  $space      slug of the space
      * @param ?string $collection name of the collection to change, none to add one after the others

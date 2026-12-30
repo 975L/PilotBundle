@@ -33,7 +33,6 @@ class MachineTest extends TestCase
         $this->assertSame('', new Machine('machine-1', '')->setName(null)->getName());
     }
 
-    // A machine with no space chosen serves them all, one with spaces only those
     // The runs taken at once stay between one and the most allowed, an emptied field meaning one
     public function testParallelIsBounded(): void
     {
@@ -45,6 +44,7 @@ class MachineTest extends TestCase
         $this->assertSame(1, $machine->setParallel(null)->getParallel());
     }
 
+    // A machine with no space chosen serves them all, one with spaces only those
     public function testServes(): void
     {
         $catalog = new Project('catalog', 'Catalog');

@@ -85,7 +85,7 @@ class RunRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    // Queued run ids, the highest ranked then the oldest, whose action the machine declared, of the spaces it serves, candidates for a claim: one run of a card at a time, the next one waiting until the one taken and those queued before it are gone
+    // Claimable queued run ids by rank then age, for declared actions and served spaces, one per card at a time
     /**
      * @param list<string> $actions
      * @param list<int>    $projects spaces the machine serves, empty for every space

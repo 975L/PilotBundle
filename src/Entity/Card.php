@@ -83,7 +83,7 @@ class Card implements \Stringable
     #[ORM\Column(enumType: CardStatus::class)]
     private CardStatus $status = CardStatus::Ready;
 
-    // Sub-steps ticked one by one: text, the group gathering it with its neighbours, done and the day it was, what a step spends of a credit (its key, the amount, whether it is a guess), the machine action a step leaves for once the one before is ticked; the feedback (a fix, an idea, the file name of a screenshot, why the machine left it open) after the steps
+    // Sub-steps with group, done date, credit spend, action to leave after the previous one, followed by feedback
     /** @var list<array{t: string, done?: bool, doneAt?: string, doneBy?: string, cost?: array{credit: string, amount: int, guess?: bool}, action?: string, params?: array<string, string>, after?: list<string>, feedback?: bool, g?: string, img?: string|list<string>, r?: string, s?: bool, n?: int, due?: string, o?: string, k?: string, w?: bool, c?: bool}> */
     #[ORM\Column(type: Types::JSON)]
     private array $checklist = [];
@@ -526,7 +526,7 @@ class Card implements \Stringable
         return $group;
     }
 
-    // A group of steps taken apart, its steps left out of any group, or removed with its steps and their screenshots, never while one of their runs is under way; refused on a card following a checklist template, which takes its steps from it alone
+    // Ungroups or removes a group with screenshots, never while a run is under way nor on templated cards
     public function removeStepGroup(string $group, bool $withSteps, \DateTimeImmutable $now): static
     {
         $this->expectStepsByHand();
@@ -566,7 +566,7 @@ class Card implements \Stringable
         return $this->reorderSteps([...$steps, $index]);
     }
 
-    // Adds a step after the last one, before the feedback, in the group named if any (joining its last step, or starting it), an empty text adding nothing, a full checklist refusing it, as does a card following a checklist template, which takes its steps from it alone; a done card opens again
+    // Adds a step before feedback, in the named group, refused on full or templated checklists, reopening done cards
     public function addStep(string $text, ?string $group = null): static
     {
         $text = self::line($text);
@@ -628,7 +628,7 @@ class Card implements \Stringable
         return array_filter($this->checklist, static fn (array $step): bool => !($step['feedback'] ?? false));
     }
 
-    // The steps gathered as they follow each other: each run of steps of one group, not cut by a step out of any group, then the steps out of any group together in a last run without a name, cut into its parts; on a card following a checklist template, whose steps wait for the one before, those out of any group keep their place in runs without a name and none is folded, its ticked steps staying in sight
+    // Groups consecutive steps, ungrouped ones last, templated cards keeping order with ticked steps visible
     /** @return list<array{group: ?string, steps: array<int, array{t: string, done?: bool, g?: string}>, parts: list<array{folded: bool, steps: array<int, array{t: string, done?: bool, g?: string}>}>}> */
     public function getStepGroups(): array
     {
@@ -906,7 +906,7 @@ class Card implements \Stringable
         return (1 === preg_match('/\{\w+\}/', $templateKey) && 1 === preg_match($pattern, $key)) || self::keyWithValues($templateKey, $key);
     }
 
-    // Indices of the steps a step waits for: those its "after" names by their key, or, on a card following a template, the step before when it names none; a step of a card taking its steps by hand and a feedback wait for nothing
+    // Indices a step waits for: its "after" keys, or the previous step on templated cards, none for manual or feedback
     /** @return list<int> */
     public function stepNeeds(int $index): array
     {
@@ -979,7 +979,7 @@ class Card implements \Stringable
         }
     }
 
-    // Puts the steps in a new order, given as their current indices, the feedback left out of it kept after, each step taking the group given beside it when groups are given for all (dropped in another group's list), a step of the card's template keeping its own; the runs follow the step they do; anything but a full reordering is ignored
+    // Reorders steps by current indices with groups, template steps keeping theirs, runs following, partial orders ignored
     /**
      * @param list<int>    $order
      * @param list<string> $groups
@@ -1017,7 +1017,7 @@ class Card implements \Stringable
         return $this->reorderSteps([...array_keys($this->getSteps()), ...$order]);
     }
 
-    // Lays new steps, each given with the index it had or null for a new one; the runs follow their step, one whose step left leaving it (withdrawn while under way), the card back to do once nothing runs or once a done one gets a box to tick
+    // Lays new steps with their old indices, runs following, withdrawn if their step left, card reopened as needed
     /**
      * @param list<array{t: string, done?: bool, doneAt?: string, doneBy?: string, cost?: array{credit: string, amount: int, guess?: bool}, action?: string, params?: array<string, string>, after?: list<string>, feedback?: bool, g?: string, img?: string|list<string>, r?: string, s?: bool, n?: int, due?: string, o?: string, k?: string, w?: bool, c?: bool}> $steps
      * @param list<?int>                                                                                                                                                                                                                                                                                                                                             $from
@@ -1179,7 +1179,7 @@ class Card implements \Stringable
         return $this;
     }
 
-    // Another card merged into this one: its note under this one's, its steps after these, its feedback after this one's with their screenshots, it left without any so its removal deletes none; a done card opens again - refused past the checklist's ceiling
+    // Merges another card: note, steps, feedback and screenshots moved over, done card reopened, refused past ceiling
     public function absorb(self $other): static
     {
         if ($other === $this) {
@@ -1200,7 +1200,7 @@ class Card implements \Stringable
         return $this->settle()->reopen();
     }
 
-    // A new card copied from this one in the same project and collection, following the same template: title marked as a copy, note, date, reference, source, what does it and its steps all unticked; neither its plan, its links, its runs nor its wait
+    // Copies a card with template, note and steps unticked, not its plan, links, runs or wait
     public function duplicate(string $suffix): self
     {
         $steps = array_map(static function (array $step): array {

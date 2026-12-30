@@ -94,7 +94,7 @@ class RunnerController extends AbstractController
         return $this->guard($request, fn (Machine $machine) => $this->runQueue->report($run, $machine, $payload->has('progress') ? (int) $payload->get('progress') : null, $this->text($payload->get('message'))));
     }
 
-    // One file a held run produced, sent as the "file" field of a multipart request, answered 413 once the run holds as many files or bytes as it may; a <key>.report.json file also refreshes that report, a <slug>.doc.md file writes that file and attaches it to the card
+    // Uploads one run file as "file", 413 past limits, report.json refreshing a report and .doc.md attaching a file
     #[Route('/runs/{id}/output', name: 'output', requirements: ['id' => '\d+'])]
     public function output(Run $run, Request $request): JsonResponse
     {
@@ -116,7 +116,7 @@ class RunnerController extends AbstractController
         });
     }
 
-    // End of a held run with its status, message, produced files, the title it gave its card, the feedback it left open, what it spent ({"spent": {"credit-key": 120}}), the balance it read ({"balance": {"credit-key": 880}}) and the links it leaves under its step ({"links": [{"url": "https://…", "label": "…"}]})
+    // Ends a run with status, message, files, title, feedback, spent and balance amounts and step links
     #[Route('/runs/{id}/finish', name: 'finish', requirements: ['id' => '\d+'])]
     public function finish(Run $run, Request $request): JsonResponse
     {
@@ -158,7 +158,7 @@ class RunnerController extends AbstractController
         return $amounts;
     }
 
-    // The machine whose token the request carries, null without one, for an unknown one, or for an address past its ceiling of unknown tokens, refused before its token is even looked up so that guessing one is cut short
+    // Machine of the request's token or null, addresses past the unknown-token ceiling refused before lookup
     private function machine(Request $request): ?Machine
     {
         if (0 === $this->deniedLimiter->create((string) $request->getClientIp())->consume(0)->getRemainingTokens()) {

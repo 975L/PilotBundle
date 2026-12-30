@@ -23,7 +23,7 @@ use c975L\UiBundle\Contract\DemoFixtureProviderInterface;
 use Psr\Clock\ClockInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The demo's piloting: three spaces, a collection each, and cards showing what a card holds - steps ticked or not, a feedback, a day late, coming or none, an answer awaited, a card done, steps in groups spending a credit - written in the site's locale. The automation space shows a machine at work without one ever running: its machine has a token nobody knows and was last seen two days ago, a run it made is already done with its report and the paths of its files, and an action left to launch only queues a run no machine takes. No member: the demo's admin sees every space
+// Demo piloting with three spaces and varied cards, a machine with an unknown token so no run happens
 class PilotDemoFixtureProvider implements DemoFixtureProviderInterface
 {
     // Slug, name key, colour, collection name key, then its cards

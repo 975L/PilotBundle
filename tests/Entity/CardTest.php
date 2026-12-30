@@ -349,7 +349,7 @@ class CardTest extends TestCase
         $this->assertSame([['t' => 'step-1', 'action' => 'publish'], ['t' => 'step-2']], Lines::bare($card->getChecklist()));
     }
 
-    // On a card following a checklist template, a step it laid keeps the template's action, text and parameters, by its action or by its title, a {variable} standing for any words; its own steps and its feedback stay free
+    // Templated cards keep template step action, text and parameters, {variables} matching any words, own lines free
     public function testTemplateStepKeepsItsAction(): void
     {
         $card = new Card(new Project('catalog', 'Catalog'), 'item-1')->setChecklist([['t' => 'step-1', 'action' => 'build'], ['t' => 'Check item-1'], ['t' => 'step-9'], ['t' => 'feedback-1', 'feedback' => true]]);
@@ -865,7 +865,7 @@ class CardTest extends TestCase
         $this->assertArrayNotHasKey('g', $card->getChecklist()[3]);
     }
 
-    // A group taken apart leaves its steps out of any group; removed with its steps, their screenshots go and the runs of the others follow them, never while one of its runs is under way, nor on a card following a template
+    // Ungroups or removes a group with screenshots, runs following, never while running or on templated cards
     public function testRemoveStepGroup(): void
     {
         $now = new \DateTimeImmutable('2026-12-03');

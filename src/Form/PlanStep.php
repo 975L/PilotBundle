@@ -12,7 +12,7 @@ namespace c975L\PilotBundle\Form;
 
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
-// One step of a plan template while it is edited, its title naming it in the list of steps, its group gathering it with its neighbours on a card, its cost what it spends of a credit; the template keeps it as a plain array
+// One plan template step under edit: title, group and credit cost, stored as a plain array
 #[Exclude]
 class PlanStep implements \Stringable
 {

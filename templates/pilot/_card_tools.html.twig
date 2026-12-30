@@ -1,4 +1,4 @@
-{# A card's tools, the same on its tile and on its page: its day picked from the calendar and saved at once (cleared back to the backlog), a copy, its markdown and its print, and on its page a new pass once a step is ticked; read only, the markdown and the print alone. On a tile the print opens the card in the dialog, then prints it #}
+{# Card tools on tile and page: date, copy, markdown, print, new pass after a tick; read only keeps markdown and print #}
 {% set tools_page = tools_page ?? false %}
 {% set tools_token = csrf_token('pilot_card_gesture' ~ card.id) %}
 {% if tools_edit ?? true %}

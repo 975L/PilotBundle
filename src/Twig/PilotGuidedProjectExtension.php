@@ -13,7 +13,7 @@ namespace c975L\PilotBundle\Twig;
 use c975L\ConfigBundle\Management\GuidedProjectMountBuilder;
 use Twig\Attribute\AsTwigFunction;
 
-// The element ConfigBundle's guided-project panel mounts on, which the back office puts on its own pages and the piloting pages, on a shell of their own, have to carry themselves for this bundle's projects to walk them
+// Guided project panel mount element, which these own-shell pages must carry themselves
 class PilotGuidedProjectExtension
 {
     public function __construct(

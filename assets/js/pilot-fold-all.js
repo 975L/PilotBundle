@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// Folds at once the groups of a card's steps that are entirely ticked, leaving open those still to do, and unfolds every group again, the button saying what its next click does as the groups are opened or closed one by one
+// Folds all fully ticked step groups or unfolds all, the button label following individual toggles
 export default class extends Controller {
     static targets = ["fold", "unfold", "bar"];
 

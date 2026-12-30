@@ -15,7 +15,7 @@ use c975L\PilotBundle\Entity\PlanTemplate;
 use c975L\PilotBundle\Repository\CardRepository;
 use Psr\Clock\ClockInterface;
 
-// Keeps a checklist template and its open cards in step: the template alone orders the steps of the cards following it, a template saved lays its steps on its cards, each keeping its ticks and its own steps
+// Keeps template and open cards in step, the template alone ordering, cards keeping ticks and own steps
 class StepOrder
 {
     public function __construct(
@@ -24,7 +24,7 @@ class StepOrder
     ) {
     }
 
-    // Puts the card's steps in the given order of their current indices, each taking the group given beside it when groups are given; a card following a checklist template keeps the template's order, changed on the template only
+    // Reorders steps by current indices and groups, templated cards keeping the template order
     /**
      * @param list<int>    $order
      * @param list<string> $groups
@@ -66,7 +66,7 @@ class StepOrder
         return null !== $card->getTemplate();
     }
 
-    // A checklist template saved: each open card takes its steps in the template's order, gains the steps added, those it shares keeping their ticks, loses the ones removed and a second copy of one it lays unless ticked, its own steps kept after; the screenshots of the steps lost given back, for the caller to remove once written
+    // Applies a saved template to open cards, keeping ticks and own steps, returning lost screenshots to remove
     /**
      * @param list<array{title: string, action?: string, params?: array<string, string>, after?: list<int>, group?: string, cost?: array{credit: string, amount: int}}> $previous
      *
@@ -99,7 +99,7 @@ class StepOrder
         return $card;
     }
 
-    // One card laid again after its template: shared steps as they were, one naming an action or whose text was changed in place on the template under its template step's title, in their template step's group and spending its cost (a title holding {variables} known by the text that fills it), new ones filled with the values the card's steps already give, or the card's title on a card laid outside any plan
+    // Relays a card from its template, matching edited steps by title and filling new ones from existing values
     /**
      * @param list<array{title: string, action?: string, params?: array<string, string>, after?: list<int>, group?: string, cost?: array{credit: string, amount: int}}> $steps
      * @param list<string>                                                                                                                                              $current
@@ -187,7 +187,7 @@ class StepOrder
         return $item;
     }
 
-    // A shared step known by its action, or whose text was changed in place on the template, taking the title its template step now gives, filled with its own values first, then those of the card's steps; a step known by its text, or whose new title keeps a {variable} unfilled, keeps its own
+    // Retitles shared steps from the template using own then card values, keeping text if a {variable} stays unfilled
     /**
      * @param array{t: string, action?: string, params?: array<string, string>} $item
      * @param array{title: string, action?: string}                             $step
@@ -205,7 +205,7 @@ class StepOrder
         return $item;
     }
 
-    // Index of the card step the template step at the same place named before, when that one left the template and both are text steps of the same group: a step whose text was changed on the template, taken with its tick; null otherwise
+    // Index of the card step named at the same template place, to carry the tick over a reworded step, else null
     /**
      * @param array<int, string>                          $free
      * @param array<int, string>                          $removed

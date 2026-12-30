@@ -1,6 +1,6 @@
 # Allowlist of the script actions this machine runs, keyed as the site names them, in the order their buttons show; an action that needs judgment is rather a recipe, recipes/<key>.md, followed by the agent of runner.yaml
 # label: name on the buttons; help: shown on hover; card: true for an action working on the card itself, never a button of the project's page
-# argv: the command, without a shell, {name} replaced by a parameter, {workdir} or the card's {title}, {note}, {due} (its date, YYYY-MM-DD, empty in the backlog), {project}, {doc}, {requester} (the name of the member who asked for the run, empty when nobody signed in did)
+# argv: the command, without a shell, {name} replaced by a parameter, {workdir} or the card's {title}, {note}, {due} (its date, YYYY-MM-DD, empty in the backlog), {project}, {doc}, {requester} (the name of the member who asked for the run, empty when nobody signed in did); a card value starting with "-" where it would open an argument, or holding "/" or ".." in an output, blocks the run
 # params: each parameter with the pattern its value must match; comment receives the card's open feedback, numbered one per line, the command printing "FEEDBACK <n> <reason>" for a line it leaves open
 # outputs: files sent back to the card (glob accepted, a leading "?" for an optional one)
 # timeout: seconds after which the command is stopped and its run failed (none by default)

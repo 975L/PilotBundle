@@ -83,7 +83,7 @@ class PilotDocTools
         return ['number' => $found->getId(), 'url' => $this->url($found), 'collections' => $this->collectionNames($found), 'markdown' => $found->toMarkdown()];
     }
 
-    // A file written: a new one in a space when no slug is given, else the one named, only the floors given changing, shown in the tabs of its collections, archived out of its space's references or brought back
+    // Writes a file, new in a space without slug else the named one, only given floors changing, archive toggled
     /**
      * @param ?string       $space       slug of the space of a new file
      * @param ?string       $title       title of the file, needed for a new one
@@ -169,7 +169,7 @@ class PilotDocTools
         return $this->docRepository->newFile($project, (string) $this->text($title));
     }
 
-    // A file by its slug or number, as its page guards it: one of a space for a contributor there at least, a guest seeing only its cards, one of no space for the admin only; any other refused as unknown, the number of a card the account sees told as such
+    // File by slug or number as its page guards it, guests limited to their cards, others refused as unknown
     private function served(string $slug): Doc
     {
         $doc = $this->docRepository->findByKey($slug);

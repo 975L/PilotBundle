@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// Reads the card again every few seconds while one of its runs waits or works, its content replaced when their state changed, the folds left open or closed as they were; a field being edited is left alone until it is left. On a page listing the runs under way (runs value set), the list is replaced as they move on and the page reloaded once one ends or starts, never under an open card or a field being edited
+// Polls a card with waiting or working runs, preserving folds and edited fields, or refreshes the run list
 export default class extends Controller {
     static values = { url: String, state: String, runs: String, every: { type: Number, default: 5000 } };
 

@@ -24,7 +24,7 @@ use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Range;
 
-// One step of a plan template: its title, the group it belongs to on a card, the machine action it names and its parameters, {variables} asked when the plan is created, the steps it waits for, and the credit it spends with its cost
+// Plan template step: title, group, machine action and parameters, {variables}, awaited steps and credit cost
 class PlanStepType extends AbstractType
 {
     public function __construct(

@@ -8,7 +8,7 @@
 import { addSortGesture } from "@c975l/ui-bundle/pointer-sort.js";
 import PilotListSort from "./pilot-list-sort.js";
 
-// Orders a card's steps by dragging them, within their group or into another list of the card, taking its group, by their handle with the mouse, anywhere on the line with a finger held still on it, saved on the drop then read again, the indices the other forms carry having moved: in its dialog the card alone, its own page reloaded
+// Drags steps within or across groups by handle or held finger, saved on drop then re-read as indices move
 export default class extends PilotListSort {
     // The list the step leaves kept beside the step it was before, to put it back or tell a move
     pickUp(item) {

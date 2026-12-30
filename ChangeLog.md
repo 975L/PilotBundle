@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.28.1
+
+Values of a card checked by the runner
+
+- Runner: values coming from a card checked before being used by an action (30/12/2026)
+- Runner: title of a card taken literally in the name of an output (30/12/2026)
+- Screenshots of a card: taken off by a contributor or above, no longer by a guest (30/12/2026)
+- License header on every source file (30/12/2026)
+- Comments: shortened, one line each, in English (30/12/2026)
+
 ## v1.28.0
 
 References shown in the tabs of their collections

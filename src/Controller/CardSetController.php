@@ -28,7 +28,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The collections of a space, set up by its owner on the space's page: one added by its name, renamed from its tab, set up with its word for a card, its template and its sheets, put in order by dragging the tabs, one deleted (its cards going to another collection of the space)
+// Space collections managed by its owner: add, rename, configure, reorder tabs, delete moving cards elsewhere
 class CardSetController extends AbstractController
 {
     use PilotPageTrait;

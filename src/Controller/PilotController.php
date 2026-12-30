@@ -122,7 +122,7 @@ class PilotController extends AbstractController
     ) {
     }
 
-    // Late cards, the coming days up to the horizon, then the later ones by month, the credits toned by their renewal and the cards that could spend them above them, the steps a machine finished lately folded under the runs under way
+    // Late, coming and monthly cards, credits toned by renewal with cards that could spend them, finished runs folded
     #[Route('/pilot', name: 'pilot_dashboard')]
     public function dashboard(Planning $planning, CreditRepository $creditRepository, RunRepository $runRepository, CreditOutlook $creditOutlook): Response
     {
@@ -265,7 +265,7 @@ class PilotController extends AbstractController
         return $this->redirectToRoute(self::CARD_ROUTE, ['id' => $card->getId()]);
     }
 
-    // An action of a report, on one of its rows or on the whole table: a card dated today on the page's project when the row is shown there, the report's project otherwise, handed to the machine at once, an action the space is not offered refused
+    // Report action on a row or table: card dated today handed to the machine, refused if the space lacks the action
     #[Route('/pilot/report/{id}/run', name: 'pilot_report_run', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function reportRun(Report $report, Request $request): RedirectResponse
     {
@@ -366,7 +366,7 @@ class PilotController extends AbstractController
             : $this->page('@c975LPilot/pilot/search.html.twig', $parameters);
     }
 
-    // A question to Donovan from its panel, answered from the cards and files the account sees, in the shape the back office's assistant reads (UiBundle's ai-assistant.js): one call to the model per question sent, never on a reload
+    // Donovan question answered from visible cards and files, ai-assistant.js shape, one model call per question
     #[Route('/pilot/search/ask', name: 'pilot_ask', methods: ['POST'])]
     public function ask(Request $request, PilotAsk $pilotAsk): JsonResponse
     {
@@ -454,7 +454,7 @@ class PilotController extends AbstractController
         return $request->isXmlHttpRequest() || $request->headers->has(self::DIALOG_HEADER);
     }
 
-    // Everything about a card: note, checklist with what its steps spend against the balances, file, runs, its markdown handed to an AI with a step; read by its dialog only, a browser opening it sent to its space's page where the dialog shows it, an address naming another space sent to its own
+    // Card details for its dialog only, a browser redirected to its space page where the dialog shows it
     #[Route('/pilot/{space}/{id}', name: PilotUrls::CARD_ROUTE, requirements: ['space' => '[a-z0-9-]+', 'id' => '\d+'], priority: -10)]
     public function card(Card $card, Request $request, PilotUrls $pilotUrls, CardMarkdown $cardMarkdown, ActionOffer $actionOffer, RunOutputs $runOutputs, CreditRepository $creditRepository, MachineRepository $machineRepository): Response
     {
@@ -655,13 +655,13 @@ class PilotController extends AbstractController
         return new BinaryFileResponse($path, Response::HTTP_OK, $headers, true, null === $media ? ResponseHeaderBag::DISPOSITION_ATTACHMENT : null);
     }
 
-    // Done, abandoned, back to do, relaunched for a new pass, a date (empty sends it back to the backlog), another space, its title and note, a step or a feedback added (with its screenshots), a line's screenshot set or removed, a step's day, a feedback made a step, a visitor's one accepted, its steps or its feedback reordered, a group of steps taken apart or removed, a step ticked or run, or a machine gesture; then back where the gesture came from
+    // All card gestures (status, date, space, steps, feedback, groups, runs), then back to where they came from
     #[Route('/pilot/card/{id}/{gesture}', name: 'pilot_card_gesture', requirements: ['id' => '\d+', 'gesture' => 'done|abandon|reopen|relaunch|schedule|move|edit|assign|unassign|stepadd|feedbackadd|feedbackimage|stepedit|stepdue|tostep|steporder|feedbackorder|groupdelete|step|runstep|cancel|feedbackrun|feedbackaccept'], methods: ['POST'])]
     public function gesture(Card $card, string $gesture, Request $request): Response
     {
         $this->guard($card, PilotAccess::VIEW);
         $refusal = match (true) {
-            !$this->pilotAccess->can($card, self::GESTURE_LEVELS[$gesture] ?? PilotAccess::EDIT) => $this->translator->trans('label.gesture_forbidden', [], 'pilot'),
+            !$this->pilotAccess->can($card, $this->gestureLevel($gesture, $request)) => $this->translator->trans('label.gesture_forbidden', [], 'pilot'),
             !$this->isCsrfTokenValid(self::GESTURE_ROUTE . $card->getId(), $request->request->getString('_token')) => $this->translator->trans('label.gesture_expired', [], 'pilot'),
             default => null,
         };
@@ -688,7 +688,17 @@ class PilotController extends AbstractController
         return $this->redirect($this->back($request, $this->generateUrl(self::CARD_ROUTE, ['id' => $card->getId()])));
     }
 
-    // A card added by its title and an optional description to a space's backlog, laid with the space's template, pointing to one of its references when added from its page; then opened over the page it was added from
+    // The level a gesture asks, taking a screenshot off being an edit as deleting its line is
+    private function gestureLevel(string $gesture, Request $request): string
+    {
+        if ('feedbackimage' === $gesture && $request->request->has('remove')) {
+            return PilotAccess::EDIT;
+        }
+
+        return self::GESTURE_LEVELS[$gesture] ?? PilotAccess::EDIT;
+    }
+
+    // Adds a card to a space backlog with its template, optionally referencing one, then opens it over the page
     #[Route('/pilot/card/new', name: 'pilot_card_new', methods: ['POST'])]
     public function newCard(Request $request): Response
     {
@@ -918,7 +928,7 @@ class PilotController extends AbstractController
         return $this->cardImages->storeFeedback($file) ?? throw new FlowException(t('label.card_image_refused', [], 'pilot'));
     }
 
-    // A step's text and, when posted, its group, the machine action it names and that action's parameters, these written only once changed so a value holding « ; » survives a rename; an empty text removes the step
+    // Posts a step's text, group, action and parameters, written only if changed so « ; » survives, empty text removing
     private function stepEdit(Card $card, Request $request): Card
     {
         $index = $request->request->getInt('index', -1);
@@ -941,7 +951,7 @@ class PilotController extends AbstractController
         return $card->renameStep($index, $text, $this->clock->now());
     }
 
-    // The title, the note, who an answer is awaited from, the links, the collection or the file, edited in place one at a time on the card's page: only the fields posted change, an empty title keeping the one it had
+    // Edits card fields in place one at a time, only posted ones changing, an empty title keeping the old one
     private function edit(Card $card, Request $request): Card
     {
         $posted = $request->request;

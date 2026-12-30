@@ -13,7 +13,7 @@ namespace c975L\PilotBundle\Tests;
 use c975L\PilotBundle\Tests\Fixtures\PilotTestStubs;
 use PHPUnit\Framework\TestCase;
 
-// Every key this bundle names is one its catalogue ships, in the three locales - the fields UiBundle's traits add included, whose labels are looked up in this bundle's domain without any of its files spelling them out
+// All key names exist in three locales, including UiBundle trait fields looked up in this bundle's domain
 class TranslationDomainTest extends TestCase
 {
     use PilotTestStubs;

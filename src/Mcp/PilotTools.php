@@ -101,7 +101,7 @@ class PilotTools
         return array_map($this->summary(...), \array_slice($cards, 0, self::LIMIT));
     }
 
-    // A card, or the reference of that number, as markdown, a card with the index of each step and comment to tick one or answer it, the number naming it whatever its place ("1772.12" for line 12 of card 1772), a step's group and day, the machine action a step names and where its last run stands
+    // A card or numbered reference as markdown with step and comment indices, groups, actions and last runs
     /**
      * @param int $card number of the card, or of a reference, both sharing one sequence
      *
@@ -230,7 +230,7 @@ class PilotTools
         return ['url' => $this->url($found)];
     }
 
-    // Steps added after the card's last one, before its feedback, in the group named if any, empty ones left aside; a closed card, done or abandoned, opens again, a card following a checklist template refused
+    // Adds steps before feedback in the named group, reopening closed cards, refused on templated ones
     /**
      * @param int          $card  id of the card
      * @param list<string> $steps texts of the steps, in their order
@@ -254,7 +254,7 @@ class PilotTools
         return ['steps' => $this->indexed($found->getSteps())];
     }
 
-    // A step's text, group, day, the machine action it names and that action's parameters, only the parts given changing, as its line on the card's page edits them, a comment made a step first when asked; an unknown action refused, a parameter with no valid name dropped
+    // Edits only given parts of a step, turning a comment into a step if asked, refusing unknown actions
     /**
      * @param int                    $card   id of the card
      * @param int                    $step   index of the step, as the card tool gives it
@@ -478,7 +478,7 @@ class PilotTools
         return ['run' => $run->getId(), 'status' => $run->getStatus()->value];
     }
 
-    // A run of a card withdrawn as its page does, the given one or else the last: one still queued never leaves, one a machine holds stopped at its next sign of life; refused when none is queued or under way
+    // Withdraws the given or last run, queued never leaving, held stopping at next sign of life, refused if none
     /**
      * @param int  $card id of the card
      * @param ?int $run  id of the run, as pilot_run_step gives it, the card's last run without one

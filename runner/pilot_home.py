@@ -4,7 +4,7 @@
 # This source file is subject to the MIT license that is bundled
 # with this source code in the file LICENSE.
 
-# The pilot home of a machine, shared by pilot-runner.py and pilot-open.py: one folder holding runner.yaml, secrets.yaml, actions.yaml, recipes/ and work/, the same on Linux, macOS and Windows, meant to be backed up and versioned with git (secrets.yaml and work/ left out by the .gitignore it is given)
+# Pilot home shared by runner and opener, holding yaml, recipes and work, versioned with git without secrets and work
 
 import os
 from pathlib import Path

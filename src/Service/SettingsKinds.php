@@ -21,7 +21,7 @@ use c975L\PilotBundle\Form\MachineType;
 use c975L\PilotBundle\Form\PlanTemplateType;
 use c975L\PilotBundle\Form\ProjectType;
 
-// What each kind of setting is (spaces, templates, actions, machines, credits): its entity, its form, its words, the columns its list shows, its order, whether a row is made or edited here, and whether the settings list it
+// Per setting type: entity, form, wording, columns, order, editability and listing
 class SettingsKinds
 {
     private const array KINDS = [

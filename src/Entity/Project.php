@@ -15,7 +15,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// A project, called a space on screen, shown in its own colour, holding its cards (each new one laid with its checklist template), its backlog, its plans and its files, its slug opening its address /pilot/{slug}
+// A project (space) with its colour, cards, backlog, plans and files, addressed at /pilot/{slug}
 #[ORM\Entity(repositoryClass: ProjectRepository::class)]
 #[ORM\Table(name: 'pilot_project')]
 class Project implements \Stringable

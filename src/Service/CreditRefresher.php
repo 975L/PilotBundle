@@ -86,7 +86,7 @@ class CreditRefresher
         return $unread;
     }
 
-    // What a run spent, by credit key: taken off a balance typed in by hand in one atomic update, a service's balance left to the morning refresh and the dashboard's button so a run's end never waits on a service; an unknown key is ignored
+    // Deducts spent credits atomically from manual balances only, services refreshed separately, unknown keys ignored
     /** @param array<string, int> $spent */
     public function spend(array $spent): void
     {

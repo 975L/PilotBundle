@@ -7,7 +7,7 @@
  */
 import { Controller } from "@hotwired/stimulus";
 
-// Joins screenshots to a line being added, up to the most allowed: pasted (Ctrl+V) or dropped on its field one after the other, or chosen together by its button, shown small beside it until the line is sent
+// Adds pasted, dropped or chosen screenshots to a pending line up to the limit, shown small beside it
 export default class extends Controller {
     static targets = ["file", "preview"];
     static values = { max: { type: Number, default: 3 } };

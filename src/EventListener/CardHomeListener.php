@@ -17,7 +17,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Event\OnFlushEventArgs;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Every card lives in a collection of its space: one saved without any, or with one of another space (moved, added from the dashboard, laid by a plan), goes to the space's first collection, made when the space has none
+// Every card has a collection in its space, else it goes to the first, created if the space has none
 class CardHomeListener
 {
     public function __construct(

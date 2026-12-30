@@ -9,7 +9,7 @@ import { Controller } from "@hotwired/stimulus";
 import { addSortGesture } from "@c975l/ui-bundle/pointer-sort.js";
 import { notice } from "./pilot-notice.js";
 
-// Moves a card to another day of the Planning or to the backlog of its project, to another place in its own, onto another collection's tab or the + making a new one, or onto another space of the column, by dragging its tile with the mouse, or with a finger once held still on it; the new date, order or space is saved on the drop
+// Drags a card to another day, backlog, place, collection or space by mouse or held finger, saved on drop
 export default class extends Controller {
     static targets = ["card", "zone", "space", "set"];
     static values = { failedLabel: String, orderUrl: String, orderToken: String };

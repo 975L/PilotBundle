@@ -18,7 +18,7 @@ use c975L\UiBundle\Service\AiExcerptReply;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// Answers a question about the piloting from the cards and files the account sees, read when it is asked: nothing is indexed nor kept, a private card never reaching the site's public search nor another account's answer. The model is only called with excerpts in hand, and the links shown come from them alone
+// Answers from visible cards and files read on demand, never indexed, the model only called with excerpts
 class PilotAsk
 {
     public const int MIN_LENGTH = 3;
@@ -47,7 +47,7 @@ class PilotAsk
         return $this->client->isEnabled();
     }
 
-    // The answer in the shape the back office's assistant reads (UiBundle's ai-assistant.js), "nothing found" said in words; null when off, the question too short or the provider failed, which the reader is told apart
+    // Answer in ai-assistant.js shape, "nothing found" in words, null when off, too short or provider failed
     /** @return array{answer: string, sources: list<array{url: string, label: string}>}|null */
     public function ask(string $question, PilotScope $scope, string $locale): ?array
     {

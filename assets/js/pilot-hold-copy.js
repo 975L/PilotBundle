@@ -11,7 +11,7 @@ import { HOLD_DELAY } from "@c975l/ui-bundle/pointer-sort.js";
 // Pixels a finger may drift while it is held still
 const DRIFT = 8;
 
-// Copies the text of a step or a feedback (data-pilot-hold-copy) to the clipboard when a finger held still on it is lifted where it was, the line turning green or red for a moment to tell whether it worked; held then moved, the line is dragged (pointer-sort.js) and nothing is copied
+// Long press copies step or feedback text (data-pilot-hold-copy) on lift, dragging instead if moved
 export default class extends Controller {
     connect() {
         this.onStart = (event) => this.start(event);

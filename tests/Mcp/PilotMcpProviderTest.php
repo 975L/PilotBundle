@@ -488,7 +488,7 @@ class PilotMcpProviderTest extends TestCase
         $this->assertStringNotContainsString('words-1', (string) json_encode($answers));
     }
 
-    // A comment and a step moved before another of their kind or last, the step taking the group it lands in; a line of the other kind, an unknown one and the steps of a card following a template refused, its comments still moving
+    // Moves comment or step before one of its kind, step taking the group, refusing other kinds and templated steps
     public function testMoveLine(): void
     {
         $id = (int) $this->card->getId();

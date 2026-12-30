@@ -87,7 +87,7 @@ class CreditOutlook
         };
     }
 
-    // The offered steps gathered card by card, the card spending the credit renewing first ahead, then the one spending most of it, then the nearest, each step with its credit, the steps they wait for named once and in order
+    // Offered steps by card, soonest renewing credit first, then biggest spend, then nearest, with awaited steps
     /**
      * @param list<array{credit: Credit, renewsOn: \DateTimeImmutable, steps: list<array{card: Card, index: int, amount: int, awaits: list<string>}>}> $outlook
      *

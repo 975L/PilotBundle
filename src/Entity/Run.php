@@ -282,7 +282,7 @@ class Run
         return $this;
     }
 
-    // The files by folder, each folder named once with the names it holds, for the step that shows them, the machine's own data left out with a folder holding nothing else; a path ending with « / » names a folder alone, its content left on the machine
+    // Files listed by folder, machine-own data left out, a path ending with « / » naming a folder alone
     /** @return array<string, list<string>> */
     public function getFilesByFolder(): array
     {

@@ -30,7 +30,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-// The piloting settings on the piloting pages' own shell, the admin's: plan templates, machine actions, machines and credits listed, created, edited and deleted, a space made and edited from its own pages
+// Admin piloting settings on their own shell: templates, actions, machines, credits and spaces
 class SettingsController extends AbstractController
 {
     use PilotPageTrait;

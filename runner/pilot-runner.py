@@ -5,7 +5,7 @@
 # This source file is subject to the MIT license that is bundled
 # with this source code in the file LICENSE.
 
-# Reference runner of c975l/pilot-bundle, claiming the runs queued for this machine and running them from its pilot home (pilot_home.py: $PILOT_HOME, default ~/Pilot): the scripts of actions.yaml and the recipes of recipes/, each recipe followed by the AI agent runner.yaml names; polling loop, --once, --install (systemd user service) or --demo-hello <file> <text> [comment]; the site sends only an action key and values checked against their pattern, never a command nor a text to follow, a "PROGRESS n message" line the command prints shows on the card a "TITLE text" line renames it, a "RESULT url" line sets its result address, a "FEEDBACK n reason" line leaves the feedback numbered n open a "SPENT credit amount" line tells what the run spent on that credit, a "BALANCE credit amount" line what is left of it as the service shows it, a "FILE /path" line names a file it wrote, shown on its step, a "LINK url [words]" line leaves a link under its step, a "BLOCKED: reason" line ends the run waiting for a person with that reason and a "FAILED: reason" line fails it with that reason
+# Reference runner claiming queued runs; the site sends only action keys and validated values, never commands or text
 
 import glob
 import math
@@ -52,6 +52,7 @@ Before your last line, close every browser tab you opened for this recipe, whate
 INTERVAL = 10
 HEARTBEAT = 20
 PLACEHOLDER = re.compile(r'\{(\w+)\}')
+CARD_VALUES = ('title', 'note', 'due', 'project', 'doc', 'requester')
 PROGRESS = re.compile(r'^PROGRESS (\d{1,3})(?: (.*))?$')
 TITLE = re.compile(r'^TITLE (.+)$')
 RESULT = re.compile(r'^RESULT (https?://\S+)$')
@@ -91,7 +92,7 @@ def api(site, path, payload=None):
     return response
 
 
-# Sites served at each round, each with its own work folder since two sites may number their cards alike, its token read in secrets.yaml (tokens: {url: token}) or, for an older install, in runner.yaml; a site over plain http elsewhere than on this computer left aside, its token would cross the network readable
+# Sites served each round with own work folder and token from secrets.yaml or runner.yaml, remote plain http skipped
 def sites(config, secrets=None):
     tokens = (secrets or {}).get('tokens') or {}
     served = []
@@ -107,7 +108,7 @@ def sites(config, secrets=None):
     return served
 
 
-# The recipes of recipes/, each a markdown file named after its action key whose front matter (label, help, params, exclusive, browser, outputs) declares it as actions.yaml would, its text being what the agent follows; a recipe always takes the card's feedback as its comment, and one that is malformed or whose key actions.yaml already holds is left aside with the reason
+# Recipes in recipes/ named after action keys, with feedback as comment, malformed or duplicate ones skipped with reason
 def recipes(folder, taken=(), agent=None):
     found = {}
     for path in sorted(Path(folder).glob('*.md')):
@@ -229,6 +230,26 @@ def check_params(action, params):
     return dict(params), None
 
 
+# Arguments an action declares before their values: its own, or those of the agent, its browser's only when the recipe asks for one
+def declared_argv(action):
+    if 'recipe' not in action:
+        return action['argv']
+    agent = action.get('agent') or {}
+    return [*(agent.get('argv') or []), *((agent.get('browser') or []) if action.get('browser') else [])]
+
+
+# Checks unpatterned card values against becoming options, NULs or moved outputs, returning an error or None
+def check_card(action, values, params):
+    card = {name: value for name, value in values.items() if name in CARD_VALUES and name not in params}
+    for arg in declared_argv(action):
+        if '\0' in fill(arg, card) or (not arg.startswith('-') and fill(arg, values).startswith('-')):
+            return f'Refused value of the card in {arg}'
+    for output in action.get('outputs', []):
+        if any('/' in card.get(name, '') or '..' in card.get(name, '') for name in PLACEHOLDER.findall(output)):
+            return f'Refused value of the card in {output}'
+    return None
+
+
 # On Linux the command gets SIGTERM if the runner dies, so an action never goes on with nobody following it
 def die_with_parent():
     if sys.platform.startswith('linux'):
@@ -257,7 +278,7 @@ def stop_group(process):
         pass
 
 
-# Runs a claimed run and returns (status, message, outputs, said), said holding the title a "TITLE text" line renamed the card to, the address a "RESULT url" line gave its result, the feedback a "FEEDBACK n reason" line left open, what "SPENT credit amount" lines spent and the balance a "BALANCE credit amount" line read
+# Runs a claimed run and returns (status, message, outputs, said), said holding the title, url, feedback and credit lines
 def execute(site, actions, run):
     action = actions.get(run['action'])
     if action is None:
@@ -265,11 +286,19 @@ def execute(site, actions, run):
     params, error = check_params(action, run.get('params') or {})
     if error:
         return 'blocked', error, [], {}
+    if re.search(r'[/\\\0]', str(run.get('doc') or '')):
+        return 'blocked', 'Refused name of the card\'s file', [], {}
     workdir, values = workspace(site, run, params)
-    outputs = [('?' if o.startswith('?') else '') + os.path.expanduser(fill(o.removeprefix('?'), values)) for o in action.get('outputs', [])]
+
+    # A card value is taken literally in an output, a "*" in a title never matching another file
+    literal = {**values, **{name: glob.escape(values[name]) for name in CARD_VALUES if name not in params}}
+    outputs = [('?' if o.startswith('?') else '') + os.path.expanduser(fill(o.removeprefix('?'), literal)) for o in action.get('outputs', [])]
     argv, prompt_path = command(action, values, run, params, workdir)
     if argv is None:
         return 'blocked', 'No agent under agent: in runner.yaml to follow the recipe', [], {}
+    error = check_card(action, values, params)
+    if error:
+        return 'blocked', error, [], {}
     start = time.time()
     code, log, said = follow(site, run, argv, prompt_path, workdir, action.get('timeout') or (action.get('agent') or {}).get('timeout'))
     ended = verdict(code, log, said)
@@ -282,17 +311,17 @@ def execute(site, actions, run):
     return 'done', f'Done in {round(time.time() - start)} s', found, said
 
 
-# The card's folder, made if needed with the card's file laid in it for the action to read it and send it back if it changes it, and the values filling the arguments: the card's {title}, {note}, {due}, {project}, {doc}, {requester}, a parameter of the same name winning, and {workdir}
+# Creates the card folder with the card file and builds argument values, a same-named parameter winning
 def workspace(site, run, params):
     workdir = Path(site['workdir']) / f'card-{run["card"]}'
     workdir.mkdir(parents=True, exist_ok=True)
-    context = {key: str(run.get(key) or '') for key in ('title', 'note', 'due', 'project', 'doc', 'requester')}
+    context = {key: str(run.get(key) or '') for key in CARD_VALUES}
     if run.get('doc') and run.get('docMarkdown'):
         (workdir / f'{run["doc"]}.doc.md').write_text(run['docMarkdown'], encoding='utf-8')
     return workdir, {**context, **params, 'workdir': str(workdir)}
 
 
-# The (status, message) a command ends with before its outputs are looked at: a "FAILED: reason" or "BLOCKED: reason" line, else a non-zero exit code with the last line it printed as reason; None when it ended well
+# Ending (status, message) from "FAILED:" or "BLOCKED:" lines or non-zero exit with last line, else None
 def verdict(code, log, said):
     failed = said.pop('failed', None)
     if failed:
@@ -306,17 +335,16 @@ def verdict(code, log, said):
     return None
 
 
-# The command of an action and the file its standard input reads: a script's argv from actions.yaml, or for a recipe the agent's argv from runner.yaml (its browser arguments added when the recipe asks for one) reading the prompt written in the card's folder, never passed as an argument that a long note would overflow; no argv when no agent is set
+# Command and stdin file from actions.yaml or the recipe agent, the prompt never passed as argument to avoid overflow
 def command(action, values, run, params, workdir):
     if 'recipe' not in action:
-        return [os.path.expanduser(fill(arg, values)) for arg in action['argv']], None
+        return [os.path.expanduser(fill(arg, values)) for arg in declared_argv(action)], None
     agent = action.get('agent') or {}
     if not agent.get('argv'):
         return None, None
     path = workdir / 'recipe-prompt.md'
     path.write_text(prompt(action, run, params, workdir), encoding='utf-8')
-    extra = (agent.get('browser') or []) if action.get('browser') else []
-    return [os.path.expanduser(fill(arg, values)) for arg in [*agent['argv'], *extra]], path
+    return [os.path.expanduser(fill(arg, values)) for arg in declared_argv(action)], path
 
 
 # What the agent reads: the recipe, then the card as data, its parameters, its file and the feedback to handle, then how to answer
@@ -331,7 +359,7 @@ def prompt(action, run, params, workdir):
     return '\n\n'.join([*parts, PROTOCOL.format(workdir=workdir)]) + '\n'
 
 
-# Runs the command in the card's folder with its sign of life, relaying its progress, the site's address, who asked for the run and the credit its step spends in PILOT_URL, PILOT_REQUESTER and PILOT_CREDIT, stopped past its timeout in seconds when one is valid; returns its exit code (127 when it cannot start), its last lines and what its lines told
+# Runs the command in the card folder with progress and PILOT_URL, PILOT_REQUESTER, PILOT_CREDIT, with timeout
 def follow(site, run, argv, prompt_path, workdir, timeout=None):
     env = {**os.environ, 'PILOT_URL': site['url'], 'PILOT_REQUESTER': str(run.get('requester') or ''), 'PILOT_CREDIT': str(run.get('credit') or '')}
     said = {'title': None, 'result': None, 'feedback': {}, 'spent': {}, 'balance': {}, 'files': [], 'links': [], 'failed': None, 'blocked': None}
@@ -356,14 +384,14 @@ def follow(site, run, argv, prompt_path, workdir, timeout=None):
     return code, log, said
 
 
-# Starts the command as an argument list, never through a shell, its program found by its absolute path when named bare, its standard input reading the prompt; returns (process, None), or (None, error) when it cannot start
+# Starts an argument list without shell, bare programs resolved to absolute paths, returning (process, None) or error
 def launch(argv, prompt_path, workdir, env):
     program = argv[0] if os.sep in argv[0] or (os.altsep and os.altsep in argv[0]) else shutil.which(argv[0], path=env.get('PATH'))
     if program is None:
         return None, 'not found in PATH'
     stdin = open(prompt_path, 'rb') if prompt_path else None
     try:
-        # The argv comes from actions.yaml or runner.yaml on this machine, the site's values only filling it once checked against their declared pattern (check_params)
+        # argv comes from local yaml, site values only filling it after check_params and check_card validation
         return subprocess.Popen([program, *argv[1:]], cwd=workdir, env=env, start_new_session=True, stdin=stdin, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,  # nosec B603
                                 text=True, bufsize=1, preexec_fn=die_with_parent if os.name == 'posix' else None), None
     except OSError as error:
@@ -400,7 +428,7 @@ def relay(site, run, process, said):
     return log
 
 
-# What a line of the command tells the site beyond its log: the reason of a "FAILED: reason" or "BLOCKED: reason" line, the card's new title, a feedback it leaves open with the reason, an amount spent on a credit, the balance left on a credit, the last one read kept, a file it wrote (FILE <absolute path>, only named on its step), a link left under its step (LINK <url> [words])
+# Parses command lines: FAILED or BLOCKED reason, title, open feedback, credit spend and balance, FILE and LINK
 def heard(line, said):
     renamed = TITLE.match(line)
     if renamed:
@@ -449,14 +477,14 @@ def cut(text, limit):
     return text if text is None or len(str(text)) <= limit else str(text)[:limit - 1].rstrip() + '…'
 
 
-# Actions declared to the site in the file's order: label, parameters given by the step naming the action (the comment coming only from the card's open feedback), card: true for one working on the card itself, help shown on hover; the site chooses on which projects each one is offered
+# Declares actions in file order with labels, step parameters, card flag and help, the site choosing projects
 def declared(actions):
     return {key: {'label': cut(action.get('label', key), LABEL_MAX), 'params': [name for name in action.get('params', {}) if name != 'comment'],
                   'card': bool(action.get('card')), 'help': cut(action.get('help'), HELP_MAX)}
             for key, action in actions.items()}
 
 
-# Fresh outputs of the run (glob accepted, the newest kept, a leading "?" for an optional one); one outside the card's folder is copied in, so the card keeps what the run produced even if a later run rewrites the original
+# Gathers fresh outputs (glob newest, "?" optional), copying outside ones into the card folder so they are kept
 def collect(patterns, workdir, run_id, start):
     found, missing = [], []
     for pattern in patterns:
@@ -481,7 +509,7 @@ def collect(patterns, workdir, run_id, start):
 RUNNING = []
 
 
-# Polling loop: as many runs at once as the site's setting for this machine allows (X-Pilot-Parallel, one until told), an action marked "exclusive: true" in actions.yaml (a browser, a heavy export), or a recipe with browser: true, only started on an idle machine and holding it alone; once runs a single round to its end
+# Polling loop with parallel runs from X-Pilot-Parallel, exclusive or browser actions only on an idle machine
 def loop(once=False):
     prepare(CONFIG)
     config = load('runner.yaml')
@@ -523,7 +551,7 @@ def claim(site, actions):
     return True
 
 
-# The run a claim answer hands over, None when there is none (HTTP 204), the site refused or answered no JSON (a site error, a login page), skipping the round instead of stopping the runner; the parallel runs the site allows this machine kept on the site
+# Run from a claim answer, None on 204, refusal or non-JSON so the round is skipped without stopping the runner
 def claimed(site, response):
     site['parallel'] = max(1, int(response.headers.get('X-Pilot-Parallel', '1') or 1))
     if response.status_code == 204:

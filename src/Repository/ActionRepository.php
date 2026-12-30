@@ -26,7 +26,7 @@ class ActionRepository extends ServiceEntityRepository
         parent::__construct($registry, Action::class);
     }
 
-    // Records what a machine declares, a new action being offered nowhere until its projects are chosen; an action another machine declared first keeps its wording, so no machine relabels what the site offers in another's name
+    // Records machine declarations, offering new actions nowhere and keeping first wording so none relabels another
     /** @param array<string, array{label: string, params: list<string>, card?: bool, help?: ?string}> $capabilities */
     public function declare(Machine $machine, array $capabilities): void
     {

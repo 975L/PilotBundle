@@ -24,7 +24,7 @@ use Symfony\Bundle\SecurityBundle\Security;
 
 use function Symfony\Component\Translation\t;
 
-// Moves the cards: a machine action leaves only from the step naming it, the steps' actions queue one after the other, each done one ticking its step, the open feedback handed back to the last run's action
+// Runs leave only from their naming step and queue in turn, each done ticking its step, feedback returned
 class CardFlow
 {
     public function __construct(
@@ -92,7 +92,7 @@ class CardFlow
         return $this->runStep($card, $index);
     }
 
-    // Hands the open feedback to the machine as one numbered comment: the action of the last run is queued again on its step, the machine doing only what the feedback asks; without such a run, or when another action is given, that action is queued on a step of its own. Of one origin when given
+    // Hands open feedback as one numbered comment to the last run's action or a new step for another, by origin if given
     public function treatFeedback(Card $card, ?FeedbackOrigin $origin = null, string $action = ''): Run
     {
         $comment = $this->feedbackComment($card, $origin);
@@ -109,7 +109,7 @@ class CardFlow
         return $this->queue($card, (string) $last->getAction(), ['comment' => $comment] + $params, (int) $last->getStep());
     }
 
-    // The feedback handed to the action chosen, on the step named after it that already ran, else on a new one, a step planned and never run not being ticked for it; one asking for values refused, nobody having given them
+    // Hands feedback to the chosen action on an existing run step or a new one, refusing actions asking for values
     private function feedbackOnActionStep(Card $card, string $action, string $comment): Run
     {
         $card->expectStepsByHand();
@@ -140,7 +140,7 @@ class CardFlow
         return implode("\n", $lines);
     }
 
-    // Settles the feedback a finished run was handed: each line of its comment still open on the card is ticked when the run is done, or keeps the reason the machine gave for leaving it; matched by its text, the lines having possibly moved meanwhile
+    // After a run, ticks its feedback lines or keeps the machine's reason, matched by text as lines may have moved
     /** @param array<int, string> $left */
     public function feedbackSettled(Run $run, array $left): void
     {
@@ -209,7 +209,7 @@ class CardFlow
         return $this->queue($card, $step['action'] ?? '', $step['params'] ?? [], $index);
     }
 
-    // Withdraws a run of the card, the given one or else the last: one still queued never leaves, one a machine holds is stopped at its next sign of life (refused, the machine stops the command); the card back to do once nothing else waits. The failed or waiting last run of a step still to do is withdrawn too, the step left to run later
+    // Withdraws a given or last run, queued never leaving, held stopping, and a failed or waiting one on an undone step
     public function cancel(Card $card, ?int $runId = null): Run
     {
         $run = null === $runId ? $card->lastRun() : $card->getRuns()->findFirst(static fn (int $key, Run $run): bool => $runId === $run->getId());
@@ -232,7 +232,7 @@ class CardFlow
         return $run;
     }
 
-    // Applies the result of a finished run to its card, unless the card was closed meanwhile: a step's run done ticks the step, the next one left to a hand so nothing runs on unchecked; a failure leaves the other runs queued, each step its own call, and a run waiting for a person leaves the card waiting unless a step failed
+    // Applies a finished run unless the card closed: ticks the step, next left to a hand, failures keeping others queued
     public function runFinished(Run $run): void
     {
         $card = $run->getCard();
@@ -301,7 +301,7 @@ class CardFlow
         return self::displayName($this->security?->getUser()?->getUserIdentifier());
     }
 
-    // Refuses an action the card's space is not offered, whoever names it (a step written by hand, a link, an agent, a report), so no machine runs what the admin kept for other spaces; the action given back, null when none can be read
+    // Refuses actions the card's space is not offered, whoever names them, returning the action or null
     private function expectOffered(Card $card, string $action): ?Action
     {
         if (null === $this->actionRepository) {

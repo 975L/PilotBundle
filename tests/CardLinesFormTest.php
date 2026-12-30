@@ -32,7 +32,18 @@ class CardLinesFormTest extends TestCase
         $this->assertStringContainsString('name="image[]" multiple', $this->template('_line_image_add'));
     }
 
-    // A feedback carries its index and a handle, the form making it a step left out on a card following a template or while the line waits to be accepted; steps and feedback share the handle the drag looks for
+    // The cross taking a screenshot off shows only to whoever may edit the card, the button adding one staying for a guest
+    public function testScreenshotIsTakenOffByWhoeverEditsOnly(): void
+    {
+        $images = $this->template('_line_images');
+
+        $this->assertSame(1, preg_match('/\{% if can\.edit %\}(.*?)\{% endif %\}/s', $images, $guarded));
+        $this->assertStringContainsString('name="remove"', $guarded[1]);
+        $this->assertStringNotContainsString('name="image[]"', $guarded[1]);
+        $this->assertSame(1, substr_count($images, 'name="remove"'));
+    }
+
+    // Feedback carries index and handle, no make-step on templated cards or unaccepted lines, shared drag handle
     public function testFeedbackIsMovedByItsHandle(): void
     {
         $feedback = $this->template('_feedback');

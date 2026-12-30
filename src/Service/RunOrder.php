@@ -16,7 +16,7 @@ use c975L\PilotBundle\Repository\RunRepository;
 use c975L\PilotBundle\Security\PilotAccess;
 use c975L\PilotBundle\Security\PilotScope;
 
-// The order of the queue set by dragging: the runs given take, in that order, the places they held among the queued runs the account sees, the others keeping theirs, then the whole queue is ranked from the top
+// Dragged runs take their queued places in the given order, others keep theirs, then the queue is re-ranked
 class RunOrder
 {
     public function __construct(
@@ -63,7 +63,7 @@ class RunOrder
         return array_values(array_filter($active, static fn (Run $run): bool => RunStatus::Queued === $run->getStatus()));
     }
 
-    // The runs moved fill the places they held, in their new order, those of one card staying in their order of arrival as the machines take them, and each run of the queue gets its rank, the first the highest
+    // Moved runs fill their places keeping arrival order within a card, then every run gets its rank
     /**
      * @param list<Run> $queue
      * @param list<Run> $moved

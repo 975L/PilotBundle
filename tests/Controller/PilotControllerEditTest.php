@@ -416,6 +416,24 @@ class PilotControllerEditTest extends TestCase
         new Filesystem()->remove($root);
     }
 
+    // A guest working on a card takes no screenshot off, whoever may edit the card doing so
+    public function testFeedbackImageTakenOffByWhoeverEditsOnly(): void
+    {
+        foreach ([[PilotAccess::VIEW, PilotAccess::WORK], [PilotAccess::VIEW, PilotAccess::WORK, PilotAccess::EDIT]] as $levels) {
+            $access = $this->createStub(PilotAccess::class);
+            $access->method('can')->willReturnCallback(static fn (Card $card, string $level): bool => \in_array($level, $levels, true));
+            $card = $this->card()->addFeedback('feedback-1')->addFeedbackImage(0, 'item-1.png');
+            $request = $this->dialogRequest();
+            $request->request->add(['index' => '0', 'remove' => 'item-1.png']);
+
+            $response = $this->routed($this->controller(access: $access), true)->gesture($card, 'feedbackimage', $request);
+
+            $edits = \in_array(PilotAccess::EDIT, $levels, true);
+            $this->assertSame($edits ? 204 : 422, $response->getStatusCode());
+            $this->assertSame($edits ? [] : ['item-1.png'], $card->getFeedbackImages());
+        }
+    }
+
     // Several screenshots chosen together on a step kept up to the most allowed, written before the others are refused
     public function testFeedbackImageSeveralChosenTogether(): void
     {

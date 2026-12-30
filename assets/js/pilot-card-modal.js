@@ -92,7 +92,7 @@ export default class extends Controller {
         this.confirmed = null;
     }
 
-    // The open panels not holding the given element closed, focus back on the button of one that held it; true when one was closed. A click on a guided project's panel leaves them open, its next step pointing into the one it just had opened
+    // Closes open panels not holding the element, refocusing its button, but not on guided project panel clicks
     fold(inside) {
         if (inside?.closest?.(".guided-project-panel")) return false;
 
@@ -133,7 +133,7 @@ export default class extends Controller {
         return true;
     }
 
-    // A gesture made in the dialog stays in it: posted, a refusal shown, then the card read again while the dialog is still open (a field edited in place is saved by the very click that closes it); the page behind is reloaded once the dialog closes
+    // Dialog gestures post, show refusals and re-read the card while open, page reloading when it closes
     submit(event) {
         const form = event.target;
         if (form.method !== "post") return;
@@ -197,7 +197,7 @@ export default class extends Controller {
         return origin?.isConnected && !this.dialogTarget.contains(origin) && origin.dataset.pilotDialog === window.location.hash.slice(1) ? origin : null;
     }
 
-    // The links the dialog steps through, in their order on the page, a card shown twice kept at each place, never one inside the dialog: the lines of the run list a card was opened from, else the tiles, whose order is the date's
+    // Links the dialog steps through in page order, from the run list opened from, else tiles ordered by date
     neighbours() {
         const origin = this.opener();
         const list = origin && !origin.closest(".pilot-card") ? origin.closest("ul") : null;
@@ -206,7 +206,7 @@ export default class extends Controller {
         return [...links].filter((link) => !this.dialogTarget.contains(link) && 0 < link.getClientRects().length);
     }
 
-    // The link before (-1) or after (1) the card shown, from the place it was opened at while the address names it, else from its first tile; null at either end, for a file, or for a card the page does not list
+    // Previous or next link from the opened place or first tile, null at ends, files or unlisted cards
     beside(step) {
         const origin = this.opener();
         const links = this.neighbours();
@@ -332,7 +332,7 @@ export default class extends Controller {
         this.dialogTarget.classList.add(...this.tints);
     }
 
-    // The dialog opened centred, then held by its top so a group folded or a card read again moves its bottom only; left without the modal's backdrop while a guided project runs, which would make its panel inert, the card shown all the same as it is
+    // Opens dialog centred then anchored by top, without backdrop during guided projects which would freeze them
     show() {
         const dialog = this.dialogTarget;
         if (document.querySelector(".guided-project-panel")) dialog.show();
