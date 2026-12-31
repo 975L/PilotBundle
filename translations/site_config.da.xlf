@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="da" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="e70l2zx">
+                <source>description.pilot_horizon_days</source>
+                <target>Antal dage, dashboardet viser én ad gangen, før de samles pr. måned</target>
+            </trans-unit>
+            <trans-unit id="xjH3Gsq">
+                <source>description.pilot_open_scheme</source>
+                <target>Navnet på det linkskema, der på computeren åbner en fil eller en mappe, som nævnes under et trin; linket er dette navn, :// og derefter stien (for eksempel pilot-open, betjent af runner/pilot-open.py); none: stierne forbliver tekst</target>
+            </trans-unit>
+            <trans-unit id="VdOkW5Q">
+                <source>label.pilot_horizon_days</source>
+                <target>Dashboardets horisont (dage)</target>
+            </trans-unit>
+            <trans-unit id="NXMykGq">
+                <source>label.pilot_open_scheme</source>
+                <target>Skema til åbning af filer</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

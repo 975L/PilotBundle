@@ -18,7 +18,7 @@ class TranslationDomainTest extends TestCase
 {
     use PilotTestStubs;
 
-    private const array LOCALES = ['en', 'fr', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi'];
+    private const array LOCALES = ['en', 'fr', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi', 'da', 'pl'];
 
     // "payment" is this bundle's own dependency and stays legitimate; the other satellites may simply not be installed
     private const array FOREIGN_DOMAINS = ['shop', 'book', 'gallery', 'social', 'crowdfunding', 'site'];

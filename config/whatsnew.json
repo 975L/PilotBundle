@@ -1,5 +1,15 @@
 [
     {
+        "date": "2026-12-31",
+        "description": [
+            {
+                "en": "Pilot: its pages and settings can now be read in Italian, German, Portuguese, Dutch, Swedish, Norwegian, Finnish, Danish and Polish too. The spoken tutorials stay in English, French and Spanish.",
+                "fr": "Pilot : ses pages et ses réglages se lisent désormais aussi en italien, allemand, portugais, néerlandais, suédois, norvégien, finnois, danois et polonais. Les tutoriels parlés restent en anglais, français et espagnol.",
+                "es": "Pilot: sus páginas y sus ajustes ya se pueden leer también en italiano, alemán, portugués, neerlandés, sueco, noruego, finés, danés y polaco. Los tutoriales hablados siguen en inglés, francés y español."
+            }
+        ]
+    },
+    {
         "date": "2026-12-30",
         "description": [
             {
