@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.30.1
+
+Ticked steps folded on a card following a template
+
+- Ticked steps a card following a checklist template starts with folded, as on any other card (31/12/2026)
+
 ## v1.30.0
 
 Interface in Danish and Polish

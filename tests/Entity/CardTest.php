@@ -663,15 +663,15 @@ class CardTest extends TestCase
         $this->assertSame([], new Card($this->project, 'item-2')->getStepGroups());
     }
 
-    // A card following a checklist template keeps its ticked steps in sight, none folded
-    public function testStepPartsUnfoldedOnTemplate(): void
+    // A card following a checklist template folds the ticked steps it starts with, as any other card
+    public function testStepPartsFoldedOnTemplate(): void
     {
         $card = new Card($this->project, 'item-1')->setChecklist([['t' => 'step-1', 'done' => true], ['t' => 'step-2', 'done' => true], ['t' => 'step-3']]);
         $card->follow(new PlanTemplate('catalog-checklist', []));
         $parts = $card->getStepGroups()[0]['parts'];
 
-        $this->assertSame([false], array_column($parts, 'folded'));
-        $this->assertSame([0, 1, 2], array_keys($parts[0]['steps']));
+        $this->assertSame([true, false], array_column($parts, 'folded'));
+        $this->assertSame([[0, 1], [2]], array_map(static fn (array $part): array => array_keys($part['steps']), $parts));
     }
 
     // Screenshots set on a step or a feedback, listed, added up to the most allowed, taken off one by one, and never carried to a copy of the card

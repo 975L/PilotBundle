@@ -628,7 +628,7 @@ class Card implements \Stringable
         return array_filter($this->checklist, static fn (array $step): bool => !($step['feedback'] ?? false));
     }
 
-    // Groups consecutive steps, ungrouped ones last, templated cards keeping order with ticked steps visible
+    // Groups consecutive steps, ungrouped ones last, templated cards keeping their order
     /** @return list<array{group: ?string, steps: array<int, array{t: string, done?: bool, g?: string}>, parts: list<array{folded: bool, steps: array<int, array{t: string, done?: bool, g?: string}>}>}> */
     public function getStepGroups(): array
     {
@@ -652,16 +652,16 @@ class Card implements \Stringable
             $groups[] = ['group' => null, 'steps' => $ungrouped];
         }
 
-        return array_map(static fn (array $group): array => $group + ['parts' => self::stepParts($group['steps'], $byHand)], $groups);
+        return array_map(static fn (array $group): array => $group + ['parts' => self::stepParts($group['steps'])], $groups);
     }
 
-    // Steps in their order, cut where they change between ticked and open: the run of several ticked opening the steps folded when folding is asked, any other ticked one left in its place among the others
+    // Steps in their order, cut where they change between ticked and open: the run of several ticked opening the steps folded, any other ticked one left in its place among the others
     /**
      * @param array<int, array{t: string, done?: bool, g?: string}> $steps
      *
      * @return list<array{folded: bool, steps: array<int, array{t: string, done?: bool, g?: string}>}>
      */
-    private static function stepParts(array $steps, bool $fold): array
+    private static function stepParts(array $steps): array
     {
         $parts = [];
         $last = null;
@@ -677,7 +677,7 @@ class Card implements \Stringable
         // Only the ticked steps the list starts with are folded, a lone one or one further down staying in its place, joined to its open neighbours
         $merged = [];
         foreach ($parts as $part) {
-            $part['folded'] = $fold && $part['folded'] && [] === $merged && \count($part['steps']) > 1;
+            $part['folded'] = $part['folded'] && [] === $merged && \count($part['steps']) > 1;
             $previous = \count($merged) - 1;
             if (!$part['folded'] && $previous >= 0 && !$merged[$previous]['folded']) {
                 $merged[$previous]['steps'] += $part['steps'];
@@ -783,7 +783,7 @@ class Card implements \Stringable
     /** @return list<array{folded: bool, steps: array<int, array{t: string, done?: bool, g?: string, img?: list<string>}>}> */
     public function getFeedbackParts(): array
     {
-        return self::stepParts($this->getFeedback(), true);
+        return self::stepParts($this->getFeedback());
     }
 
     // The feedback a machine can be handed: open, and accepted when its words come from outside; of one origin when given
