@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.29.0
+
+Interface in seven more languages
+
+- Interface in Italian, German, Portuguese, Dutch, Swedish, Norwegian and Finnish, the spoken narrations staying in English, French and Spanish (31/12/2026)
+- French: formal address throughout (31/12/2026)
+- Dashboard: month headings in the standalone form of each language (31/12/2026)
+- Card: day a step was made written in the short format of each language (31/12/2026)
+
 ## v1.28.1
 
 Values of a card checked by the runner

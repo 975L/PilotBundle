@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="it" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="e70l2zx">
+                <source>description.pilot_horizon_days</source>
+                <target>Giorni che la dashboard mostra uno per uno, prima di raggrupparli per mese</target>
+            </trans-unit>
+            <trans-unit id="xjH3Gsq">
+                <source>description.pilot_open_scheme</source>
+                <target>Nome dello schema dei link che apre sul computer un file o una cartella indicati sotto un passaggio; il link è composto da questo nome, :// e poi il percorso (per esempio pilot-open, servito da runner/pilot-open.py); none, i percorsi restano testo</target>
+            </trans-unit>
+            <trans-unit id="VdOkW5Q">
+                <source>label.pilot_horizon_days</source>
+                <target>Orizzonte della dashboard (giorni)</target>
+            </trans-unit>
+            <trans-unit id="NXMykGq">
+                <source>label.pilot_open_scheme</source>
+                <target>Schema di apertura dei file</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

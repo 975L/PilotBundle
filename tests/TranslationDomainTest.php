@@ -18,7 +18,7 @@ class TranslationDomainTest extends TestCase
 {
     use PilotTestStubs;
 
-    private const array LOCALES = ['en', 'fr', 'es'];
+    private const array LOCALES = ['en', 'fr', 'es', 'it', 'no', 'pt', 'sv', 'nl', 'de', 'fi'];
 
     // "payment" is this bundle's own dependency and stays legitimate; the other satellites may simply not be installed
     private const array FOREIGN_DOMAINS = ['shop', 'book', 'gallery', 'social', 'crowdfunding', 'site'];
@@ -87,12 +87,34 @@ class TranslationDomainTest extends TestCase
         }
     }
 
+    // A "%placeholder%" lost in a language prints a sentence without its value, and a "⟦" is a mark left by the translation
+    public function testEveryLanguageKeepsThePlaceholders(): void
+    {
+        $placeholders = static function (string $text): array {
+            preg_match_all('/%\w+%/', $text, $matches);
+            sort($matches[0]);
+
+            return $matches[0];
+        };
+
+        foreach (['pilot', 'site_config', 'config'] as $domain) {
+            $source = $this->catalogue(__DIR__ . '/../translations/' . $domain . '.en.xlf');
+
+            foreach (self::LOCALES as $locale) {
+                foreach ($this->catalogue(__DIR__ . '/../translations/' . $domain . '.' . $locale . '.xlf') as $key => $text) {
+                    $this->assertSame($placeholders($source[$key] ?? ''), $placeholders($text), sprintf('"%s" of "%s.%s.xlf" does not hold the placeholders of the English one.', $key, $domain, $locale));
+                    $this->assertDoesNotMatchRegularExpression('/[⟦⟧]/u', $text, sprintf('"%s" of "%s.%s.xlf" keeps a translation mark.', $key, $domain, $locale));
+                }
+            }
+        }
+    }
+
     // The narrations live in "pilot_narration", spoken and never drawn: every step's is shipped there in the three locales, and nothing else
     public function testEveryNarrationIsShipped(): void
     {
         $narrations = $this->guidedProjectKeys('narration');
         $this->assertNotEmpty($narrations);
-        foreach (self::LOCALES as $locale) {
+        foreach (['en', 'fr', 'es'] as $locale) {
             $catalogue = array_keys($this->catalogue(__DIR__ . '/../translations/pilot_narration.' . $locale . '.xlf'));
             sort($catalogue);
             $this->assertSame($narrations, $catalogue, sprintf('"pilot_narration.%s.xlf" does not ship exactly the steps\' narrations.', $locale));

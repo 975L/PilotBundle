@@ -1,0 +1,2140 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="de" datatype="plaintext" original="pilot.en.xlf">
+        <body>
+            <trans-unit id="Sp6PB6o">
+                <source>description.guided_project_pilot_agent</source>
+                <target>Der Runner startet einen Agenten für einen Schritt; dieser bearbeitet die Karte über die MCP-Adresse der Website und fragt dort nach, was ihm fehlt.</target>
+            </trans-unit>
+            <trans-unit id="FKn3gOj">
+                <source>description.guided_project_pilot_card</source>
+                <target>Eine Karte ist eine Aufgabe in einem Bereich: zuerst ein Titel, danach ihre Schritte und ihr Tag.</target>
+            </trans-unit>
+            <trans-unit id="DyncFgU">
+                <source>description.guided_project_pilot_credits</source>
+                <target>Ein Guthaben zeigt im Dashboard den Stand eines kostenpflichtigen Dienstes.</target>
+            </trans-unit>
+            <trans-unit id="cNjx5cn">
+                <source>description.guided_project_pilot_machine</source>
+                <target>Ein Rechner führt für die Bereiche, die er bedient, die Aktionen aus, die in den Schritten der Karten genannt sind.</target>
+            </trans-unit>
+            <trans-unit id="CwWFkkf">
+                <source>description.guided_project_pilot_number</source>
+                <target>Mit der Nummer einer Karte oder einer Referenz wird sie einem Agenten genannt, der sie über diese Nummer liest.</target>
+            </trans-unit>
+            <trans-unit id="p5i8ubY">
+                <source>description.guided_project_pilot_run</source>
+                <target>Ein Schritt, der eine Aktion nennt, wird auf einem Rechner gestartet; anschließend werden ihm die Rückmeldungen übergeben.</target>
+            </trans-unit>
+            <trans-unit id="cO..VFR">
+                <source>description.guided_project_pilot_search</source>
+                <target>Die Suche im Dashboard oder in einem Bereich findet eine Karte anhand ihrer Wörter oder ihrer Nummer, auch wenn sie erledigt ist; Donovan beantwortet eine Frage anhand der Karten und Dossiers, die Sie sehen.</target>
+            </trans-unit>
+            <trans-unit id="r_OFpZK">
+                <source>description.guided_project_pilot_search_cards</source>
+                <target>Die Suche im Dashboard oder in einem Bereich findet eine Karte anhand ihrer Wörter oder ihrer Nummer, auch wenn sie erledigt ist.</target>
+            </trans-unit>
+            <trans-unit id="SzPLCOQ">
+                <source>description.guided_project_pilot_space</source>
+                <target>Ein Bereich fasst die Karten eines Projekts zusammen, die seine Mitglieder gemeinsam nutzen.</target>
+            </trans-unit>
+            <trans-unit id="oh5KOzI">
+                <source>description.guided_project_pilot_steps</source>
+                <target>Die Schritte werden nacheinander abgehakt, die Rückmeldungen danach notiert.</target>
+            </trans-unit>
+            <trans-unit id="h3w1C7_">
+                <source>description.guided_project_pilot_template</source>
+                <target>Eine Planvorlage gibt einer Karte alle ihre Schritte auf einmal, in den Bereichen, die sie anbieten.</target>
+            </trans-unit>
+            <trans-unit id="VVwBJhz">
+                <source>description.guided_step_pilot_agent_card</source>
+                <target>Ihre Schritte beschreiben die Arbeit; manche nennen eine Aktion für einen Rechner.</target>
+            </trans-unit>
+            <trans-unit id="L9cw6vK">
+                <source>description.guided_step_pilot_agent_feedback</source>
+                <target>Was ihm fehlt, fragt er auf der Karte: Antworten Sie dort und übergeben Sie die Antwort dann dem Rechner.</target>
+            </trans-unit>
+            <trans-unit id="V9u0XmA">
+                <source>description.guided_step_pilot_agent_open</source>
+                <target>Bereiche, Karten und ihre Schritte, von Menschen und Agenten gemeinsam genutzt.</target>
+            </trans-unit>
+            <trans-unit id="E7Sed7G">
+                <source>description.guided_step_pilot_agent_run</source>
+                <target>Der Runner eines Rechners, der den Bereich bedient, startet dort den Agenten.</target>
+            </trans-unit>
+            <trans-unit id="_Yo8MfV">
+                <source>description.guided_step_pilot_agent_space</source>
+                <target>Der Bereich des Projekts in der linken Spalte.</target>
+            </trans-unit>
+            <trans-unit id="G9tvpkI">
+                <source>description.guided_step_pilot_agent_watch</source>
+                <target>Er hakt jeden Schritt ab, den er abschließt, und kommentiert, was er getan hat; braucht er eine Entscheidung, eine Datei oder einen Inhalt, wechselt die Karte zu „Zu ergänzen“, und der Bedarf steht unter dem Schritt.</target>
+            </trans-unit>
+            <trans-unit id="8JQiTTn">
+                <source>description.guided_step_pilot_card_close</source>
+                <target>Das Häkchen markiert sie als erledigt, das Kreuz verwirft sie, ohne sie zu löschen; beide Male wird sie unter den offenen Karten eingeklappt, wo ihr Pfeil sie wieder öffnet.</target>
+            </trans-unit>
+            <trans-unit id="zdD6ooE">
+                <source>description.guided_step_pilot_card_move</source>
+                <target>In der geöffneten Karte verschiebt „Anderer Bereich“ sie in einen anderen Bereich – praktisch auf einem Smartphone, das die Spalte der Bereiche nicht anzeigt.</target>
+            </trans-unit>
+            <trans-unit id="LDz0SQV">
+                <source>description.guided_step_pilot_card_new</source>
+                <target>Das + eines Tabs fügt dieser Sammlung eine Karte hinzu.</target>
+            </trans-unit>
+            <trans-unit id="A03AyHZ">
+                <source>description.guided_step_pilot_card_note</source>
+                <target>Unter dem Titel eine optionale Beschreibung in Markdown, die unter dem Titel der Karte angezeigt wird.</target>
+            </trans-unit>
+            <trans-unit id="z5wlNJ.">
+                <source>description.guided_step_pilot_card_open</source>
+                <target>Das Dashboard: zuerst die überfälligen Karten, dann die kommenden Tage.</target>
+            </trans-unit>
+            <trans-unit id="6nVVwTf">
+                <source>description.guided_step_pilot_card_space</source>
+                <target>Klicken Sie in der linken Spalte auf den Bereich, zu dem die Karte gehört.</target>
+            </trans-unit>
+            <trans-unit id="J.F6Dq_">
+                <source>description.guided_step_pilot_card_title</source>
+                <target>Zuerst ihr Titel in einer Zeile; die Eingabetaste fügt die Karte sofort hinzu, zuvor kann darunter eine Beschreibung ergänzt werden.</target>
+            </trans-unit>
+            <trans-unit id="sGtWI89">
+                <source>description.guided_step_pilot_credits_api_key</source>
+                <target>Der Schlüssel Ihres Kontos bei diesem Dienst, verschlüsselt gespeichert und nie wieder angezeigt; bleibt das Feld leer, bleibt der gespeicherte erhalten. Expo verlangt zusätzlich den Kontonamen.</target>
+            </trans-unit>
+            <trans-unit id="G20BlDr">
+                <source>description.guided_step_pilot_credits_dashboard</source>
+                <target>Der Name Pilot oben links führt dorthin zurück.</target>
+            </trans-unit>
+            <trans-unit id="lGuPaul">
+                <source>description.guided_step_pilot_credits_done</source>
+                <target>Das Guthaben erscheint oben im Dashboard.</target>
+            </trans-unit>
+            <trans-unit id="N85NjXI">
+                <source>description.guided_step_pilot_credits_key</source>
+                <target>Kleinbuchstaben, Ziffern und Bindestriche; der Schlüssel, den die Kosten eines Schritts nennen.</target>
+            </trans-unit>
+            <trans-unit id="UmjuWy0">
+                <source>description.guided_step_pilot_credits_label</source>
+                <target>Der im Dashboard angezeigte Name: „Hosting“.</target>
+            </trans-unit>
+            <trans-unit id="6ccgsB6">
+                <source>description.guided_step_pilot_credits_open</source>
+                <target>Unter den Einstellungen: die Guthaben.</target>
+            </trans-unit>
+            <trans-unit id="co8a7N_">
+                <source>description.guided_step_pilot_credits_outlook</source>
+                <target>Der Rahmen eines Guthabens wird orange, sobald die Hälfte des Monats vor seiner Erneuerung verstrichen ist, und in der letzten Woche rot, falls noch etwas übrig ist; darunter stehen die späteren Karten, die es verbrauchen könnten, mit dem, was vorher zu tun ist.</target>
+            </trans-unit>
+            <trans-unit id="ISH1E0_">
+                <source>description.guided_step_pilot_credits_provider</source>
+                <target>Ein abgefragter Dienst liefert seinen Guthabenstand über seine API, mit dem Schlüssel Ihres Kontos; bleibt das Feld leer, wird der Stand von Hand eingegeben.</target>
+            </trans-unit>
+            <trans-unit id="lrsQc8u">
+                <source>description.guided_step_pilot_credits_refresh</source>
+                <target>Fragt die angebundenen Dienste sofort neu ab; von Hand eingegebene Werte werden direkt in ihrem Feld korrigiert.</target>
+            </trans-unit>
+            <trans-unit id="mcIQbDd">
+                <source>description.guided_step_pilot_credits_remaining</source>
+                <target>Was noch übrig ist; ein abgefragter Dienst ersetzt den Wert bei jeder Abfrage.</target>
+            </trans-unit>
+            <trans-unit id="DE9JdQx">
+                <source>description.guided_step_pilot_machine_done</source>
+                <target>Sein Token wird nur ein einziges Mal angezeigt: Tragen Sie es in die secrets.yaml im Pilot-Ordner des Rechners ein.</target>
+            </trans-unit>
+            <trans-unit id="pdfYjbv">
+                <source>description.guided_step_pilot_machine_name</source>
+                <target>Der Computer oder Server, auf dem er läuft: „rechner-1“.</target>
+            </trans-unit>
+            <trans-unit id="BO4vLYX">
+                <source>description.guided_step_pilot_machine_open</source>
+                <target>Unter den Einstellungen: die Rechner.</target>
+            </trans-unit>
+            <trans-unit id="Mg.voMB">
+                <source>description.guided_step_pilot_machine_parallel</source>
+                <target>Wie viele Ausführungen er gleichzeitig übernimmt, standardmäßig 1.</target>
+            </trans-unit>
+            <trans-unit id="zmGlAvo">
+                <source>description.guided_step_pilot_machine_projects</source>
+                <target>Er übernimmt nur Karten aus den hier angekreuzten Bereichen.</target>
+            </trans-unit>
+            <trans-unit id="Rd__R08">
+                <source>description.guided_step_pilot_number_archive</source>
+                <target>Eine nicht mehr benötigte Referenz wird auf ihrer Seite archiviert: Sie verschwindet aus den Kacheln des Bereichs und wird unter „Archiviert“ eingeklappt; Karten, die sie nennen, behalten sie, und ein Agent liest sie weiterhin über ihre Nummer.</target>
+            </trans-unit>
+            <trans-unit id="suU7fru">
+                <source>description.guided_step_pilot_number_card</source>
+                <target>Ihre Kachel zeigt ihre Nummer; ein Klick darauf öffnet die Karte über der Seite.</target>
+            </trans-unit>
+            <trans-unit id="uMRevR5">
+                <source>description.guided_step_pilot_number_collection</source>
+                <target>Kreuzen Sie auf ihrer Seite eine oder mehrere Sammlungen an: Ihre Kachel erscheint dann im Tab jeder davon, unter den Karten. Ohne Sammlung bleibt sie unten auf der Seite des Bereichs.</target>
+            </trans-unit>
+            <trans-unit id="06e0IzC">
+                <source>description.guided_step_pilot_number_line</source>
+                <target>Jeder Schritt und jeder Kommentar hat links neben seinem Kästchen eine Nummer, die er unabhängig von seiner Position behält; ein Klick kopiert sie zusammen mit der Nummer der Karte.</target>
+            </trans-unit>
+            <trans-unit id="Gu7fqUb">
+                <source>description.guided_step_pilot_number_next</source>
+                <target>Die Pfeile oben auf der Karte, die Tasten ← → oder eine Wischbewegung führen zur benachbarten Karte der Seite, ohne sie zu schließen.</target>
+            </trans-unit>
+            <trans-unit id="vqCn_pw">
+                <source>description.guided_step_pilot_number_number</source>
+                <target>Ein Klick auf die Nummer über dem Titel kopiert sie, bereit zum Einfügen für einen Agenten.</target>
+            </trans-unit>
+            <trans-unit id="QecVcCh">
+                <source>description.guided_step_pilot_number_open</source>
+                <target>Das Dashboard: zuerst die überfälligen Karten, dann die kommenden Tage.</target>
+            </trans-unit>
+            <trans-unit id="jkelm0i">
+                <source>description.guided_step_pilot_number_reference</source>
+                <target>Auch eine Referenz hat eine Nummer aus derselben Folge wie die Karten, auf ihrer Kachel und oben auf ihrer Seite, wo ein Klick sie kopiert; ein Agent liest sie über diese Nummer genauso wie über ihren Slug.</target>
+            </trans-unit>
+            <trans-unit id="R2_PFTN">
+                <source>description.guided_step_pilot_number_space</source>
+                <target>Klicken Sie in der linken Spalte auf den Bereich der Karte.</target>
+            </trans-unit>
+            <trans-unit id="sbnSf8Z">
+                <source>description.guided_step_pilot_run_action</source>
+                <target>Klicken Sie auf den Text eines Schritts: Seine Zeile nennt die Rechneraktion und ihre Parameter, eingegeben als name=wert; name=wert. Bei einer Karte aus einer Vorlage wird ein Schritt der Vorlage in der Vorlage geändert und lässt sich hier nur abhaken.</target>
+            </trans-unit>
+            <trans-unit id="TdWIM_A">
+                <source>description.guided_step_pilot_run_card</source>
+                <target>Eine Karte, in der ein Schritt eine Rechneraktion nennt.</target>
+            </trans-unit>
+            <trans-unit id="4ls75K7">
+                <source>description.guided_step_pilot_run_feedback</source>
+                <target>Nach der Ausführung gehen die offenen Rückmeldungen wieder an den Rechner, alle oder nur die einer bestimmten Herkunft, mit derselben oder einer anderen Aktion, und er hakt die bearbeiteten ab; die Nachricht eines Besuchers muss zuerst angenommen werden.</target>
+            </trans-unit>
+            <trans-unit id="c67Awuv">
+                <source>description.guided_step_pilot_run_finished</source>
+                <target>Ist der Schritt fertig, kommt er zu den in den letzten Tagen beendeten Schritten, eingeklappt unter den laufenden Ausführungen, im Dashboard und auf der Seite seines Bereichs.</target>
+            </trans-unit>
+            <trans-unit id="L1DCfzO">
+                <source>description.guided_step_pilot_run_open</source>
+                <target>Das Dashboard: zuerst die laufenden Ausführungen.</target>
+            </trans-unit>
+            <trans-unit id="N5bCdjQ">
+                <source>description.guided_step_pilot_run_run</source>
+                <target>Die Schaltfläche ▶ trägt den Namen der Aktion; sie wartet, bis die Schritte, von denen sie abhängt, abgehakt sind. In der Warteschlange lässt sich die Ausführung in der Liste „In Ausführung“ nach oben oder unten ziehen. Ein fehlgeschlagenes oder wartendes Ergebnis wird über das Kreuz neben seinem Etikett entfernt; der Schritt bleibt zu starten.</target>
+            </trans-unit>
+            <trans-unit id="h1b53wk">
+                <source>description.guided_step_pilot_run_space</source>
+                <target>Klicken Sie in der linken Spalte auf den Bereich der Karte.</target>
+            </trans-unit>
+            <trans-unit id="XM7OH2q">
+                <source>description.guided_step_pilot_search_ask</source>
+                <target>Die Schaltfläche Donovan oben in der Spalte, oder Strg+K auf jeder Seite, öffnet rechts sein Fenster: Er antwortet in wenigen Sätzen anhand der Karten und Dossiers, die Sie sehen, mit den passenden Links.</target>
+            </trans-unit>
+            <trans-unit id="XHbWEA5">
+                <source>description.guided_step_pilot_search_open</source>
+                <target>Das Dashboard hat die Suche oben auf der Seite, wie jeder Bereich.</target>
+            </trans-unit>
+            <trans-unit id="DgZLF4D">
+                <source>description.guided_step_pilot_search_words</source>
+                <target>Ein paar Wörter oder die Nummer einer Karte: Die gefundenen Karten, auch erledigte, erscheinen beim Tippen darunter.</target>
+            </trans-unit>
+            <trans-unit id="oP7XhMF">
+                <source>description.guided_step_pilot_space_color</source>
+                <target>Seine Karten übernehmen den Farbton, damit jeder Bereich auf einen Blick erkennbar ist.</target>
+            </trans-unit>
+            <trans-unit id="iRbF2W8">
+                <source>description.guided_step_pilot_space_done</source>
+                <target>Er erscheint in der Spalte der Bereiche, bereit für seine ersten Karten und Mitglieder.</target>
+            </trans-unit>
+            <trans-unit id="MpXvr8p">
+                <source>description.guided_step_pilot_space_name</source>
+                <target>Der in der Spalte der Bereiche angezeigte Name: „Katalog“.</target>
+            </trans-unit>
+            <trans-unit id="wEhQKhE">
+                <source>description.guided_step_pilot_space_open</source>
+                <target>Das Formular für einen neuen Bereich, geöffnet über das + neben den Bereichen.</target>
+            </trans-unit>
+            <trans-unit id="wHq9086">
+                <source>description.guided_step_pilot_space_slug</source>
+                <target>Das letzte Wort der Adresse des Bereichs, in Kleinbuchstaben, Ziffern und Bindestrichen: „katalog“.</target>
+            </trans-unit>
+            <trans-unit id="OVIWmy1">
+                <source>description.guided_step_pilot_steps_card</source>
+                <target>Ein Klick auf ihre Kachel öffnet sie über der Seite.</target>
+            </trans-unit>
+            <trans-unit id="KzUXmuv">
+                <source>description.guided_step_pilot_steps_due</source>
+                <target>Der Kalender eines Schritts gibt ihm einen Tag: Die Karte erscheint an diesem Tag im Dashboard, ohne selbst datiert zu sein.</target>
+            </trans-unit>
+            <trans-unit id="PGIQxDL">
+                <source>description.guided_step_pilot_steps_edit</source>
+                <target>Ein Doppelklick auf einen Schritt ändert seinen Text, seine Gruppe und seine Rechneraktion; langes Drücken mit dem Finger kopiert ihn oder verschiebt ihn beim Ziehen zwischen den Schritten, auch in eine andere Gruppe, die er dann übernimmt.</target>
+            </trans-unit>
+            <trans-unit id="rlwMvLX">
+                <source>description.guided_step_pilot_steps_feedback</source>
+                <target>Eine Korrektur oder eine Idee nach den Schritten, bei Bedarf mit bis zu drei in das Feld eingefügten Screenshots; die bereits abgehakten am Anfang werden unter einem einzigen Titel eingeklappt.</target>
+            </trans-unit>
+            <trans-unit id="0QvzaYX">
+                <source>description.guided_step_pilot_steps_fold</source>
+                <target>Bilden die Schritte mehrere Gruppen, klappt ein Klick die vollständig abgehakten ein und lässt die noch offenen aufgeklappt; ein weiterer klappt alle wieder auf.</target>
+            </trans-unit>
+            <trans-unit id="1R_YjfF">
+                <source>description.guided_step_pilot_steps_group</source>
+                <target>Neben dem Namen einer Gruppe löst ein Symbol sie auf und behält ihre Schritte; der Papierkorb löscht sie nach Bestätigung samt ihren Schritten.</target>
+            </trans-unit>
+            <trans-unit id="kXHyi5f">
+                <source>description.guided_step_pilot_steps_open</source>
+                <target>Das Dashboard: zuerst die überfälligen Karten, dann die kommenden Tage.</target>
+            </trans-unit>
+            <trans-unit id="wK67Y4v">
+                <source>description.guided_step_pilot_steps_relaunch</source>
+                <target>Auf der Seite einer wiederverwendbaren Karte, sobald ein Schritt abgehakt ist: Diese Schaltfläche entfernt die Häkchen ihrer Schritte, übernimmt die der Vorlage neu, behält die Kommentare und verschiebt ihr Datum auf den nächsten Monat.</target>
+            </trans-unit>
+            <trans-unit id="ARWAGGA">
+                <source>description.guided_step_pilot_steps_space</source>
+                <target>Klicken Sie in der linken Spalte auf den Bereich der Karte.</target>
+            </trans-unit>
+            <trans-unit id="_D0Y6Dk">
+                <source>description.guided_step_pilot_steps_step</source>
+                <target>Eine Zeile pro Schritt, eingeordnet in eine Gruppe der Karte oder über das Feld Gruppe daneben in eine neue, mit bis zu drei Screenshots, angehängt über die Bildschaltfläche oder in das Feld eingefügt; ein Schritt kann eine Rechneraktion nennen, gestartet über ihre Schaltfläche, samt den verlangten Werten, per Klick auf seinen Text; von anderer Stelle startet keine Aktion. Bei einer Karte, die einer Vorlage folgt, kommen die Schritte aus der Vorlage.</target>
+            </trans-unit>
+            <trans-unit id="ko9pEDa">
+                <source>description.guided_step_pilot_steps_tostep</source>
+                <target>Ein Kommentar, am Griff oder nach langem Drücken mit dem Finger gezogen, wechselt seinen Platz unter den anderen; auf den Schritten abgelegt, wird er zum letzten Schritt und behält seine Screenshots.</target>
+            </trans-unit>
+            <trans-unit id="IIwzwob">
+                <source>description.guided_step_pilot_template_done</source>
+                <target>Die angekreuzten Bereiche bieten sie sofort nach dem Speichern an.</target>
+            </trans-unit>
+            <trans-unit id="XA3m7pk">
+                <source>description.guided_step_pilot_template_name</source>
+                <target>Der auf der Seite der Bereiche angezeigte Name: „Veröffentlichung“.</target>
+            </trans-unit>
+            <trans-unit id="rxxfXr_">
+                <source>description.guided_step_pilot_template_open</source>
+                <target>Unter den Einstellungen: die Planvorlagen.</target>
+            </trans-unit>
+            <trans-unit id="eBCo4zE">
+                <source>description.guided_step_pilot_template_projects</source>
+                <target>Die Seite der angekreuzten Bereiche bietet diese Vorlage an.</target>
+            </trans-unit>
+            <trans-unit id="VGb7YMw">
+                <source>description.guided_step_pilot_template_steps</source>
+                <target>Eine Zeile pro Schritt, direkt hier entfernt oder verschoben; ein Schritt, der Guthaben verbraucht, trägt dessen Kosten, die auf die Karten übernommen werden.</target>
+            </trans-unit>
+            <trans-unit id="PJqu.Nl">
+                <source>flash.credit_unread</source>
+                <target>Der Guthabenstand konnte nicht gelesen werden: Prüfen Sie API-Schlüssel und Konto, der Grund steht im Protokoll.</target>
+            </trans-unit>
+            <trans-unit id="gwAgrca">
+                <source>flash.credits_refreshed</source>
+                <target>Die Guthabenstände sind aktuell.</target>
+            </trans-unit>
+            <trans-unit id="Eah7mrY">
+                <source>flash.machine_created</source>
+                <target>Rechner hinzugefügt. Sein Token, nur dieses eine Mal angezeigt: %token%</target>
+            </trans-unit>
+            <trans-unit id="r90BtJm">
+                <source>flow.checklist_full</source>
+                <target>Schritte und Kommentare pro Karte: höchstens %max%.</target>
+            </trans-unit>
+            <trans-unit id="pO0Jasn">
+                <source>flow.feedback_images_full</source>
+                <target>Screenshots pro Schritt oder Kommentar: höchstens %max%.</target>
+            </trans-unit>
+            <trans-unit id="fTDLbj6">
+                <source>flow.feedback_none</source>
+                <target>Kein offener Kommentar, der dem Rechner übergeben werden kann.</target>
+            </trans-unit>
+            <trans-unit id="4OwrGBl">
+                <source>flow.feedback_unaccepted</source>
+                <target>Nehmen Sie diese Besuchernachricht zuerst an, erst danach wird sie zu einem Schritt.</target>
+            </trans-unit>
+            <trans-unit id="Kkrj897">
+                <source>flow.file_refused</source>
+                <target>Datei abgelehnt.</target>
+            </trans-unit>
+            <trans-unit id=".jWR1dM">
+                <source>flow.group_running</source>
+                <target>Ein Schritt dieser Gruppe läuft auf einem Rechner: Halten Sie ihn zuerst an.</target>
+            </trans-unit>
+            <trans-unit id="nU4eMAs">
+                <source>flow.not_held</source>
+                <target>Diese Aktion wird nicht mehr von diesem Rechner gehalten.</target>
+            </trans-unit>
+            <trans-unit id="xUcdrDB">
+                <source>flow.not_now</source>
+                <target>Diese Aktion ist für diese Karte im Moment nicht möglich.</target>
+            </trans-unit>
+            <trans-unit id="XHUHvDO">
+                <source>flow.not_offered</source>
+                <target>Diese Aktion wird im Bereich dieser Karte nicht angeboten.</target>
+            </trans-unit>
+            <trans-unit id="twd7VSI">
+                <source>flow.template_steps</source>
+                <target>Die Schritte dieser Karte stammen aus ihrer Vorlage: Fügen Sie sie in der Vorlage hinzu.</target>
+            </trans-unit>
+            <trans-unit id="Kf88JWX">
+                <source>flow.unknown_status</source>
+                <target>Unbekannter Endstatus.</target>
+            </trans-unit>
+            <trans-unit id="RrCJ_J6">
+                <source>label.abandon</source>
+                <target>Verwerfen, ohne zu löschen</target>
+            </trans-unit>
+            <trans-unit id="96NzN4A">
+                <source>label.abandoned_cards</source>
+                <target>Verworfen (%count%)</target>
+            </trans-unit>
+            <trans-unit id="di5qwlX">
+                <source>label.abandoned_failed</source>
+                <target>Die verworfenen Karten konnten nicht geladen werden: zum erneuten Versuch schließen und wieder öffnen.</target>
+            </trans-unit>
+            <trans-unit id="5ZMPsA1">
+                <source>label.action</source>
+                <target>Aktion</target>
+            </trans-unit>
+            <trans-unit id="niB3CEw">
+                <source>label.action_key</source>
+                <target>Schlüssel</target>
+            </trans-unit>
+            <trans-unit id="9AC8jW0">
+                <source>label.action_label</source>
+                <target>Beschriftung</target>
+            </trans-unit>
+            <trans-unit id="YDD2CRE">
+                <source>label.action_params</source>
+                <target>Parameter</target>
+            </trans-unit>
+            <trans-unit id="n7uNUhj">
+                <source>label.actions</source>
+                <target>Aktionen</target>
+            </trans-unit>
+            <trans-unit id="I2bUVfT">
+                <source>label.ai_share</source>
+                <target>Mit der KI teilen: kopiert den Schritt und seine Karte</target>
+            </trans-unit>
+            <trans-unit id="2CZvXot">
+                <source>label.ai_task</source>
+                <target>Hier ist eine Karte aus meinem Pilot, unten in Markdown. Das übergebe ich Ihnen: „%step%“. Lassen Sie uns darüber sprechen, bevor etwas umgesetzt wird.</target>
+            </trans-unit>
+            <trans-unit id="JHlt3eL">
+                <source>label.ask</source>
+                <target>%name% fragen</target>
+            </trans-unit>
+            <trans-unit id="zOnttFU">
+                <source>label.ask_clear</source>
+                <target>Leeren</target>
+            </trans-unit>
+            <trans-unit id="AnLN17t">
+                <source>label.ask_failed</source>
+                <target>%name% konnte nicht antworten, versuchen Sie es später erneut.</target>
+            </trans-unit>
+            <trans-unit id="xcRTUGq">
+                <source>label.ask_not_found</source>
+                <target>Offenbar handelt keine Karte und kein Dossier davon.</target>
+            </trans-unit>
+            <trans-unit id="JTLxFmv">
+                <source>label.ask_pending</source>
+                <target>%name% liest die Karten…</target>
+            </trans-unit>
+            <trans-unit id="sVCvBIf">
+                <source>label.ask_placeholder</source>
+                <target>Ihre Frage, zum Beispiel: Was wurde zur Datensicherung beschlossen?</target>
+            </trans-unit>
+            <trans-unit id="_gtUSxr">
+                <source>label.ask_send</source>
+                <target>Fragen</target>
+            </trans-unit>
+            <trans-unit id="owG9XLV">
+                <source>label.assignee_add</source>
+                <target>Zuweisen an…</target>
+            </trans-unit>
+            <trans-unit id="g7a95LM">
+                <source>label.assignee_remove</source>
+                <target>Zurücknehmen</target>
+            </trans-unit>
+            <trans-unit id="qYmYP6E">
+                <source>label.assignees</source>
+                <target>Zugewiesen an</target>
+            </trans-unit>
+            <trans-unit id="57xRhuS">
+                <source>label.back_office</source>
+                <target>Backoffice</target>
+            </trans-unit>
+            <trans-unit id="CkGng16">
+                <source>label.card</source>
+                <target>Karte</target>
+            </trans-unit>
+            <trans-unit id="DKY562D">
+                <source>label.card_add</source>
+                <target>Karte hinzufügen</target>
+            </trans-unit>
+            <trans-unit id="NTxa_UW">
+                <source>label.card_collection</source>
+                <target>Sammlung</target>
+            </trans-unit>
+            <trans-unit id="98VBR90">
+                <source>label.card_copy_suffix</source>
+                <target> (Kopie)</target>
+            </trans-unit>
+            <trans-unit id="vLfhOWW">
+                <source>label.card_delete</source>
+                <target>Endgültig löschen</target>
+            </trans-unit>
+            <trans-unit id="hFdwawk">
+                <source>label.card_doc</source>
+                <target>Artikelnummer</target>
+            </trans-unit>
+            <trans-unit id="e.l.EFj">
+                <source>label.card_doc_named</source>
+                <target>Referenz: %title%</target>
+            </trans-unit>
+            <trans-unit id="DMWSP2p">
+                <source>label.card_doc_new</source>
+                <target>Oder neue Referenz</target>
+            </trans-unit>
+            <trans-unit id="RnONm4c">
+                <source>label.card_doc_none</source>
+                <target>Keine</target>
+            </trans-unit>
+            <trans-unit id="eheeGW.">
+                <source>label.card_duplicate</source>
+                <target>Karte duplizieren</target>
+            </trans-unit>
+            <trans-unit id="lnR41eV">
+                <source>label.card_edit</source>
+                <target>Zum Bearbeiten klicken</target>
+            </trans-unit>
+            <trans-unit id="tFRp2eT">
+                <source>label.card_from_template</source>
+                <target>Aus einer Vorlage</target>
+            </trans-unit>
+            <trans-unit id="2XhdAom">
+                <source>label.card_image_download</source>
+                <target>Bild herunterladen</target>
+            </trans-unit>
+            <trans-unit id="Er0XSd4">
+                <source>label.card_image_refused</source>
+                <target>Bild abgelehnt: PNG, JPEG, WebP oder GIF mit höchstens 10 MB</target>
+            </trans-unit>
+            <trans-unit id="n.lwuTA">
+                <source>label.card_image_remove</source>
+                <target>Bild entfernen</target>
+            </trans-unit>
+            <trans-unit id="Sxn09dr">
+                <source>label.card_image_send</source>
+                <target>Bild hochladen</target>
+            </trans-unit>
+            <trans-unit id="rrSViRK">
+                <source>label.card_kept_open</source>
+                <target>Alles erledigt</target>
+            </trans-unit>
+            <trans-unit id="6x0Kr65">
+                <source>label.card_link_none</source>
+                <target>keine</target>
+            </trans-unit>
+            <trans-unit id="G4SxRNZ">
+                <source>label.card_move</source>
+                <target>Eine Karte hierher ziehen, um sie in diesen Bereich zu verschieben</target>
+            </trans-unit>
+            <trans-unit id="dQc5Dgv">
+                <source>label.card_move_plan</source>
+                <target>Eine Karte eines Plans bleibt im Bereich ihres Plans.</target>
+            </trans-unit>
+            <trans-unit id="khFgztr">
+                <source>label.card_move_space</source>
+                <target>Anderer Bereich</target>
+            </trans-unit>
+            <trans-unit id="tHxpxtn">
+                <source>label.card_new</source>
+                <target>Neue Karte</target>
+            </trans-unit>
+            <trans-unit id="i7Lm51k">
+                <source>label.card_next</source>
+                <target>Nächste Karte</target>
+            </trans-unit>
+            <trans-unit id="k5QpgJF">
+                <source>label.card_no_collection</source>
+                <target>Ohne Sammlung</target>
+            </trans-unit>
+            <trans-unit id="xkhswWQ">
+                <source>label.card_note</source>
+                <target>Anmerkung</target>
+            </trans-unit>
+            <trans-unit id="GfsO0sW">
+                <source>label.card_number</source>
+                <target>Karte Nr. %id%</target>
+            </trans-unit>
+            <trans-unit id="pVlD.Px">
+                <source>label.card_number_copy</source>
+                <target>Nummer der Karte kopieren</target>
+            </trans-unit>
+            <trans-unit id="p23QvIf">
+                <source>label.card_number_short</source>
+                <target>Nr. %id%</target>
+            </trans-unit>
+            <trans-unit id="_6mVmAQ">
+                <source>label.card_open_failed</source>
+                <target>Die Karte konnte nicht geöffnet werden, versuchen Sie es erneut.</target>
+            </trans-unit>
+            <trans-unit id="mRnVWm0">
+                <source>label.card_previous</source>
+                <target>Vorherige Karte</target>
+            </trans-unit>
+            <trans-unit id="sAUBZPH">
+                <source>label.card_relaunch</source>
+                <target>Karte für einen neuen Durchgang neu starten</target>
+            </trans-unit>
+            <trans-unit id="vaqVCcB">
+                <source>label.card_result</source>
+                <target>Ergebnis</target>
+            </trans-unit>
+            <trans-unit id="p5RuA6w">
+                <source>label.card_save</source>
+                <target>Speichern</target>
+            </trans-unit>
+            <trans-unit id="maqr1hn">
+                <source>label.card_source</source>
+                <target>Quelle</target>
+            </trans-unit>
+            <trans-unit id="C5rhOEU">
+                <source>label.card_template</source>
+                <target>Vorlage: %name%</target>
+            </trans-unit>
+            <trans-unit id="iQQCggk">
+                <source>label.card_title</source>
+                <target>Titel</target>
+            </trans-unit>
+            <trans-unit id="F0j36T8">
+                <source>label.card_waiting_on</source>
+                <target>Wartet auf</target>
+            </trans-unit>
+            <trans-unit id="gTzWFQi">
+                <source>label.cards</source>
+                <target>Karten</target>
+            </trans-unit>
+            <trans-unit id="fGzpfhk">
+                <source>label.cards_empty</source>
+                <target>Keine offene Karte.</target>
+            </trans-unit>
+            <trans-unit id="tLi5IjH">
+                <source>label.cards_other</source>
+                <target>Weitere Karten</target>
+            </trans-unit>
+            <trans-unit id="CzzpYWY">
+                <source>label.close</source>
+                <target>Schließen</target>
+            </trans-unit>
+            <trans-unit id="NSQw_sk">
+                <source>label.collection_add</source>
+                <target>Sammlung hinzufügen</target>
+            </trans-unit>
+            <trans-unit id="VAGMuKU">
+                <source>label.collection_delete</source>
+                <target>Sammlung löschen</target>
+            </trans-unit>
+            <trans-unit id="5zdo.WF">
+                <source>label.collection_edit</source>
+                <target>Sammlung einrichten</target>
+            </trans-unit>
+            <trans-unit id="nFdnL3O">
+                <source>label.collection_item</source>
+                <target>Wort für eine Karte</target>
+            </trans-unit>
+            <trans-unit id="2vnj0cT">
+                <source>label.collection_last</source>
+                <target>Die letzte Sammlung eines Bereichs mit Karten lässt sich nicht löschen</target>
+            </trans-unit>
+            <trans-unit id="4MUXFHW">
+                <source>label.collection_name</source>
+                <target>Name</target>
+            </trans-unit>
+            <trans-unit id="NpddxIf">
+                <source>label.collection_new</source>
+                <target>Neue Sammlung</target>
+            </trans-unit>
+            <trans-unit id="WMcLcWS">
+                <source>label.collection_no_template</source>
+                <target>Keine Vorlage</target>
+            </trans-unit>
+            <trans-unit id="buOuU07">
+                <source>label.collection_rename</source>
+                <target>Doppelklick zum Umbenennen, Ziehen zum Verschieben</target>
+            </trans-unit>
+            <trans-unit id="S8E1ra0">
+                <source>label.collection_save</source>
+                <target>Speichern</target>
+            </trans-unit>
+            <trans-unit id="v42xtYM">
+                <source>label.collection_sheets</source>
+                <target>Karten als Datenblätter</target>
+            </trans-unit>
+            <trans-unit id="VOWzvE_">
+                <source>label.confirm_cancel</source>
+                <target>Abbrechen</target>
+            </trans-unit>
+            <trans-unit id="6hLfgx2">
+                <source>label.confirm_delete</source>
+                <target>Löschen</target>
+            </trans-unit>
+            <trans-unit id="DF8FNIH">
+                <source>label.confirm_title</source>
+                <target>Wirklich löschen?</target>
+            </trans-unit>
+            <trans-unit id="Deu35w3">
+                <source>label.credit</source>
+                <target>Guthaben</target>
+            </trans-unit>
+            <trans-unit id="RUFtIep">
+                <source>label.credit_account</source>
+                <target>Konto</target>
+            </trans-unit>
+            <trans-unit id="W6sEXrP">
+                <source>label.credit_api_key</source>
+                <target>API-Schlüssel</target>
+            </trans-unit>
+            <trans-unit id="d0bfqTK">
+                <source>label.credit_by_hand</source>
+                <target>Von Hand eingegeben</target>
+            </trans-unit>
+            <trans-unit id="TIK_l8.">
+                <source>label.credit_key</source>
+                <target>Schlüssel</target>
+            </trans-unit>
+            <trans-unit id="n4wGtiv">
+                <source>label.credit_label</source>
+                <target>Dienst</target>
+            </trans-unit>
+            <trans-unit id="qDNOXCO">
+                <source>label.credit_left</source>
+                <target>noch %left%</target>
+            </trans-unit>
+            <trans-unit id="qXkHHzi">
+                <source>label.credit_monthly</source>
+                <target>Monatsbudget</target>
+            </trans-unit>
+            <trans-unit id="PuOgz_o">
+                <source>label.credit_note</source>
+                <target>Anmerkung</target>
+            </trans-unit>
+            <trans-unit id="uFY41LC">
+                <source>label.credit_provider</source>
+                <target>Abgefragter Dienst</target>
+            </trans-unit>
+            <trans-unit id="jb3aExt">
+                <source>label.credit_remaining</source>
+                <target>Verbleibend</target>
+            </trans-unit>
+            <trans-unit id="WYxhn8j">
+                <source>label.credit_renews</source>
+                <target>Erneuerung</target>
+            </trans-unit>
+            <trans-unit id="M8WJB8n">
+                <source>label.credit_renews_on</source>
+                <target>Erneuert am %date%</target>
+            </trans-unit>
+            <trans-unit id="50KBNbF">
+                <source>label.credit_save</source>
+                <target>Guthabenstand speichern</target>
+            </trans-unit>
+            <trans-unit id="DYbDizo">
+                <source>label.credit_total</source>
+                <target>Gesamt</target>
+            </trans-unit>
+            <trans-unit id="wpPSoiI">
+                <source>label.credit_type_in</source>
+                <target>Guthaben</target>
+            </trans-unit>
+            <trans-unit id="BtktdRf">
+                <source>label.credit_unit</source>
+                <target>Einheit</target>
+            </trans-unit>
+            <trans-unit id="KJcEKeo">
+                <source>label.credit_updated</source>
+                <target>Aktualisiert</target>
+            </trans-unit>
+            <trans-unit id="efSspGE">
+                <source>label.credits</source>
+                <target>Guthaben</target>
+            </trans-unit>
+            <trans-unit id="Y8lj63W">
+                <source>label.credits_refresh</source>
+                <target>Guthabenstände aktualisieren</target>
+            </trans-unit>
+            <trans-unit id="JLzQxa3">
+                <source>label.demo_action_audio</source>
+                <target>Stimme aufnehmen</target>
+            </trans-unit>
+            <trans-unit id="N86zpT2">
+                <source>label.demo_action_export</source>
+                <target>Datenblätter exportieren</target>
+            </trans-unit>
+            <trans-unit id="csBlcAf">
+                <source>label.demo_action_files</source>
+                <target>Dateien exportieren</target>
+            </trans-unit>
+            <trans-unit id="DPleXq8">
+                <source>label.demo_action_layout</source>
+                <target>Seiten layouten</target>
+            </trans-unit>
+            <trans-unit id="kgz9845">
+                <source>label.demo_action_publish</source>
+                <target>Veröffentlichen</target>
+            </trans-unit>
+            <trans-unit id="kUYOwKX">
+                <source>label.demo_action_report</source>
+                <target>Bericht erstellen</target>
+            </trans-unit>
+            <trans-unit id="f01lNDt">
+                <source>label.demo_action_shop</source>
+                <target>Zum Verkauf anbieten</target>
+            </trans-unit>
+            <trans-unit id="w8P9WZl">
+                <source>label.demo_card_contact</source>
+                <target>Kontaktformular online stellen</target>
+            </trans-unit>
+            <trans-unit id="wgRNw9b">
+                <source>label.demo_card_domain</source>
+                <target>Domainnamen verlängern</target>
+            </trans-unit>
+            <trans-unit id="6QJe9Np">
+                <source>label.demo_card_edition</source>
+                <target>item-1 auf Englisch veröffentlichen</target>
+            </trans-unit>
+            <trans-unit id="UZoRPYK">
+                <source>label.demo_card_export</source>
+                <target>Katalog exportieren</target>
+            </trans-unit>
+            <trans-unit id="K.EPILm">
+                <source>label.demo_card_home</source>
+                <target>Startseite verfassen</target>
+            </trans-unit>
+            <trans-unit id="GWxgQ2q">
+                <source>label.demo_card_item_1</source>
+                <target>Datenblatt item-1 verfassen</target>
+            </trans-unit>
+            <trans-unit id="6aWWc0a">
+                <source>label.demo_card_item_2</source>
+                <target>Datenblatt item-2 verfassen</target>
+            </trans-unit>
+            <trans-unit id="HKTSbnB">
+                <source>label.demo_card_launch</source>
+                <target>Veröffentlichung ankündigen</target>
+            </trans-unit>
+            <trans-unit id="w8PUE7X">
+                <source>label.demo_card_report</source>
+                <target>Wochenbericht</target>
+            </trans-unit>
+            <trans-unit id="CMVRo5C">
+                <source>label.demo_card_theme</source>
+                <target>Farben des Designs wählen</target>
+            </trans-unit>
+            <trans-unit id="S_enGLm">
+                <source>label.demo_collection_items</source>
+                <target>Datenblätter</target>
+            </trans-unit>
+            <trans-unit id="nAjtkV4">
+                <source>label.demo_collection_runs</source>
+                <target>Ausführungen</target>
+            </trans-unit>
+            <trans-unit id="HW0YDVO">
+                <source>label.demo_collection_tasks</source>
+                <target>Aufgaben</target>
+            </trans-unit>
+            <trans-unit id="e4XInNe">
+                <source>label.demo_credit_voice</source>
+                <target>KI-Stimme</target>
+            </trans-unit>
+            <trans-unit id="tzZ1lsO">
+                <source>label.demo_doc_detail</source>
+                <target>## Geschlossen
+
+- Farben des Designs wählen
+
+## Überfällig
+
+- Domainnamen verlängern
+
+## Demnächst
+
+- Startseite verfassen
+- Kontaktformular online stellen</target>
+            </trans-unit>
+            <trans-unit id="WALX8BE">
+                <source>label.demo_doc_summary</source>
+                <target>Die diese Woche geschlossenen Karten, die überfälligen und die kommenden Tage.</target>
+            </trans-unit>
+            <trans-unit id="7suMHL2">
+                <source>label.demo_doc_title</source>
+                <target>Wochenbericht</target>
+            </trans-unit>
+            <trans-unit id="4OICjkr">
+                <source>label.demo_feedback_photo</source>
+                <target>Ein Teamfoto hinzufügen</target>
+            </trans-unit>
+            <trans-unit id="EvB6Vrm">
+                <source>label.demo_group_audio</source>
+                <target>Audio</target>
+            </trans-unit>
+            <trans-unit id="O4Gl5AI">
+                <source>label.demo_group_content</source>
+                <target>Inhalt</target>
+            </trans-unit>
+            <trans-unit id="qJdVOkR">
+                <source>label.demo_group_publication</source>
+                <target>Veröffentlichung</target>
+            </trans-unit>
+            <trans-unit id="XB_jqSz">
+                <source>label.demo_group_shops</source>
+                <target>Shops</target>
+            </trans-unit>
+            <trans-unit id="YHr_AnY">
+                <source>label.demo_reference_detail</source>
+                <target>## Ton
+
+- Kurze Sätze
+
+## Farben
+
+- Ein tiefes Grün, ein heller Hintergrund</target>
+            </trans-unit>
+            <trans-unit id="pFdlBGg">
+                <source>label.demo_reference_summary</source>
+                <target>Ton und Farben, die auf jeder Seite einzuhalten sind.</target>
+            </trans-unit>
+            <trans-unit id="dbg4Lhb">
+                <source>label.demo_reference_title</source>
+                <target>Styleguide der Website</target>
+            </trans-unit>
+            <trans-unit id=".mk86Xh">
+                <source>label.demo_run_done</source>
+                <target>Bericht geschrieben</target>
+            </trans-unit>
+            <trans-unit id="Z47KkPl">
+                <source>label.demo_space_automation</source>
+                <target>Automatisierung</target>
+            </trans-unit>
+            <trans-unit id="dN_zcUK">
+                <source>label.demo_space_catalog</source>
+                <target>Katalog</target>
+            </trans-unit>
+            <trans-unit id="QeDMfOe">
+                <source>label.demo_space_site</source>
+                <target>Präsentationswebsite</target>
+            </trans-unit>
+            <trans-unit id="B4aAk4l">
+                <source>label.demo_step_check</source>
+                <target>Export prüfen</target>
+            </trans-unit>
+            <trans-unit id="5aLrj9y">
+                <source>label.demo_step_description</source>
+                <target>Beschreibung</target>
+            </trans-unit>
+            <trans-unit id="3EcI.qM">
+                <source>label.demo_step_export</source>
+                <target>Datenblätter exportieren</target>
+            </trans-unit>
+            <trans-unit id="q3gGEuQ">
+                <source>label.demo_step_fields</source>
+                <target>Felder wählen</target>
+            </trans-unit>
+            <trans-unit id="1sPBvcl">
+                <source>label.demo_step_files</source>
+                <target>PDF und EPUB exportieren</target>
+            </trans-unit>
+            <trans-unit id="2.VqRZJ">
+                <source>label.demo_step_gather</source>
+                <target>Zahlen zusammentragen</target>
+            </trans-unit>
+            <trans-unit id="Ekby9CI">
+                <source>label.demo_step_layout</source>
+                <target>Seiten layouten</target>
+            </trans-unit>
+            <trans-unit id="aV9OupL">
+                <source>label.demo_step_layout_check</source>
+                <target>Layout Korrektur lesen</target>
+            </trans-unit>
+            <trans-unit id="WVqhQRz">
+                <source>label.demo_step_outline</source>
+                <target>Seite gliedern</target>
+            </trans-unit>
+            <trans-unit id="czNepWK">
+                <source>label.demo_step_palette</source>
+                <target>Farbpalette vorschlagen</target>
+            </trans-unit>
+            <trans-unit id="wWprWhi">
+                <source>label.demo_step_photos</source>
+                <target>Fotos</target>
+            </trans-unit>
+            <trans-unit id="l8NkfKO">
+                <source>label.demo_step_podcast</source>
+                <target>Podcast-Folge planen</target>
+            </trans-unit>
+            <trans-unit id="ORWUYAm">
+                <source>label.demo_step_price</source>
+                <target>Preis</target>
+            </trans-unit>
+            <trans-unit id="GyDCgUy">
+                <source>label.demo_step_print</source>
+                <target>In den Druck geben</target>
+            </trans-unit>
+            <trans-unit id="E0sX9Mr">
+                <source>label.demo_step_publish</source>
+                <target>Datenblatt auf der Website veröffentlichen</target>
+            </trans-unit>
+            <trans-unit id="9jZDCvk">
+                <source>label.demo_step_quiz</source>
+                <target>Quiz vertonen</target>
+            </trans-unit>
+            <trans-unit id="fb5rVTh">
+                <source>label.demo_step_read</source>
+                <target>Bericht lesen</target>
+            </trans-unit>
+            <trans-unit id="jMR3.de">
+                <source>label.demo_step_review</source>
+                <target>Korrektur lesen</target>
+            </trans-unit>
+            <trans-unit id="RJM5D_U">
+                <source>label.demo_step_shop</source>
+                <target>Im Shop zum Verkauf anbieten</target>
+            </trans-unit>
+            <trans-unit id="KV0bqiF">
+                <source>label.demo_step_test</source>
+                <target>Testnachricht senden</target>
+            </trans-unit>
+            <trans-unit id="e6XfVjR">
+                <source>label.demo_step_texts</source>
+                <target>Texte schreiben</target>
+            </trans-unit>
+            <trans-unit id="LuksI5R">
+                <source>label.demo_step_translate</source>
+                <target>Text übersetzen</target>
+            </trans-unit>
+            <trans-unit id="kjZM5o.">
+                <source>label.demo_step_voice</source>
+                <target>Stimme aufnehmen</target>
+            </trans-unit>
+            <trans-unit id="8KdIXb_">
+                <source>label.demo_waiting_designer</source>
+                <target>Grafikdesign</target>
+            </trans-unit>
+            <trans-unit id="885uE3D">
+                <source>label.doc_archive</source>
+                <target>Referenz archivieren</target>
+            </trans-unit>
+            <trans-unit id="8ZMUEQU">
+                <source>label.doc_collections</source>
+                <target>Sammlungen</target>
+            </trans-unit>
+            <trans-unit id="11I2KVA">
+                <source>label.doc_delete</source>
+                <target>Referenz löschen</target>
+            </trans-unit>
+            <trans-unit id="yAOLzB4">
+                <source>label.doc_detail</source>
+                <target>Details (für Claude, in Markdown)</target>
+            </trans-unit>
+            <trans-unit id="1kdh_SS">
+                <source>label.doc_edit</source>
+                <target>Referenz bearbeiten</target>
+            </trans-unit>
+            <trans-unit id="fcfFouP">
+                <source>label.doc_number</source>
+                <target>Referenz Nr. %id%</target>
+            </trans-unit>
+            <trans-unit id="nsfKY1e">
+                <source>label.doc_number_copy</source>
+                <target>Nummer der Referenz kopieren</target>
+            </trans-unit>
+            <trans-unit id="PkNfbLn">
+                <source>label.doc_summary</source>
+                <target>Das Wesentliche (für Sie)</target>
+            </trans-unit>
+            <trans-unit id="YCYsgsr">
+                <source>label.doc_unarchive</source>
+                <target>Referenz aus dem Archiv holen</target>
+            </trans-unit>
+            <trans-unit id="x65L0pA">
+                <source>label.docs</source>
+                <target>Referenzen</target>
+            </trans-unit>
+            <trans-unit id="f7raxCc">
+                <source>label.docs_archived</source>
+                <target>Archiviert (%count%)</target>
+            </trans-unit>
+            <trans-unit id="Ha6BT7W">
+                <source>label.done</source>
+                <target>Fertig</target>
+            </trans-unit>
+            <trans-unit id="_Sf2WxU">
+                <source>label.done_cards</source>
+                <target>Erledigt (%count%)</target>
+            </trans-unit>
+            <trans-unit id="GTj2i26">
+                <source>label.done_failed</source>
+                <target>Die erledigten Karten konnten nicht geladen werden: zum erneuten Versuch schließen und wieder öffnen.</target>
+            </trans-unit>
+            <trans-unit id="0BbQM_y">
+                <source>label.download_md</source>
+                <target>Als Markdown herunterladen</target>
+            </trans-unit>
+            <trans-unit id="WwsyAGo">
+                <source>label.drag_failed</source>
+                <target>Das neue Datum der Karte konnte nicht gespeichert werden.</target>
+            </trans-unit>
+            <trans-unit id="iS0d92j">
+                <source>label.due</source>
+                <target>Datum</target>
+            </trans-unit>
+            <trans-unit id="YerstO3">
+                <source>label.feedback</source>
+                <target>Kommentare</target>
+            </trans-unit>
+            <trans-unit id="pjWn7cs">
+                <source>label.feedback_accept</source>
+                <target>Akzeptieren</target>
+            </trans-unit>
+            <trans-unit id="jXt_B5E">
+                <source>label.feedback_action</source>
+                <target>Zu startende Aktion</target>
+            </trans-unit>
+            <trans-unit id="qh.MEKz">
+                <source>label.feedback_add</source>
+                <target>Kommentar hinzufügen</target>
+            </trans-unit>
+            <trans-unit id="4.ahAWZ">
+                <source>label.feedback_held_over</source>
+                <target>Zu lang für diesen Durchgang; Kommentare, die im nächsten folgen: %count%</target>
+            </trans-unit>
+            <trans-unit id="ak7s6JW">
+                <source>label.feedback_image</source>
+                <target>Screenshots anhängen</target>
+            </trans-unit>
+            <trans-unit id="knyhcYc">
+                <source>label.feedback_image_remove</source>
+                <target>Diesen Screenshot entfernen</target>
+            </trans-unit>
+            <trans-unit id="_7kRkv3">
+                <source>label.feedback_image_view</source>
+                <target>Screenshot</target>
+            </trans-unit>
+            <trans-unit id="EbwJrxB">
+                <source>label.feedback_move</source>
+                <target>Zum Verschieben ziehen</target>
+            </trans-unit>
+            <trans-unit id="qCaB_2h">
+                <source>label.feedback_origin</source>
+                <target>Zu übergebende Kommentare</target>
+            </trans-unit>
+            <trans-unit id="Jq5KaAy">
+                <source>label.feedback_origin_all</source>
+                <target>Alle Kommentare</target>
+            </trans-unit>
+            <trans-unit id="WfHPIwh">
+                <source>label.feedback_origin_health</source>
+                <target>Zustandsprüfung</target>
+            </trans-unit>
+            <trans-unit id="0pltH__">
+                <source>label.feedback_origin_visitor</source>
+                <target>Besucher</target>
+            </trans-unit>
+            <trans-unit id="xnLpcyM">
+                <source>label.feedback_run</source>
+                <target>Dem Rechner übergeben</target>
+            </trans-unit>
+            <trans-unit id="ia33Qgi">
+                <source>label.feedback_ticked</source>
+                <target>Bearbeitet (%count%)</target>
+            </trans-unit>
+            <trans-unit id="335Uih5">
+                <source>label.feedback_to_step</source>
+                <target>Zum Verschieben ziehen, oder auf die Schritte, um daraus einen Schritt zu machen</target>
+            </trans-unit>
+            <trans-unit id="0zR92Bc">
+                <source>label.feedback_unaccepted</source>
+                <target>anzunehmen</target>
+            </trans-unit>
+            <trans-unit id="_J1nX.h">
+                <source>label.gesture_expired</source>
+                <target>Das Formular ist abgelaufen, laden Sie die Seite neu.</target>
+            </trans-unit>
+            <trans-unit id="b0BVUFD">
+                <source>label.gesture_forbidden</source>
+                <target>Ihre Rolle in diesem Bereich erlaubt das nicht.</target>
+            </trans-unit>
+            <trans-unit id="KB01giw">
+                <source>label.group_delete</source>
+                <target>Gruppe samt ihren Schritten löschen</target>
+            </trans-unit>
+            <trans-unit id="CxlNe4Z">
+                <source>label.group_ungroup</source>
+                <target>Gruppierung aufheben, die Schritte bleiben</target>
+            </trans-unit>
+            <trans-unit id="7pQ_3En">
+                <source>label.guided_project_pilot_agent</source>
+                <target>Einen Schritt einem KI-Agenten übergeben</target>
+            </trans-unit>
+            <trans-unit id="TfNuaia">
+                <source>label.guided_project_pilot_card</source>
+                <target>Eine Karte hinzufügen</target>
+            </trans-unit>
+            <trans-unit id="E3O2vY_">
+                <source>label.guided_project_pilot_credits</source>
+                <target>Ein Guthaben verfolgen</target>
+            </trans-unit>
+            <trans-unit id="jdyjshO">
+                <source>label.guided_project_pilot_machine</source>
+                <target>Einen Ausführungsrechner hinzufügen</target>
+            </trans-unit>
+            <trans-unit id="94xnC4c">
+                <source>label.guided_project_pilot_number</source>
+                <target>Die Nummer einer Karte oder einer Referenz weitergeben</target>
+            </trans-unit>
+            <trans-unit id="WxFxGBi">
+                <source>label.guided_project_pilot_run</source>
+                <target>Einen Schritt auf einem Rechner starten</target>
+            </trans-unit>
+            <trans-unit id="4mDOVSr">
+                <source>label.guided_project_pilot_search</source>
+                <target>Eine Karte wiederfinden oder Donovan fragen</target>
+            </trans-unit>
+            <trans-unit id="j1oeDIv">
+                <source>label.guided_project_pilot_search_cards</source>
+                <target>Eine Karte wiederfinden</target>
+            </trans-unit>
+            <trans-unit id="dLVFU5P">
+                <source>label.guided_project_pilot_space</source>
+                <target>Einen Bereich anlegen</target>
+            </trans-unit>
+            <trans-unit id="9BlQfkH">
+                <source>label.guided_project_pilot_steps</source>
+                <target>Einer Karte ihre Schritte geben</target>
+            </trans-unit>
+            <trans-unit id="3jFb7Bs">
+                <source>label.guided_project_pilot_template</source>
+                <target>Eine Planvorlage anlegen</target>
+            </trans-unit>
+            <trans-unit id="PSzuVz6">
+                <source>label.guided_step_pilot_agent_card</source>
+                <target>Eine Karte öffnen</target>
+            </trans-unit>
+            <trans-unit id="JS4Ua8S">
+                <source>label.guided_step_pilot_agent_feedback</source>
+                <target>Dem Agenten antworten</target>
+            </trans-unit>
+            <trans-unit id="7rMx2qh">
+                <source>label.guided_step_pilot_agent_open</source>
+                <target>Pilot öffnen</target>
+            </trans-unit>
+            <trans-unit id="8KtbzXd">
+                <source>label.guided_step_pilot_agent_run</source>
+                <target>Den Schritt übergeben</target>
+            </trans-unit>
+            <trans-unit id="pvDIaf_">
+                <source>label.guided_step_pilot_agent_space</source>
+                <target>Einen Bereich wählen</target>
+            </trans-unit>
+            <trans-unit id="LXtjKss">
+                <source>label.guided_step_pilot_agent_watch</source>
+                <target>Dem Agenten folgen</target>
+            </trans-unit>
+            <trans-unit id="CN5TunY">
+                <source>label.guided_step_pilot_card_close</source>
+                <target>Die Karte schließen</target>
+            </trans-unit>
+            <trans-unit id="F1GHvN.">
+                <source>label.guided_step_pilot_card_move</source>
+                <target>In einen anderen Bereich verschieben</target>
+            </trans-unit>
+            <trans-unit id="oJy6EmI">
+                <source>label.guided_step_pilot_card_new</source>
+                <target>Auf das + klicken</target>
+            </trans-unit>
+            <trans-unit id="ZkQzZ.x">
+                <source>label.guided_step_pilot_card_note</source>
+                <target>Die Karte beschreiben</target>
+            </trans-unit>
+            <trans-unit id="wSkfhlL">
+                <source>label.guided_step_pilot_card_open</source>
+                <target>Pilot öffnen</target>
+            </trans-unit>
+            <trans-unit id="V0FO8RJ">
+                <source>label.guided_step_pilot_card_space</source>
+                <target>Einen Bereich öffnen</target>
+            </trans-unit>
+            <trans-unit id="xxuzKPq">
+                <source>label.guided_step_pilot_card_title</source>
+                <target>Ihren Titel eingeben</target>
+            </trans-unit>
+            <trans-unit id="yGuSQOz">
+                <source>label.guided_step_pilot_credits_api_key</source>
+                <target>Den API-Schlüssel angeben</target>
+            </trans-unit>
+            <trans-unit id="lI0_eXE">
+                <source>label.guided_step_pilot_credits_dashboard</source>
+                <target>Zum Dashboard zurückkehren</target>
+            </trans-unit>
+            <trans-unit id="bCOMSzQ">
+                <source>label.guided_step_pilot_credits_done</source>
+                <target>Das Guthaben speichern</target>
+            </trans-unit>
+            <trans-unit id="VOUteJr">
+                <source>label.guided_step_pilot_credits_key</source>
+                <target>Den Schlüssel angeben</target>
+            </trans-unit>
+            <trans-unit id="EP_kcve">
+                <source>label.guided_step_pilot_credits_label</source>
+                <target>Den Dienst benennen</target>
+            </trans-unit>
+            <trans-unit id="DZ2srEb">
+                <source>label.guided_step_pilot_credits_open</source>
+                <target>Das Formular für ein neues Guthaben öffnen</target>
+            </trans-unit>
+            <trans-unit id="iH8yMlq">
+                <source>label.guided_step_pilot_credits_outlook</source>
+                <target>Die vorzuziehenden Karten ansehen</target>
+            </trans-unit>
+            <trans-unit id="zde.F46">
+                <source>label.guided_step_pilot_credits_provider</source>
+                <target>Abgefragter oder von Hand eingegebener Dienst</target>
+            </trans-unit>
+            <trans-unit id="XjPPeYl">
+                <source>label.guided_step_pilot_credits_refresh</source>
+                <target>Die Guthabenstände aktualisieren</target>
+            </trans-unit>
+            <trans-unit id="_iiEkSH">
+                <source>label.guided_step_pilot_credits_remaining</source>
+                <target>Den Guthabenstand angeben</target>
+            </trans-unit>
+            <trans-unit id="OPCSxpS">
+                <source>label.guided_step_pilot_machine_done</source>
+                <target>Speichern und das Token aufbewahren</target>
+            </trans-unit>
+            <trans-unit id="Q5DNGFP">
+                <source>label.guided_step_pilot_machine_name</source>
+                <target>Den Rechner benennen</target>
+            </trans-unit>
+            <trans-unit id="4QNVUGm">
+                <source>label.guided_step_pilot_machine_open</source>
+                <target>Das Formular für einen neuen Rechner öffnen</target>
+            </trans-unit>
+            <trans-unit id="f0xYLAF">
+                <source>label.guided_step_pilot_machine_parallel</source>
+                <target>Gleichzeitige Ausführungen</target>
+            </trans-unit>
+            <trans-unit id="4i09Gyy">
+                <source>label.guided_step_pilot_machine_projects</source>
+                <target>Seine Bereiche wählen</target>
+            </trans-unit>
+            <trans-unit id="1iuvsCq">
+                <source>label.guided_step_pilot_number_archive</source>
+                <target>Eine Referenz archivieren</target>
+            </trans-unit>
+            <trans-unit id="rL_.D1.">
+                <source>label.guided_step_pilot_number_card</source>
+                <target>Eine Karte öffnen</target>
+            </trans-unit>
+            <trans-unit id="gcG5tSx">
+                <source>label.guided_step_pilot_number_collection</source>
+                <target>Eine Referenz in eine Sammlung einordnen</target>
+            </trans-unit>
+            <trans-unit id="yNycQnd">
+                <source>label.guided_step_pilot_number_line</source>
+                <target>Die Nummer einer Zeile kopieren</target>
+            </trans-unit>
+            <trans-unit id="GnhJcaQ">
+                <source>label.guided_step_pilot_number_next</source>
+                <target>Zur benachbarten Karte wechseln</target>
+            </trans-unit>
+            <trans-unit id="tCTrn.m">
+                <source>label.guided_step_pilot_number_number</source>
+                <target>Ihre Nummer kopieren</target>
+            </trans-unit>
+            <trans-unit id="oml_4XK">
+                <source>label.guided_step_pilot_number_open</source>
+                <target>Pilot öffnen</target>
+            </trans-unit>
+            <trans-unit id="8DQ0L.H">
+                <source>label.guided_step_pilot_number_reference</source>
+                <target>Die Nummer einer Referenz finden</target>
+            </trans-unit>
+            <trans-unit id="uenJQik">
+                <source>label.guided_step_pilot_number_space</source>
+                <target>Einen Bereich öffnen</target>
+            </trans-unit>
+            <trans-unit id="WamXzAM">
+                <source>label.guided_step_pilot_run_action</source>
+                <target>Die Aktion benennen</target>
+            </trans-unit>
+            <trans-unit id="JXtBKoa">
+                <source>label.guided_step_pilot_run_card</source>
+                <target>Eine Karte öffnen</target>
+            </trans-unit>
+            <trans-unit id="yY9YpxW">
+                <source>label.guided_step_pilot_run_feedback</source>
+                <target>Die Rückmeldungen dem Rechner übergeben</target>
+            </trans-unit>
+            <trans-unit id="uGfKvtG">
+                <source>label.guided_step_pilot_run_finished</source>
+                <target>Die beendeten Schritte wiederfinden</target>
+            </trans-unit>
+            <trans-unit id="yFxfbSD">
+                <source>label.guided_step_pilot_run_open</source>
+                <target>Pilot öffnen</target>
+            </trans-unit>
+            <trans-unit id="XLafpuG">
+                <source>label.guided_step_pilot_run_run</source>
+                <target>Den Schritt starten</target>
+            </trans-unit>
+            <trans-unit id="D1QjGMK">
+                <source>label.guided_step_pilot_run_space</source>
+                <target>Einen Bereich öffnen</target>
+            </trans-unit>
+            <trans-unit id="XndR8lL">
+                <source>label.guided_step_pilot_search_ask</source>
+                <target>Donovan fragen</target>
+            </trans-unit>
+            <trans-unit id="6baZCAr">
+                <source>label.guided_step_pilot_search_open</source>
+                <target>Pilot öffnen</target>
+            </trans-unit>
+            <trans-unit id="awTe5jo">
+                <source>label.guided_step_pilot_search_words</source>
+                <target>Wörter oder eine Nummer eingeben</target>
+            </trans-unit>
+            <trans-unit id="FTS1fZ3">
+                <source>label.guided_step_pilot_space_color</source>
+                <target>Seine Farbe wählen</target>
+            </trans-unit>
+            <trans-unit id="6q_cHX8">
+                <source>label.guided_step_pilot_space_done</source>
+                <target>Den Bereich speichern</target>
+            </trans-unit>
+            <trans-unit id="BaevTq8">
+                <source>label.guided_step_pilot_space_name</source>
+                <target>Den Bereich benennen</target>
+            </trans-unit>
+            <trans-unit id="aM8sq9P">
+                <source>label.guided_step_pilot_space_open</source>
+                <target>Das Formular für einen neuen Bereich öffnen</target>
+            </trans-unit>
+            <trans-unit id="VjvBuWp">
+                <source>label.guided_step_pilot_space_slug</source>
+                <target>Seine Adresse wählen</target>
+            </trans-unit>
+            <trans-unit id="Gu101Sz">
+                <source>label.guided_step_pilot_steps_card</source>
+                <target>Eine Karte öffnen</target>
+            </trans-unit>
+            <trans-unit id="UtThURA">
+                <source>label.guided_step_pilot_steps_due</source>
+                <target>Ihm einen Tag geben</target>
+            </trans-unit>
+            <trans-unit id="D81rsAH">
+                <source>label.guided_step_pilot_steps_edit</source>
+                <target>Einen Schritt bearbeiten</target>
+            </trans-unit>
+            <trans-unit id="QtXE0Ao">
+                <source>label.guided_step_pilot_steps_feedback</source>
+                <target>Eine Rückmeldung notieren</target>
+            </trans-unit>
+            <trans-unit id="_PquOIY">
+                <source>label.guided_step_pilot_steps_fold</source>
+                <target>Alle einklappen</target>
+            </trans-unit>
+            <trans-unit id="nT9IWvb">
+                <source>label.guided_step_pilot_steps_group</source>
+                <target>Eine Gruppe auflösen</target>
+            </trans-unit>
+            <trans-unit id="dYS52x0">
+                <source>label.guided_step_pilot_steps_open</source>
+                <target>Pilot öffnen</target>
+            </trans-unit>
+            <trans-unit id="hC4jcNO">
+                <source>label.guided_step_pilot_steps_relaunch</source>
+                <target>Die Karte neu starten</target>
+            </trans-unit>
+            <trans-unit id="BP1WJOd">
+                <source>label.guided_step_pilot_steps_space</source>
+                <target>Einen Bereich öffnen</target>
+            </trans-unit>
+            <trans-unit id="m9b_wPP">
+                <source>label.guided_step_pilot_steps_step</source>
+                <target>Einen Schritt hinzufügen</target>
+            </trans-unit>
+            <trans-unit id="veSSrkh">
+                <source>label.guided_step_pilot_steps_tostep</source>
+                <target>Einen Kommentar verschieben oder zum Schritt machen</target>
+            </trans-unit>
+            <trans-unit id="_OHs855">
+                <source>label.guided_step_pilot_template_done</source>
+                <target>Die Vorlage speichern</target>
+            </trans-unit>
+            <trans-unit id="MUBIxFr">
+                <source>label.guided_step_pilot_template_name</source>
+                <target>Die Vorlage benennen</target>
+            </trans-unit>
+            <trans-unit id="yqzSOPF">
+                <source>label.guided_step_pilot_template_open</source>
+                <target>Das Formular für eine neue Vorlage öffnen</target>
+            </trans-unit>
+            <trans-unit id="Sug4Zz6">
+                <source>label.guided_step_pilot_template_projects</source>
+                <target>Seine Bereiche wählen</target>
+            </trans-unit>
+            <trans-unit id="Goajtt1">
+                <source>label.guided_step_pilot_template_steps</source>
+                <target>Ihre Schritte hinzufügen</target>
+            </trans-unit>
+            <trans-unit id="Oek4bfM">
+                <source>label.info_action_projects</source>
+                <target>Die Karten und die Seite dieser Bereiche bieten diese Aktion an.</target>
+            </trans-unit>
+            <trans-unit id="VRlFpmt">
+                <source>label.info_actions</source>
+                <target>Die Aktionen, die die Rechner beherrschen und selbst melden. Wählen Sie, in welchen Bereichen jede angeboten wird.</target>
+            </trans-unit>
+            <trans-unit id="SZoFtZH">
+                <source>label.info_ask</source>
+                <target>%name% antwortet anhand der Karten und Dossiers, die Sie sehen, mit Links zu den gelesenen.</target>
+            </trans-unit>
+            <trans-unit id="EvSaV0B">
+                <source>label.info_card_delete</source>
+                <target>Die Karte, ihre Ausführungen und die dabei gespeicherten Dateien werden unwiderruflich gelöscht.</target>
+            </trans-unit>
+            <trans-unit id="3pAySP6">
+                <source>label.info_card_doc_new</source>
+                <target>Titel der neuen Referenz</target>
+            </trans-unit>
+            <trans-unit id="IqO2MqR">
+                <source>label.info_card_kept_open</source>
+                <target>Alle ihre Schritte sind abgehakt; die Karte bleibt als Referenz oder für die Fortsetzung offen</target>
+            </trans-unit>
+            <trans-unit id="NLKt6iK">
+                <source>label.info_card_move_space</source>
+                <target>Die Karte in einen anderen Bereich verschieben</target>
+            </trans-unit>
+            <trans-unit id="Sp7ejla">
+                <source>label.info_card_new</source>
+                <target>Titel der neuen Karte</target>
+            </trans-unit>
+            <trans-unit id="EG_indX">
+                <source>label.info_card_note</source>
+                <target>Beschreibung in Markdown: Überschriften, Listen, Links, Kontrollkästchen</target>
+            </trans-unit>
+            <trans-unit id="OcYukTU">
+                <source>label.info_card_relaunch</source>
+                <target>Diese Karte für einen neuen Durchgang neu starten? Die Häkchen ihrer Schritte und die Ergebnisse des letzten Durchgangs werden entfernt, und ihr Datum, falls vorhanden, rückt auf den nächsten Monat.</target>
+            </trans-unit>
+            <trans-unit id="YUG81Yr">
+                <source>label.info_card_waiting_on</source>
+                <target>Wer antworten muss (leer: nichts zu erwarten)</target>
+            </trans-unit>
+            <trans-unit id="5ZJ5EkM">
+                <source>label.info_collection_delete</source>
+                <target>Die Sammlung wird gelöscht, ihre Karten und Referenzen bleiben im Bereich.</target>
+            </trans-unit>
+            <trans-unit id="aYuNaN1">
+                <source>label.info_collection_sheets</source>
+                <target>Ihre Karten erscheinen als Miniaturen mit Bild, ohne Schritte oder Status (Figuren, Orte, Apps)</target>
+            </trans-unit>
+            <trans-unit id="HhWViaG">
+                <source>label.info_credit_account</source>
+                <target>Der Name des abgefragten Kontos, bei einem Dienst, dessen Schlüssel mehrere öffnet (das Expo-Konto).</target>
+            </trans-unit>
+            <trans-unit id="y_nLiIu">
+                <source>label.info_credit_api_key</source>
+                <target>Der Schlüssel Ihres Kontos bei diesem Dienst (bei Expo ein Zugriffstoken), verschlüsselt gespeichert. Leer lassen, um den gespeicherten Schlüssel zu behalten.</target>
+            </trans-unit>
+            <trans-unit id="ZENpb63">
+                <source>label.info_credit_key</source>
+                <target>Kleinbuchstaben, Ziffern und Bindestriche; der Schlüssel, den die Kosten eines Schritts nennen.</target>
+            </trans-unit>
+            <trans-unit id="ZIDm2rX">
+                <source>label.info_credit_monthly</source>
+                <target>Was die geplanten Schritte pro Monat verbrauchen dürfen, im Dashboard verglichen (leer: kein Budget)</target>
+            </trans-unit>
+            <trans-unit id="1JkEYYU">
+                <source>label.info_credit_provider</source>
+                <target>Der Dienst, dessen API den Guthabenstand liefert, neu abgefragt jeden Morgen, nach einer Ausführung, die davon verbraucht hat, und über „Guthabenstände aktualisieren“, mit dem Schlüssel Ihres Kontos; leer wird der Stand im Dashboard eingegeben, und eine Ausführung zieht davon ab, was sie verbraucht hat.</target>
+            </trans-unit>
+            <trans-unit id="FiOXjyB">
+                <source>label.info_credits</source>
+                <target>Die Guthabenstände der kostenpflichtigen Dienste, im Dashboard angezeigt: Dienste mit API werden mit dem Schlüssel Ihres Kontos abgefragt, die anderen im Dashboard eingegeben und dann um den Verbrauch der Ausführungen verringert.</target>
+            </trans-unit>
+            <trans-unit id="IkiiqEe">
+                <source>label.info_doc_collections</source>
+                <target>Ihre Kachel erscheint im Tab jeder angekreuzten Sammlung und, wenn keine angekreuzt ist, unten auf der Seite des Bereichs.</target>
+            </trans-unit>
+            <trans-unit id="4BsAj9K">
+                <source>label.info_doc_delete</source>
+                <target>Die Referenz wird unwiderruflich gelöscht; die Karten, die sie nennen, bleiben ohne Referenz bestehen.</target>
+            </trans-unit>
+            <trans-unit id="uDhjiNw">
+                <source>label.info_feedback_accept</source>
+                <target>Nachricht eines Besuchers: Nach der Annahme kann sie einem Rechner übergeben und von den Agenten gelesen werden</target>
+            </trans-unit>
+            <trans-unit id="Qjf4vqF">
+                <source>label.info_feedback_add</source>
+                <target>Eine Korrektur oder eine Idee; bis zu drei Screenshots lassen sich hier einfügen</target>
+            </trans-unit>
+            <trans-unit id="vULSJYl">
+                <source>label.info_feedback_run</source>
+                <target>Der Rechner startet die gewählte Aktion, standardmäßig die letzte der Karte, und erledigt dabei nur, was die offenen Kommentare verlangen; er hakt die bearbeiteten ab und nennt den Grund, warum er die anderen stehen lässt</target>
+            </trans-unit>
+            <trans-unit id="yWLyDrm">
+                <source>label.info_group_delete</source>
+                <target>Die Gruppe, ihre Schritte und deren Screenshots werden unwiderruflich gelöscht.</target>
+            </trans-unit>
+            <trans-unit id="NG4Cqlp">
+                <source>label.info_line_edit</source>
+                <target>Doppelklick zum Bearbeiten, langes Drücken zum Kopieren</target>
+            </trans-unit>
+            <trans-unit id="k5Ah_0s">
+                <source>label.info_machine_parallel</source>
+                <target>Wie viele Ausführungen der Rechner gleichzeitig durchführt, je nach Leistungsfähigkeit. Eine in seiner actions.yaml als exklusiv markierte Aktion läuft immer allein.</target>
+            </trans-unit>
+            <trans-unit id="vUIKvYe">
+                <source>label.info_machine_projects</source>
+                <target>Die Bereiche, deren Karten er übernimmt, deren Berichte er füllt und deren Dossiers er schreibt; ohne Auswahl bedient er alle.</target>
+            </trans-unit>
+            <trans-unit id="tda0gjO">
+                <source>label.info_machines</source>
+                <target>Die Rechner, auf denen der Runner läuft. Ein hinzugefügter Rechner erhält sein Token nur ein einziges Mal; es ist in die Konfiguration des Runners zu übernehmen.</target>
+            </trans-unit>
+            <trans-unit id="7ph7xtu">
+                <source>label.info_members</source>
+                <target>Die Konten der Website, die in diesem Bereich arbeiten. Ein Gast sieht die ihm zugewiesenen Karten und hakt sie ab, ein Mitwirkender arbeitet an allen Karten, ein Bearbeiter startet auch die Rechner, ein Eigentümer richtet den Bereich ein und wählt seine Mitglieder.</target>
+            </trans-unit>
+            <trans-unit id="oxNNeWJ">
+                <source>label.info_pilot</source>
+                <target>Pilot für alle Bereiche: das Dashboard, die Suche und die Seite jedes Bereichs.</target>
+            </trans-unit>
+            <trans-unit id="3.31SY1">
+                <source>label.info_project</source>
+                <target>Seine Ziele, seine Karten (zuerst die datierten), seine Referenzen und seine erledigten Karten.</target>
+            </trans-unit>
+            <trans-unit id="Q7vNsFW">
+                <source>label.info_project_sites</source>
+                <target>Eine Domain pro Zeile.</target>
+            </trans-unit>
+            <trans-unit id="3DJqjm2">
+                <source>label.info_project_slug</source>
+                <target>Kleinbuchstaben, Ziffern und Bindestriche; Teil der Adresse der Bereichsseite.</target>
+            </trans-unit>
+            <trans-unit id="_8BfrVA">
+                <source>label.info_projects</source>
+                <target>Die Bereiche von Pilot: Name, Farbe, Websites und Position in der Spalte.</target>
+            </trans-unit>
+            <trans-unit id="JgfAycz">
+                <source>label.info_run_no_machine</source>
+                <target>Kein verbundener Rechner bedient diesen Bereich mit dieser Aktion: Der Schritt wartet, bis ein Runner sie meldet und sich verbindet.</target>
+            </trans-unit>
+            <trans-unit id="LnVyCF1">
+                <source>label.info_search</source>
+                <target>Eine Karte anhand ihrer Wörter oder ihrer Nummer wiederfinden, auch wenn sie erledigt ist, oder eine Referenz anhand ihrer Nummer.</target>
+            </trans-unit>
+            <trans-unit id="xe6IW.S">
+                <source>label.info_step_after</source>
+                <target>Nummern der Schritte, die vor dem Start dieses Schritts abzuhaken sind, durch Kommas getrennt; leer: der vorherige Schritt; „-“: keiner.</target>
+            </trans-unit>
+            <trans-unit id="zY3OBwK">
+                <source>label.info_step_cost</source>
+                <target>Was der Schritt vom gewählten Guthaben verbraucht, auf die Karten der Vorlage übernommen: Ihre Ausführung zieht von diesem Guthaben den gemeldeten Verbrauch ab; leer: Die Karte behält ihr eigenes.</target>
+            </trans-unit>
+            <trans-unit id="oMrXH3_">
+                <source>label.info_step_delete</source>
+                <target>Die Zeile und ihre Screenshots werden unwiderruflich gelöscht.</target>
+            </trans-unit>
+            <trans-unit id="dUHOSNA">
+                <source>label.info_step_edit</source>
+                <target>Leer: Der Schritt wird entfernt</target>
+            </trans-unit>
+            <trans-unit id="QhFF29z">
+                <source>label.info_step_group</source>
+                <target>Keine oder der Name einer Gruppe</target>
+            </trans-unit>
+            <trans-unit id="nkRHf1s">
+                <source>label.info_step_params</source>
+                <target>Ein „name=wert“ pro Zeile.</target>
+            </trans-unit>
+            <trans-unit id="gQzFV4E">
+                <source>label.info_step_params_line</source>
+                <target>name=wert; name=wert</target>
+            </trans-unit>
+            <trans-unit id="bo1fgQe">
+                <source>label.info_step_stale</source>
+                <target>Ein Schritt, von dem er abhängt, wurde nach diesem Ergebnis erneut ausgeführt; es wird ersetzt</target>
+            </trans-unit>
+            <trans-unit id="F70vhZc">
+                <source>label.info_step_template</source>
+                <target>Schritt der Vorlage: Er wird in der Vorlage geändert</target>
+            </trans-unit>
+            <trans-unit id="IaYl.9w">
+                <source>label.info_template_projects</source>
+                <target>Die Seite dieser Bereiche bietet diese Vorlage an.</target>
+            </trans-unit>
+            <trans-unit id="OCHL2hS">
+                <source>label.info_templates</source>
+                <target>Eine wiederverwendbare Folge von Schritten, jeder von Hand oder von einem Rechner erledigt. Ein {name} in einem Titel oder Parameter wird beim Erstellen des Plans auf der Seite der gewählten Bereiche abgefragt.</target>
+            </trans-unit>
+            <trans-unit id="dTTDxsg">
+                <source>label.info_week</source>
+                <target>Die überfälligen Karten, dann die kommenden Fälligkeiten: Tag für Tag für die nächsten Tage, danach Monat für Monat.</target>
+            </trans-unit>
+            <trans-unit id=".c3ER3G">
+                <source>label.late</source>
+                <target>Überfällig</target>
+            </trans-unit>
+            <trans-unit id=".H7Rraf">
+                <source>label.line_number</source>
+                <target>Karte Nr. %card%.%line%</target>
+            </trans-unit>
+            <trans-unit id="kqbXPCV">
+                <source>label.line_number_copy</source>
+                <target>Nummer der Zeile kopieren, um sie zu nennen</target>
+            </trans-unit>
+            <trans-unit id="VCOHhjm">
+                <source>label.machine</source>
+                <target>Rechner</target>
+            </trans-unit>
+            <trans-unit id="ATUEV3C">
+                <source>label.machine_name</source>
+                <target>Name</target>
+            </trans-unit>
+            <trans-unit id="_A.dxmP">
+                <source>label.machine_parallel</source>
+                <target>Parallele Aufgaben</target>
+            </trans-unit>
+            <trans-unit id="RB30CoG">
+                <source>label.machine_seen</source>
+                <target>Letzter Kontakt</target>
+            </trans-unit>
+            <trans-unit id="S_IZlqu">
+                <source>label.machines</source>
+                <target>Rechner</target>
+            </trans-unit>
+            <trans-unit id="i9UsL3b">
+                <source>label.member_add</source>
+                <target>Hinzufügen</target>
+            </trans-unit>
+            <trans-unit id="WU7EX3i">
+                <source>label.member_email</source>
+                <target>E-Mail-Adresse des Kontos</target>
+            </trans-unit>
+            <trans-unit id="jLV9DMI">
+                <source>label.member_maybe_added</source>
+                <target>Falls ein Konto der Website die Adresse %email% hat, ist es nun Mitglied des Bereichs.</target>
+            </trans-unit>
+            <trans-unit id="WLmLAdA">
+                <source>label.member_remove</source>
+                <target>Aus dem Bereich entfernen</target>
+            </trans-unit>
+            <trans-unit id="RV5.mZw">
+                <source>label.member_role</source>
+                <target>Rolle</target>
+            </trans-unit>
+            <trans-unit id="Txlcxk0">
+                <source>label.members</source>
+                <target>Mitglieder</target>
+            </trans-unit>
+            <trans-unit id="C3_wmt4">
+                <source>label.members_empty</source>
+                <target>Noch keine Mitglieder: Nur der Administrator arbeitet hier.</target>
+            </trans-unit>
+            <trans-unit id="lvuwXKG">
+                <source>label.menu</source>
+                <target>Menü</target>
+            </trans-unit>
+            <trans-unit id="C62419s">
+                <source>label.next</source>
+                <target>Danach:</target>
+            </trans-unit>
+            <trans-unit id="JqAN45.">
+                <source>label.nothing_found</source>
+                <target>Nichts gefunden.</target>
+            </trans-unit>
+            <trans-unit id=".CLxfze">
+                <source>label.nothing_planned</source>
+                <target>In diesem Zeitraum ist nichts geplant.</target>
+            </trans-unit>
+            <trans-unit id="H8q95DB">
+                <source>label.notice_title</source>
+                <target>Aktion nicht möglich</target>
+            </trans-unit>
+            <trans-unit id="VYbxN1B">
+                <source>label.order_drag</source>
+                <target>Zum Sortieren ziehen</target>
+            </trans-unit>
+            <trans-unit id="hT45Qr2">
+                <source>label.order_failed</source>
+                <target>Die Reihenfolge der Bereiche konnte nicht gespeichert werden.</target>
+            </trans-unit>
+            <trans-unit id="XMh7qy2">
+                <source>label.outlook</source>
+                <target>Karten, die zur Nutzung der Guthaben vorzuziehen sind</target>
+            </trans-unit>
+            <trans-unit id="Ml6DPsg">
+                <source>label.outlook_awaits</source>
+                <target>Vorher: %steps%</target>
+            </trans-unit>
+            <trans-unit id="OCsVeNE">
+                <source>label.outlook_short</source>
+                <target>Es fehlen %amount% %unit% vor dem %date%</target>
+            </trans-unit>
+            <trans-unit id="fKU3y1e">
+                <source>label.output_elsewhere</source>
+                <target>Nicht auf der Website (zu groß oder gelöscht), auf dem Rechner verblieben</target>
+            </trans-unit>
+            <trans-unit id="f8icqBu">
+                <source>label.pilot</source>
+                <target>Pilot</target>
+            </trans-unit>
+            <trans-unit id="Tj2fHkm">
+                <source>label.plan_create</source>
+                <target>Plan erstellen</target>
+            </trans-unit>
+            <trans-unit id="P3BJJH3">
+                <source>label.plan_new</source>
+                <target>Neuer Plan</target>
+            </trans-unit>
+            <trans-unit id="ADK6G3M">
+                <source>label.plan_next</source>
+                <target>Weiter</target>
+            </trans-unit>
+            <trans-unit id="ybu4fs_">
+                <source>label.plan_title</source>
+                <target>Titel des Plans</target>
+            </trans-unit>
+            <trans-unit id="ysrNeeK">
+                <source>label.print</source>
+                <target>Drucken oder als PDF speichern</target>
+            </trans-unit>
+            <trans-unit id="1QBj5KM">
+                <source>label.project</source>
+                <target>Bereich</target>
+            </trans-unit>
+            <trans-unit id="MK9Jb7Q">
+                <source>label.project_color</source>
+                <target>Farbe</target>
+            </trans-unit>
+            <trans-unit id="olE6tUT">
+                <source>label.project_delete_warning</source>
+                <target>Seine Sammlungen, Karten, Dossiers und Berichte werden mit ihm gelöscht.</target>
+            </trans-unit>
+            <trans-unit id="y6Vndkw">
+                <source>label.project_name</source>
+                <target>Name</target>
+            </trans-unit>
+            <trans-unit id="uQRuAjW">
+                <source>label.project_new</source>
+                <target>Neuer Bereich</target>
+            </trans-unit>
+            <trans-unit id="gD5I_dt">
+                <source>label.project_position</source>
+                <target>Reihenfolge</target>
+            </trans-unit>
+            <trans-unit id="Rq4IeoH">
+                <source>label.project_settings</source>
+                <target>Bereichseinstellungen</target>
+            </trans-unit>
+            <trans-unit id="y19Qah8">
+                <source>label.project_sites</source>
+                <target>Websites</target>
+            </trans-unit>
+            <trans-unit id="MzQFe_D">
+                <source>label.project_slug</source>
+                <target>Kennung</target>
+            </trans-unit>
+            <trans-unit id="v68JX1X">
+                <source>label.projects</source>
+                <target>Bereiche</target>
+            </trans-unit>
+            <trans-unit id="FbRSeIr">
+                <source>label.provider_d_id</source>
+                <target>D-ID</target>
+            </trans-unit>
+            <trans-unit id="x8oBfR9">
+                <source>label.provider_elevenlabs</source>
+                <target>ElevenLabs</target>
+            </trans-unit>
+            <trans-unit id="DF5IOLN">
+                <source>label.provider_expo_android</source>
+                <target>Expo, Android-Builds</target>
+            </trans-unit>
+            <trans-unit id="D18JlIv">
+                <source>label.provider_expo_ios</source>
+                <target>Expo, iOS-Builds</target>
+            </trans-unit>
+            <trans-unit id="xLyncAl">
+                <source>label.reopen</source>
+                <target>Doch nicht erledigt</target>
+            </trans-unit>
+            <trans-unit id="zs.Us5J">
+                <source>label.report_scanned</source>
+                <target>erfasst am %date%</target>
+            </trans-unit>
+            <trans-unit id="I2YhYio">
+                <source>label.role_contributor</source>
+                <target>Mitwirkender</target>
+            </trans-unit>
+            <trans-unit id="l5Hbzk3">
+                <source>label.role_editor</source>
+                <target>Bearbeiter</target>
+            </trans-unit>
+            <trans-unit id="khFel94">
+                <source>label.role_guest</source>
+                <target>Gast</target>
+            </trans-unit>
+            <trans-unit id="eN.5Wi_">
+                <source>label.role_owner</source>
+                <target>Eigentümer</target>
+            </trans-unit>
+            <trans-unit id="E0DKyG1">
+                <source>label.run_blocked</source>
+                <target>Zu ergänzen</target>
+            </trans-unit>
+            <trans-unit id="L_C7OBF">
+                <source>label.run_cancel</source>
+                <target>Auftrag stornieren</target>
+            </trans-unit>
+            <trans-unit id="s52T6iJ">
+                <source>label.run_cancelled</source>
+                <target>Zurückgezogen</target>
+            </trans-unit>
+            <trans-unit id="n07TsR8">
+                <source>label.run_claimed</source>
+                <target>In Ausführung</target>
+            </trans-unit>
+            <trans-unit id="ychbcPM">
+                <source>label.run_dismiss</source>
+                <target>Dieses Ergebnis entfernen, der Schritt wird später gestartet</target>
+            </trans-unit>
+            <trans-unit id="wy3NeoC">
+                <source>label.run_done</source>
+                <target>Erledigt</target>
+            </trans-unit>
+            <trans-unit id="o8wnYRr">
+                <source>label.run_failed</source>
+                <target>Fehlgeschlagen</target>
+            </trans-unit>
+            <trans-unit id="9afTgjT">
+                <source>label.run_no_machine</source>
+                <target>kein verbundener Rechner für diese Aktion</target>
+            </trans-unit>
+            <trans-unit id="6VKEpHg">
+                <source>label.run_queued</source>
+                <target>In der Warteschlange</target>
+            </trans-unit>
+            <trans-unit id="vGAoP_Z">
+                <source>label.run_stop</source>
+                <target>Anhalten</target>
+            </trans-unit>
+            <trans-unit id="xSMG8Sj">
+                <source>label.runs_active</source>
+                <target>In Ausführung</target>
+            </trans-unit>
+            <trans-unit id="7cfk9sT">
+                <source>label.runs_finished</source>
+                <target>Beendete Schritte · letzte %days% Tage (%count%)</target>
+            </trans-unit>
+            <trans-unit id="wKs_dOO">
+                <source>label.runs_since</source>
+                <target>seit dem %date%</target>
+            </trans-unit>
+            <trans-unit id="RJcbCnz">
+                <source>label.schedule</source>
+                <target>Planen</target>
+            </trans-unit>
+            <trans-unit id="iw9qUxb">
+                <source>label.search</source>
+                <target>Suchen</target>
+            </trans-unit>
+            <trans-unit id="MeBIjoc">
+                <source>label.search_failed</source>
+                <target>Die Suche konnte nicht ausgewertet werden, versuchen Sie es erneut.</target>
+            </trans-unit>
+            <trans-unit id="wuLVBeQ">
+                <source>label.search_placeholder</source>
+                <target>Wörter oder Nummer einer Karte…</target>
+            </trans-unit>
+            <trans-unit id="sKwVoqy">
+                <source>label.settings</source>
+                <target>Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="DqK6A0_">
+                <source>label.settings_back</source>
+                <target>Zurück zur Liste</target>
+            </trans-unit>
+            <trans-unit id="zw_gVIZ">
+                <source>label.settings_delete</source>
+                <target>Löschen</target>
+            </trans-unit>
+            <trans-unit id="iP40pdO">
+                <source>label.settings_delete_confirm</source>
+                <target>Endgültig löschen</target>
+            </trans-unit>
+            <trans-unit id="4Cu_7WA">
+                <source>label.settings_edit</source>
+                <target>Bearbeiten</target>
+            </trans-unit>
+            <trans-unit id="M1TORe5">
+                <source>label.settings_empty</source>
+                <target>Noch nichts vorhanden.</target>
+            </trans-unit>
+            <trans-unit id="lV.7mTW">
+                <source>label.settings_save</source>
+                <target>Speichern</target>
+            </trans-unit>
+            <trans-unit id="5eiyx0C">
+                <source>label.spend_month</source>
+                <target>Geplante Ausgaben im %month%</target>
+            </trans-unit>
+            <trans-unit id="KW4KTz4">
+                <source>label.status_abandoned</source>
+                <target>Verworfen</target>
+            </trans-unit>
+            <trans-unit id="qWFPyfX">
+                <source>label.status_done</source>
+                <target>Erledigt</target>
+            </trans-unit>
+            <trans-unit id="EamjCVx">
+                <source>label.status_failed</source>
+                <target>Fehlgeschlagen</target>
+            </trans-unit>
+            <trans-unit id="HKYDWXM">
+                <source>label.status_ready</source>
+                <target>Zu erledigen</target>
+            </trans-unit>
+            <trans-unit id="17Ds0dr">
+                <source>label.status_running</source>
+                <target>In Ausführung</target>
+            </trans-unit>
+            <trans-unit id="YE6bn09">
+                <source>label.status_todo</source>
+                <target>Wartend</target>
+            </trans-unit>
+            <trans-unit id="BA5bwT2">
+                <source>label.status_waiting</source>
+                <target>Zu ergänzen</target>
+            </trans-unit>
+            <trans-unit id="zmp1swB">
+                <source>label.step_action</source>
+                <target>Rechneraktion</target>
+            </trans-unit>
+            <trans-unit id="sDr_.vh">
+                <source>label.step_add</source>
+                <target>Schritt hinzufügen</target>
+            </trans-unit>
+            <trans-unit id="z5AwEdT">
+                <source>label.step_after</source>
+                <target>Nach den Schritten</target>
+            </trans-unit>
+            <trans-unit id="FFOJvu8">
+                <source>label.step_cost</source>
+                <target>Kosten für dieses Guthaben</target>
+            </trans-unit>
+            <trans-unit id="dc7jSBS">
+                <source>label.step_delete</source>
+                <target>Zeile löschen</target>
+            </trans-unit>
+            <trans-unit id="XAAV3Ex">
+                <source>label.step_due</source>
+                <target>Tag des Schritts</target>
+            </trans-unit>
+            <trans-unit id="1CiY47b">
+                <source>label.step_edit</source>
+                <target>Schritt bearbeiten</target>
+            </trans-unit>
+            <trans-unit id="ECNtqnc">
+                <source>label.step_group</source>
+                <target>Gruppe</target>
+            </trans-unit>
+            <trans-unit id="f7NIKx4">
+                <source>label.step_move</source>
+                <target>Schritt verschieben</target>
+            </trans-unit>
+            <trans-unit id="a1cTR30">
+                <source>label.step_new</source>
+                <target>Schritt hinzufügen</target>
+            </trans-unit>
+            <trans-unit id="8iW6AgU">
+                <source>label.step_no_action</source>
+                <target>Keine Aktion</target>
+            </trans-unit>
+            <trans-unit id="CG_YnR.">
+                <source>label.step_params</source>
+                <target>Parameter</target>
+            </trans-unit>
+            <trans-unit id="uRyTovd">
+                <source>label.step_remove</source>
+                <target>Diesen Schritt entfernen</target>
+            </trans-unit>
+            <trans-unit id="3I27mmg">
+                <source>label.step_run</source>
+                <target>Diesen Schritt starten</target>
+            </trans-unit>
+            <trans-unit id="HDohooC">
+                <source>label.step_stale</source>
+                <target>Zu wiederholen</target>
+            </trans-unit>
+            <trans-unit id="uYvwX94">
+                <source>label.step_title</source>
+                <target>Titel</target>
+            </trans-unit>
+            <trans-unit id="sV6Za4c">
+                <source>label.step_waiting</source>
+                <target>Wartet auf: %steps%</target>
+            </trans-unit>
+            <trans-unit id="TjbkKLY">
+                <source>label.steps_count</source>
+                <target>Schritte (%done%/%count%)</target>
+            </trans-unit>
+            <trans-unit id="5UPyb9h">
+                <source>label.steps_done</source>
+                <target>Erledigte Schritte</target>
+            </trans-unit>
+            <trans-unit id="eK00NQH">
+                <source>label.steps_fold_all</source>
+                <target>Alle einklappen</target>
+            </trans-unit>
+            <trans-unit id="rQqMKKR">
+                <source>label.steps_ticked</source>
+                <target>Erledigt (%count%)</target>
+            </trans-unit>
+            <trans-unit id="31pCLFf">
+                <source>label.steps_unfold_all</source>
+                <target>Alle ausklappen</target>
+            </trans-unit>
+            <trans-unit id="e0CR4eI">
+                <source>label.steps_ungrouped</source>
+                <target>Ohne Gruppe</target>
+            </trans-unit>
+            <trans-unit id="3C4wOwQ">
+                <source>label.template</source>
+                <target>Planvorlage</target>
+            </trans-unit>
+            <trans-unit id="W7kzvfO">
+                <source>label.template_name</source>
+                <target>Name</target>
+            </trans-unit>
+            <trans-unit id="Na.SF7b">
+                <source>label.template_steps</source>
+                <target>Schritte</target>
+            </trans-unit>
+            <trans-unit id="Gwnseqp">
+                <source>label.templates</source>
+                <target>Planvorlagen</target>
+            </trans-unit>
+            <trans-unit id="E5XaMa_">
+                <source>label.templates_offered</source>
+                <target>Angebotene Vorlagen:</target>
+            </trans-unit>
+            <trans-unit id="TCdmg3c">
+                <source>label.waiting</source>
+                <target>Wartet auf eine Antwort</target>
+            </trans-unit>
+            <trans-unit id="b9ybHZB">
+                <source>label.waiting_on</source>
+                <target>wartet auf %who%</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

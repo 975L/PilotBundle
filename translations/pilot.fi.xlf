@@ -1,0 +1,2140 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="fi" datatype="plaintext" original="pilot.en.xlf">
+        <body>
+            <trans-unit id="Sp6PB6o">
+                <source>description.guided_project_pilot_agent</source>
+                <target>Runner käynnistää agentin vaihetta varten; agentti käsittelee korttia sivuston MCP-osoitteen kautta ja pyytää siinä, mitä siltä puuttuu.</target>
+            </trans-unit>
+            <trans-unit id="FKn3gOj">
+                <source>description.guided_project_pilot_card</source>
+                <target>Kortti on yksi työtilassa tehtävä asia: ensin otsikko, sitten sen vaiheet ja päivä.</target>
+            </trans-unit>
+            <trans-unit id="DyncFgU">
+                <source>description.guided_project_pilot_credits</source>
+                <target>Krediitti seuraa maksullisen palvelun saldoa koontinäytössä.</target>
+            </trans-unit>
+            <trans-unit id="cNjx5cn">
+                <source>description.guided_project_pilot_machine</source>
+                <target>Kone suorittaa korttien vaiheissa nimetyt toiminnot niille työtiloille, joita se palvelee.</target>
+            </trans-unit>
+            <trans-unit id="CwWFkkf">
+                <source>description.guided_project_pilot_number</source>
+                <target>Kortin tai viitteen numero yksilöi sen agentille, joka lukee sen tämän numeron perusteella.</target>
+            </trans-unit>
+            <trans-unit id="p5i8ubY">
+                <source>description.guided_project_pilot_run</source>
+                <target>Vaihe, jossa nimetään toiminto, käynnistetään koneella, ja sen jälkeen kommentit annetaan koneen hoidettaviksi.</target>
+            </trans-unit>
+            <trans-unit id="cO..VFR">
+                <source>description.guided_project_pilot_search</source>
+                <target>Koontinäytön tai työtilan haku löytää kortin sen sanoilla tai numerolla, valmiinkin; Donovan vastaa kysymykseen niiden korttien ja aineistojen perusteella, jotka sinä näet.</target>
+            </trans-unit>
+            <trans-unit id="r_OFpZK">
+                <source>description.guided_project_pilot_search_cards</source>
+                <target>Koontinäytön tai työtilan haku löytää kortin sen sanoilla tai numerolla, valmiinkin.</target>
+            </trans-unit>
+            <trans-unit id="SzPLCOQ">
+                <source>description.guided_project_pilot_space</source>
+                <target>Työtila kokoaa projektin kortit, jotka ovat sen jäsenten yhteisiä.</target>
+            </trans-unit>
+            <trans-unit id="oh5KOzI">
+                <source>description.guided_project_pilot_steps</source>
+                <target>Vaiheet merkitään tehdyiksi yksi toisensa jälkeen, ja kommentit kirjataan niiden perään.</target>
+            </trans-unit>
+            <trans-unit id="h3w1C7_">
+                <source>description.guided_project_pilot_template</source>
+                <target>Suunnitelmamalli antaa kortille kaikki vaiheet kerralla niissä työtiloissa, jotka tarjoavat mallia.</target>
+            </trans-unit>
+            <trans-unit id="VVwBJhz">
+                <source>description.guided_step_pilot_agent_card</source>
+                <target>Kortin vaiheet kertovat, mitä on tehtävä; osassa niistä nimetään koneen toiminto.</target>
+            </trans-unit>
+            <trans-unit id="L9cw6vK">
+                <source>description.guided_step_pilot_agent_feedback</source>
+                <target>Agentti pyytää kortissa, mitä siltä puuttuu: vastaa siihen ja anna vastaus sitten koneelle.</target>
+            </trans-unit>
+            <trans-unit id="V9u0XmA">
+                <source>description.guided_step_pilot_agent_open</source>
+                <target>Työtilat, kortit ja niiden vaiheet, jotka ovat ihmisten ja agenttien yhteisiä.</target>
+            </trans-unit>
+            <trans-unit id="E7Sed7G">
+                <source>description.guided_step_pilot_agent_run</source>
+                <target>Työtilaa palvelevan koneen runner käynnistää agentin siinä.</target>
+            </trans-unit>
+            <trans-unit id="_Yo8MfV">
+                <source>description.guided_step_pilot_agent_space</source>
+                <target>Projektin työtila vasemmassa sarakkeessa.</target>
+            </trans-unit>
+            <trans-unit id="G9tvpkI">
+                <source>description.guided_step_pilot_agent_watch</source>
+                <target>Agentti merkitsee tehdyksi jokaisen vaiheen, jonka se saa valmiiksi, ja kommentoi tekemäänsä; jos se tarvitsee päätöksen, tiedoston tai sisältöä, kortti siirtyy tilaan ”Täydennettävä” ja tarve kirjataan vaiheen alle.</target>
+            </trans-unit>
+            <trans-unit id="8JQiTTn">
+                <source>description.guided_step_pilot_card_close</source>
+                <target>Valintamerkki merkitsee kortin tehdyksi, rasti hylkää sen poistamatta; kumpikin taittuu avoimien korttien alle, mistä nuoli palauttaa sen tehtäväksi.</target>
+            </trans-unit>
+            <trans-unit id="zdD6ooE">
+                <source>description.guided_step_pilot_card_move</source>
+                <target>Kun kortti on avattu, ”Toinen työtila” siirtää sen toiseen työtilaan. Tästä on hyötyä puhelimessa, jossa työtilojen saraketta ei näy.</target>
+            </trans-unit>
+            <trans-unit id="LDz0SQV">
+                <source>description.guided_step_pilot_card_new</source>
+                <target>Välilehden + lisää kortin kyseiseen kokoelmaan.</target>
+            </trans-unit>
+            <trans-unit id="A03AyHZ">
+                <source>description.guided_step_pilot_card_note</source>
+                <target>Otsikon alla valinnainen kuvaus markdown-muodossa; se näkyy kortin otsikon alla.</target>
+            </trans-unit>
+            <trans-unit id="z5wlNJ.">
+                <source>description.guided_step_pilot_card_open</source>
+                <target>Koontinäyttö: ensin myöhässä olevat kortit, sitten tulevat päivät.</target>
+            </trans-unit>
+            <trans-unit id="6nVVwTf">
+                <source>description.guided_step_pilot_card_space</source>
+                <target>Napsauta vasemmasta sarakkeesta työtilaa, johon kortti kuuluu.</target>
+            </trans-unit>
+            <trans-unit id="J.F6Dq_">
+                <source>description.guided_step_pilot_card_title</source>
+                <target>Ensin otsikko yhdelle riville; Enter lisää kortin heti, ja sitä ennen alle voi kirjoittaa kuvauksen.</target>
+            </trans-unit>
+            <trans-unit id="sGtWI89">
+                <source>description.guided_step_pilot_credits_api_key</source>
+                <target>Tilisi avain tässä palvelussa. Se säilytetään salattuna eikä sitä koskaan näytetä uudelleen; jos kenttä jätetään tyhjäksi, tallennettu avain säilyy. Expo pyytää lisäksi tilin nimen.</target>
+            </trans-unit>
+            <trans-unit id="G20BlDr">
+                <source>description.guided_step_pilot_credits_dashboard</source>
+                <target>Vasemmassa yläkulmassa oleva nimi Pilot vie sinne takaisin.</target>
+            </trans-unit>
+            <trans-unit id="lGuPaul">
+                <source>description.guided_step_pilot_credits_done</source>
+                <target>Krediitti lisätään koontinäytön alkuun.</target>
+            </trans-unit>
+            <trans-unit id="N85NjXI">
+                <source>description.guided_step_pilot_credits_key</source>
+                <target>Pieniä kirjaimia, numeroita ja väliviivoja; tähän avaimeen vaiheen kustannus viittaa.</target>
+            </trans-unit>
+            <trans-unit id="UmjuWy0">
+                <source>description.guided_step_pilot_credits_label</source>
+                <target>Koontinäytössä näkyvä nimi: ”Verkkohotelli”.</target>
+            </trans-unit>
+            <trans-unit id="6ccgsB6">
+                <source>description.guided_step_pilot_credits_open</source>
+                <target>Krediitit löytyvät asetuksista.</target>
+            </trans-unit>
+            <trans-unit id="co8a7N_">
+                <source>description.guided_step_pilot_credits_outlook</source>
+                <target>Krediitin reunus muuttuu oranssiksi, kun uusiutumista edeltävästä kuukaudesta on kulunut puolet, ja punaiseksi viimeisellä viikolla, jos krediittiä on jäljellä; alla ovat myöhemmät kortit, joihin sen voisi käyttää, sekä se, mitä sitä ennen on tehtävä.</target>
+            </trans-unit>
+            <trans-unit id="ISH1E0_">
+                <source>description.guided_step_pilot_credits_provider</source>
+                <target>Luettava palvelu antaa saldonsa API:n kautta tilisi avaimella; jos kenttä on tyhjä, saldo syötetään käsin.</target>
+            </trans-unit>
+            <trans-unit id="lrsQc8u">
+                <source>description.guided_step_pilot_credits_refresh</source>
+                <target>Lukee luettavat palvelut heti uudelleen; käsin syötettävät korjataan omassa kentässään.</target>
+            </trans-unit>
+            <trans-unit id="mcIQbDd">
+                <source>description.guided_step_pilot_credits_remaining</source>
+                <target>Jäljellä oleva määrä; luettava palvelu korvaa sen jokaisella lukukerralla.</target>
+            </trans-unit>
+            <trans-unit id="DE9JdQx">
+                <source>description.guided_step_pilot_machine_done</source>
+                <target>Koneen pääsytunniste näytetään vain kerran: kirjoita se koneen Pilot-kansion tiedostoon secrets.yaml.</target>
+            </trans-unit>
+            <trans-unit id="pdfYjbv">
+                <source>description.guided_step_pilot_machine_name</source>
+                <target>Tietokone tai palvelin, jossa se toimii: ”kone-1”.</target>
+            </trans-unit>
+            <trans-unit id="BO4vLYX">
+                <source>description.guided_step_pilot_machine_open</source>
+                <target>Koneet löytyvät asetuksista.</target>
+            </trans-unit>
+            <trans-unit id="Mg.voMB">
+                <source>description.guided_step_pilot_machine_parallel</source>
+                <target>Montako ajoa se ottaa samanaikaisesti, oletuksena 1.</target>
+            </trans-unit>
+            <trans-unit id="zmGlAvo">
+                <source>description.guided_step_pilot_machine_projects</source>
+                <target>Se ottaa vain tässä valittujen työtilojen kortteja.</target>
+            </trans-unit>
+            <trans-unit id="Rd__R08">
+                <source>description.guided_step_pilot_number_archive</source>
+                <target>Viite, jota ei enää tarvita, arkistoidaan sen omalla sivulla: se poistuu työtilan laatoista ja taittuu kohtaan ”Arkistoidut”, siihen viittaavat kortit säilyttävät sen, ja agentti voi yhä lukea sen numeron perusteella.</target>
+            </trans-unit>
+            <trans-unit id="suU7fru">
+                <source>description.guided_step_pilot_number_card</source>
+                <target>Kortin laatassa näkyy sen numero; napsauttaminen avaa kortin sivun päälle.</target>
+            </trans-unit>
+            <trans-unit id="uMRevR5">
+                <source>description.guided_step_pilot_number_collection</source>
+                <target>Valitse viitteen sivulla yksi tai useampi kokoelma: sen laatta näkyy kunkin kokoelman välilehdellä korttien alla. Ilman kokoelmaa se jää työtilan sivun alaosaan.</target>
+            </trans-unit>
+            <trans-unit id="06e0IzC">
+                <source>description.guided_step_pilot_number_line</source>
+                <target>Jokaisella vaiheella ja kommentilla on ruutunsa vasemmalla puolella numero, joka säilyy paikasta riippumatta; napsauttaminen kopioi sen yhdessä kortin numeron kanssa.</target>
+            </trans-unit>
+            <trans-unit id="Gu7fqUb">
+                <source>description.guided_step_pilot_number_next</source>
+                <target>Kortin yläosan nuolilla, näppäimillä ← → tai sormella pyyhkäisemällä siirrytään sivun viereiseen korttiin sulkematta korttia.</target>
+            </trans-unit>
+            <trans-unit id="vqCn_pw">
+                <source>description.guided_step_pilot_number_number</source>
+                <target>Otsikon yläpuolella olevan numeron napsauttaminen kopioi sen, valmiina liitettäväksi agentille.</target>
+            </trans-unit>
+            <trans-unit id="QecVcCh">
+                <source>description.guided_step_pilot_number_open</source>
+                <target>Koontinäyttö: ensin myöhässä olevat kortit, sitten tulevat päivät.</target>
+            </trans-unit>
+            <trans-unit id="jkelm0i">
+                <source>description.guided_step_pilot_number_reference</source>
+                <target>Myös viitteellä on numero samasta sarjasta kuin korteilla. Se näkyy viitteen laatassa ja sivun yläosassa, jossa napsauttaminen kopioi sen; agentti lukee viitteen yhtä hyvin tämän numeron kuin slugin perusteella.</target>
+            </trans-unit>
+            <trans-unit id="R2_PFTN">
+                <source>description.guided_step_pilot_number_space</source>
+                <target>Napsauta kortin työtilaa vasemmassa sarakkeessa.</target>
+            </trans-unit>
+            <trans-unit id="sbnSf8Z">
+                <source>description.guided_step_pilot_run_action</source>
+                <target>Napsauta vaiheen tekstiä: sen rivillä nimetään koneen toiminto ja sen parametrit muodossa nimi=arvo; nimi=arvo. Mallista luodussa kortissa mallin vaihetta muutetaan mallissa, ja kortissa sen voi vain merkitä tehdyksi.</target>
+            </trans-unit>
+            <trans-unit id="TdWIM_A">
+                <source>description.guided_step_pilot_run_card</source>
+                <target>Kortti, jonka jossakin vaiheessa nimetään koneen toiminto.</target>
+            </trans-unit>
+            <trans-unit id="4ls75K7">
+                <source>description.guided_step_pilot_run_feedback</source>
+                <target>Ajon jälkeen avoimet kommentit lähtevät takaisin koneelle, kaikki tai vain yhdestä lähteestä tulleet, samalla tai toisella toiminnolla, ja kone merkitsee käsittelemänsä tehdyiksi; kävijän viesti odottaa ensin hyväksyntää.</target>
+            </trans-unit>
+            <trans-unit id="c67Awuv">
+                <source>description.guided_step_pilot_run_finished</source>
+                <target>Kun vaihe on valmis, se siirtyy viime päivinä valmistuneiden vaiheiden joukkoon, jotka on taitettu käynnissä olevien ajojen alle koontinäytössä ja työtilan sivulla.</target>
+            </trans-unit>
+            <trans-unit id="L1DCfzO">
+                <source>description.guided_step_pilot_run_open</source>
+                <target>Koontinäyttö: käynnissä olevat ajot ensimmäisinä.</target>
+            </trans-unit>
+            <trans-unit id="N5bCdjQ">
+                <source>description.guided_step_pilot_run_run</source>
+                <target>Painikkeessa ▶ on toiminnon nimi; se odottaa, että vaiheet, joista se riippuu, on merkitty tehdyiksi. Jonossa olevaa ajoa voi vetää ylemmäs tai alemmas luettelossa ”Käynnissä”. Epäonnistunut tai odottava tulos poistetaan sen merkinnän vieressä olevalla rastilla, ja vaihe jää käynnistettäväksi.</target>
+            </trans-unit>
+            <trans-unit id="h1b53wk">
+                <source>description.guided_step_pilot_run_space</source>
+                <target>Napsauta kortin työtilaa vasemmassa sarakkeessa.</target>
+            </trans-unit>
+            <trans-unit id="XM7OH2q">
+                <source>description.guided_step_pilot_search_ask</source>
+                <target>Sarakkeen yläosan painike Donovan tai millä tahansa sivulla Ctrl+K avaa sen paneelin oikealle: se vastaa muutamalla lauseella niiden korttien ja aineistojen perusteella, jotka sinä näet, ja antaa linkit niihin.</target>
+            </trans-unit>
+            <trans-unit id="XHbWEA5">
+                <source>description.guided_step_pilot_search_open</source>
+                <target>Haku on koontinäytön yläosassa, samoin kuin jokaisessa työtilassa.</target>
+            </trans-unit>
+            <trans-unit id="DgZLF4D">
+                <source>description.guided_step_pilot_search_words</source>
+                <target>Muutama sana tai kortin numero: löytyneet kortit, valmiitkin, ilmestyvät alle kirjoittaessasi.</target>
+            </trans-unit>
+            <trans-unit id="oP7XhMF">
+                <source>description.guided_step_pilot_space_color</source>
+                <target>Työtilan kortit saavat tämän sävyn, jotta jokaisen työtilan tunnistaa yhdellä silmäyksellä.</target>
+            </trans-unit>
+            <trans-unit id="iRbF2W8">
+                <source>description.guided_step_pilot_space_done</source>
+                <target>Se ilmestyy työtilojen sarakkeeseen, valmiina ensimmäisiä korttejaan ja jäseniään varten.</target>
+            </trans-unit>
+            <trans-unit id="MpXvr8p">
+                <source>description.guided_step_pilot_space_name</source>
+                <target>Työtilojen sarakkeessa näkyvä nimi: ”Luettelo”.</target>
+            </trans-unit>
+            <trans-unit id="wEhQKhE">
+                <source>description.guided_step_pilot_space_open</source>
+                <target>Lomake, jolla uusi työtila luodaan; se avautuu työtilojen vieressä olevasta merkistä +.</target>
+            </trans-unit>
+            <trans-unit id="wHq9086">
+                <source>description.guided_step_pilot_space_slug</source>
+                <target>Työtilan osoitteen viimeinen sana pienin kirjaimin, numeroin ja väliviivoin: ”luettelo”.</target>
+            </trans-unit>
+            <trans-unit id="OVIWmy1">
+                <source>description.guided_step_pilot_steps_card</source>
+                <target>Kortin laatan napsauttaminen avaa sen sivun päälle.</target>
+            </trans-unit>
+            <trans-unit id="KzUXmuv">
+                <source>description.guided_step_pilot_steps_due</source>
+                <target>Vaiheen kalenteri antaa sille päivän: kortti nousee koontinäyttöön sinä päivänä ilman omaa päivämäärää.</target>
+            </trans-unit>
+            <trans-unit id="PGIQxDL">
+                <source>description.guided_step_pilot_steps_edit</source>
+                <target>Vaiheen kaksoisnapsauttaminen muokkaa sen tekstiä, ryhmää ja koneen toimintoa; pitkä painallus sormella kopioi sen, ja jos sormea vedetään, vaihe siirtyy muiden vaiheiden joukossa, jopa toiseen ryhmään, johon se silloin liittyy.</target>
+            </trans-unit>
+            <trans-unit id="rlwMvLX">
+                <source>description.guided_step_pilot_steps_feedback</source>
+                <target>Korjaus tai idea vaiheiden jälkeen; kenttään voi tarvittaessa liittää enintään kolme kuvakaappausta. Alussa olevat, jo tehdyiksi merkityt taittuvat yhden otsikon alle.</target>
+            </trans-unit>
+            <trans-unit id="0QvzaYX">
+                <source>description.guided_step_pilot_steps_fold</source>
+                <target>Kun vaiheet muodostavat useita ryhmiä, yksi napsautus taittaa kokonaan tehdyt ryhmät ja jättää keskeneräiset auki, ja toinen avaa ne kaikki.</target>
+            </trans-unit>
+            <trans-unit id="1R_YjfF">
+                <source>description.guided_step_pilot_steps_group</source>
+                <target>Ryhmän nimen vieressä yksi kuvake purkaa ryhmän ja säilyttää sen vaiheet, roskakori taas poistaa ryhmän vaiheineen vahvistuksen jälkeen.</target>
+            </trans-unit>
+            <trans-unit id="kXHyi5f">
+                <source>description.guided_step_pilot_steps_open</source>
+                <target>Koontinäyttö: ensin myöhässä olevat kortit, sitten tulevat päivät.</target>
+            </trans-unit>
+            <trans-unit id="wK67Y4v">
+                <source>description.guided_step_pilot_steps_relaunch</source>
+                <target>Uudelleenkäytettävän kortin sivulla heti, kun yksikin vaihe on merkitty tehdyksi: tämä painike poistaa vaiheiden merkinnät, ottaa käyttöön mallin vaiheet, säilyttää kommentit ja siirtää kortin päivämäärän seuraavaan kuukauteen.</target>
+            </trans-unit>
+            <trans-unit id="ARWAGGA">
+                <source>description.guided_step_pilot_steps_space</source>
+                <target>Napsauta kortin työtilaa vasemmassa sarakkeessa.</target>
+            </trans-unit>
+            <trans-unit id="_D0Y6Dk">
+                <source>description.guided_step_pilot_steps_step</source>
+                <target>Yksi rivi vaihetta kohden, sijoitettuna kortin ryhmään tai uuteen ryhmään viereisellä kentällä Ryhmä. Mukaan voi liittää enintään kolme kuvakaappausta kuvapainikkeella tai suoraan kenttään. Kun napsautat vaiheen tekstiä, voit nimetä siihen koneen toiminnon, joka käynnistetään sen painikkeella, ja antaa toiminnon tarvitsemat arvot; mistään muualta toimintoja ei käynnistetä. Mallia seuraavassa kortissa vaiheet tulevat mallista.</target>
+            </trans-unit>
+            <trans-unit id="ko9pEDa">
+                <source>description.guided_step_pilot_steps_tostep</source>
+                <target>Kommentti vaihtaa paikkaa muiden joukossa, kun sitä vedetään kahvasta tai pitkällä painalluksella sormella; vaiheiden päälle pudotettuna siitä tulee niistä viimeinen, ja sen kuvakaappaukset säilyvät.</target>
+            </trans-unit>
+            <trans-unit id="IIwzwob">
+                <source>description.guided_step_pilot_template_done</source>
+                <target>Valitut työtilat tarjoavat mallia heti tallentamisen jälkeen.</target>
+            </trans-unit>
+            <trans-unit id="XA3m7pk">
+                <source>description.guided_step_pilot_template_name</source>
+                <target>Työtilojen sivulla näkyvä nimi: ”Julkaisu verkkoon”.</target>
+            </trans-unit>
+            <trans-unit id="rxxfXr_">
+                <source>description.guided_step_pilot_template_open</source>
+                <target>Suunnitelmamallit löytyvät asetuksista.</target>
+            </trans-unit>
+            <trans-unit id="eBCo4zE">
+                <source>description.guided_step_pilot_template_projects</source>
+                <target>Valittujen työtilojen sivu tarjoaa tätä mallia.</target>
+            </trans-unit>
+            <trans-unit id="VGb7YMw">
+                <source>description.guided_step_pilot_template_steps</source>
+                <target>Yksi rivi vaihetta kohden, poistettavissa tai siirrettävissä paikan päällä; krediittiä käyttävässä vaiheessa on sen kustannus, joka siirtyy kortteihin.</target>
+            </trans-unit>
+            <trans-unit id="PJqu.Nl">
+                <source>flash.credit_unread</source>
+                <target>Saldoa ei voitu lukea: tarkista API-avain ja tili, syy on lokissa.</target>
+            </trans-unit>
+            <trans-unit id="gwAgrca">
+                <source>flash.credits_refreshed</source>
+                <target>Krediittien saldot ovat ajan tasalla.</target>
+            </trans-unit>
+            <trans-unit id="Eah7mrY">
+                <source>flash.machine_created</source>
+                <target>Kone lisätty. Sen pääsytunniste, joka näytetään vain tämän kerran: %token%</target>
+            </trans-unit>
+            <trans-unit id="r90BtJm">
+                <source>flow.checklist_full</source>
+                <target>Vaiheita ja kommentteja voi olla kortissa enintään %max%.</target>
+            </trans-unit>
+            <trans-unit id="pO0Jasn">
+                <source>flow.feedback_images_full</source>
+                <target>Kuvakaappauksia voi olla vaiheessa tai kommentissa enintään %max%.</target>
+            </trans-unit>
+            <trans-unit id="fTDLbj6">
+                <source>flow.feedback_none</source>
+                <target>Ei avoimia kommentteja annettavaksi koneelle.</target>
+            </trans-unit>
+            <trans-unit id="4OwrGBl">
+                <source>flow.feedback_unaccepted</source>
+                <target>Hyväksy ensin tämä kävijän viesti, vasta sitten siitä voi tehdä vaiheen.</target>
+            </trans-unit>
+            <trans-unit id="Kkrj897">
+                <source>flow.file_refused</source>
+                <target>Tiedosto hylätty.</target>
+            </trans-unit>
+            <trans-unit id=".jWR1dM">
+                <source>flow.group_running</source>
+                <target>Tämän ryhmän vaihe on käynnissä koneella: pysäytä se ensin.</target>
+            </trans-unit>
+            <trans-unit id="nU4eMAs">
+                <source>flow.not_held</source>
+                <target>Tämä toiminto ei ole enää tämän koneen hallussa.</target>
+            </trans-unit>
+            <trans-unit id="xUcdrDB">
+                <source>flow.not_now</source>
+                <target>Tämä ei ole nyt mahdollista tälle kortille.</target>
+            </trans-unit>
+            <trans-unit id="XHUHvDO">
+                <source>flow.not_offered</source>
+                <target>Tätä toimintoa ei tarjota tämän kortin työtilalle.</target>
+            </trans-unit>
+            <trans-unit id="twd7VSI">
+                <source>flow.template_steps</source>
+                <target>Tämän kortin vaiheet tulevat sen mallista: lisää ne malliin.</target>
+            </trans-unit>
+            <trans-unit id="Kf88JWX">
+                <source>flow.unknown_status</source>
+                <target>Tuntematon lopputila.</target>
+            </trans-unit>
+            <trans-unit id="RrCJ_J6">
+                <source>label.abandon</source>
+                <target>Hylkää poistamatta</target>
+            </trans-unit>
+            <trans-unit id="96NzN4A">
+                <source>label.abandoned_cards</source>
+                <target>Hylätyt (%count%)</target>
+            </trans-unit>
+            <trans-unit id="di5qwlX">
+                <source>label.abandoned_failed</source>
+                <target>Hylättyjä kortteja ei voitu ladata: yritä uudelleen sulkemalla ja avaamalla kohta.</target>
+            </trans-unit>
+            <trans-unit id="5ZMPsA1">
+                <source>label.action</source>
+                <target>Toiminto</target>
+            </trans-unit>
+            <trans-unit id="niB3CEw">
+                <source>label.action_key</source>
+                <target>Avain</target>
+            </trans-unit>
+            <trans-unit id="9AC8jW0">
+                <source>label.action_label</source>
+                <target>Teksti</target>
+            </trans-unit>
+            <trans-unit id="YDD2CRE">
+                <source>label.action_params</source>
+                <target>Parametrit</target>
+            </trans-unit>
+            <trans-unit id="n7uNUhj">
+                <source>label.actions</source>
+                <target>Toiminnot</target>
+            </trans-unit>
+            <trans-unit id="I2bUVfT">
+                <source>label.ai_share</source>
+                <target>Jaa tekoälylle: kopioi vaiheen ja sen kortin</target>
+            </trans-unit>
+            <trans-unit id="2CZvXot">
+                <source>label.ai_task</source>
+                <target>Tässä on Pilotin korttini markdown-muodossa. Annan sinulle tehtäväksi: ”%step%”. Keskustellaan siitä ennen toteutusta.</target>
+            </trans-unit>
+            <trans-unit id="JHlt3eL">
+                <source>label.ask</source>
+                <target>Kysy avustajalta %name%</target>
+            </trans-unit>
+            <trans-unit id="zOnttFU">
+                <source>label.ask_clear</source>
+                <target>Tyhjennä</target>
+            </trans-unit>
+            <trans-unit id="AnLN17t">
+                <source>label.ask_failed</source>
+                <target>Avustaja %name% ei voinut vastata, yritä myöhemmin uudelleen.</target>
+            </trans-unit>
+            <trans-unit id="xcRTUGq">
+                <source>label.ask_not_found</source>
+                <target>Mikään kortti tai aineisto ei näytä käsittelevän tätä.</target>
+            </trans-unit>
+            <trans-unit id="JTLxFmv">
+                <source>label.ask_pending</source>
+                <target>Avustaja %name% lukee kortteja…</target>
+            </trans-unit>
+            <trans-unit id="sVCvBIf">
+                <source>label.ask_placeholder</source>
+                <target>Kysymyksesi, esimerkiksi: mitä varmuuskopioinnista päätettiin?</target>
+            </trans-unit>
+            <trans-unit id="_gtUSxr">
+                <source>label.ask_send</source>
+                <target>Kysy</target>
+            </trans-unit>
+            <trans-unit id="owG9XLV">
+                <source>label.assignee_add</source>
+                <target>Anna tehtäväksi…</target>
+            </trans-unit>
+            <trans-unit id="g7a95LM">
+                <source>label.assignee_remove</source>
+                <target>Ota takaisin</target>
+            </trans-unit>
+            <trans-unit id="qYmYP6E">
+                <source>label.assignees</source>
+                <target>Tekijät</target>
+            </trans-unit>
+            <trans-unit id="57xRhuS">
+                <source>label.back_office</source>
+                <target>Ylläpito</target>
+            </trans-unit>
+            <trans-unit id="CkGng16">
+                <source>label.card</source>
+                <target>Kortti</target>
+            </trans-unit>
+            <trans-unit id="DKY562D">
+                <source>label.card_add</source>
+                <target>Lisää kortti</target>
+            </trans-unit>
+            <trans-unit id="NTxa_UW">
+                <source>label.card_collection</source>
+                <target>Kokoelma</target>
+            </trans-unit>
+            <trans-unit id="98VBR90">
+                <source>label.card_copy_suffix</source>
+                <target> (kopio)</target>
+            </trans-unit>
+            <trans-unit id="vLfhOWW">
+                <source>label.card_delete</source>
+                <target>Poista pysyvästi</target>
+            </trans-unit>
+            <trans-unit id="hFdwawk">
+                <source>label.card_doc</source>
+                <target>Tuotenumero</target>
+            </trans-unit>
+            <trans-unit id="e.l.EFj">
+                <source>label.card_doc_named</source>
+                <target>Viite: %title%</target>
+            </trans-unit>
+            <trans-unit id="DMWSP2p">
+                <source>label.card_doc_new</source>
+                <target>Tai uusi viite</target>
+            </trans-unit>
+            <trans-unit id="RnONm4c">
+                <source>label.card_doc_none</source>
+                <target>Ei mitään</target>
+            </trans-unit>
+            <trans-unit id="eheeGW.">
+                <source>label.card_duplicate</source>
+                <target>Monista kortti</target>
+            </trans-unit>
+            <trans-unit id="lnR41eV">
+                <source>label.card_edit</source>
+                <target>Muokkaa napsauttamalla</target>
+            </trans-unit>
+            <trans-unit id="tFRp2eT">
+                <source>label.card_from_template</source>
+                <target>Luotu mallista</target>
+            </trans-unit>
+            <trans-unit id="2XhdAom">
+                <source>label.card_image_download</source>
+                <target>Lataa kuva</target>
+            </trans-unit>
+            <trans-unit id="Er0XSd4">
+                <source>label.card_image_refused</source>
+                <target>Kuva hylätty: PNG, JPEG, WebP tai GIF, enintään 10 Mt</target>
+            </trans-unit>
+            <trans-unit id="n.lwuTA">
+                <source>label.card_image_remove</source>
+                <target>Poista kuva</target>
+            </trans-unit>
+            <trans-unit id="Sxn09dr">
+                <source>label.card_image_send</source>
+                <target>Lähetä kuva</target>
+            </trans-unit>
+            <trans-unit id="rrSViRK">
+                <source>label.card_kept_open</source>
+                <target>Kaikki tehty</target>
+            </trans-unit>
+            <trans-unit id="6x0Kr65">
+                <source>label.card_link_none</source>
+                <target>ei mitään</target>
+            </trans-unit>
+            <trans-unit id="G4SxRNZ">
+                <source>label.card_move</source>
+                <target>Siirrä kortti tähän työtilaan vetämällä se tähän</target>
+            </trans-unit>
+            <trans-unit id="dQc5Dgv">
+                <source>label.card_move_plan</source>
+                <target>Suunnitelman kortti pysyy suunnitelmansa työtilassa.</target>
+            </trans-unit>
+            <trans-unit id="khFgztr">
+                <source>label.card_move_space</source>
+                <target>Toinen työtila</target>
+            </trans-unit>
+            <trans-unit id="tHxpxtn">
+                <source>label.card_new</source>
+                <target>Uusi kortti</target>
+            </trans-unit>
+            <trans-unit id="i7Lm51k">
+                <source>label.card_next</source>
+                <target>Seuraava kortti</target>
+            </trans-unit>
+            <trans-unit id="k5QpgJF">
+                <source>label.card_no_collection</source>
+                <target>Ei kokoelmaa</target>
+            </trans-unit>
+            <trans-unit id="xkhswWQ">
+                <source>label.card_note</source>
+                <target>Huomautus</target>
+            </trans-unit>
+            <trans-unit id="GfsO0sW">
+                <source>label.card_number</source>
+                <target>Kortti nro %id%</target>
+            </trans-unit>
+            <trans-unit id="pVlD.Px">
+                <source>label.card_number_copy</source>
+                <target>Kopioi kortin numero</target>
+            </trans-unit>
+            <trans-unit id="p23QvIf">
+                <source>label.card_number_short</source>
+                <target>nro %id%</target>
+            </trans-unit>
+            <trans-unit id="_6mVmAQ">
+                <source>label.card_open_failed</source>
+                <target>Korttia ei voitu avata, yritä uudelleen.</target>
+            </trans-unit>
+            <trans-unit id="mRnVWm0">
+                <source>label.card_previous</source>
+                <target>Edellinen kortti</target>
+            </trans-unit>
+            <trans-unit id="sAUBZPH">
+                <source>label.card_relaunch</source>
+                <target>Aloita kortin uusi kierros</target>
+            </trans-unit>
+            <trans-unit id="vaqVCcB">
+                <source>label.card_result</source>
+                <target>Tulos</target>
+            </trans-unit>
+            <trans-unit id="p5RuA6w">
+                <source>label.card_save</source>
+                <target>Tallenna</target>
+            </trans-unit>
+            <trans-unit id="maqr1hn">
+                <source>label.card_source</source>
+                <target>Lähde</target>
+            </trans-unit>
+            <trans-unit id="C5rhOEU">
+                <source>label.card_template</source>
+                <target>Malli: %name%</target>
+            </trans-unit>
+            <trans-unit id="iQQCggk">
+                <source>label.card_title</source>
+                <target>Otsikko</target>
+            </trans-unit>
+            <trans-unit id="F0j36T8">
+                <source>label.card_waiting_on</source>
+                <target>Odottaa</target>
+            </trans-unit>
+            <trans-unit id="gTzWFQi">
+                <source>label.cards</source>
+                <target>Kortit</target>
+            </trans-unit>
+            <trans-unit id="fGzpfhk">
+                <source>label.cards_empty</source>
+                <target>Ei avoimia kortteja.</target>
+            </trans-unit>
+            <trans-unit id="tLi5IjH">
+                <source>label.cards_other</source>
+                <target>Muut kortit</target>
+            </trans-unit>
+            <trans-unit id="CzzpYWY">
+                <source>label.close</source>
+                <target>Sulje</target>
+            </trans-unit>
+            <trans-unit id="NSQw_sk">
+                <source>label.collection_add</source>
+                <target>Lisää kokoelma</target>
+            </trans-unit>
+            <trans-unit id="VAGMuKU">
+                <source>label.collection_delete</source>
+                <target>Poista kokoelma</target>
+            </trans-unit>
+            <trans-unit id="5zdo.WF">
+                <source>label.collection_edit</source>
+                <target>Määritä kokoelman asetukset</target>
+            </trans-unit>
+            <trans-unit id="nFdnL3O">
+                <source>label.collection_item</source>
+                <target>Kortista käytettävä sana</target>
+            </trans-unit>
+            <trans-unit id="2vnj0cT">
+                <source>label.collection_last</source>
+                <target>Työtilan viimeistä kokoelmaa ei voi poistaa, jos työtilassa on kortteja</target>
+            </trans-unit>
+            <trans-unit id="4MUXFHW">
+                <source>label.collection_name</source>
+                <target>Nimi</target>
+            </trans-unit>
+            <trans-unit id="NpddxIf">
+                <source>label.collection_new</source>
+                <target>Uusi kokoelma</target>
+            </trans-unit>
+            <trans-unit id="WMcLcWS">
+                <source>label.collection_no_template</source>
+                <target>Ei mallia</target>
+            </trans-unit>
+            <trans-unit id="buOuU07">
+                <source>label.collection_rename</source>
+                <target>Nimeä uudelleen kaksoisnapsauttamalla, siirrä vetämällä</target>
+            </trans-unit>
+            <trans-unit id="S8E1ra0">
+                <source>label.collection_save</source>
+                <target>Tallenna</target>
+            </trans-unit>
+            <trans-unit id="v42xtYM">
+                <source>label.collection_sheets</source>
+                <target>Kortit tietokortteina</target>
+            </trans-unit>
+            <trans-unit id="VOWzvE_">
+                <source>label.confirm_cancel</source>
+                <target>Peruuta</target>
+            </trans-unit>
+            <trans-unit id="6hLfgx2">
+                <source>label.confirm_delete</source>
+                <target>Poista</target>
+            </trans-unit>
+            <trans-unit id="DF8FNIH">
+                <source>label.confirm_title</source>
+                <target>Haluatko varmasti poistaa?</target>
+            </trans-unit>
+            <trans-unit id="Deu35w3">
+                <source>label.credit</source>
+                <target>Krediitti</target>
+            </trans-unit>
+            <trans-unit id="RUFtIep">
+                <source>label.credit_account</source>
+                <target>Tili</target>
+            </trans-unit>
+            <trans-unit id="W6sEXrP">
+                <source>label.credit_api_key</source>
+                <target>API-avain</target>
+            </trans-unit>
+            <trans-unit id="d0bfqTK">
+                <source>label.credit_by_hand</source>
+                <target>Käsin syötettävä</target>
+            </trans-unit>
+            <trans-unit id="TIK_l8.">
+                <source>label.credit_key</source>
+                <target>Avain</target>
+            </trans-unit>
+            <trans-unit id="n4wGtiv">
+                <source>label.credit_label</source>
+                <target>Palvelu</target>
+            </trans-unit>
+            <trans-unit id="qDNOXCO">
+                <source>label.credit_left</source>
+                <target>jäljellä %left%</target>
+            </trans-unit>
+            <trans-unit id="qXkHHzi">
+                <source>label.credit_monthly</source>
+                <target>Kuukausibudjetti</target>
+            </trans-unit>
+            <trans-unit id="PuOgz_o">
+                <source>label.credit_note</source>
+                <target>Huomautus</target>
+            </trans-unit>
+            <trans-unit id="uFY41LC">
+                <source>label.credit_provider</source>
+                <target>Luettava palvelu</target>
+            </trans-unit>
+            <trans-unit id="jb3aExt">
+                <source>label.credit_remaining</source>
+                <target>Jäljellä</target>
+            </trans-unit>
+            <trans-unit id="WYxhn8j">
+                <source>label.credit_renews</source>
+                <target>Uusiutuminen</target>
+            </trans-unit>
+            <trans-unit id="M8WJB8n">
+                <source>label.credit_renews_on</source>
+                <target>Uusiutuu %date%</target>
+            </trans-unit>
+            <trans-unit id="50KBNbF">
+                <source>label.credit_save</source>
+                <target>Tallenna saldo</target>
+            </trans-unit>
+            <trans-unit id="DYbDizo">
+                <source>label.credit_total</source>
+                <target>Yhteensä</target>
+            </trans-unit>
+            <trans-unit id="wpPSoiI">
+                <source>label.credit_type_in</source>
+                <target>Saldo</target>
+            </trans-unit>
+            <trans-unit id="BtktdRf">
+                <source>label.credit_unit</source>
+                <target>Yksikkö</target>
+            </trans-unit>
+            <trans-unit id="KJcEKeo">
+                <source>label.credit_updated</source>
+                <target>Päivitetty</target>
+            </trans-unit>
+            <trans-unit id="efSspGE">
+                <source>label.credits</source>
+                <target>Krediitit</target>
+            </trans-unit>
+            <trans-unit id="Y8lj63W">
+                <source>label.credits_refresh</source>
+                <target>Päivitä saldot</target>
+            </trans-unit>
+            <trans-unit id="JLzQxa3">
+                <source>label.demo_action_audio</source>
+                <target>Äänitä puhe</target>
+            </trans-unit>
+            <trans-unit id="N86zpT2">
+                <source>label.demo_action_export</source>
+                <target>Vie tietokortit</target>
+            </trans-unit>
+            <trans-unit id="csBlcAf">
+                <source>label.demo_action_files</source>
+                <target>Vie tiedostot</target>
+            </trans-unit>
+            <trans-unit id="DPleXq8">
+                <source>label.demo_action_layout</source>
+                <target>Taita sivuille</target>
+            </trans-unit>
+            <trans-unit id="kgz9845">
+                <source>label.demo_action_publish</source>
+                <target>Julkaise</target>
+            </trans-unit>
+            <trans-unit id="kUYOwKX">
+                <source>label.demo_action_report</source>
+                <target>Kokoa raportti</target>
+            </trans-unit>
+            <trans-unit id="f01lNDt">
+                <source>label.demo_action_shop</source>
+                <target>Aseta myyntiin</target>
+            </trans-unit>
+            <trans-unit id="w8P9WZl">
+                <source>label.demo_card_contact</source>
+                <target>Julkaise yhteydenottolomake</target>
+            </trans-unit>
+            <trans-unit id="wgRNw9b">
+                <source>label.demo_card_domain</source>
+                <target>Uusi verkkotunnus</target>
+            </trans-unit>
+            <trans-unit id="6QJe9Np">
+                <source>label.demo_card_edition</source>
+                <target>Julkaise item-1 englanniksi</target>
+            </trans-unit>
+            <trans-unit id="UZoRPYK">
+                <source>label.demo_card_export</source>
+                <target>Vie luettelo</target>
+            </trans-unit>
+            <trans-unit id="K.EPILm">
+                <source>label.demo_card_home</source>
+                <target>Kirjoita etusivu</target>
+            </trans-unit>
+            <trans-unit id="GWxgQ2q">
+                <source>label.demo_card_item_1</source>
+                <target>Kirjoita tietokortti item-1</target>
+            </trans-unit>
+            <trans-unit id="6aWWc0a">
+                <source>label.demo_card_item_2</source>
+                <target>Kirjoita tietokortti item-2</target>
+            </trans-unit>
+            <trans-unit id="HKTSbnB">
+                <source>label.demo_card_launch</source>
+                <target>Ilmoita julkaisusta</target>
+            </trans-unit>
+            <trans-unit id="w8PUE7X">
+                <source>label.demo_card_report</source>
+                <target>Viikkoraportti</target>
+            </trans-unit>
+            <trans-unit id="CMVRo5C">
+                <source>label.demo_card_theme</source>
+                <target>Valitse teeman värit</target>
+            </trans-unit>
+            <trans-unit id="S_enGLm">
+                <source>label.demo_collection_items</source>
+                <target>Tietokortit</target>
+            </trans-unit>
+            <trans-unit id="nAjtkV4">
+                <source>label.demo_collection_runs</source>
+                <target>Ajot</target>
+            </trans-unit>
+            <trans-unit id="HW0YDVO">
+                <source>label.demo_collection_tasks</source>
+                <target>Tehtävät</target>
+            </trans-unit>
+            <trans-unit id="e4XInNe">
+                <source>label.demo_credit_voice</source>
+                <target>Tekoälyääni</target>
+            </trans-unit>
+            <trans-unit id="tzZ1lsO">
+                <source>label.demo_doc_detail</source>
+                <target>## Suljetut
+
+- Valitse teeman värit
+
+## Myöhässä
+
+- Uusi verkkotunnus
+
+## Tulossa
+
+- Kirjoita etusivu
+- Julkaise yhteydenottolomake</target>
+            </trans-unit>
+            <trans-unit id="WALX8BE">
+                <source>label.demo_doc_summary</source>
+                <target>Tällä viikolla suljetut kortit, myöhässä olevat ja tulevat päivät.</target>
+            </trans-unit>
+            <trans-unit id="7suMHL2">
+                <source>label.demo_doc_title</source>
+                <target>Viikkoraportti</target>
+            </trans-unit>
+            <trans-unit id="4OICjkr">
+                <source>label.demo_feedback_photo</source>
+                <target>Lisää kuva tiimistä</target>
+            </trans-unit>
+            <trans-unit id="EvB6Vrm">
+                <source>label.demo_group_audio</source>
+                <target>Ääni</target>
+            </trans-unit>
+            <trans-unit id="O4Gl5AI">
+                <source>label.demo_group_content</source>
+                <target>Sisältö</target>
+            </trans-unit>
+            <trans-unit id="qJdVOkR">
+                <source>label.demo_group_publication</source>
+                <target>Julkaisu</target>
+            </trans-unit>
+            <trans-unit id="XB_jqSz">
+                <source>label.demo_group_shops</source>
+                <target>Kaupat</target>
+            </trans-unit>
+            <trans-unit id="YHr_AnY">
+                <source>label.demo_reference_detail</source>
+                <target>## Sävy
+
+- Lyhyitä lauseita
+
+## Värit
+
+- Syvä vihreä, vaalea tausta</target>
+            </trans-unit>
+            <trans-unit id="pFdlBGg">
+                <source>label.demo_reference_summary</source>
+                <target>Jokaisella sivulla noudatettavat sävy ja värit.</target>
+            </trans-unit>
+            <trans-unit id="dbg4Lhb">
+                <source>label.demo_reference_title</source>
+                <target>Sivuston tyyliohje</target>
+            </trans-unit>
+            <trans-unit id=".mk86Xh">
+                <source>label.demo_run_done</source>
+                <target>Raportti kirjoitettu</target>
+            </trans-unit>
+            <trans-unit id="Z47KkPl">
+                <source>label.demo_space_automation</source>
+                <target>Automaatio</target>
+            </trans-unit>
+            <trans-unit id="dN_zcUK">
+                <source>label.demo_space_catalog</source>
+                <target>Luettelo</target>
+            </trans-unit>
+            <trans-unit id="QeDMfOe">
+                <source>label.demo_space_site</source>
+                <target>Esittelysivusto</target>
+            </trans-unit>
+            <trans-unit id="B4aAk4l">
+                <source>label.demo_step_check</source>
+                <target>Tarkista vienti</target>
+            </trans-unit>
+            <trans-unit id="5aLrj9y">
+                <source>label.demo_step_description</source>
+                <target>Kuvaus</target>
+            </trans-unit>
+            <trans-unit id="3EcI.qM">
+                <source>label.demo_step_export</source>
+                <target>Vie tietokortit</target>
+            </trans-unit>
+            <trans-unit id="q3gGEuQ">
+                <source>label.demo_step_fields</source>
+                <target>Valitse kentät</target>
+            </trans-unit>
+            <trans-unit id="1sPBvcl">
+                <source>label.demo_step_files</source>
+                <target>Vie PDF ja EPUB</target>
+            </trans-unit>
+            <trans-unit id="2.VqRZJ">
+                <source>label.demo_step_gather</source>
+                <target>Kerää luvut</target>
+            </trans-unit>
+            <trans-unit id="Ekby9CI">
+                <source>label.demo_step_layout</source>
+                <target>Taita sivuille</target>
+            </trans-unit>
+            <trans-unit id="aV9OupL">
+                <source>label.demo_step_layout_check</source>
+                <target>Oikolue taitto</target>
+            </trans-unit>
+            <trans-unit id="WVqhQRz">
+                <source>label.demo_step_outline</source>
+                <target>Laadi sivun jäsennys</target>
+            </trans-unit>
+            <trans-unit id="czNepWK">
+                <source>label.demo_step_palette</source>
+                <target>Ehdota väripalettia</target>
+            </trans-unit>
+            <trans-unit id="wWprWhi">
+                <source>label.demo_step_photos</source>
+                <target>Valokuvat</target>
+            </trans-unit>
+            <trans-unit id="l8NkfKO">
+                <source>label.demo_step_podcast</source>
+                <target>Ajasta podcast-jakso</target>
+            </trans-unit>
+            <trans-unit id="ORWUYAm">
+                <source>label.demo_step_price</source>
+                <target>Hinta</target>
+            </trans-unit>
+            <trans-unit id="GyDCgUy">
+                <source>label.demo_step_print</source>
+                <target>Lähetä painoon</target>
+            </trans-unit>
+            <trans-unit id="E0sX9Mr">
+                <source>label.demo_step_publish</source>
+                <target>Julkaise tietokortti sivustolla</target>
+            </trans-unit>
+            <trans-unit id="9jZDCvk">
+                <source>label.demo_step_quiz</source>
+                <target>Lisää visaan puhe</target>
+            </trans-unit>
+            <trans-unit id="fb5rVTh">
+                <source>label.demo_step_read</source>
+                <target>Lue raportti</target>
+            </trans-unit>
+            <trans-unit id="jMR3.de">
+                <source>label.demo_step_review</source>
+                <target>Oikolue</target>
+            </trans-unit>
+            <trans-unit id="RJM5D_U">
+                <source>label.demo_step_shop</source>
+                <target>Aseta myyntiin kaupassa</target>
+            </trans-unit>
+            <trans-unit id="KV0bqiF">
+                <source>label.demo_step_test</source>
+                <target>Lähetä testiviesti</target>
+            </trans-unit>
+            <trans-unit id="e6XfVjR">
+                <source>label.demo_step_texts</source>
+                <target>Kirjoita tekstit</target>
+            </trans-unit>
+            <trans-unit id="LuksI5R">
+                <source>label.demo_step_translate</source>
+                <target>Käännä teksti</target>
+            </trans-unit>
+            <trans-unit id="kjZM5o.">
+                <source>label.demo_step_voice</source>
+                <target>Äänitä puhe</target>
+            </trans-unit>
+            <trans-unit id="8KdIXb_">
+                <source>label.demo_waiting_designer</source>
+                <target>Graafikko</target>
+            </trans-unit>
+            <trans-unit id="885uE3D">
+                <source>label.doc_archive</source>
+                <target>Arkistoi viite</target>
+            </trans-unit>
+            <trans-unit id="8ZMUEQU">
+                <source>label.doc_collections</source>
+                <target>Kokoelmat</target>
+            </trans-unit>
+            <trans-unit id="11I2KVA">
+                <source>label.doc_delete</source>
+                <target>Poista viite</target>
+            </trans-unit>
+            <trans-unit id="yAOLzB4">
+                <source>label.doc_detail</source>
+                <target>Yksityiskohdat (Claudelle, markdown-muodossa)</target>
+            </trans-unit>
+            <trans-unit id="1kdh_SS">
+                <source>label.doc_edit</source>
+                <target>Muokkaa viitettä</target>
+            </trans-unit>
+            <trans-unit id="fcfFouP">
+                <source>label.doc_number</source>
+                <target>Viite nro %id%</target>
+            </trans-unit>
+            <trans-unit id="nsfKY1e">
+                <source>label.doc_number_copy</source>
+                <target>Kopioi viitteen numero</target>
+            </trans-unit>
+            <trans-unit id="PkNfbLn">
+                <source>label.doc_summary</source>
+                <target>Olennainen (sinulle)</target>
+            </trans-unit>
+            <trans-unit id="YCYsgsr">
+                <source>label.doc_unarchive</source>
+                <target>Palauta viite arkistosta</target>
+            </trans-unit>
+            <trans-unit id="x65L0pA">
+                <source>label.docs</source>
+                <target>Viitteet</target>
+            </trans-unit>
+            <trans-unit id="f7raxCc">
+                <source>label.docs_archived</source>
+                <target>Arkistoidut (%count%)</target>
+            </trans-unit>
+            <trans-unit id="Ha6BT7W">
+                <source>label.done</source>
+                <target>Valmista</target>
+            </trans-unit>
+            <trans-unit id="_Sf2WxU">
+                <source>label.done_cards</source>
+                <target>Valmiit (%count%)</target>
+            </trans-unit>
+            <trans-unit id="GTj2i26">
+                <source>label.done_failed</source>
+                <target>Valmiita kortteja ei voitu ladata: yritä uudelleen sulkemalla ja avaamalla kohta.</target>
+            </trans-unit>
+            <trans-unit id="0BbQM_y">
+                <source>label.download_md</source>
+                <target>Lataa Markdown-muodossa</target>
+            </trans-unit>
+            <trans-unit id="WwsyAGo">
+                <source>label.drag_failed</source>
+                <target>Kortin uutta päivämäärää ei voitu tallentaa.</target>
+            </trans-unit>
+            <trans-unit id="iS0d92j">
+                <source>label.due</source>
+                <target>Päivämäärä</target>
+            </trans-unit>
+            <trans-unit id="YerstO3">
+                <source>label.feedback</source>
+                <target>Kommentit</target>
+            </trans-unit>
+            <trans-unit id="pjWn7cs">
+                <source>label.feedback_accept</source>
+                <target>Hyväksy</target>
+            </trans-unit>
+            <trans-unit id="jXt_B5E">
+                <source>label.feedback_action</source>
+                <target>Käynnistettävä toiminto</target>
+            </trans-unit>
+            <trans-unit id="qh.MEKz">
+                <source>label.feedback_add</source>
+                <target>Lisää kommentti</target>
+            </trans-unit>
+            <trans-unit id="4.ahAWZ">
+                <source>label.feedback_held_over</source>
+                <target>Liian pitkät tälle kierrokselle, seuraavalla kierroksella lähtevät kommentit: %count%</target>
+            </trans-unit>
+            <trans-unit id="ak7s6JW">
+                <source>label.feedback_image</source>
+                <target>Liitä kuvakaappauksia</target>
+            </trans-unit>
+            <trans-unit id="knyhcYc">
+                <source>label.feedback_image_remove</source>
+                <target>Poista tämä kuvakaappaus</target>
+            </trans-unit>
+            <trans-unit id="_7kRkv3">
+                <source>label.feedback_image_view</source>
+                <target>Kuvakaappaus</target>
+            </trans-unit>
+            <trans-unit id="EbwJrxB">
+                <source>label.feedback_move</source>
+                <target>Siirrä vetämällä</target>
+            </trans-unit>
+            <trans-unit id="qCaB_2h">
+                <source>label.feedback_origin</source>
+                <target>Annettavat kommentit</target>
+            </trans-unit>
+            <trans-unit id="Jq5KaAy">
+                <source>label.feedback_origin_all</source>
+                <target>Kaikki kommentit</target>
+            </trans-unit>
+            <trans-unit id="WfHPIwh">
+                <source>label.feedback_origin_health</source>
+                <target>Kuntotarkastus</target>
+            </trans-unit>
+            <trans-unit id="0pltH__">
+                <source>label.feedback_origin_visitor</source>
+                <target>Kävijä</target>
+            </trans-unit>
+            <trans-unit id="xnLpcyM">
+                <source>label.feedback_run</source>
+                <target>Anna koneelle</target>
+            </trans-unit>
+            <trans-unit id="ia33Qgi">
+                <source>label.feedback_ticked</source>
+                <target>Käsitellyt (%count%)</target>
+            </trans-unit>
+            <trans-unit id="335Uih5">
+                <source>label.feedback_to_step</source>
+                <target>Siirrä vetämällä, tai vedä vaiheiden päälle, jolloin siitä tulee vaihe</target>
+            </trans-unit>
+            <trans-unit id="0zR92Bc">
+                <source>label.feedback_unaccepted</source>
+                <target>hyväksyttävä</target>
+            </trans-unit>
+            <trans-unit id="_J1nX.h">
+                <source>label.gesture_expired</source>
+                <target>Lomake on vanhentunut, lataa sivu uudelleen.</target>
+            </trans-unit>
+            <trans-unit id="b0BVUFD">
+                <source>label.gesture_forbidden</source>
+                <target>Roolisi tässä työtilassa ei salli tätä.</target>
+            </trans-unit>
+            <trans-unit id="KB01giw">
+                <source>label.group_delete</source>
+                <target>Poista ryhmä vaiheineen</target>
+            </trans-unit>
+            <trans-unit id="CxlNe4Z">
+                <source>label.group_ungroup</source>
+                <target>Pura ryhmä, vaiheet säilyvät</target>
+            </trans-unit>
+            <trans-unit id="7pQ_3En">
+                <source>label.guided_project_pilot_agent</source>
+                <target>Anna vaihe tekoälyagentille</target>
+            </trans-unit>
+            <trans-unit id="TfNuaia">
+                <source>label.guided_project_pilot_card</source>
+                <target>Lisää kortti</target>
+            </trans-unit>
+            <trans-unit id="E3O2vY_">
+                <source>label.guided_project_pilot_credits</source>
+                <target>Seuraa krediittiä</target>
+            </trans-unit>
+            <trans-unit id="jdyjshO">
+                <source>label.guided_project_pilot_machine</source>
+                <target>Lisää ajokone</target>
+            </trans-unit>
+            <trans-unit id="94xnC4c">
+                <source>label.guided_project_pilot_number</source>
+                <target>Anna kortin tai viitteen numero</target>
+            </trans-unit>
+            <trans-unit id="WxFxGBi">
+                <source>label.guided_project_pilot_run</source>
+                <target>Käynnistä vaihe koneella</target>
+            </trans-unit>
+            <trans-unit id="4mDOVSr">
+                <source>label.guided_project_pilot_search</source>
+                <target>Etsi kortti tai kysy avustajalta Donovan</target>
+            </trans-unit>
+            <trans-unit id="j1oeDIv">
+                <source>label.guided_project_pilot_search_cards</source>
+                <target>Etsi kortti</target>
+            </trans-unit>
+            <trans-unit id="dLVFU5P">
+                <source>label.guided_project_pilot_space</source>
+                <target>Luo työtila</target>
+            </trans-unit>
+            <trans-unit id="9BlQfkH">
+                <source>label.guided_project_pilot_steps</source>
+                <target>Anna kortille vaiheet</target>
+            </trans-unit>
+            <trans-unit id="3jFb7Bs">
+                <source>label.guided_project_pilot_template</source>
+                <target>Luo suunnitelmamalli</target>
+            </trans-unit>
+            <trans-unit id="PSzuVz6">
+                <source>label.guided_step_pilot_agent_card</source>
+                <target>Avaa kortti</target>
+            </trans-unit>
+            <trans-unit id="JS4Ua8S">
+                <source>label.guided_step_pilot_agent_feedback</source>
+                <target>Vastaa agentille</target>
+            </trans-unit>
+            <trans-unit id="7rMx2qh">
+                <source>label.guided_step_pilot_agent_open</source>
+                <target>Avaa Pilot</target>
+            </trans-unit>
+            <trans-unit id="8KtbzXd">
+                <source>label.guided_step_pilot_agent_run</source>
+                <target>Anna vaihe tehtäväksi</target>
+            </trans-unit>
+            <trans-unit id="pvDIaf_">
+                <source>label.guided_step_pilot_agent_space</source>
+                <target>Valitse työtila</target>
+            </trans-unit>
+            <trans-unit id="LXtjKss">
+                <source>label.guided_step_pilot_agent_watch</source>
+                <target>Seuraa agenttia</target>
+            </trans-unit>
+            <trans-unit id="CN5TunY">
+                <source>label.guided_step_pilot_card_close</source>
+                <target>Sulje se</target>
+            </trans-unit>
+            <trans-unit id="F1GHvN.">
+                <source>label.guided_step_pilot_card_move</source>
+                <target>Siirrä se toiseen työtilaan</target>
+            </trans-unit>
+            <trans-unit id="oJy6EmI">
+                <source>label.guided_step_pilot_card_new</source>
+                <target>Napsauta merkkiä +</target>
+            </trans-unit>
+            <trans-unit id="ZkQzZ.x">
+                <source>label.guided_step_pilot_card_note</source>
+                <target>Kuvaile se</target>
+            </trans-unit>
+            <trans-unit id="wSkfhlL">
+                <source>label.guided_step_pilot_card_open</source>
+                <target>Avaa Pilot</target>
+            </trans-unit>
+            <trans-unit id="V0FO8RJ">
+                <source>label.guided_step_pilot_card_space</source>
+                <target>Avaa työtila</target>
+            </trans-unit>
+            <trans-unit id="xxuzKPq">
+                <source>label.guided_step_pilot_card_title</source>
+                <target>Kirjoita sen otsikko</target>
+            </trans-unit>
+            <trans-unit id="yGuSQOz">
+                <source>label.guided_step_pilot_credits_api_key</source>
+                <target>Anna sen API-avain</target>
+            </trans-unit>
+            <trans-unit id="lI0_eXE">
+                <source>label.guided_step_pilot_credits_dashboard</source>
+                <target>Palaa koontinäyttöön</target>
+            </trans-unit>
+            <trans-unit id="bCOMSzQ">
+                <source>label.guided_step_pilot_credits_done</source>
+                <target>Tallenna krediitti</target>
+            </trans-unit>
+            <trans-unit id="VOUteJr">
+                <source>label.guided_step_pilot_credits_key</source>
+                <target>Anna sen avain</target>
+            </trans-unit>
+            <trans-unit id="EP_kcve">
+                <source>label.guided_step_pilot_credits_label</source>
+                <target>Nimeä palvelu</target>
+            </trans-unit>
+            <trans-unit id="DZ2srEb">
+                <source>label.guided_step_pilot_credits_open</source>
+                <target>Avaa uuden krediitin lomake</target>
+            </trans-unit>
+            <trans-unit id="iH8yMlq">
+                <source>label.guided_step_pilot_credits_outlook</source>
+                <target>Lue aikaistettavat kortit</target>
+            </trans-unit>
+            <trans-unit id="zde.F46">
+                <source>label.guided_step_pilot_credits_provider</source>
+                <target>Luettava vai käsin syötettävä palvelu</target>
+            </trans-unit>
+            <trans-unit id="XjPPeYl">
+                <source>label.guided_step_pilot_credits_refresh</source>
+                <target>Päivitä saldot</target>
+            </trans-unit>
+            <trans-unit id="_iiEkSH">
+                <source>label.guided_step_pilot_credits_remaining</source>
+                <target>Ilmoita saldo</target>
+            </trans-unit>
+            <trans-unit id="OPCSxpS">
+                <source>label.guided_step_pilot_machine_done</source>
+                <target>Tallenna ja ota pääsytunniste talteen</target>
+            </trans-unit>
+            <trans-unit id="Q5DNGFP">
+                <source>label.guided_step_pilot_machine_name</source>
+                <target>Nimeä kone</target>
+            </trans-unit>
+            <trans-unit id="4QNVUGm">
+                <source>label.guided_step_pilot_machine_open</source>
+                <target>Avaa uuden koneen lomake</target>
+            </trans-unit>
+            <trans-unit id="f0xYLAF">
+                <source>label.guided_step_pilot_machine_parallel</source>
+                <target>Samanaikaiset ajot</target>
+            </trans-unit>
+            <trans-unit id="4i09Gyy">
+                <source>label.guided_step_pilot_machine_projects</source>
+                <target>Valitse sen työtilat</target>
+            </trans-unit>
+            <trans-unit id="1iuvsCq">
+                <source>label.guided_step_pilot_number_archive</source>
+                <target>Arkistoi viite</target>
+            </trans-unit>
+            <trans-unit id="rL_.D1.">
+                <source>label.guided_step_pilot_number_card</source>
+                <target>Avaa kortti</target>
+            </trans-unit>
+            <trans-unit id="gcG5tSx">
+                <source>label.guided_step_pilot_number_collection</source>
+                <target>Sijoita viite kokoelmaan</target>
+            </trans-unit>
+            <trans-unit id="yNycQnd">
+                <source>label.guided_step_pilot_number_line</source>
+                <target>Kopioi rivin numero</target>
+            </trans-unit>
+            <trans-unit id="GnhJcaQ">
+                <source>label.guided_step_pilot_number_next</source>
+                <target>Siirry viereiseen korttiin</target>
+            </trans-unit>
+            <trans-unit id="tCTrn.m">
+                <source>label.guided_step_pilot_number_number</source>
+                <target>Kopioi sen numero</target>
+            </trans-unit>
+            <trans-unit id="oml_4XK">
+                <source>label.guided_step_pilot_number_open</source>
+                <target>Avaa Pilot</target>
+            </trans-unit>
+            <trans-unit id="8DQ0L.H">
+                <source>label.guided_step_pilot_number_reference</source>
+                <target>Etsi viitteen numero</target>
+            </trans-unit>
+            <trans-unit id="uenJQik">
+                <source>label.guided_step_pilot_number_space</source>
+                <target>Avaa työtila</target>
+            </trans-unit>
+            <trans-unit id="WamXzAM">
+                <source>label.guided_step_pilot_run_action</source>
+                <target>Nimeä toiminto</target>
+            </trans-unit>
+            <trans-unit id="JXtBKoa">
+                <source>label.guided_step_pilot_run_card</source>
+                <target>Avaa kortti</target>
+            </trans-unit>
+            <trans-unit id="yY9YpxW">
+                <source>label.guided_step_pilot_run_feedback</source>
+                <target>Anna kommentit koneelle</target>
+            </trans-unit>
+            <trans-unit id="uGfKvtG">
+                <source>label.guided_step_pilot_run_finished</source>
+                <target>Etsi valmistuneet vaiheet</target>
+            </trans-unit>
+            <trans-unit id="yFxfbSD">
+                <source>label.guided_step_pilot_run_open</source>
+                <target>Avaa Pilot</target>
+            </trans-unit>
+            <trans-unit id="XLafpuG">
+                <source>label.guided_step_pilot_run_run</source>
+                <target>Käynnistä vaihe</target>
+            </trans-unit>
+            <trans-unit id="D1QjGMK">
+                <source>label.guided_step_pilot_run_space</source>
+                <target>Avaa työtila</target>
+            </trans-unit>
+            <trans-unit id="XndR8lL">
+                <source>label.guided_step_pilot_search_ask</source>
+                <target>Kysy avustajalta Donovan</target>
+            </trans-unit>
+            <trans-unit id="6baZCAr">
+                <source>label.guided_step_pilot_search_open</source>
+                <target>Avaa Pilot</target>
+            </trans-unit>
+            <trans-unit id="awTe5jo">
+                <source>label.guided_step_pilot_search_words</source>
+                <target>Kirjoita hakusanat tai numero</target>
+            </trans-unit>
+            <trans-unit id="FTS1fZ3">
+                <source>label.guided_step_pilot_space_color</source>
+                <target>Valitse sen väri</target>
+            </trans-unit>
+            <trans-unit id="6q_cHX8">
+                <source>label.guided_step_pilot_space_done</source>
+                <target>Tallenna työtila</target>
+            </trans-unit>
+            <trans-unit id="BaevTq8">
+                <source>label.guided_step_pilot_space_name</source>
+                <target>Nimeä työtila</target>
+            </trans-unit>
+            <trans-unit id="aM8sq9P">
+                <source>label.guided_step_pilot_space_open</source>
+                <target>Avaa uuden työtilan lomake</target>
+            </trans-unit>
+            <trans-unit id="VjvBuWp">
+                <source>label.guided_step_pilot_space_slug</source>
+                <target>Valitse sen osoite</target>
+            </trans-unit>
+            <trans-unit id="Gu101Sz">
+                <source>label.guided_step_pilot_steps_card</source>
+                <target>Avaa kortti</target>
+            </trans-unit>
+            <trans-unit id="UtThURA">
+                <source>label.guided_step_pilot_steps_due</source>
+                <target>Anna sille päivä</target>
+            </trans-unit>
+            <trans-unit id="D81rsAH">
+                <source>label.guided_step_pilot_steps_edit</source>
+                <target>Muokkaa vaihetta</target>
+            </trans-unit>
+            <trans-unit id="QtXE0Ao">
+                <source>label.guided_step_pilot_steps_feedback</source>
+                <target>Kirjaa kommentti</target>
+            </trans-unit>
+            <trans-unit id="_PquOIY">
+                <source>label.guided_step_pilot_steps_fold</source>
+                <target>Taita kaikki</target>
+            </trans-unit>
+            <trans-unit id="nT9IWvb">
+                <source>label.guided_step_pilot_steps_group</source>
+                <target>Pura ryhmä</target>
+            </trans-unit>
+            <trans-unit id="dYS52x0">
+                <source>label.guided_step_pilot_steps_open</source>
+                <target>Avaa Pilot</target>
+            </trans-unit>
+            <trans-unit id="hC4jcNO">
+                <source>label.guided_step_pilot_steps_relaunch</source>
+                <target>Aloita kortin uusi kierros</target>
+            </trans-unit>
+            <trans-unit id="BP1WJOd">
+                <source>label.guided_step_pilot_steps_space</source>
+                <target>Avaa työtila</target>
+            </trans-unit>
+            <trans-unit id="m9b_wPP">
+                <source>label.guided_step_pilot_steps_step</source>
+                <target>Lisää vaihe</target>
+            </trans-unit>
+            <trans-unit id="veSSrkh">
+                <source>label.guided_step_pilot_steps_tostep</source>
+                <target>Siirrä kommentti tai tee siitä vaihe</target>
+            </trans-unit>
+            <trans-unit id="_OHs855">
+                <source>label.guided_step_pilot_template_done</source>
+                <target>Tallenna malli</target>
+            </trans-unit>
+            <trans-unit id="MUBIxFr">
+                <source>label.guided_step_pilot_template_name</source>
+                <target>Nimeä malli</target>
+            </trans-unit>
+            <trans-unit id="yqzSOPF">
+                <source>label.guided_step_pilot_template_open</source>
+                <target>Avaa uuden mallin lomake</target>
+            </trans-unit>
+            <trans-unit id="Sug4Zz6">
+                <source>label.guided_step_pilot_template_projects</source>
+                <target>Valitse sen työtilat</target>
+            </trans-unit>
+            <trans-unit id="Goajtt1">
+                <source>label.guided_step_pilot_template_steps</source>
+                <target>Lisää sen vaiheet</target>
+            </trans-unit>
+            <trans-unit id="Oek4bfM">
+                <source>label.info_action_projects</source>
+                <target>Näiden työtilojen kortit ja sivu tarjoavat tätä toimintoa.</target>
+            </trans-unit>
+            <trans-unit id="VRlFpmt">
+                <source>label.info_actions</source>
+                <target>Toiminnot, jotka koneet osaavat tehdä ja jotka ne itse ilmoittavat. Valitse, missä työtiloissa kutakin tarjotaan.</target>
+            </trans-unit>
+            <trans-unit id="SZoFtZH">
+                <source>label.info_ask</source>
+                <target>Avustaja %name% vastaa niiden korttien ja aineistojen perusteella, jotka sinä näet, ja antaa linkit lukemiinsa.</target>
+            </trans-unit>
+            <trans-unit id="EvSaV0B">
+                <source>label.info_card_delete</source>
+                <target>Kortti, sen ajot ja niiden säilyttämät tiedostot poistetaan pysyvästi.</target>
+            </trans-unit>
+            <trans-unit id="3pAySP6">
+                <source>label.info_card_doc_new</source>
+                <target>Uuden viitteen otsikko</target>
+            </trans-unit>
+            <trans-unit id="IqO2MqR">
+                <source>label.info_card_kept_open</source>
+                <target>Kaikki vaiheet on merkitty tehdyiksi, mutta kortti jää avoimeksi viitteeksi tai jatkoa varten</target>
+            </trans-unit>
+            <trans-unit id="NLKt6iK">
+                <source>label.info_card_move_space</source>
+                <target>Siirrä kortti toiseen työtilaan</target>
+            </trans-unit>
+            <trans-unit id="Sp7ejla">
+                <source>label.info_card_new</source>
+                <target>Uuden kortin otsikko</target>
+            </trans-unit>
+            <trans-unit id="EG_indX">
+                <source>label.info_card_note</source>
+                <target>Kuvaus markdown-muodossa: otsikot, luettelot, linkit, valintaruudut</target>
+            </trans-unit>
+            <trans-unit id="OcYukTU">
+                <source>label.info_card_relaunch</source>
+                <target>Aloitetaanko tämän kortin uusi kierros? Vaiheiden merkinnät poistetaan, edellisen kierroksen tulokset poistuvat niistä, ja kortin mahdollinen päivämäärä siirtyy seuraavaan kuukauteen.</target>
+            </trans-unit>
+            <trans-unit id="YUG81Yr">
+                <source>label.info_card_waiting_on</source>
+                <target>Kenen pitää vastata (tyhjä: mitään ei odoteta)</target>
+            </trans-unit>
+            <trans-unit id="5ZJ5EkM">
+                <source>label.info_collection_delete</source>
+                <target>Kokoelma poistetaan, mutta sen kortit ja viitteet jäävät työtilaan.</target>
+            </trans-unit>
+            <trans-unit id="aYuNaN1">
+                <source>label.info_collection_sheets</source>
+                <target>Kortit näytetään pikkukuvina kuvan kanssa, ilman vaiheita ja tilaa (hahmot, paikat, sovellukset)</target>
+            </trans-unit>
+            <trans-unit id="HhWViaG">
+                <source>label.info_credit_account</source>
+                <target>Luettavan tilin nimi, jos palvelun avain avaa useita tilejä (Expo-tili).</target>
+            </trans-unit>
+            <trans-unit id="y_nLiIu">
+                <source>label.info_credit_api_key</source>
+                <target>Tilisi avain tässä palvelussa (Expossa pääsytunniste), säilytetään salattuna. Jätä tyhjäksi, jos haluat säilyttää tallennetun avaimen.</target>
+            </trans-unit>
+            <trans-unit id="ZENpb63">
+                <source>label.info_credit_key</source>
+                <target>Pieniä kirjaimia, numeroita ja väliviivoja; tähän avaimeen vaiheen kustannus viittaa.</target>
+            </trans-unit>
+            <trans-unit id="ZIDm2rX">
+                <source>label.info_credit_monthly</source>
+                <target>Määrä, jonka suunnitellut vaiheet voivat käyttää kuukaudessa; sitä verrataan koontinäytössä (tyhjä: ei budjettia)</target>
+            </trans-unit>
+            <trans-unit id="1JkEYYU">
+                <source>label.info_credit_provider</source>
+                <target>Palvelu, jonka API antaa saldon tilisi avaimella. Saldo luetaan uudelleen joka aamu, sitä käyttäneen ajon jälkeen ja painikkeella ”Päivitä saldot”. Tyhjä: saldo syötetään koontinäytössä, ja ajo vähentää siitä käyttämänsä määrän.</target>
+            </trans-unit>
+            <trans-unit id="FiOXjyB">
+                <source>label.info_credits</source>
+                <target>Maksullisten palvelujen saldot koontinäytössä: API:n tarjoava palvelu luetaan uudelleen tilisi avaimella, muiden saldot syötetään koontinäytössä ja niistä vähennetään ajojen käyttämä määrä.</target>
+            </trans-unit>
+            <trans-unit id="IkiiqEe">
+                <source>label.info_doc_collections</source>
+                <target>Viitteen laatta näkyy jokaisen valitun kokoelman välilehdellä, tai työtilan sivun alaosassa, jos yhtään ei ole valittu.</target>
+            </trans-unit>
+            <trans-unit id="4BsAj9K">
+                <source>label.info_doc_delete</source>
+                <target>Viite poistetaan pysyvästi, siihen viittaavat kortit säilyvät ilman viitettä.</target>
+            </trans-unit>
+            <trans-unit id="uDhjiNw">
+                <source>label.info_feedback_accept</source>
+                <target>Kävijältä tullut viesti: kun se on hyväksytty, sen voi antaa koneelle ja agentit voivat lukea sen</target>
+            </trans-unit>
+            <trans-unit id="Qjf4vqF">
+                <source>label.info_feedback_add</source>
+                <target>Korjaus tai idea; tähän voi liittää enintään kolme kuvakaappausta</target>
+            </trans-unit>
+            <trans-unit id="vULSJYl">
+                <source>label.info_feedback_run</source>
+                <target>Kone käynnistää valitun toiminnon, oletuksena kortin viimeisen, tekee vain sen, mitä avoimissa kommenteissa pyydetään, merkitsee käsittelemänsä tehdyiksi ja kertoo, miksi jättää muut</target>
+            </trans-unit>
+            <trans-unit id="yWLyDrm">
+                <source>label.info_group_delete</source>
+                <target>Ryhmä, sen vaiheet ja niiden kuvakaappaukset poistetaan pysyvästi.</target>
+            </trans-unit>
+            <trans-unit id="NG4Cqlp">
+                <source>label.info_line_edit</source>
+                <target>Muokkaa kaksoisnapsauttamalla, kopioi pitkällä painalluksella</target>
+            </trans-unit>
+            <trans-unit id="k5Ah_0s">
+                <source>label.info_machine_parallel</source>
+                <target>Montako ajoa kone suorittaa samanaikaisesti sen mukaan, mitä se kestää. Koneen tiedostossa actions.yaml yksinomaiseksi merkitty toiminto suoritetaan aina yksin.</target>
+            </trans-unit>
+            <trans-unit id="vUIKvYe">
+                <source>label.info_machine_projects</source>
+                <target>Työtilat, joiden kortteja kone ottaa, raportteja täyttää ja aineistoja kirjoittaa; jos työtilaa ei ole valittu, se palvelee niitä kaikkia.</target>
+            </trans-unit>
+            <trans-unit id="tda0gjO">
+                <source>label.info_machines</source>
+                <target>Koneet, joilla runner toimii. Lisätty kone saa pääsytunnisteensa vain kerran, ja se kopioidaan runnerin määritykseen.</target>
+            </trans-unit>
+            <trans-unit id="7ph7xtu">
+                <source>label.info_members</source>
+                <target>Sivuston tilit, jotka työskentelevät tässä työtilassa. Vieras näkee hänelle annetut kortit ja merkitsee ne tehdyiksi, osallistuja työskentelee kaikkien korttien parissa, muokkaaja lisäksi käynnistää koneet, ja omistaja määrittää työtilan asetukset ja valitsee sen jäsenet.</target>
+            </trans-unit>
+            <trans-unit id="oxNNeWJ">
+                <source>label.info_pilot</source>
+                <target>Pilot kaikille työtiloille: koontinäyttö, haku ja jokaisen työtilan sivu.</target>
+            </trans-unit>
+            <trans-unit id="3.31SY1">
+                <source>label.info_project</source>
+                <target>Työtilan tavoitteet, kortit (päivätyt ensin), viitteet ja valmiit kortit.</target>
+            </trans-unit>
+            <trans-unit id="Q7vNsFW">
+                <source>label.info_project_sites</source>
+                <target>Yksi verkkotunnus riviä kohden.</target>
+            </trans-unit>
+            <trans-unit id="3DJqjm2">
+                <source>label.info_project_slug</source>
+                <target>Pieniä kirjaimia, numeroita ja väliviivoja; käytetään työtilan sivun osoitteessa.</target>
+            </trans-unit>
+            <trans-unit id="_8BfrVA">
+                <source>label.info_projects</source>
+                <target>Pilotin työtilat: niiden nimi, väri, sivustot ja paikka sarakkeessa.</target>
+            </trans-unit>
+            <trans-unit id="JgfAycz">
+                <source>label.info_run_no_machine</source>
+                <target>Yksikään yhteydessä oleva kone ei palvele tätä työtilaa tällä toiminnolla: vaihe odottaa, että jokin runner ilmoittaa sen ja ottaa yhteyden.</target>
+            </trans-unit>
+            <trans-unit id="LnVyCF1">
+                <source>label.info_search</source>
+                <target>Etsi kortti sen sanoilla tai numerolla, valmiinkin, tai viite sen numerolla.</target>
+            </trans-unit>
+            <trans-unit id="xe6IW.S">
+                <source>label.info_step_after</source>
+                <target>Ennen tämän käynnistämistä tehtävien vaiheiden numerot pilkuin erotettuina; tyhjä: edellinen vaihe; ”-”: ei mitään.</target>
+            </trans-unit>
+            <trans-unit id="zY3OBwK">
+                <source>label.info_step_cost</source>
+                <target>Määrä, jonka vaihe käyttää valitusta krediitistä; se siirtyy mallin kortteihin, ja niiden ajo vähentää tästä krediitistä ilmoittamansa käytön. Tyhjä: kortti säilyttää omansa.</target>
+            </trans-unit>
+            <trans-unit id="oMrXH3_">
+                <source>label.info_step_delete</source>
+                <target>Rivi ja sen kuvakaappaukset poistetaan pysyvästi.</target>
+            </trans-unit>
+            <trans-unit id="dUHOSNA">
+                <source>label.info_step_edit</source>
+                <target>Tyhjä: vaihe poistetaan</target>
+            </trans-unit>
+            <trans-unit id="QhFF29z">
+                <source>label.info_step_group</source>
+                <target>Ei mitään, tai ryhmän nimi</target>
+            </trans-unit>
+            <trans-unit id="nkRHf1s">
+                <source>label.info_step_params</source>
+                <target>Yksi ”nimi=arvo” riviä kohden.</target>
+            </trans-unit>
+            <trans-unit id="gQzFV4E">
+                <source>label.info_step_params_line</source>
+                <target>nimi=arvo; nimi=arvo</target>
+            </trans-unit>
+            <trans-unit id="bo1fgQe">
+                <source>label.info_step_stale</source>
+                <target>Vaihe, josta tämä riippuu, on tehty uudelleen näiden tiedostojen jälkeen, ja ne korvataan</target>
+            </trans-unit>
+            <trans-unit id="F70vhZc">
+                <source>label.info_step_template</source>
+                <target>Mallin vaihe: sitä muutetaan mallissa</target>
+            </trans-unit>
+            <trans-unit id="IaYl.9w">
+                <source>label.info_template_projects</source>
+                <target>Näiden työtilojen sivu tarjoaa tätä mallia.</target>
+            </trans-unit>
+            <trans-unit id="OCHL2hS">
+                <source>label.info_templates</source>
+                <target>Uudelleenkäytettävä vaiheiden sarja: kukin tehdään käsin tai koneella. Otsikossa tai parametrissa oleva {nimi} kysytään, kun suunnitelma luodaan, valittujen työtilojen sivulla.</target>
+            </trans-unit>
+            <trans-unit id="dTTDxsg">
+                <source>label.info_week</source>
+                <target>Myöhässä olevat kortit, sitten tulevat määräpäivät: lähipäivät päivittäin, sen jälkeen kuukausittain.</target>
+            </trans-unit>
+            <trans-unit id=".c3ER3G">
+                <source>label.late</source>
+                <target>Myöhässä</target>
+            </trans-unit>
+            <trans-unit id=".H7Rraf">
+                <source>label.line_number</source>
+                <target>Kortti nro %card%.%line%</target>
+            </trans-unit>
+            <trans-unit id="kqbXPCV">
+                <source>label.line_number_copy</source>
+                <target>Kopioi rivin numero siihen viittaamista varten</target>
+            </trans-unit>
+            <trans-unit id="VCOHhjm">
+                <source>label.machine</source>
+                <target>Kone</target>
+            </trans-unit>
+            <trans-unit id="ATUEV3C">
+                <source>label.machine_name</source>
+                <target>Nimi</target>
+            </trans-unit>
+            <trans-unit id="_A.dxmP">
+                <source>label.machine_parallel</source>
+                <target>Rinnakkaiset tehtävät</target>
+            </trans-unit>
+            <trans-unit id="RB30CoG">
+                <source>label.machine_seen</source>
+                <target>Viimeisin yhteys</target>
+            </trans-unit>
+            <trans-unit id="S_IZlqu">
+                <source>label.machines</source>
+                <target>Koneet</target>
+            </trans-unit>
+            <trans-unit id="i9UsL3b">
+                <source>label.member_add</source>
+                <target>Lisää</target>
+            </trans-unit>
+            <trans-unit id="WU7EX3i">
+                <source>label.member_email</source>
+                <target>Tilin sähköpostiosoite</target>
+            </trans-unit>
+            <trans-unit id="jLV9DMI">
+                <source>label.member_maybe_added</source>
+                <target>Jos jollakin sivuston tilillä on osoite %email%, se on nyt työtilan jäsen.</target>
+            </trans-unit>
+            <trans-unit id="WLmLAdA">
+                <source>label.member_remove</source>
+                <target>Poista työtilasta</target>
+            </trans-unit>
+            <trans-unit id="RV5.mZw">
+                <source>label.member_role</source>
+                <target>Rooli</target>
+            </trans-unit>
+            <trans-unit id="Txlcxk0">
+                <source>label.members</source>
+                <target>Jäsenet</target>
+            </trans-unit>
+            <trans-unit id="C3_wmt4">
+                <source>label.members_empty</source>
+                <target>Ei vielä jäseniä: vain ylläpitäjä työskentelee täällä.</target>
+            </trans-unit>
+            <trans-unit id="lvuwXKG">
+                <source>label.menu</source>
+                <target>Valikko</target>
+            </trans-unit>
+            <trans-unit id="C62419s">
+                <source>label.next</source>
+                <target>Seuraavaksi:</target>
+            </trans-unit>
+            <trans-unit id="JqAN45.">
+                <source>label.nothing_found</source>
+                <target>Mitään ei löytynyt.</target>
+            </trans-unit>
+            <trans-unit id=".CLxfze">
+                <source>label.nothing_planned</source>
+                <target>Tälle ajanjaksolle ei ole suunniteltu mitään.</target>
+            </trans-unit>
+            <trans-unit id="H8q95DB">
+                <source>label.notice_title</source>
+                <target>Toiminto ei ole mahdollinen</target>
+            </trans-unit>
+            <trans-unit id="VYbxN1B">
+                <source>label.order_drag</source>
+                <target>Järjestä vetämällä</target>
+            </trans-unit>
+            <trans-unit id="hT45Qr2">
+                <source>label.order_failed</source>
+                <target>Työtilojen järjestystä ei voitu tallentaa.</target>
+            </trans-unit>
+            <trans-unit id="XMh7qy2">
+                <source>label.outlook</source>
+                <target>Kortit, joita aikaistamalla krediitit saadaan käytettyä</target>
+            </trans-unit>
+            <trans-unit id="Ml6DPsg">
+                <source>label.outlook_awaits</source>
+                <target>Sitä ennen: %steps%</target>
+            </trans-unit>
+            <trans-unit id="OCsVeNE">
+                <source>label.outlook_short</source>
+                <target>Puuttuu %amount% %unit%, määräpäivä %date%</target>
+            </trans-unit>
+            <trans-unit id="fKU3y1e">
+                <source>label.output_elsewhere</source>
+                <target>Ei sivustolla (liian suuri tai poistettu), jäänyt koneelle</target>
+            </trans-unit>
+            <trans-unit id="f8icqBu">
+                <source>label.pilot</source>
+                <target>Pilot</target>
+            </trans-unit>
+            <trans-unit id="Tj2fHkm">
+                <source>label.plan_create</source>
+                <target>Luo suunnitelma</target>
+            </trans-unit>
+            <trans-unit id="P3BJJH3">
+                <source>label.plan_new</source>
+                <target>Uusi suunnitelma</target>
+            </trans-unit>
+            <trans-unit id="ADK6G3M">
+                <source>label.plan_next</source>
+                <target>Jatka</target>
+            </trans-unit>
+            <trans-unit id="ybu4fs_">
+                <source>label.plan_title</source>
+                <target>Suunnitelman otsikko</target>
+            </trans-unit>
+            <trans-unit id="ysrNeeK">
+                <source>label.print</source>
+                <target>Tulosta tai tallenna PDF-tiedostona</target>
+            </trans-unit>
+            <trans-unit id="1QBj5KM">
+                <source>label.project</source>
+                <target>Työtila</target>
+            </trans-unit>
+            <trans-unit id="MK9Jb7Q">
+                <source>label.project_color</source>
+                <target>Väri</target>
+            </trans-unit>
+            <trans-unit id="olE6tUT">
+                <source>label.project_delete_warning</source>
+                <target>Sen kokoelmat, kortit, aineistot ja raportit poistuvat sen mukana.</target>
+            </trans-unit>
+            <trans-unit id="y6Vndkw">
+                <source>label.project_name</source>
+                <target>Nimi</target>
+            </trans-unit>
+            <trans-unit id="uQRuAjW">
+                <source>label.project_new</source>
+                <target>Uusi työtila</target>
+            </trans-unit>
+            <trans-unit id="gD5I_dt">
+                <source>label.project_position</source>
+                <target>Järjestys</target>
+            </trans-unit>
+            <trans-unit id="Rq4IeoH">
+                <source>label.project_settings</source>
+                <target>Työtilan asetukset</target>
+            </trans-unit>
+            <trans-unit id="y19Qah8">
+                <source>label.project_sites</source>
+                <target>Sivustot</target>
+            </trans-unit>
+            <trans-unit id="MzQFe_D">
+                <source>label.project_slug</source>
+                <target>Tunniste</target>
+            </trans-unit>
+            <trans-unit id="v68JX1X">
+                <source>label.projects</source>
+                <target>Työtilat</target>
+            </trans-unit>
+            <trans-unit id="FbRSeIr">
+                <source>label.provider_d_id</source>
+                <target>D-ID</target>
+            </trans-unit>
+            <trans-unit id="x8oBfR9">
+                <source>label.provider_elevenlabs</source>
+                <target>ElevenLabs</target>
+            </trans-unit>
+            <trans-unit id="DF5IOLN">
+                <source>label.provider_expo_android</source>
+                <target>Expo, Android-koontiversiot</target>
+            </trans-unit>
+            <trans-unit id="D18JlIv">
+                <source>label.provider_expo_ios</source>
+                <target>Expo, iOS-koontiversiot</target>
+            </trans-unit>
+            <trans-unit id="xLyncAl">
+                <source>label.reopen</source>
+                <target>Ei sittenkään tehty</target>
+            </trans-unit>
+            <trans-unit id="zs.Us5J">
+                <source>label.report_scanned</source>
+                <target>luettu %date%</target>
+            </trans-unit>
+            <trans-unit id="I2YhYio">
+                <source>label.role_contributor</source>
+                <target>Osallistuja</target>
+            </trans-unit>
+            <trans-unit id="l5Hbzk3">
+                <source>label.role_editor</source>
+                <target>Muokkaaja</target>
+            </trans-unit>
+            <trans-unit id="khFel94">
+                <source>label.role_guest</source>
+                <target>Vieras</target>
+            </trans-unit>
+            <trans-unit id="eN.5Wi_">
+                <source>label.role_owner</source>
+                <target>Omistaja</target>
+            </trans-unit>
+            <trans-unit id="E0DKyG1">
+                <source>label.run_blocked</source>
+                <target>Täydennettävä</target>
+            </trans-unit>
+            <trans-unit id="L_C7OBF">
+                <source>label.run_cancel</source>
+                <target>Peru käsky</target>
+            </trans-unit>
+            <trans-unit id="s52T6iJ">
+                <source>label.run_cancelled</source>
+                <target>Peruttu</target>
+            </trans-unit>
+            <trans-unit id="n07TsR8">
+                <source>label.run_claimed</source>
+                <target>Käynnissä</target>
+            </trans-unit>
+            <trans-unit id="ychbcPM">
+                <source>label.run_dismiss</source>
+                <target>Tyhjennä tämä tulos, vaihe käynnistetään myöhemmin</target>
+            </trans-unit>
+            <trans-unit id="wy3NeoC">
+                <source>label.run_done</source>
+                <target>Tehty</target>
+            </trans-unit>
+            <trans-unit id="o8wnYRr">
+                <source>label.run_failed</source>
+                <target>Epäonnistui</target>
+            </trans-unit>
+            <trans-unit id="9afTgjT">
+                <source>label.run_no_machine</source>
+                <target>ei yhteydessä olevaa konetta tälle toiminnolle</target>
+            </trans-unit>
+            <trans-unit id="6VKEpHg">
+                <source>label.run_queued</source>
+                <target>Jonossa</target>
+            </trans-unit>
+            <trans-unit id="vGAoP_Z">
+                <source>label.run_stop</source>
+                <target>Pysäytä</target>
+            </trans-unit>
+            <trans-unit id="xSMG8Sj">
+                <source>label.runs_active</source>
+                <target>Käynnissä</target>
+            </trans-unit>
+            <trans-unit id="7cfk9sT">
+                <source>label.runs_finished</source>
+                <target>Valmistuneet vaiheet · viimeiset %days% päivää (%count%)</target>
+            </trans-unit>
+            <trans-unit id="wKs_dOO">
+                <source>label.runs_since</source>
+                <target>%date% alkaen</target>
+            </trans-unit>
+            <trans-unit id="RJcbCnz">
+                <source>label.schedule</source>
+                <target>Ajoita</target>
+            </trans-unit>
+            <trans-unit id="iw9qUxb">
+                <source>label.search</source>
+                <target>Hae</target>
+            </trans-unit>
+            <trans-unit id="MeBIjoc">
+                <source>label.search_failed</source>
+                <target>Hakua ei voitu lukea, yritä uudelleen.</target>
+            </trans-unit>
+            <trans-unit id="wuLVBeQ">
+                <source>label.search_placeholder</source>
+                <target>Kortin sanat tai numero…</target>
+            </trans-unit>
+            <trans-unit id="sKwVoqy">
+                <source>label.settings</source>
+                <target>Asetukset</target>
+            </trans-unit>
+            <trans-unit id="DqK6A0_">
+                <source>label.settings_back</source>
+                <target>Takaisin luetteloon</target>
+            </trans-unit>
+            <trans-unit id="zw_gVIZ">
+                <source>label.settings_delete</source>
+                <target>Poista</target>
+            </trans-unit>
+            <trans-unit id="iP40pdO">
+                <source>label.settings_delete_confirm</source>
+                <target>Poista pysyvästi</target>
+            </trans-unit>
+            <trans-unit id="4Cu_7WA">
+                <source>label.settings_edit</source>
+                <target>Muokkaa</target>
+            </trans-unit>
+            <trans-unit id="M1TORe5">
+                <source>label.settings_empty</source>
+                <target>Ei vielä mitään.</target>
+            </trans-unit>
+            <trans-unit id="lV.7mTW">
+                <source>label.settings_save</source>
+                <target>Tallenna</target>
+            </trans-unit>
+            <trans-unit id="5eiyx0C">
+                <source>label.spend_month</source>
+                <target>Suunniteltu käyttö: %month%</target>
+            </trans-unit>
+            <trans-unit id="KW4KTz4">
+                <source>label.status_abandoned</source>
+                <target>Hylätty</target>
+            </trans-unit>
+            <trans-unit id="qWFPyfX">
+                <source>label.status_done</source>
+                <target>Tehty</target>
+            </trans-unit>
+            <trans-unit id="EamjCVx">
+                <source>label.status_failed</source>
+                <target>Epäonnistunut</target>
+            </trans-unit>
+            <trans-unit id="HKYDWXM">
+                <source>label.status_ready</source>
+                <target>Tehtävä</target>
+            </trans-unit>
+            <trans-unit id="17Ds0dr">
+                <source>label.status_running</source>
+                <target>Käynnissä</target>
+            </trans-unit>
+            <trans-unit id="YE6bn09">
+                <source>label.status_todo</source>
+                <target>Odottaa</target>
+            </trans-unit>
+            <trans-unit id="BA5bwT2">
+                <source>label.status_waiting</source>
+                <target>Täydennettävä</target>
+            </trans-unit>
+            <trans-unit id="zmp1swB">
+                <source>label.step_action</source>
+                <target>Koneen toiminto</target>
+            </trans-unit>
+            <trans-unit id="sDr_.vh">
+                <source>label.step_add</source>
+                <target>Lisää vaihe</target>
+            </trans-unit>
+            <trans-unit id="z5AwEdT">
+                <source>label.step_after</source>
+                <target>Vaiheiden jälkeen</target>
+            </trans-unit>
+            <trans-unit id="FFOJvu8">
+                <source>label.step_cost</source>
+                <target>Kustannus tästä krediitistä</target>
+            </trans-unit>
+            <trans-unit id="dc7jSBS">
+                <source>label.step_delete</source>
+                <target>Poista rivi</target>
+            </trans-unit>
+            <trans-unit id="XAAV3Ex">
+                <source>label.step_due</source>
+                <target>Vaiheen päivä</target>
+            </trans-unit>
+            <trans-unit id="1CiY47b">
+                <source>label.step_edit</source>
+                <target>Muokkaa vaihetta</target>
+            </trans-unit>
+            <trans-unit id="ECNtqnc">
+                <source>label.step_group</source>
+                <target>Ryhmä</target>
+            </trans-unit>
+            <trans-unit id="f7NIKx4">
+                <source>label.step_move</source>
+                <target>Siirrä vaihetta</target>
+            </trans-unit>
+            <trans-unit id="a1cTR30">
+                <source>label.step_new</source>
+                <target>Lisää vaihe</target>
+            </trans-unit>
+            <trans-unit id="8iW6AgU">
+                <source>label.step_no_action</source>
+                <target>Ei toimintoa</target>
+            </trans-unit>
+            <trans-unit id="CG_YnR.">
+                <source>label.step_params</source>
+                <target>Parametrit</target>
+            </trans-unit>
+            <trans-unit id="uRyTovd">
+                <source>label.step_remove</source>
+                <target>Poista tämä vaihe</target>
+            </trans-unit>
+            <trans-unit id="3I27mmg">
+                <source>label.step_run</source>
+                <target>Käynnistä tämä vaihe</target>
+            </trans-unit>
+            <trans-unit id="HDohooC">
+                <source>label.step_stale</source>
+                <target>Tehtävä uudelleen</target>
+            </trans-unit>
+            <trans-unit id="uYvwX94">
+                <source>label.step_title</source>
+                <target>Otsikko</target>
+            </trans-unit>
+            <trans-unit id="sV6Za4c">
+                <source>label.step_waiting</source>
+                <target>Odottaa: %steps%</target>
+            </trans-unit>
+            <trans-unit id="TjbkKLY">
+                <source>label.steps_count</source>
+                <target>Vaiheet (%done%/%count%)</target>
+            </trans-unit>
+            <trans-unit id="5UPyb9h">
+                <source>label.steps_done</source>
+                <target>Tehdyt vaiheet</target>
+            </trans-unit>
+            <trans-unit id="eK00NQH">
+                <source>label.steps_fold_all</source>
+                <target>Taita kaikki</target>
+            </trans-unit>
+            <trans-unit id="rQqMKKR">
+                <source>label.steps_ticked</source>
+                <target>Valmiit (%count%)</target>
+            </trans-unit>
+            <trans-unit id="31pCLFf">
+                <source>label.steps_unfold_all</source>
+                <target>Avaa kaikki</target>
+            </trans-unit>
+            <trans-unit id="e0CR4eI">
+                <source>label.steps_ungrouped</source>
+                <target>Ei ryhmää</target>
+            </trans-unit>
+            <trans-unit id="3C4wOwQ">
+                <source>label.template</source>
+                <target>Suunnitelmamalli</target>
+            </trans-unit>
+            <trans-unit id="W7kzvfO">
+                <source>label.template_name</source>
+                <target>Nimi</target>
+            </trans-unit>
+            <trans-unit id="Na.SF7b">
+                <source>label.template_steps</source>
+                <target>Vaiheet</target>
+            </trans-unit>
+            <trans-unit id="Gwnseqp">
+                <source>label.templates</source>
+                <target>Suunnitelmamallit</target>
+            </trans-unit>
+            <trans-unit id="E5XaMa_">
+                <source>label.templates_offered</source>
+                <target>Tarjotut mallit:</target>
+            </trans-unit>
+            <trans-unit id="TCdmg3c">
+                <source>label.waiting</source>
+                <target>Odottaa vastausta</target>
+            </trans-unit>
+            <trans-unit id="b9ybHZB">
+                <source>label.waiting_on</source>
+                <target>odottaa: %who%</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

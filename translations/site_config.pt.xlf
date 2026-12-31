@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="pt" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="e70l2zx">
+                <source>description.pilot_horizon_days</source>
+                <target>Dias que o painel mostra um a um, antes de agrupar por mês</target>
+            </trans-unit>
+            <trans-unit id="xjH3Gsq">
+                <source>description.pilot_open_scheme</source>
+                <target>Nome do esquema de links que abre no computador um ficheiro ou uma pasta indicados por baixo de uma etapa, sendo o link este nome, :// e depois o caminho (por exemplo pilot-open, servido por runner/pilot-open.py); none, os caminhos ficam como texto</target>
+            </trans-unit>
+            <trans-unit id="VdOkW5Q">
+                <source>label.pilot_horizon_days</source>
+                <target>Horizonte do painel (dias)</target>
+            </trans-unit>
+            <trans-unit id="NXMykGq">
+                <source>label.pilot_open_scheme</source>
+                <target>Esquema de abertura dos ficheiros</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

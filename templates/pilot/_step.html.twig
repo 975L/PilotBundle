@@ -28,7 +28,7 @@
         {% set made_at = run_made ? step_run.finishedAt : ((step.done ?? false) ? step.doneAt ?? null : null) %}
         {% set made_by = (step.done ?? false) and step.doneBy is defined ? step.doneBy : (run_made ? step_run.machine.name ?? null : null) %}
         {% set with_time = run_made ? step_run.machine is not null : made_at|length > 10 %}
-        {% if made_at %}<span class="pilot-step-date">{{ made_at|date(with_time ? 'd/m/Y H:i' : 'd/m/Y') }}{% if made_by %} - {{ made_by }}{% endif %}</span>{% endif %}
+        {% if made_at %}<span class="pilot-step-date">{{ with_time ? made_at|format_datetime('short', 'short') : made_at|format_date('short') }}{% if made_by %} - {{ made_by }}{% endif %}</span>{% endif %}
         {% if stale %}<span class="pilot-tag pilot-tag-warning pilot-step-stale" title="{{ 'label.info_step_stale'|trans({}, 'pilot') }}">{{ 'label.step_stale'|trans({}, 'pilot') }}</span>{% endif %}
         {% if not locked %}<form method="post" action="{{ path('pilot_card_gesture', {id: card.id, gesture: 'stepedit'}) }}" hidden data-pilot-inline-edit-target="form" data-action="focusout->pilot-inline-edit#leave keydown->pilot-inline-edit#key" class="pilot-inline-form">
             <input type="hidden" name="_token" value="{{ token }}">

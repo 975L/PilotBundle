@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="nl" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="e70l2zx">
+                <source>description.pilot_horizon_days</source>
+                <target>Aantal dagen dat het dashboard één voor één toont, voordat het per maand groepeert</target>
+            </trans-unit>
+            <trans-unit id="xjH3Gsq">
+                <source>description.pilot_open_scheme</source>
+                <target>Naam van het linkschema dat op de computer een bestand of map opent die onder een stap wordt genoemd; de link bestaat uit deze naam, :// en daarna het pad (bijvoorbeeld pilot-open, bediend door runner/pilot-open.py); none: de paden blijven tekst</target>
+            </trans-unit>
+            <trans-unit id="VdOkW5Q">
+                <source>label.pilot_horizon_days</source>
+                <target>Horizon van het dashboard (dagen)</target>
+            </trans-unit>
+            <trans-unit id="NXMykGq">
+                <source>label.pilot_open_scheme</source>
+                <target>Schema voor het openen van bestanden</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

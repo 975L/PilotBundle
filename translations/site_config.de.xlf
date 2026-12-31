@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="de" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="e70l2zx">
+                <source>description.pilot_horizon_days</source>
+                <target>Tage, die das Dashboard einzeln zeigt, bevor es nach Monaten gruppiert</target>
+            </trans-unit>
+            <trans-unit id="xjH3Gsq">
+                <source>description.pilot_open_scheme</source>
+                <target>Name des Link-Schemas, das auf dem Computer eine unter einem Schritt genannte Datei oder einen Ordner öffnet; der Link besteht aus diesem Namen, :// und dem Pfad (zum Beispiel pilot-open, bedient von runner/pilot-open.py); bei none bleiben die Pfade Text</target>
+            </trans-unit>
+            <trans-unit id="VdOkW5Q">
+                <source>label.pilot_horizon_days</source>
+                <target>Horizont des Dashboards (Tage)</target>
+            </trans-unit>
+            <trans-unit id="NXMykGq">
+                <source>label.pilot_open_scheme</source>
+                <target>Schema zum Öffnen der Dateien</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

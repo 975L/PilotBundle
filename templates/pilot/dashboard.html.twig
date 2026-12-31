@@ -71,7 +71,7 @@
 
     {% set this_month = today|date('Y-m-01') %}
     {% if spend[this_month] is defined %}
-        <h2 class="pilot-subtitle pilot-muted">{{ 'label.spend_month'|trans({'%month%': this_month|format_date(pattern: 'MMMM y')}, 'pilot') }}</h2>
+        <h2 class="pilot-subtitle pilot-muted">{{ 'label.spend_month'|trans({'%month%': this_month|format_date(pattern: 'LLLL y')}, 'pilot') }}</h2>
         {% include '@c975LPilot/pilot/_spend.html.twig' with {month: this_month} %}
     {% endif %}
 
@@ -91,9 +91,9 @@
 
     {# The later deadlines month by month, every card shown, the month written larger than a day #}
     {% for month, cards in later %}
-        <h2 class="pilot-mt-lg pilot-month">{{ month|format_date(pattern: 'MMMM y')|capitalize }}</h2>
+        <h2 class="pilot-mt-lg pilot-month">{{ month|format_date(pattern: 'LLLL y')|capitalize }}</h2>
         {% if spend[month] is defined %}
-            <p class="pilot-small pilot-muted pilot-mb-xs">{{ 'label.spend_month'|trans({'%month%': month|format_date(pattern: 'MMMM y')}, 'pilot') }}</p>
+            <p class="pilot-small pilot-muted pilot-mb-xs">{{ 'label.spend_month'|trans({'%month%': month|format_date(pattern: 'LLLL y')}, 'pilot') }}</p>
             {% include '@c975LPilot/pilot/_spend.html.twig' %}
         {% endif %}
         <div class="pilot-cards pilot-mb-lg">

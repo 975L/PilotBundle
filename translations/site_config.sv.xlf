@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="sv" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="e70l2zx">
+                <source>description.pilot_horizon_days</source>
+                <target>Antal dagar som kontrollpanelen visar en och en, innan den grupperar per månad</target>
+            </trans-unit>
+            <trans-unit id="xjH3Gsq">
+                <source>description.pilot_open_scheme</source>
+                <target>Namnet på länkschemat som på datorn öppnar en fil eller mapp som anges under ett steg, där länken är namnet, :// och sedan sökvägen (till exempel pilot-open, som serveras av runner/pilot-open.py); none: sökvägarna förblir text</target>
+            </trans-unit>
+            <trans-unit id="VdOkW5Q">
+                <source>label.pilot_horizon_days</source>
+                <target>Kontrollpanelens horisont (dagar)</target>
+            </trans-unit>
+            <trans-unit id="NXMykGq">
+                <source>label.pilot_open_scheme</source>
+                <target>Schema för att öppna filer</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

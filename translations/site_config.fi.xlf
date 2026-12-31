@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="fi" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="e70l2zx">
+                <source>description.pilot_horizon_days</source>
+                <target>Montako päivää koontinäyttö näyttää yksitellen ennen ryhmittelyä kuukausittain</target>
+            </trans-unit>
+            <trans-unit id="xjH3Gsq">
+                <source>description.pilot_open_scheme</source>
+                <target>Sen linkkiskeeman nimi, joka avaa tietokoneella vaiheen alla nimetyn tiedoston tai kansion; linkki koostuu tästä nimestä, merkeistä :// ja polusta (esimerkiksi pilot-open, josta huolehtii runner/pilot-open.py). none: polut pysyvät tekstinä</target>
+            </trans-unit>
+            <trans-unit id="VdOkW5Q">
+                <source>label.pilot_horizon_days</source>
+                <target>Koontinäytön aikajänne (päivinä)</target>
+            </trans-unit>
+            <trans-unit id="NXMykGq">
+                <source>label.pilot_open_scheme</source>
+                <target>Tiedostojen avausskeema</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

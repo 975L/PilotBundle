@@ -344,7 +344,7 @@
             </trans-unit>
             <trans-unit id="4OwrGBl">
                 <source>flow.feedback_unaccepted</source>
-                <target>Accepte d'abord ce message de visiteur, il ne devient une étape qu'ensuite.</target>
+                <target>Acceptez d'abord ce message de visiteur, il ne devient une étape qu'ensuite.</target>
             </trans-unit>
             <trans-unit id="Kkrj897">
                 <source>flow.file_refused</source>
@@ -1045,7 +1045,7 @@
             </trans-unit>
             <trans-unit id="PkNfbLn">
                 <source>label.doc_summary</source>
-                <target>L'essentiel (pour toi)</target>
+                <target>L'essentiel (pour vous)</target>
             </trans-unit>
             <trans-unit id="YCYsgsr">
                 <source>label.doc_unarchive</source>
@@ -1153,7 +1153,7 @@
             </trans-unit>
             <trans-unit id="_J1nX.h">
                 <source>label.gesture_expired</source>
-                <target>Le formulaire a expiré, recharge la page.</target>
+                <target>Le formulaire a expiré, rechargez la page.</target>
             </trans-unit>
             <trans-unit id="b0BVUFD">
                 <source>label.gesture_forbidden</source>

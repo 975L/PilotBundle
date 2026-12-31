@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="no" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="e70l2zx">
+                <source>description.pilot_horizon_days</source>
+                <target>Antall dager dashbordet viser én for én, før det grupperer etter måned</target>
+            </trans-unit>
+            <trans-unit id="xjH3Gsq">
+                <source>description.pilot_open_scheme</source>
+                <target>Navnet på lenkeskjemaet som på datamaskinen åpner en fil eller en mappe nevnt under et trinn, der lenken består av dette navnet, :// og deretter banen (for eksempel pilot-open, betjent av runner/pilot-open.py); none, banene forblir tekst</target>
+            </trans-unit>
+            <trans-unit id="VdOkW5Q">
+                <source>label.pilot_horizon_days</source>
+                <target>Horisont for dashbordet (dager)</target>
+            </trans-unit>
+            <trans-unit id="NXMykGq">
+                <source>label.pilot_open_scheme</source>
+                <target>Skjema for åpning av filer</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>
