@@ -1,0 +1,2140 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="is" datatype="plaintext" original="pilot.en.xlf">
+        <body>
+            <trans-unit id="Sp6PB6o">
+                <source>description.guided_project_pilot_agent</source>
+                <target>Runner ræsir fulltrúa á skrefi; hann vinnur að spjaldinu um MCP-slóð vefsins og biður þar um það sem hann vantar.</target>
+            </trans-unit>
+            <trans-unit id="FKn3gOj">
+                <source>description.guided_project_pilot_card</source>
+                <target>Spjald er eitthvað sem þarf að gera á svæði: fyrst titill, síðan skref og dagur.</target>
+            </trans-unit>
+            <trans-unit id="DyncFgU">
+                <source>description.guided_project_pilot_credits</source>
+                <target>Inneign fylgist með stöðunni hjá greiddri þjónustu, á stjórnborðinu.</target>
+            </trans-unit>
+            <trans-unit id="cNjx5cn">
+                <source>description.guided_project_pilot_machine</source>
+                <target>Tölva keyrir aðgerðirnar sem skref spjaldanna nefna, fyrir svæðin sem hún þjónar.</target>
+            </trans-unit>
+            <trans-unit id="CwWFkkf">
+                <source>description.guided_project_pilot_number</source>
+                <target>Númer spjalds eða uppflettiskjals bendir fulltrúa á það og hann les það eftir númerinu.</target>
+            </trans-unit>
+            <trans-unit id="p5i8ubY">
+                <source>description.guided_project_pilot_run</source>
+                <target>Skref sem nefnir aðgerð er keyrt á tölvu og síðan er henni falið að vinna úr athugasemdunum.</target>
+            </trans-unit>
+            <trans-unit id="cO..VFR">
+                <source>description.guided_project_pilot_search</source>
+                <target>Leitin á stjórnborðinu eða á svæði finnur spjald eftir orðum þess eða númeri, jafnvel þótt því sé lokið; Donovan svarar spurningu út frá spjöldunum og uppflettiskjölunum sem þú sérð.</target>
+            </trans-unit>
+            <trans-unit id="r_OFpZK">
+                <source>description.guided_project_pilot_search_cards</source>
+                <target>Leitin á stjórnborðinu eða á svæði finnur spjald eftir orðum þess eða númeri, jafnvel þótt því sé lokið.</target>
+            </trans-unit>
+            <trans-unit id="SzPLCOQ">
+                <source>description.guided_project_pilot_space</source>
+                <target>Svæði safnar saman spjöldum verkefnis sem félagarnir deila.</target>
+            </trans-unit>
+            <trans-unit id="oh5KOzI">
+                <source>description.guided_project_pilot_steps</source>
+                <target>Hakað er við skrefin eitt af öðru og athugasemdirnar eru skráðar á eftir þeim.</target>
+            </trans-unit>
+            <trans-unit id="h3w1C7_">
+                <source>description.guided_project_pilot_template</source>
+                <target>Áætlunarsniðmát gefur spjaldi öll skref sín í einu, á þeim svæðum sem bjóða það.</target>
+            </trans-unit>
+            <trans-unit id="VVwBJhz">
+                <source>description.guided_step_pilot_agent_card</source>
+                <target>Skrefin segja hvaða verk á að vinna og sum nefna aðgerð fyrir tölvu.</target>
+            </trans-unit>
+            <trans-unit id="L9cw6vK">
+                <source>description.guided_step_pilot_agent_feedback</source>
+                <target>Það sem hann vantar biður hann um á spjaldinu: svaraðu þar og sendu svarið síðan á tölvuna.</target>
+            </trans-unit>
+            <trans-unit id="V9u0XmA">
+                <source>description.guided_step_pilot_agent_open</source>
+                <target>Svæði, spjöld og skref þeirra, sem fólk og fulltrúar deila.</target>
+            </trans-unit>
+            <trans-unit id="E7Sed7G">
+                <source>description.guided_step_pilot_agent_run</source>
+                <target>Runner á tölvu sem þjónar svæðinu ræsir fulltrúann þar.</target>
+            </trans-unit>
+            <trans-unit id="_Yo8MfV">
+                <source>description.guided_step_pilot_agent_space</source>
+                <target>Svæði verkefnisins, í dálkinum til vinstri.</target>
+            </trans-unit>
+            <trans-unit id="G9tvpkI">
+                <source>description.guided_step_pilot_agent_watch</source>
+                <target>Hann hakar við hvert skref sem hann lýkur og skrifar athugasemd um það sem hann gerði; ef hann vantar ákvörðun, skrá eða efni fer spjaldið í „Vantar upplýsingar“ og þörfin er skrifuð undir skrefið.</target>
+            </trans-unit>
+            <trans-unit id="8JQiTTn">
+                <source>description.guided_step_pilot_card_close</source>
+                <target>Hakið merkir það lokið, krossinn hættir við það án þess að eyða því; bæði leggjast saman undir opnu spjöldunum og þaðan setur örin spjaldið aftur í Ógert.</target>
+            </trans-unit>
+            <trans-unit id="zdD6ooE">
+                <source>description.guided_step_pilot_card_move</source>
+                <target>Þegar spjaldið er opið flytur „Annað svæði“ það á annað svæði, sem er hentugt í síma sem sýnir ekki dálkinn með svæðunum.</target>
+            </trans-unit>
+            <trans-unit id="LDz0SQV">
+                <source>description.guided_step_pilot_card_new</source>
+                <target>Plúsinn á flipa bætir spjaldi við það safn.</target>
+            </trans-unit>
+            <trans-unit id="A03AyHZ">
+                <source>description.guided_step_pilot_card_note</source>
+                <target>Undir titlinum er valfrjáls lýsing í markdown sem birtist undir titli spjaldsins.</target>
+            </trans-unit>
+            <trans-unit id="z5wlNJ.">
+                <source>description.guided_step_pilot_card_open</source>
+                <target>Stjórnborðið: spjöld sem eru komin fram yfir, síðan næstu dagar.</target>
+            </trans-unit>
+            <trans-unit id="6nVVwTf">
+                <source>description.guided_step_pilot_card_space</source>
+                <target>Smelltu á svæðið sem spjaldið tilheyrir, í dálkinum til vinstri.</target>
+            </trans-unit>
+            <trans-unit id="J.F6Dq_">
+                <source>description.guided_step_pilot_card_title</source>
+                <target>Fyrst titillinn, í einni línu; Enter bætir spjaldinu strax við en áður er hægt að skrifa lýsingu fyrir neðan.</target>
+            </trans-unit>
+            <trans-unit id="sGtWI89">
+                <source>description.guided_step_pilot_credits_api_key</source>
+                <target>Lykill aðgangs þíns hjá þessari þjónustu, geymdur dulkóðaður og aldrei sýndur aftur; ef reiturinn er tómur gildir vistaði lykillinn áfram. Expo biður líka um heiti aðgangsins.</target>
+            </trans-unit>
+            <trans-unit id="G20BlDr">
+                <source>description.guided_step_pilot_credits_dashboard</source>
+                <target>Nafnið Pilot, efst til vinstri, leiðir þangað aftur.</target>
+            </trans-unit>
+            <trans-unit id="lGuPaul">
+                <source>description.guided_step_pilot_credits_done</source>
+                <target>Inneignin bætist við efst á stjórnborðinu.</target>
+            </trans-unit>
+            <trans-unit id="N85NjXI">
+                <source>description.guided_step_pilot_credits_key</source>
+                <target>Lágstafir, tölustafir og bandstrik; lykillinn sem kostnaður skrefs vísar í.</target>
+            </trans-unit>
+            <trans-unit id="UmjuWy0">
+                <source>description.guided_step_pilot_credits_label</source>
+                <target>Nafnið sem stjórnborðið sýnir: „Hýsing“.</target>
+            </trans-unit>
+            <trans-unit id="6ccgsB6">
+                <source>description.guided_step_pilot_credits_open</source>
+                <target>Inneignirnar, meðal stillinganna.</target>
+            </trans-unit>
+            <trans-unit id="co8a7N_">
+                <source>description.guided_step_pilot_credits_outlook</source>
+                <target>Rammi inneignar verður appelsínugulur þegar meira en hálfur mánuður er liðinn fram að endurnýjun hennar og rauður síðustu vikuna ef eitthvað er eftir; fyrir neðan eru síðari spjöld sem gætu nýtt hana og hvað þarf að gera áður.</target>
+            </trans-unit>
+            <trans-unit id="ISH1E0_">
+                <source>description.guided_step_pilot_credits_provider</source>
+                <target>Þjónusta sem er lesin gefur stöðuna um API-viðmót sitt, með lykli aðgangs þíns; ef reiturinn er tómur er staðan slegin inn handvirkt.</target>
+            </trans-unit>
+            <trans-unit id="lrsQc8u">
+                <source>description.guided_step_pilot_credits_refresh</source>
+                <target>Les strax aftur þjónusturnar sem eru lesnar; þær sem eru slegnar inn handvirkt eru leiðréttar í reitnum sínum.</target>
+            </trans-unit>
+            <trans-unit id="mcIQbDd">
+                <source>description.guided_step_pilot_credits_remaining</source>
+                <target>Það sem eftir er; þjónusta sem er lesin uppfærir það við hvern lestur.</target>
+            </trans-unit>
+            <trans-unit id="DE9JdQx">
+                <source>description.guided_step_pilot_machine_done</source>
+                <target>Tóki hennar birtist aðeins einu sinni: skrifaðu hann í secrets.yaml í Pilot-möppu tölvunnar.</target>
+            </trans-unit>
+            <trans-unit id="pdfYjbv">
+                <source>description.guided_step_pilot_machine_name</source>
+                <target>Tölvan eða þjónninn þar sem hún keyrir: „tolva-1“.</target>
+            </trans-unit>
+            <trans-unit id="BO4vLYX">
+                <source>description.guided_step_pilot_machine_open</source>
+                <target>Tölvurnar, meðal stillinganna.</target>
+            </trans-unit>
+            <trans-unit id="Mg.voMB">
+                <source>description.guided_step_pilot_machine_parallel</source>
+                <target>Hve margar keyrslur hún tekur samtímis, sjálfgefið 1.</target>
+            </trans-unit>
+            <trans-unit id="zmGlAvo">
+                <source>description.guided_step_pilot_machine_projects</source>
+                <target>Hún tekur aðeins við spjöldum svæðanna sem hakað er við hér.</target>
+            </trans-unit>
+            <trans-unit id="Rd__R08">
+                <source>description.guided_step_pilot_number_archive</source>
+                <target>Uppflettiskjal sem nýtist ekki lengur má setja í geymslu á síðu þess: það hverfur af flísum svæðisins og leggst saman undir „Í geymslu“, en spjöldin sem vísa í það halda því og gervigreindarfulltrúi les það áfram eftir númerinu.</target>
+            </trans-unit>
+            <trans-unit id="suU7fru">
+                <source>description.guided_step_pilot_number_card</source>
+                <target>Flísin sýnir númer þess; smelltu á hana til að opna spjaldið ofan á síðunni.</target>
+            </trans-unit>
+            <trans-unit id="uMRevR5">
+                <source>description.guided_step_pilot_number_collection</source>
+                <target>Hakaðu við eitt eða fleiri söfn á síðu uppflettiskjalsins: flísin birtist þá í flipa hvers þeirra, neðan við spjöldin. Ef ekkert safn er valið er hún áfram neðst á síðu svæðisins.</target>
+            </trans-unit>
+            <trans-unit id="06e0IzC">
+                <source>description.guided_step_pilot_number_line</source>
+                <target>Hvert skref og hver athugasemd hefur sitt númer vinstra megin við gátreitinn og heldur því hvert sem það færist; smellur afritar það ásamt númeri spjaldsins.</target>
+            </trans-unit>
+            <trans-unit id="Gu7fqUb">
+                <source>description.guided_step_pilot_number_next</source>
+                <target>Örvarnar efst á spjaldinu, lyklarnir ← → eða stroka með fingri færa þig á næsta spjald á síðunni án þess að loka.</target>
+            </trans-unit>
+            <trans-unit id="vqCn_pw">
+                <source>description.guided_step_pilot_number_number</source>
+                <target>Smellur á númerið, fyrir ofan titilinn, afritar það svo þú getir límt það inn fyrir gervigreindarfulltrúa.</target>
+            </trans-unit>
+            <trans-unit id="QecVcCh">
+                <source>description.guided_step_pilot_number_open</source>
+                <target>Stjórnborðið: spjöld sem eru komin fram yfir, síðan næstu dagar.</target>
+            </trans-unit>
+            <trans-unit id="jkelm0i">
+                <source>description.guided_step_pilot_number_reference</source>
+                <target>Uppflettiskjal hefur líka sitt númer, úr sömu talnaröð og spjöldin. Það sést á flísinni og efst á síðu þess, þar sem smellur afritar það; gervigreindarfulltrúi les skjalið jafnt eftir þessu númeri og slóðarheitinu.</target>
+            </trans-unit>
+            <trans-unit id="R2_PFTN">
+                <source>description.guided_step_pilot_number_space</source>
+                <target>Smelltu á svæði spjaldsins í vinstri dálkinum.</target>
+            </trans-unit>
+            <trans-unit id="sbnSf8Z">
+                <source>description.guided_step_pilot_run_action</source>
+                <target>Smelltu á texta skrefs: í línu þess er tölvuaðgerðin nefnd og færibreytur hennar, skrifaðar sem heiti=gildi; heiti=gildi. Á spjaldi sem er búið til úr sniðmáti er skrefi úr sniðmátinu breytt í sniðmátinu sjálfu og hér er aðeins hægt að haka við það.</target>
+            </trans-unit>
+            <trans-unit id="TdWIM_A">
+                <source>description.guided_step_pilot_run_card</source>
+                <target>Spjald þar sem eitt skrefið nefnir tölvuaðgerð.</target>
+            </trans-unit>
+            <trans-unit id="4ls75K7">
+                <source>description.guided_step_pilot_run_feedback</source>
+                <target>Eftir keyrsluna fara opnar athugasemdir aftur til tölvunnar, allar eða þær sem eiga sama uppruna, með sömu aðgerð eða annarri, og hún hakar við þær sem hún hefur afgreitt; skilaboð frá gesti þarf fyrst að samþykkja.</target>
+            </trans-unit>
+            <trans-unit id="c67Awuv">
+                <source>description.guided_step_pilot_run_finished</source>
+                <target>Þegar skrefinu er lokið bætist það við skref sem kláruðust síðustu daga. Þau eru samanbrotin undir keyrslum í vinnslu, bæði á stjórnborðinu og á síðu svæðisins.</target>
+            </trans-unit>
+            <trans-unit id="L1DCfzO">
+                <source>description.guided_step_pilot_run_open</source>
+                <target>Stjórnborðið: keyrslur í vinnslu koma fyrst.</target>
+            </trans-unit>
+            <trans-unit id="N5bCdjQ">
+                <source>description.guided_step_pilot_run_run</source>
+                <target>Hnappurinn ▶ ber heiti aðgerðarinnar; hann bíður þar til hakað hefur verið við skrefin sem hún er háð. Þegar keyrslan er komin í biðröð má draga hana ofar eða neðar í listanum „Í vinnslu“. Niðurstöðu sem mistókst eða er í bið má hreinsa með krossinum við merkið og þá er skrefið aftur tilbúið til keyrslu.</target>
+            </trans-unit>
+            <trans-unit id="h1b53wk">
+                <source>description.guided_step_pilot_run_space</source>
+                <target>Smelltu á svæði spjaldsins í vinstri dálkinum.</target>
+            </trans-unit>
+            <trans-unit id="XM7OH2q">
+                <source>description.guided_step_pilot_search_ask</source>
+                <target>Hnappurinn Donovan efst í dálkinum, eða Ctrl+K á hvaða síðu sem er, opnar glugga hægra megin: þar færðu svar í fáeinum setningum, byggt á spjöldum og uppflettiskjölum sem þú sérð, með tenglum á þau.</target>
+            </trans-unit>
+            <trans-unit id="XHbWEA5">
+                <source>description.guided_step_pilot_search_open</source>
+                <target>Leitin er efst á stjórnborðinu, eins og á hverju svæði.</target>
+            </trans-unit>
+            <trans-unit id="DgZLF4D">
+                <source>description.guided_step_pilot_search_words</source>
+                <target>Nokkur orð eða númer spjalds: spjöldin sem finnast, líka þau sem er lokið, birtast fyrir neðan um leið og þú skrifar.</target>
+            </trans-unit>
+            <trans-unit id="oP7XhMF">
+                <source>description.guided_step_pilot_space_color</source>
+                <target>Spjöld svæðisins fá þennan lit svo að þú þekkir hvert svæði í fljótu bragði.</target>
+            </trans-unit>
+            <trans-unit id="iRbF2W8">
+                <source>description.guided_step_pilot_space_done</source>
+                <target>Það birtist í svæðadálkinum, tilbúið fyrir fyrstu spjöldin og félagana.</target>
+            </trans-unit>
+            <trans-unit id="MpXvr8p">
+                <source>description.guided_step_pilot_space_name</source>
+                <target>Heitið sem birtist í svæðadálkinum: „Vörulisti“.</target>
+            </trans-unit>
+            <trans-unit id="wEhQKhE">
+                <source>description.guided_step_pilot_space_open</source>
+                <target>Eyðublaðið fyrir nýtt svæði, opnað með + við hliðina á svæðunum.</target>
+            </trans-unit>
+            <trans-unit id="wHq9086">
+                <source>description.guided_step_pilot_space_slug</source>
+                <target>Síðasta orðið í vefslóð svæðisins, með lágstöfum, tölustöfum og bandstrikum: „vorulisti“.</target>
+            </trans-unit>
+            <trans-unit id="OVIWmy1">
+                <source>description.guided_step_pilot_steps_card</source>
+                <target>Smellur á flísina opnar það ofan á síðunni.</target>
+            </trans-unit>
+            <trans-unit id="KzUXmuv">
+                <source>description.guided_step_pilot_steps_due</source>
+                <target>Dagatal skrefs gefur því dag: þann dag birtist spjaldið á stjórnborðinu, án þess að fá sjálft dagsetningu.</target>
+            </trans-unit>
+            <trans-unit id="PGIQxDL">
+                <source>description.guided_step_pilot_steps_edit</source>
+                <target>Tvísmelltu á skref til að breyta texta þess, hópi og tölvuaðgerð; ef þú heldur fingri á því afritast það, og ef þú dregur fingurinn færist það til milli skrefa, jafnvel yfir í annan hóp sem það tilheyrir þá.</target>
+            </trans-unit>
+            <trans-unit id="rlwMvLX">
+                <source>description.guided_step_pilot_steps_feedback</source>
+                <target>Leiðrétting eða hugmynd á eftir skrefunum, með allt að þremur skjámyndum límdum í reitinn ef þarf; athugasemdir efst sem þegar er hakað við leggjast saman undir einni fyrirsögn.</target>
+            </trans-unit>
+            <trans-unit id="0QvzaYX">
+                <source>description.guided_step_pilot_steps_fold</source>
+                <target>Þegar skrefin skiptast í nokkra hópa leggur einn smellur saman þá sem hakað er við að fullu en skilur þá eftir opna sem eitthvað er ógert í; annar smellur opnar þá alla.</target>
+            </trans-unit>
+            <trans-unit id="1R_YjfF">
+                <source>description.guided_step_pilot_steps_group</source>
+                <target>Við hliðina á heiti hóps er tákn sem leysir hann upp en heldur skrefunum, og ruslafata sem eyðir honum ásamt skrefunum eftir staðfestingu.</target>
+            </trans-unit>
+            <trans-unit id="kXHyi5f">
+                <source>description.guided_step_pilot_steps_open</source>
+                <target>Stjórnborðið: spjöld sem eru komin fram yfir, síðan næstu dagar.</target>
+            </trans-unit>
+            <trans-unit id="wK67Y4v">
+                <source>description.guided_step_pilot_steps_relaunch</source>
+                <target>Á síðu spjalds sem er notað aftur og aftur, um leið og hakað er við skref: þessi hnappur tekur hakið af skrefunum, sækir skref sniðmátsins að nýju, heldur athugasemdunum og færir dagsetninguna fram í næsta mánuð.</target>
+            </trans-unit>
+            <trans-unit id="ARWAGGA">
+                <source>description.guided_step_pilot_steps_space</source>
+                <target>Smelltu á svæði spjaldsins í vinstri dálkinum.</target>
+            </trans-unit>
+            <trans-unit id="_D0Y6Dk">
+                <source>description.guided_step_pilot_steps_step</source>
+                <target>Ein lína fyrir hvert skref, sett í hóp á spjaldinu eða nýjan hóp með reitnum Hópur við hliðina, með allt að þremur skjámyndum sem bætt er við með myndahnappnum eða límdar í reitinn. Skref getur nefnt tölvuaðgerð, sem er ræst með eigin hnappi, og gildin sem hún biður um, með því að smella á texta þess; aðgerðir eru hvergi ræstar annars staðar. Á spjaldi sem fylgir sniðmáti koma skrefin úr sniðmátinu.</target>
+            </trans-unit>
+            <trans-unit id="ko9pEDa">
+                <source>description.guided_step_pilot_steps_tostep</source>
+                <target>Athugasemd sem er dregin á handfanginu, eða með því að halda fingri á henni, færist til innan um hinar; ef henni er sleppt á skrefin verður hún síðasta skrefið og heldur skjámyndunum.</target>
+            </trans-unit>
+            <trans-unit id="IIwzwob">
+                <source>description.guided_step_pilot_template_done</source>
+                <target>Valin svæði bjóða sniðmátið um leið og það er vistað.</target>
+            </trans-unit>
+            <trans-unit id="XA3m7pk">
+                <source>description.guided_step_pilot_template_name</source>
+                <target>Heitið sem birtist á síðu svæðanna: „Birting á vefnum“.</target>
+            </trans-unit>
+            <trans-unit id="rxxfXr_">
+                <source>description.guided_step_pilot_template_open</source>
+                <target>Áætlunarsniðmátin, meðal stillinganna.</target>
+            </trans-unit>
+            <trans-unit id="eBCo4zE">
+                <source>description.guided_step_pilot_template_projects</source>
+                <target>Þetta sniðmát er í boði á síðu þeirra svæða sem hakað er við.</target>
+            </trans-unit>
+            <trans-unit id="VGb7YMw">
+                <source>description.guided_step_pilot_template_steps</source>
+                <target>Ein lína fyrir hvert skref, sem má fjarlægja eða færa á staðnum; skref sem notar einingar ber kostnaðinn, sem flyst yfir á spjöldin.</target>
+            </trans-unit>
+            <trans-unit id="PJqu.Nl">
+                <source>flash.credit_unread</source>
+                <target>Ekki tókst að lesa inneignina: athugaðu API-lykilinn og aðganginn, ástæðan er í annálnum.</target>
+            </trans-unit>
+            <trans-unit id="gwAgrca">
+                <source>flash.credits_refreshed</source>
+                <target>Inneignin hefur verið uppfærð hjá öllum þjónustum.</target>
+            </trans-unit>
+            <trans-unit id="Eah7mrY">
+                <source>flash.machine_created</source>
+                <target>Tölvu bætt við. Tóki hennar, sýndur aðeins í þetta eina sinn: %token%</target>
+            </trans-unit>
+            <trans-unit id="r90BtJm">
+                <source>flow.checklist_full</source>
+                <target>Hámarksfjöldi skrefa og athugasemda á spjaldi: %max%.</target>
+            </trans-unit>
+            <trans-unit id="pO0Jasn">
+                <source>flow.feedback_images_full</source>
+                <target>Hámarksfjöldi skjámynda við skref eða athugasemd: %max%.</target>
+            </trans-unit>
+            <trans-unit id="fTDLbj6">
+                <source>flow.feedback_none</source>
+                <target>Engin opin athugasemd til að senda tölvunni.</target>
+            </trans-unit>
+            <trans-unit id="4OwrGBl">
+                <source>flow.feedback_unaccepted</source>
+                <target>Samþykktu fyrst þessi skilaboð frá gestinum, fyrr verða þau ekki að skrefi.</target>
+            </trans-unit>
+            <trans-unit id="Kkrj897">
+                <source>flow.file_refused</source>
+                <target>Skránni var hafnað.</target>
+            </trans-unit>
+            <trans-unit id=".jWR1dM">
+                <source>flow.group_running</source>
+                <target>Skref úr þessum hópi er í keyrslu á tölvu: stöðvaðu það fyrst.</target>
+            </trans-unit>
+            <trans-unit id="nU4eMAs">
+                <source>flow.not_held</source>
+                <target>Þessi tölva er ekki lengur með þessa aðgerð.</target>
+            </trans-unit>
+            <trans-unit id="xUcdrDB">
+                <source>flow.not_now</source>
+                <target>Þetta er ekki hægt að gera við spjaldið núna.</target>
+            </trans-unit>
+            <trans-unit id="XHUHvDO">
+                <source>flow.not_offered</source>
+                <target>Þessi aðgerð er ekki í boði á svæði spjaldsins.</target>
+            </trans-unit>
+            <trans-unit id="twd7VSI">
+                <source>flow.template_steps</source>
+                <target>Skref spjaldsins koma úr sniðmáti þess: bættu þeim við í sniðmátinu.</target>
+            </trans-unit>
+            <trans-unit id="Kf88JWX">
+                <source>flow.unknown_status</source>
+                <target>Óþekkt lokastaða.</target>
+            </trans-unit>
+            <trans-unit id="RrCJ_J6">
+                <source>label.abandon</source>
+                <target>Hætta við án þess að eyða</target>
+            </trans-unit>
+            <trans-unit id="96NzN4A">
+                <source>label.abandoned_cards</source>
+                <target>Hætt við (%count%)</target>
+            </trans-unit>
+            <trans-unit id="di5qwlX">
+                <source>label.abandoned_failed</source>
+                <target>Ekki tókst að hlaða spjöldum sem hætt var við: lokaðu og opnaðu aftur til að reyna á ný.</target>
+            </trans-unit>
+            <trans-unit id="5ZMPsA1">
+                <source>label.action</source>
+                <target>Aðgerð</target>
+            </trans-unit>
+            <trans-unit id="niB3CEw">
+                <source>label.action_key</source>
+                <target>Lykill</target>
+            </trans-unit>
+            <trans-unit id="9AC8jW0">
+                <source>label.action_label</source>
+                <target>Heiti</target>
+            </trans-unit>
+            <trans-unit id="YDD2CRE">
+                <source>label.action_params</source>
+                <target>Færibreytur</target>
+            </trans-unit>
+            <trans-unit id="n7uNUhj">
+                <source>label.actions</source>
+                <target>Aðgerðir</target>
+            </trans-unit>
+            <trans-unit id="I2bUVfT">
+                <source>label.ai_share</source>
+                <target>Deila með gervigreind: afritar skrefið og spjaldið</target>
+            </trans-unit>
+            <trans-unit id="2CZvXot">
+                <source>label.ai_task</source>
+                <target>Hér er spjald úr Pilot-kerfinu mínu, í markdown hér fyrir neðan. Verkefnið sem ég fel þér: „%step%“. Ræðum það áður en þú útfærir það.</target>
+            </trans-unit>
+            <trans-unit id="JHlt3eL">
+                <source>label.ask</source>
+                <target>Spyrja %name%</target>
+            </trans-unit>
+            <trans-unit id="zOnttFU">
+                <source>label.ask_clear</source>
+                <target>Hreinsa</target>
+            </trans-unit>
+            <trans-unit id="AnLN17t">
+                <source>label.ask_failed</source>
+                <target>%name% gat ekki svarað, reyndu aftur síðar.</target>
+            </trans-unit>
+            <trans-unit id="xcRTUGq">
+                <source>label.ask_not_found</source>
+                <target>Ekkert spjald eða uppflettiskjal virðist fjalla um þetta.</target>
+            </trans-unit>
+            <trans-unit id="JTLxFmv">
+                <source>label.ask_pending</source>
+                <target>%name% les spjöldin…</target>
+            </trans-unit>
+            <trans-unit id="sVCvBIf">
+                <source>label.ask_placeholder</source>
+                <target>Spurningin þín, til dæmis: hvað var ákveðið um öryggisafritið?</target>
+            </trans-unit>
+            <trans-unit id="_gtUSxr">
+                <source>label.ask_send</source>
+                <target>Spyrja</target>
+            </trans-unit>
+            <trans-unit id="owG9XLV">
+                <source>label.assignee_add</source>
+                <target>Úthluta til…</target>
+            </trans-unit>
+            <trans-unit id="g7a95LM">
+                <source>label.assignee_remove</source>
+                <target>Taka til baka</target>
+            </trans-unit>
+            <trans-unit id="qYmYP6E">
+                <source>label.assignees</source>
+                <target>Úthlutað til</target>
+            </trans-unit>
+            <trans-unit id="57xRhuS">
+                <source>label.back_office</source>
+                <target>Umsjónarkerfi</target>
+            </trans-unit>
+            <trans-unit id="CkGng16">
+                <source>label.card</source>
+                <target>Spjald</target>
+            </trans-unit>
+            <trans-unit id="DKY562D">
+                <source>label.card_add</source>
+                <target>Bæta spjaldinu við</target>
+            </trans-unit>
+            <trans-unit id="NTxa_UW">
+                <source>label.card_collection</source>
+                <target>Safn</target>
+            </trans-unit>
+            <trans-unit id="98VBR90">
+                <source>label.card_copy_suffix</source>
+                <target> (afrit)</target>
+            </trans-unit>
+            <trans-unit id="vLfhOWW">
+                <source>label.card_delete</source>
+                <target>Eyða endanlega</target>
+            </trans-unit>
+            <trans-unit id="hFdwawk">
+                <source>label.card_doc</source>
+                <target>Uppflettiskjal</target>
+            </trans-unit>
+            <trans-unit id="e.l.EFj">
+                <source>label.card_doc_named</source>
+                <target>Uppflettiskjal: %title%</target>
+            </trans-unit>
+            <trans-unit id="DMWSP2p">
+                <source>label.card_doc_new</source>
+                <target>Eða nýtt uppflettiskjal</target>
+            </trans-unit>
+            <trans-unit id="RnONm4c">
+                <source>label.card_doc_none</source>
+                <target>Ekkert</target>
+            </trans-unit>
+            <trans-unit id="eheeGW.">
+                <source>label.card_duplicate</source>
+                <target>Afrita spjaldið</target>
+            </trans-unit>
+            <trans-unit id="lnR41eV">
+                <source>label.card_edit</source>
+                <target>Smelltu til að breyta</target>
+            </trans-unit>
+            <trans-unit id="tFRp2eT">
+                <source>label.card_from_template</source>
+                <target>Búið til úr sniðmáti</target>
+            </trans-unit>
+            <trans-unit id="2XhdAom">
+                <source>label.card_image_download</source>
+                <target>Sækja myndina</target>
+            </trans-unit>
+            <trans-unit id="Er0XSd4">
+                <source>label.card_image_refused</source>
+                <target>Myndinni var hafnað: PNG, JPEG, WebP eða GIF, mest 10 MB</target>
+            </trans-unit>
+            <trans-unit id="n.lwuTA">
+                <source>label.card_image_remove</source>
+                <target>Fjarlægja myndina</target>
+            </trans-unit>
+            <trans-unit id="Sxn09dr">
+                <source>label.card_image_send</source>
+                <target>Senda mynd</target>
+            </trans-unit>
+            <trans-unit id="rrSViRK">
+                <source>label.card_kept_open</source>
+                <target>Allt búið</target>
+            </trans-unit>
+            <trans-unit id="6x0Kr65">
+                <source>label.card_link_none</source>
+                <target>ekkert</target>
+            </trans-unit>
+            <trans-unit id="G4SxRNZ">
+                <source>label.card_move</source>
+                <target>Dragðu spjald hingað til að færa það á þetta svæði</target>
+            </trans-unit>
+            <trans-unit id="dQc5Dgv">
+                <source>label.card_move_plan</source>
+                <target>Spjald í áætlun er áfram á svæði áætlunarinnar.</target>
+            </trans-unit>
+            <trans-unit id="khFgztr">
+                <source>label.card_move_space</source>
+                <target>Annað svæði</target>
+            </trans-unit>
+            <trans-unit id="tHxpxtn">
+                <source>label.card_new</source>
+                <target>Nýtt spjald</target>
+            </trans-unit>
+            <trans-unit id="i7Lm51k">
+                <source>label.card_next</source>
+                <target>Næsta spjald</target>
+            </trans-unit>
+            <trans-unit id="k5QpgJF">
+                <source>label.card_no_collection</source>
+                <target>Utan safna</target>
+            </trans-unit>
+            <trans-unit id="xkhswWQ">
+                <source>label.card_note</source>
+                <target>Athugasemd</target>
+            </trans-unit>
+            <trans-unit id="GfsO0sW">
+                <source>label.card_number</source>
+                <target>Spjald nr. %id%</target>
+            </trans-unit>
+            <trans-unit id="pVlD.Px">
+                <source>label.card_number_copy</source>
+                <target>Afrita númer spjaldsins</target>
+            </trans-unit>
+            <trans-unit id="p23QvIf">
+                <source>label.card_number_short</source>
+                <target>nr. %id%</target>
+            </trans-unit>
+            <trans-unit id="_6mVmAQ">
+                <source>label.card_open_failed</source>
+                <target>Ekki tókst að opna spjaldið, reyndu aftur.</target>
+            </trans-unit>
+            <trans-unit id="mRnVWm0">
+                <source>label.card_previous</source>
+                <target>Fyrra spjald</target>
+            </trans-unit>
+            <trans-unit id="sAUBZPH">
+                <source>label.card_relaunch</source>
+                <target>Endurræsa spjaldið fyrir nýja umferð</target>
+            </trans-unit>
+            <trans-unit id="vaqVCcB">
+                <source>label.card_result</source>
+                <target>Niðurstaða</target>
+            </trans-unit>
+            <trans-unit id="p5RuA6w">
+                <source>label.card_save</source>
+                <target>Vista</target>
+            </trans-unit>
+            <trans-unit id="maqr1hn">
+                <source>label.card_source</source>
+                <target>Uppruni</target>
+            </trans-unit>
+            <trans-unit id="C5rhOEU">
+                <source>label.card_template</source>
+                <target>Sniðmát: %name%</target>
+            </trans-unit>
+            <trans-unit id="iQQCggk">
+                <source>label.card_title</source>
+                <target>Titill</target>
+            </trans-unit>
+            <trans-unit id="F0j36T8">
+                <source>label.card_waiting_on</source>
+                <target>Beðið eftir</target>
+            </trans-unit>
+            <trans-unit id="gTzWFQi">
+                <source>label.cards</source>
+                <target>Spjöld</target>
+            </trans-unit>
+            <trans-unit id="fGzpfhk">
+                <source>label.cards_empty</source>
+                <target>Engin opin spjöld.</target>
+            </trans-unit>
+            <trans-unit id="tLi5IjH">
+                <source>label.cards_other</source>
+                <target>Önnur spjöld</target>
+            </trans-unit>
+            <trans-unit id="CzzpYWY">
+                <source>label.close</source>
+                <target>Loka</target>
+            </trans-unit>
+            <trans-unit id="NSQw_sk">
+                <source>label.collection_add</source>
+                <target>Bæta safninu við</target>
+            </trans-unit>
+            <trans-unit id="VAGMuKU">
+                <source>label.collection_delete</source>
+                <target>Eyða safninu</target>
+            </trans-unit>
+            <trans-unit id="5zdo.WF">
+                <source>label.collection_edit</source>
+                <target>Stilla safnið</target>
+            </trans-unit>
+            <trans-unit id="nFdnL3O">
+                <source>label.collection_item</source>
+                <target>Orð yfir eitt spjald</target>
+            </trans-unit>
+            <trans-unit id="2vnj0cT">
+                <source>label.collection_last</source>
+                <target>Ekki er hægt að eyða síðasta safninu á svæði sem inniheldur spjöld</target>
+            </trans-unit>
+            <trans-unit id="4MUXFHW">
+                <source>label.collection_name</source>
+                <target>Heiti</target>
+            </trans-unit>
+            <trans-unit id="NpddxIf">
+                <source>label.collection_new</source>
+                <target>Nýtt safn</target>
+            </trans-unit>
+            <trans-unit id="WMcLcWS">
+                <source>label.collection_no_template</source>
+                <target>Ekkert sniðmát</target>
+            </trans-unit>
+            <trans-unit id="buOuU07">
+                <source>label.collection_rename</source>
+                <target>Tvísmelltu til að endurnefna, dragðu til að færa</target>
+            </trans-unit>
+            <trans-unit id="S8E1ra0">
+                <source>label.collection_save</source>
+                <target>Vista</target>
+            </trans-unit>
+            <trans-unit id="v42xtYM">
+                <source>label.collection_sheets</source>
+                <target>Spjöld sem upplýsingablöð</target>
+            </trans-unit>
+            <trans-unit id="VOWzvE_">
+                <source>label.confirm_cancel</source>
+                <target>Hætta við</target>
+            </trans-unit>
+            <trans-unit id="6hLfgx2">
+                <source>label.confirm_delete</source>
+                <target>Eyða</target>
+            </trans-unit>
+            <trans-unit id="DF8FNIH">
+                <source>label.confirm_title</source>
+                <target>Viltu örugglega eyða þessu?</target>
+            </trans-unit>
+            <trans-unit id="Deu35w3">
+                <source>label.credit</source>
+                <target>Inneign</target>
+            </trans-unit>
+            <trans-unit id="RUFtIep">
+                <source>label.credit_account</source>
+                <target>Aðgangur</target>
+            </trans-unit>
+            <trans-unit id="W6sEXrP">
+                <source>label.credit_api_key</source>
+                <target>API-lykill</target>
+            </trans-unit>
+            <trans-unit id="d0bfqTK">
+                <source>label.credit_by_hand</source>
+                <target>Fært inn handvirkt</target>
+            </trans-unit>
+            <trans-unit id="TIK_l8.">
+                <source>label.credit_key</source>
+                <target>Lykill</target>
+            </trans-unit>
+            <trans-unit id="n4wGtiv">
+                <source>label.credit_label</source>
+                <target>Þjónusta</target>
+            </trans-unit>
+            <trans-unit id="qDNOXCO">
+                <source>label.credit_left</source>
+                <target>eftir: %left%</target>
+            </trans-unit>
+            <trans-unit id="qXkHHzi">
+                <source>label.credit_monthly</source>
+                <target>Mánaðarleg fjárhæð</target>
+            </trans-unit>
+            <trans-unit id="PuOgz_o">
+                <source>label.credit_note</source>
+                <target>Athugasemd</target>
+            </trans-unit>
+            <trans-unit id="uFY41LC">
+                <source>label.credit_provider</source>
+                <target>Þjónusta sem er lesin</target>
+            </trans-unit>
+            <trans-unit id="jb3aExt">
+                <source>label.credit_remaining</source>
+                <target>Eftirstöðvar</target>
+            </trans-unit>
+            <trans-unit id="WYxhn8j">
+                <source>label.credit_renews</source>
+                <target>Endurnýjun</target>
+            </trans-unit>
+            <trans-unit id="M8WJB8n">
+                <source>label.credit_renews_on</source>
+                <target>Endurnýjað %date%</target>
+            </trans-unit>
+            <trans-unit id="50KBNbF">
+                <source>label.credit_save</source>
+                <target>Vista inneignina</target>
+            </trans-unit>
+            <trans-unit id="DYbDizo">
+                <source>label.credit_total</source>
+                <target>Samtals</target>
+            </trans-unit>
+            <trans-unit id="wpPSoiI">
+                <source>label.credit_type_in</source>
+                <target>Inneign</target>
+            </trans-unit>
+            <trans-unit id="BtktdRf">
+                <source>label.credit_unit</source>
+                <target>Eining</target>
+            </trans-unit>
+            <trans-unit id="KJcEKeo">
+                <source>label.credit_updated</source>
+                <target>Uppfært</target>
+            </trans-unit>
+            <trans-unit id="efSspGE">
+                <source>label.credits</source>
+                <target>Einingar</target>
+            </trans-unit>
+            <trans-unit id="Y8lj63W">
+                <source>label.credits_refresh</source>
+                <target>Uppfæra inneign</target>
+            </trans-unit>
+            <trans-unit id="JLzQxa3">
+                <source>label.demo_action_audio</source>
+                <target>Taka upp röddina</target>
+            </trans-unit>
+            <trans-unit id="N86zpT2">
+                <source>label.demo_action_export</source>
+                <target>Flytja út færslurnar</target>
+            </trans-unit>
+            <trans-unit id="csBlcAf">
+                <source>label.demo_action_files</source>
+                <target>Flytja út skrárnar</target>
+            </trans-unit>
+            <trans-unit id="DPleXq8">
+                <source>label.demo_action_layout</source>
+                <target>Brjóta um síðurnar</target>
+            </trans-unit>
+            <trans-unit id="kgz9845">
+                <source>label.demo_action_publish</source>
+                <target>Birta</target>
+            </trans-unit>
+            <trans-unit id="kUYOwKX">
+                <source>label.demo_action_report</source>
+                <target>Búa til skýrsluna</target>
+            </trans-unit>
+            <trans-unit id="f01lNDt">
+                <source>label.demo_action_shop</source>
+                <target>Setja í sölu</target>
+            </trans-unit>
+            <trans-unit id="w8P9WZl">
+                <source>label.demo_card_contact</source>
+                <target>Setja samskiptaeyðublaðið á vefinn</target>
+            </trans-unit>
+            <trans-unit id="wgRNw9b">
+                <source>label.demo_card_domain</source>
+                <target>Endurnýja lénið</target>
+            </trans-unit>
+            <trans-unit id="6QJe9Np">
+                <source>label.demo_card_edition</source>
+                <target>Gefa út item-1 á ensku</target>
+            </trans-unit>
+            <trans-unit id="UZoRPYK">
+                <source>label.demo_card_export</source>
+                <target>Flytja út vörulistann</target>
+            </trans-unit>
+            <trans-unit id="K.EPILm">
+                <source>label.demo_card_home</source>
+                <target>Skrifa forsíðuna</target>
+            </trans-unit>
+            <trans-unit id="GWxgQ2q">
+                <source>label.demo_card_item_1</source>
+                <target>Skrifa færsluna item-1</target>
+            </trans-unit>
+            <trans-unit id="6aWWc0a">
+                <source>label.demo_card_item_2</source>
+                <target>Skrifa færsluna item-2</target>
+            </trans-unit>
+            <trans-unit id="HKTSbnB">
+                <source>label.demo_card_launch</source>
+                <target>Tilkynna opnun vefsins</target>
+            </trans-unit>
+            <trans-unit id="w8PUE7X">
+                <source>label.demo_card_report</source>
+                <target>Skýrsla vikunnar</target>
+            </trans-unit>
+            <trans-unit id="CMVRo5C">
+                <source>label.demo_card_theme</source>
+                <target>Velja liti þemans</target>
+            </trans-unit>
+            <trans-unit id="S_enGLm">
+                <source>label.demo_collection_items</source>
+                <target>Færslur</target>
+            </trans-unit>
+            <trans-unit id="nAjtkV4">
+                <source>label.demo_collection_runs</source>
+                <target>Keyrslur</target>
+            </trans-unit>
+            <trans-unit id="HW0YDVO">
+                <source>label.demo_collection_tasks</source>
+                <target>Verk</target>
+            </trans-unit>
+            <trans-unit id="e4XInNe">
+                <source>label.demo_credit_voice</source>
+                <target>Gervigreindarrödd</target>
+            </trans-unit>
+            <trans-unit id="tzZ1lsO">
+                <source>label.demo_doc_detail</source>
+                <target>## Lokið
+
+- Velja liti þemans
+
+## Of seint
+
+- Endurnýja lénið
+
+## Fram undan
+
+- Skrifa forsíðuna
+- Setja samskiptaeyðublaðið á vefinn</target>
+            </trans-unit>
+            <trans-unit id="WALX8BE">
+                <source>label.demo_doc_summary</source>
+                <target>Spjöld sem var lokað í vikunni, þau sem eru of sein og dagarnir fram undan.</target>
+            </trans-unit>
+            <trans-unit id="7suMHL2">
+                <source>label.demo_doc_title</source>
+                <target>Skýrsla vikunnar</target>
+            </trans-unit>
+            <trans-unit id="4OICjkr">
+                <source>label.demo_feedback_photo</source>
+                <target>Bæta við mynd af teyminu</target>
+            </trans-unit>
+            <trans-unit id="EvB6Vrm">
+                <source>label.demo_group_audio</source>
+                <target>Hljóð</target>
+            </trans-unit>
+            <trans-unit id="O4Gl5AI">
+                <source>label.demo_group_content</source>
+                <target>Efni</target>
+            </trans-unit>
+            <trans-unit id="qJdVOkR">
+                <source>label.demo_group_publication</source>
+                <target>Útgáfa</target>
+            </trans-unit>
+            <trans-unit id="XB_jqSz">
+                <source>label.demo_group_shops</source>
+                <target>Verslanir</target>
+            </trans-unit>
+            <trans-unit id="YHr_AnY">
+                <source>label.demo_reference_detail</source>
+                <target>## Tónn
+
+- Stuttar setningar
+
+## Litir
+
+- Djúpgrænn litur, ljós bakgrunnur</target>
+            </trans-unit>
+            <trans-unit id="pFdlBGg">
+                <source>label.demo_reference_summary</source>
+                <target>Tónninn og litirnir sem á að fylgja á hverri síðu.</target>
+            </trans-unit>
+            <trans-unit id="dbg4Lhb">
+                <source>label.demo_reference_title</source>
+                <target>Stílvísir vefsins</target>
+            </trans-unit>
+            <trans-unit id=".mk86Xh">
+                <source>label.demo_run_done</source>
+                <target>Skýrslan er skrifuð</target>
+            </trans-unit>
+            <trans-unit id="Z47KkPl">
+                <source>label.demo_space_automation</source>
+                <target>Sjálfvirkni</target>
+            </trans-unit>
+            <trans-unit id="dN_zcUK">
+                <source>label.demo_space_catalog</source>
+                <target>Vörulisti</target>
+            </trans-unit>
+            <trans-unit id="QeDMfOe">
+                <source>label.demo_space_site</source>
+                <target>Kynningarvefur</target>
+            </trans-unit>
+            <trans-unit id="B4aAk4l">
+                <source>label.demo_step_check</source>
+                <target>Yfirfara útflutninginn</target>
+            </trans-unit>
+            <trans-unit id="5aLrj9y">
+                <source>label.demo_step_description</source>
+                <target>Lýsing</target>
+            </trans-unit>
+            <trans-unit id="3EcI.qM">
+                <source>label.demo_step_export</source>
+                <target>Flytja út færslurnar</target>
+            </trans-unit>
+            <trans-unit id="q3gGEuQ">
+                <source>label.demo_step_fields</source>
+                <target>Velja reitina</target>
+            </trans-unit>
+            <trans-unit id="1sPBvcl">
+                <source>label.demo_step_files</source>
+                <target>Flytja út PDF og EPUB</target>
+            </trans-unit>
+            <trans-unit id="2.VqRZJ">
+                <source>label.demo_step_gather</source>
+                <target>Taka saman tölurnar</target>
+            </trans-unit>
+            <trans-unit id="Ekby9CI">
+                <source>label.demo_step_layout</source>
+                <target>Brjóta um síðurnar</target>
+            </trans-unit>
+            <trans-unit id="aV9OupL">
+                <source>label.demo_step_layout_check</source>
+                <target>Yfirfara umbrotið</target>
+            </trans-unit>
+            <trans-unit id="WVqhQRz">
+                <source>label.demo_step_outline</source>
+                <target>Gera drög að uppbyggingu síðunnar</target>
+            </trans-unit>
+            <trans-unit id="czNepWK">
+                <source>label.demo_step_palette</source>
+                <target>Leggja til litaspjald</target>
+            </trans-unit>
+            <trans-unit id="wWprWhi">
+                <source>label.demo_step_photos</source>
+                <target>Ljósmyndir</target>
+            </trans-unit>
+            <trans-unit id="l8NkfKO">
+                <source>label.demo_step_podcast</source>
+                <target>Tímasetja hlaðvarpsþáttinn</target>
+            </trans-unit>
+            <trans-unit id="ORWUYAm">
+                <source>label.demo_step_price</source>
+                <target>Verð</target>
+            </trans-unit>
+            <trans-unit id="GyDCgUy">
+                <source>label.demo_step_print</source>
+                <target>Senda í prentun</target>
+            </trans-unit>
+            <trans-unit id="E0sX9Mr">
+                <source>label.demo_step_publish</source>
+                <target>Birta færsluna á vefnum</target>
+            </trans-unit>
+            <trans-unit id="9jZDCvk">
+                <source>label.demo_step_quiz</source>
+                <target>Talsetja spurningaleikinn</target>
+            </trans-unit>
+            <trans-unit id="fb5rVTh">
+                <source>label.demo_step_read</source>
+                <target>Lesa skýrsluna</target>
+            </trans-unit>
+            <trans-unit id="jMR3.de">
+                <source>label.demo_step_review</source>
+                <target>Lesa yfir</target>
+            </trans-unit>
+            <trans-unit id="RJM5D_U">
+                <source>label.demo_step_shop</source>
+                <target>Setja í sölu í versluninni</target>
+            </trans-unit>
+            <trans-unit id="KV0bqiF">
+                <source>label.demo_step_test</source>
+                <target>Senda prufuskilaboð</target>
+            </trans-unit>
+            <trans-unit id="e6XfVjR">
+                <source>label.demo_step_texts</source>
+                <target>Skrifa textana</target>
+            </trans-unit>
+            <trans-unit id="LuksI5R">
+                <source>label.demo_step_translate</source>
+                <target>Þýða textann</target>
+            </trans-unit>
+            <trans-unit id="kjZM5o.">
+                <source>label.demo_step_voice</source>
+                <target>Taka upp röddina</target>
+            </trans-unit>
+            <trans-unit id="8KdIXb_">
+                <source>label.demo_waiting_designer</source>
+                <target>Grafíski hönnuðurinn</target>
+            </trans-unit>
+            <trans-unit id="885uE3D">
+                <source>label.doc_archive</source>
+                <target>Setja uppflettiskjalið í geymslu</target>
+            </trans-unit>
+            <trans-unit id="8ZMUEQU">
+                <source>label.doc_collections</source>
+                <target>Söfn</target>
+            </trans-unit>
+            <trans-unit id="11I2KVA">
+                <source>label.doc_delete</source>
+                <target>Eyða uppflettiskjalinu</target>
+            </trans-unit>
+            <trans-unit id="yAOLzB4">
+                <source>label.doc_detail</source>
+                <target>Nánari lýsing (fyrir Claude, í markdown)</target>
+            </trans-unit>
+            <trans-unit id="1kdh_SS">
+                <source>label.doc_edit</source>
+                <target>Breyta uppflettiskjalinu</target>
+            </trans-unit>
+            <trans-unit id="fcfFouP">
+                <source>label.doc_number</source>
+                <target>Uppflettiskjal nr. %id%</target>
+            </trans-unit>
+            <trans-unit id="nsfKY1e">
+                <source>label.doc_number_copy</source>
+                <target>Afrita númer uppflettiskjalsins</target>
+            </trans-unit>
+            <trans-unit id="PkNfbLn">
+                <source>label.doc_summary</source>
+                <target>Aðalatriðin (fyrir þig)</target>
+            </trans-unit>
+            <trans-unit id="YCYsgsr">
+                <source>label.doc_unarchive</source>
+                <target>Taka uppflettiskjalið úr geymslu</target>
+            </trans-unit>
+            <trans-unit id="x65L0pA">
+                <source>label.docs</source>
+                <target>Uppflettiskjöl</target>
+            </trans-unit>
+            <trans-unit id="f7raxCc">
+                <source>label.docs_archived</source>
+                <target>Í geymslu (%count%)</target>
+            </trans-unit>
+            <trans-unit id="Ha6BT7W">
+                <source>label.done</source>
+                <target>Þessu er lokið</target>
+            </trans-unit>
+            <trans-unit id="_Sf2WxU">
+                <source>label.done_cards</source>
+                <target>Lokið (%count%)</target>
+            </trans-unit>
+            <trans-unit id="GTj2i26">
+                <source>label.done_failed</source>
+                <target>Ekki tókst að hlaða spjöldum sem er lokið: lokaðu og opnaðu aftur til að reyna á ný.</target>
+            </trans-unit>
+            <trans-unit id="0BbQM_y">
+                <source>label.download_md</source>
+                <target>Sækja sem Markdown</target>
+            </trans-unit>
+            <trans-unit id="WwsyAGo">
+                <source>label.drag_failed</source>
+                <target>Ekki tókst að vista nýja dagsetningu spjaldsins.</target>
+            </trans-unit>
+            <trans-unit id="iS0d92j">
+                <source>label.due</source>
+                <target>Dagsetning</target>
+            </trans-unit>
+            <trans-unit id="YerstO3">
+                <source>label.feedback</source>
+                <target>Athugasemdir</target>
+            </trans-unit>
+            <trans-unit id="pjWn7cs">
+                <source>label.feedback_accept</source>
+                <target>Samþykkja</target>
+            </trans-unit>
+            <trans-unit id="jXt_B5E">
+                <source>label.feedback_action</source>
+                <target>Aðgerð til að keyra</target>
+            </trans-unit>
+            <trans-unit id="qh.MEKz">
+                <source>label.feedback_add</source>
+                <target>Bæta við athugasemd</target>
+            </trans-unit>
+            <trans-unit id="4.ahAWZ">
+                <source>label.feedback_held_over</source>
+                <target>Athugasemdir sem eru of langar fyrir þessa umferð og fara með þeirri næstu: %count%</target>
+            </trans-unit>
+            <trans-unit id="ak7s6JW">
+                <source>label.feedback_image</source>
+                <target>Bæta við skjámyndum</target>
+            </trans-unit>
+            <trans-unit id="knyhcYc">
+                <source>label.feedback_image_remove</source>
+                <target>Fjarlægja þessa skjámynd</target>
+            </trans-unit>
+            <trans-unit id="_7kRkv3">
+                <source>label.feedback_image_view</source>
+                <target>Skjámynd</target>
+            </trans-unit>
+            <trans-unit id="EbwJrxB">
+                <source>label.feedback_move</source>
+                <target>Dragðu til að færa</target>
+            </trans-unit>
+            <trans-unit id="qCaB_2h">
+                <source>label.feedback_origin</source>
+                <target>Athugasemdir sem á að senda</target>
+            </trans-unit>
+            <trans-unit id="Jq5KaAy">
+                <source>label.feedback_origin_all</source>
+                <target>Allar athugasemdir</target>
+            </trans-unit>
+            <trans-unit id="WfHPIwh">
+                <source>label.feedback_origin_health</source>
+                <target>Ástandsskoðun</target>
+            </trans-unit>
+            <trans-unit id="0pltH__">
+                <source>label.feedback_origin_visitor</source>
+                <target>Gestur</target>
+            </trans-unit>
+            <trans-unit id="xnLpcyM">
+                <source>label.feedback_run</source>
+                <target>Senda á tölvuna</target>
+            </trans-unit>
+            <trans-unit id="ia33Qgi">
+                <source>label.feedback_ticked</source>
+                <target>Afgreiddar (%count%)</target>
+            </trans-unit>
+            <trans-unit id="335Uih5">
+                <source>label.feedback_to_step</source>
+                <target>Dragðu til að færa, eða yfir á skrefin til að gera að skrefi</target>
+            </trans-unit>
+            <trans-unit id="0zR92Bc">
+                <source>label.feedback_unaccepted</source>
+                <target>þarf að samþykkja</target>
+            </trans-unit>
+            <trans-unit id="_J1nX.h">
+                <source>label.gesture_expired</source>
+                <target>Eyðublaðið er útrunnið, endurhladdu síðuna.</target>
+            </trans-unit>
+            <trans-unit id="b0BVUFD">
+                <source>label.gesture_forbidden</source>
+                <target>Hlutverk þitt á þessu svæði leyfir þetta ekki.</target>
+            </trans-unit>
+            <trans-unit id="KB01giw">
+                <source>label.group_delete</source>
+                <target>Eyða hópnum og skrefum hans</target>
+            </trans-unit>
+            <trans-unit id="CxlNe4Z">
+                <source>label.group_ungroup</source>
+                <target>Leysa upp hópinn, skrefin haldast</target>
+            </trans-unit>
+            <trans-unit id="7pQ_3En">
+                <source>label.guided_project_pilot_agent</source>
+                <target>Fela gervigreindarfulltrúa skref</target>
+            </trans-unit>
+            <trans-unit id="TfNuaia">
+                <source>label.guided_project_pilot_card</source>
+                <target>Bæta við spjaldi</target>
+            </trans-unit>
+            <trans-unit id="E3O2vY_">
+                <source>label.guided_project_pilot_credits</source>
+                <target>Fylgjast með inneign</target>
+            </trans-unit>
+            <trans-unit id="jdyjshO">
+                <source>label.guided_project_pilot_machine</source>
+                <target>Bæta við keyrslutölvu</target>
+            </trans-unit>
+            <trans-unit id="94xnC4c">
+                <source>label.guided_project_pilot_number</source>
+                <target>Gefa upp númer spjalds eða uppflettiskjals</target>
+            </trans-unit>
+            <trans-unit id="WxFxGBi">
+                <source>label.guided_project_pilot_run</source>
+                <target>Keyra skref á tölvu</target>
+            </trans-unit>
+            <trans-unit id="4mDOVSr">
+                <source>label.guided_project_pilot_search</source>
+                <target>Finna spjald eða spyrja Donovan</target>
+            </trans-unit>
+            <trans-unit id="j1oeDIv">
+                <source>label.guided_project_pilot_search_cards</source>
+                <target>Finna spjald</target>
+            </trans-unit>
+            <trans-unit id="dLVFU5P">
+                <source>label.guided_project_pilot_space</source>
+                <target>Stofna svæði</target>
+            </trans-unit>
+            <trans-unit id="9BlQfkH">
+                <source>label.guided_project_pilot_steps</source>
+                <target>Setja skref á spjald</target>
+            </trans-unit>
+            <trans-unit id="3jFb7Bs">
+                <source>label.guided_project_pilot_template</source>
+                <target>Búa til áætlunarsniðmát</target>
+            </trans-unit>
+            <trans-unit id="PSzuVz6">
+                <source>label.guided_step_pilot_agent_card</source>
+                <target>Opna spjald</target>
+            </trans-unit>
+            <trans-unit id="JS4Ua8S">
+                <source>label.guided_step_pilot_agent_feedback</source>
+                <target>Svara gervigreindarfulltrúanum</target>
+            </trans-unit>
+            <trans-unit id="7rMx2qh">
+                <source>label.guided_step_pilot_agent_open</source>
+                <target>Opna Pilot</target>
+            </trans-unit>
+            <trans-unit id="8KtbzXd">
+                <source>label.guided_step_pilot_agent_run</source>
+                <target>Fela honum skrefið</target>
+            </trans-unit>
+            <trans-unit id="pvDIaf_">
+                <source>label.guided_step_pilot_agent_space</source>
+                <target>Velja svæði</target>
+            </trans-unit>
+            <trans-unit id="LXtjKss">
+                <source>label.guided_step_pilot_agent_watch</source>
+                <target>Fylgjast með fulltrúanum</target>
+            </trans-unit>
+            <trans-unit id="CN5TunY">
+                <source>label.guided_step_pilot_card_close</source>
+                <target>Loka því</target>
+            </trans-unit>
+            <trans-unit id="F1GHvN.">
+                <source>label.guided_step_pilot_card_move</source>
+                <target>Færa það á annað svæði</target>
+            </trans-unit>
+            <trans-unit id="oJy6EmI">
+                <source>label.guided_step_pilot_card_new</source>
+                <target>Smella á +</target>
+            </trans-unit>
+            <trans-unit id="ZkQzZ.x">
+                <source>label.guided_step_pilot_card_note</source>
+                <target>Lýsa því</target>
+            </trans-unit>
+            <trans-unit id="wSkfhlL">
+                <source>label.guided_step_pilot_card_open</source>
+                <target>Opna Pilot</target>
+            </trans-unit>
+            <trans-unit id="V0FO8RJ">
+                <source>label.guided_step_pilot_card_space</source>
+                <target>Opna svæði</target>
+            </trans-unit>
+            <trans-unit id="xxuzKPq">
+                <source>label.guided_step_pilot_card_title</source>
+                <target>Skrifa titilinn</target>
+            </trans-unit>
+            <trans-unit id="yGuSQOz">
+                <source>label.guided_step_pilot_credits_api_key</source>
+                <target>Gefa upp API-lykilinn</target>
+            </trans-unit>
+            <trans-unit id="lI0_eXE">
+                <source>label.guided_step_pilot_credits_dashboard</source>
+                <target>Fara aftur á stjórnborðið</target>
+            </trans-unit>
+            <trans-unit id="bCOMSzQ">
+                <source>label.guided_step_pilot_credits_done</source>
+                <target>Vista inneignina</target>
+            </trans-unit>
+            <trans-unit id="VOUteJr">
+                <source>label.guided_step_pilot_credits_key</source>
+                <target>Gefa upp lykilinn</target>
+            </trans-unit>
+            <trans-unit id="EP_kcve">
+                <source>label.guided_step_pilot_credits_label</source>
+                <target>Nefna þjónustuna</target>
+            </trans-unit>
+            <trans-unit id="DZ2srEb">
+                <source>label.guided_step_pilot_credits_open</source>
+                <target>Opna eyðublað fyrir nýja inneign</target>
+            </trans-unit>
+            <trans-unit id="iH8yMlq">
+                <source>label.guided_step_pilot_credits_outlook</source>
+                <target>Skoða spjöldin sem má flýta</target>
+            </trans-unit>
+            <trans-unit id="zde.F46">
+                <source>label.guided_step_pilot_credits_provider</source>
+                <target>Þjónusta lesin eða færð inn handvirkt</target>
+            </trans-unit>
+            <trans-unit id="XjPPeYl">
+                <source>label.guided_step_pilot_credits_refresh</source>
+                <target>Uppfæra inneign</target>
+            </trans-unit>
+            <trans-unit id="_iiEkSH">
+                <source>label.guided_step_pilot_credits_remaining</source>
+                <target>Skrá stöðu inneignar</target>
+            </trans-unit>
+            <trans-unit id="OPCSxpS">
+                <source>label.guided_step_pilot_machine_done</source>
+                <target>Vista og geyma tókann</target>
+            </trans-unit>
+            <trans-unit id="Q5DNGFP">
+                <source>label.guided_step_pilot_machine_name</source>
+                <target>Nefna tölvuna</target>
+            </trans-unit>
+            <trans-unit id="4QNVUGm">
+                <source>label.guided_step_pilot_machine_open</source>
+                <target>Opna eyðublað fyrir nýja tölvu</target>
+            </trans-unit>
+            <trans-unit id="f0xYLAF">
+                <source>label.guided_step_pilot_machine_parallel</source>
+                <target>Samtímis keyrslur</target>
+            </trans-unit>
+            <trans-unit id="4i09Gyy">
+                <source>label.guided_step_pilot_machine_projects</source>
+                <target>Velja svæði tölvunnar</target>
+            </trans-unit>
+            <trans-unit id="1iuvsCq">
+                <source>label.guided_step_pilot_number_archive</source>
+                <target>Setja uppflettiskjal í geymslu</target>
+            </trans-unit>
+            <trans-unit id="rL_.D1.">
+                <source>label.guided_step_pilot_number_card</source>
+                <target>Opna spjald</target>
+            </trans-unit>
+            <trans-unit id="gcG5tSx">
+                <source>label.guided_step_pilot_number_collection</source>
+                <target>Setja uppflettiskjal í safn</target>
+            </trans-unit>
+            <trans-unit id="yNycQnd">
+                <source>label.guided_step_pilot_number_line</source>
+                <target>Afrita númer línu</target>
+            </trans-unit>
+            <trans-unit id="GnhJcaQ">
+                <source>label.guided_step_pilot_number_next</source>
+                <target>Fara á næsta spjald</target>
+            </trans-unit>
+            <trans-unit id="tCTrn.m">
+                <source>label.guided_step_pilot_number_number</source>
+                <target>Afrita númer þess</target>
+            </trans-unit>
+            <trans-unit id="oml_4XK">
+                <source>label.guided_step_pilot_number_open</source>
+                <target>Opna Pilot</target>
+            </trans-unit>
+            <trans-unit id="8DQ0L.H">
+                <source>label.guided_step_pilot_number_reference</source>
+                <target>Finna númer uppflettiskjals</target>
+            </trans-unit>
+            <trans-unit id="uenJQik">
+                <source>label.guided_step_pilot_number_space</source>
+                <target>Opna svæði</target>
+            </trans-unit>
+            <trans-unit id="WamXzAM">
+                <source>label.guided_step_pilot_run_action</source>
+                <target>Nefna aðgerðina</target>
+            </trans-unit>
+            <trans-unit id="JXtBKoa">
+                <source>label.guided_step_pilot_run_card</source>
+                <target>Opna spjald</target>
+            </trans-unit>
+            <trans-unit id="yY9YpxW">
+                <source>label.guided_step_pilot_run_feedback</source>
+                <target>Senda athugasemdirnar á tölvuna</target>
+            </trans-unit>
+            <trans-unit id="uGfKvtG">
+                <source>label.guided_step_pilot_run_finished</source>
+                <target>Finna skref sem er lokið</target>
+            </trans-unit>
+            <trans-unit id="yFxfbSD">
+                <source>label.guided_step_pilot_run_open</source>
+                <target>Opna Pilot</target>
+            </trans-unit>
+            <trans-unit id="XLafpuG">
+                <source>label.guided_step_pilot_run_run</source>
+                <target>Keyra skrefið</target>
+            </trans-unit>
+            <trans-unit id="D1QjGMK">
+                <source>label.guided_step_pilot_run_space</source>
+                <target>Opna svæði</target>
+            </trans-unit>
+            <trans-unit id="XndR8lL">
+                <source>label.guided_step_pilot_search_ask</source>
+                <target>Spyrja Donovan</target>
+            </trans-unit>
+            <trans-unit id="6baZCAr">
+                <source>label.guided_step_pilot_search_open</source>
+                <target>Opna Pilot</target>
+            </trans-unit>
+            <trans-unit id="awTe5jo">
+                <source>label.guided_step_pilot_search_words</source>
+                <target>Skrifa leitarorð eða númer</target>
+            </trans-unit>
+            <trans-unit id="FTS1fZ3">
+                <source>label.guided_step_pilot_space_color</source>
+                <target>Velja lit þess</target>
+            </trans-unit>
+            <trans-unit id="6q_cHX8">
+                <source>label.guided_step_pilot_space_done</source>
+                <target>Vista svæðið</target>
+            </trans-unit>
+            <trans-unit id="BaevTq8">
+                <source>label.guided_step_pilot_space_name</source>
+                <target>Nefna svæðið</target>
+            </trans-unit>
+            <trans-unit id="aM8sq9P">
+                <source>label.guided_step_pilot_space_open</source>
+                <target>Opna eyðublað fyrir nýtt svæði</target>
+            </trans-unit>
+            <trans-unit id="VjvBuWp">
+                <source>label.guided_step_pilot_space_slug</source>
+                <target>Velja vefslóð þess</target>
+            </trans-unit>
+            <trans-unit id="Gu101Sz">
+                <source>label.guided_step_pilot_steps_card</source>
+                <target>Opna spjald</target>
+            </trans-unit>
+            <trans-unit id="UtThURA">
+                <source>label.guided_step_pilot_steps_due</source>
+                <target>Gefa því dag</target>
+            </trans-unit>
+            <trans-unit id="D81rsAH">
+                <source>label.guided_step_pilot_steps_edit</source>
+                <target>Breyta skrefi</target>
+            </trans-unit>
+            <trans-unit id="QtXE0Ao">
+                <source>label.guided_step_pilot_steps_feedback</source>
+                <target>Skrá athugasemd</target>
+            </trans-unit>
+            <trans-unit id="_PquOIY">
+                <source>label.guided_step_pilot_steps_fold</source>
+                <target>Leggja allt saman</target>
+            </trans-unit>
+            <trans-unit id="nT9IWvb">
+                <source>label.guided_step_pilot_steps_group</source>
+                <target>Leysa upp hóp</target>
+            </trans-unit>
+            <trans-unit id="dYS52x0">
+                <source>label.guided_step_pilot_steps_open</source>
+                <target>Opna Pilot</target>
+            </trans-unit>
+            <trans-unit id="hC4jcNO">
+                <source>label.guided_step_pilot_steps_relaunch</source>
+                <target>Endurræsa spjaldið</target>
+            </trans-unit>
+            <trans-unit id="BP1WJOd">
+                <source>label.guided_step_pilot_steps_space</source>
+                <target>Opna svæði</target>
+            </trans-unit>
+            <trans-unit id="m9b_wPP">
+                <source>label.guided_step_pilot_steps_step</source>
+                <target>Bæta við skrefi</target>
+            </trans-unit>
+            <trans-unit id="veSSrkh">
+                <source>label.guided_step_pilot_steps_tostep</source>
+                <target>Færa athugasemd eða gera hana að skrefi</target>
+            </trans-unit>
+            <trans-unit id="_OHs855">
+                <source>label.guided_step_pilot_template_done</source>
+                <target>Vista sniðmátið</target>
+            </trans-unit>
+            <trans-unit id="MUBIxFr">
+                <source>label.guided_step_pilot_template_name</source>
+                <target>Nefna sniðmátið</target>
+            </trans-unit>
+            <trans-unit id="yqzSOPF">
+                <source>label.guided_step_pilot_template_open</source>
+                <target>Opna eyðublað fyrir nýtt sniðmát</target>
+            </trans-unit>
+            <trans-unit id="Sug4Zz6">
+                <source>label.guided_step_pilot_template_projects</source>
+                <target>Velja svæði sniðmátsins</target>
+            </trans-unit>
+            <trans-unit id="Goajtt1">
+                <source>label.guided_step_pilot_template_steps</source>
+                <target>Bæta við skrefum þess</target>
+            </trans-unit>
+            <trans-unit id="Oek4bfM">
+                <source>label.info_action_projects</source>
+                <target>Spjöldin og síða þessara svæða bjóða þessa aðgerð.</target>
+            </trans-unit>
+            <trans-unit id="VRlFpmt">
+                <source>label.info_actions</source>
+                <target>Aðgerðirnar sem tölvurnar kunna, samkvæmt því sem þær tilkynna sjálfar. Veldu á hvaða svæðum hver þeirra er í boði.</target>
+            </trans-unit>
+            <trans-unit id="SZoFtZH">
+                <source>label.info_ask</source>
+                <target>%name% svarar út frá spjöldum og uppflettiskjölum sem þú sérð, með tenglum á það sem var lesið.</target>
+            </trans-unit>
+            <trans-unit id="EvSaV0B">
+                <source>label.info_card_delete</source>
+                <target>Spjaldinu, keyrslum þess og skránum sem þær geymdu er eytt og ekki er hægt að afturkalla það.</target>
+            </trans-unit>
+            <trans-unit id="3pAySP6">
+                <source>label.info_card_doc_new</source>
+                <target>Titill nýja uppflettiskjalsins</target>
+            </trans-unit>
+            <trans-unit id="IqO2MqR">
+                <source>label.info_card_kept_open</source>
+                <target>Hakað er við öll skrefin; spjaldið er áfram opið til uppflettingar eða fyrir framhaldið</target>
+            </trans-unit>
+            <trans-unit id="NLKt6iK">
+                <source>label.info_card_move_space</source>
+                <target>Færa spjaldið á annað svæði</target>
+            </trans-unit>
+            <trans-unit id="Sp7ejla">
+                <source>label.info_card_new</source>
+                <target>Titill nýja spjaldsins</target>
+            </trans-unit>
+            <trans-unit id="EG_indX">
+                <source>label.info_card_note</source>
+                <target>Lýsing í markdown: fyrirsagnir, listar, tenglar, gátreitir</target>
+            </trans-unit>
+            <trans-unit id="OcYukTU">
+                <source>label.info_card_relaunch</source>
+                <target>Viltu endurræsa þetta spjald fyrir nýja umferð? Hakið er tekið af skrefunum, niðurstöður síðustu umferðar hverfa úr þeim og dagsetningin, ef hún er til staðar, færist fram í næsta mánuð.</target>
+            </trans-unit>
+            <trans-unit id="YUG81Yr">
+                <source>label.info_card_waiting_on</source>
+                <target>Hver á að svara (autt: ekki er beðið eftir neinu)</target>
+            </trans-unit>
+            <trans-unit id="5ZJ5EkM">
+                <source>label.info_collection_delete</source>
+                <target>Safninu er eytt en spjöldin og uppflettiskjölin eru áfram á svæðinu.</target>
+            </trans-unit>
+            <trans-unit id="aYuNaN1">
+                <source>label.info_collection_sheets</source>
+                <target>Spjöldin birtast sem flísar með mynd, án skrefa og stöðu (persónur, staðir, öpp)</target>
+            </trans-unit>
+            <trans-unit id="HhWViaG">
+                <source>label.info_credit_account</source>
+                <target>Heiti aðgangsins sem er lesinn, fyrir þjónustu þar sem lykillinn opnar fleiri en einn (Expo-aðgangurinn).</target>
+            </trans-unit>
+            <trans-unit id="y_nLiIu">
+                <source>label.info_credit_api_key</source>
+                <target>Lykillinn að aðganginum þínum hjá þjónustunni (aðgangstóki fyrir Expo), geymdur dulkóðaður. Skildu reitinn eftir auðan til að halda vistaða lyklinum.</target>
+            </trans-unit>
+            <trans-unit id="ZENpb63">
+                <source>label.info_credit_key</source>
+                <target>Lágstafir, tölustafir og bandstrik; lykillinn sem kostnaður skrefs vísar í.</target>
+            </trans-unit>
+            <trans-unit id="ZIDm2rX">
+                <source>label.info_credit_monthly</source>
+                <target>Það sem áætluð skref mega eyða á mánuði, borið saman á stjórnborðinu (autt: engin fjárhæð)</target>
+            </trans-unit>
+            <trans-unit id="1JkEYYU">
+                <source>label.info_credit_provider</source>
+                <target>Þjónustan sem gefur upp inneignina í gegnum API. Staðan er lesin aftur á hverjum morgni, eftir keyrslu sem notaði af henni og með „Uppfæra inneign“, með lyklinum að aðganginum þínum. Ef reiturinn er auður er inneignin færð inn á stjórnborðinu og keyrsla dregur frá það sem hún notaði.</target>
+            </trans-unit>
+            <trans-unit id="FiOXjyB">
+                <source>label.info_credits</source>
+                <target>Inneign hjá þjónustum sem greitt er fyrir, sýnd á stjórnborðinu: þjónusta með API er lesin með lyklinum að aðganginum þínum, en hjá hinum er inneignin færð inn á stjórnborðinu og lækkar svo um það sem keyrslurnar nota.</target>
+            </trans-unit>
+            <trans-unit id="IkiiqEe">
+                <source>label.info_doc_collections</source>
+                <target>Flísin birtist í flipa hvers safns sem hakað er við, og neðst á síðu svæðisins ef ekkert er valið.</target>
+            </trans-unit>
+            <trans-unit id="4BsAj9K">
+                <source>label.info_doc_delete</source>
+                <target>Uppflettiskjalinu er eytt endanlega; spjöldin sem vísa í það standa eftir án uppflettiskjals.</target>
+            </trans-unit>
+            <trans-unit id="uDhjiNw">
+                <source>label.info_feedback_accept</source>
+                <target>Skilaboð frá gesti: þegar þau hafa verið samþykkt er hægt að senda þau á tölvu og gervigreindarfulltrúar geta lesið þau</target>
+            </trans-unit>
+            <trans-unit id="Qjf4vqF">
+                <source>label.info_feedback_add</source>
+                <target>Leiðrétting eða hugmynd; hér má líma allt að þrjár skjámyndir</target>
+            </trans-unit>
+            <trans-unit id="vULSJYl">
+                <source>label.info_feedback_run</source>
+                <target>Tölvan keyrir valda aðgerð, sjálfgefið þá síðustu á spjaldinu, og gerir aðeins það sem opnu athugasemdirnar biðja um. Hún hakar við þær sem hún hefur afgreitt og segir hvers vegna hinar eru látnar bíða</target>
+            </trans-unit>
+            <trans-unit id="yWLyDrm">
+                <source>label.info_group_delete</source>
+                <target>Hópnum, skrefum hans og skjámyndum þeirra er eytt og ekki er hægt að afturkalla það.</target>
+            </trans-unit>
+            <trans-unit id="NG4Cqlp">
+                <source>label.info_line_edit</source>
+                <target>Tvísmelltu til að breyta, haltu inni til að afrita</target>
+            </trans-unit>
+            <trans-unit id="k5Ah_0s">
+                <source>label.info_machine_parallel</source>
+                <target>Hversu margar keyrslur tölvan sér um í einu, eftir því hvað hún ræður við. Aðgerð sem er merkt „exclusive“ í actions.yaml keyrir alltaf ein.</target>
+            </trans-unit>
+            <trans-unit id="vUIKvYe">
+                <source>label.info_machine_projects</source>
+                <target>Svæðin þar sem tölvan tekur spjöld, fyllir út skýrslur og skrifar uppflettiskjöl; ef ekkert svæði er valið þjónar hún þeim öllum.</target>
+            </trans-unit>
+            <trans-unit id="tda0gjO">
+                <source>label.info_machines</source>
+                <target>Tölvurnar þar sem runner keyrir. Tölva sem bætt er við fær tókann sinn aðeins einu sinni og hann þarf að afrita í stillingar runner.</target>
+            </trans-unit>
+            <trans-unit id="7ph7xtu">
+                <source>label.info_members</source>
+                <target>Aðgangar vefsins sem vinna á þessu svæði. Gestur sér og hakar við spjöld sem honum er úthlutað, efnishöfundur vinnur með öll spjöld, ritstjóri keyrir líka tölvurnar og eigandi stillir svæðið og velur félagana.</target>
+            </trans-unit>
+            <trans-unit id="oxNNeWJ">
+                <source>label.info_pilot</source>
+                <target>Pilot fyrir öll svæðin: stjórnborðið, leitin og síða hvers svæðis.</target>
+            </trans-unit>
+            <trans-unit id="3.31SY1">
+                <source>label.info_project</source>
+                <target>Markmið svæðisins, spjöld (þau dagsettu fyrst), uppflettiskjöl og spjöld sem er lokið.</target>
+            </trans-unit>
+            <trans-unit id="Q7vNsFW">
+                <source>label.info_project_sites</source>
+                <target>Eitt lén í hverri línu.</target>
+            </trans-unit>
+            <trans-unit id="3DJqjm2">
+                <source>label.info_project_slug</source>
+                <target>Lágstafir, tölustafir og bandstrik; notað í vefslóð á síðu svæðisins.</target>
+            </trans-unit>
+            <trans-unit id="_8BfrVA">
+                <source>label.info_projects</source>
+                <target>Svæðin í Pilot: heiti þeirra, litur, vefir og staða í dálkinum.</target>
+            </trans-unit>
+            <trans-unit id="JgfAycz">
+                <source>label.info_run_no_machine</source>
+                <target>Engin nettengd tölva þjónar þessu svæði með þessari aðgerð: skrefið bíður þar til runner tilkynnir hana og tengist.</target>
+            </trans-unit>
+            <trans-unit id="LnVyCF1">
+                <source>label.info_search</source>
+                <target>Finndu spjald eftir orðum eða númeri, líka spjald sem er lokið, eða uppflettiskjal eftir númeri.</target>
+            </trans-unit>
+            <trans-unit id="xe6IW.S">
+                <source>label.info_step_after</source>
+                <target>Númer skrefanna sem þarf að haka við áður en þetta er keyrt, aðskilin með kommum; autt: skrefið á undan; „-“: ekkert.</target>
+            </trans-unit>
+            <trans-unit id="zY3OBwK">
+                <source>label.info_step_cost</source>
+                <target>Það sem skrefið notar af valinni inneign, flutt yfir á spjöld sniðmátsins: keyrslan dregur af þessari inneign það sem hún segist hafa notað; autt: spjaldið heldur sínu.</target>
+            </trans-unit>
+            <trans-unit id="oMrXH3_">
+                <source>label.info_step_delete</source>
+                <target>Línunni og skjámyndum hennar er eytt og ekki er hægt að afturkalla það.</target>
+            </trans-unit>
+            <trans-unit id="dUHOSNA">
+                <source>label.info_step_edit</source>
+                <target>Autt: skrefið er fjarlægt</target>
+            </trans-unit>
+            <trans-unit id="QhFF29z">
+                <source>label.info_step_group</source>
+                <target>Enginn, eða heiti hóps</target>
+            </trans-unit>
+            <trans-unit id="nkRHf1s">
+                <source>label.info_step_params</source>
+                <target>Eitt „heiti=gildi“ í hverri línu.</target>
+            </trans-unit>
+            <trans-unit id="gQzFV4E">
+                <source>label.info_step_params_line</source>
+                <target>heiti=gildi; heiti=gildi</target>
+            </trans-unit>
+            <trans-unit id="bo1fgQe">
+                <source>label.info_step_stale</source>
+                <target>Skref sem þetta er háð var unnið aftur eftir að þessar skrár urðu til, þeim verður skipt út</target>
+            </trans-unit>
+            <trans-unit id="F70vhZc">
+                <source>label.info_step_template</source>
+                <target>Skref úr sniðmáti: því er breytt í sniðmátinu</target>
+            </trans-unit>
+            <trans-unit id="IaYl.9w">
+                <source>label.info_template_projects</source>
+                <target>Þetta sniðmát er í boði á síðu þessara svæða.</target>
+            </trans-unit>
+            <trans-unit id="OCHL2hS">
+                <source>label.info_templates</source>
+                <target>Röð skrefa sem má nota aftur: hvert þeirra er unnið handvirkt eða af tölvu. Þegar áætlun er búin til á síðu valinna svæða er spurt um hvert {name} sem er í titli eða færibreytu.</target>
+            </trans-unit>
+            <trans-unit id="dTTDxsg">
+                <source>label.info_week</source>
+                <target>Spjöld sem eru of sein, síðan skiladagar fram undan: dag fyrir dag næstu daga og svo mánuð fyrir mánuð.</target>
+            </trans-unit>
+            <trans-unit id=".c3ER3G">
+                <source>label.late</source>
+                <target>Of seint</target>
+            </trans-unit>
+            <trans-unit id=".H7Rraf">
+                <source>label.line_number</source>
+                <target>Spjald nr. %card%.%line%</target>
+            </trans-unit>
+            <trans-unit id="kqbXPCV">
+                <source>label.line_number_copy</source>
+                <target>Afrita númer línunnar til að vísa í hana</target>
+            </trans-unit>
+            <trans-unit id="VCOHhjm">
+                <source>label.machine</source>
+                <target>Tölva</target>
+            </trans-unit>
+            <trans-unit id="ATUEV3C">
+                <source>label.machine_name</source>
+                <target>Heiti</target>
+            </trans-unit>
+            <trans-unit id="_A.dxmP">
+                <source>label.machine_parallel</source>
+                <target>Samhliða keyrslur</target>
+            </trans-unit>
+            <trans-unit id="RB30CoG">
+                <source>label.machine_seen</source>
+                <target>Síðasta samband</target>
+            </trans-unit>
+            <trans-unit id="S_IZlqu">
+                <source>label.machines</source>
+                <target>Tölvur</target>
+            </trans-unit>
+            <trans-unit id="i9UsL3b">
+                <source>label.member_add</source>
+                <target>Bæta við</target>
+            </trans-unit>
+            <trans-unit id="WU7EX3i">
+                <source>label.member_email</source>
+                <target>Netfang aðgangsins</target>
+            </trans-unit>
+            <trans-unit id="jLV9DMI">
+                <source>label.member_maybe_added</source>
+                <target>Ef aðgangur á vefnum er með netfangið %email% er hann nú félagi á svæðinu.</target>
+            </trans-unit>
+            <trans-unit id="WLmLAdA">
+                <source>label.member_remove</source>
+                <target>Fjarlægja af svæðinu</target>
+            </trans-unit>
+            <trans-unit id="RV5.mZw">
+                <source>label.member_role</source>
+                <target>Hlutverk</target>
+            </trans-unit>
+            <trans-unit id="Txlcxk0">
+                <source>label.members</source>
+                <target>Félagar</target>
+            </trans-unit>
+            <trans-unit id="C3_wmt4">
+                <source>label.members_empty</source>
+                <target>Engir félagar enn: aðeins kerfisstjórinn vinnur hér.</target>
+            </trans-unit>
+            <trans-unit id="lvuwXKG">
+                <source>label.menu</source>
+                <target>Valmynd</target>
+            </trans-unit>
+            <trans-unit id="C62419s">
+                <source>label.next</source>
+                <target>Næst:</target>
+            </trans-unit>
+            <trans-unit id="JqAN45.">
+                <source>label.nothing_found</source>
+                <target>Ekkert fannst.</target>
+            </trans-unit>
+            <trans-unit id=".CLxfze">
+                <source>label.nothing_planned</source>
+                <target>Ekkert er áætlað á þessu tímabili.</target>
+            </trans-unit>
+            <trans-unit id="H8q95DB">
+                <source>label.notice_title</source>
+                <target>Ekki hægt</target>
+            </trans-unit>
+            <trans-unit id="VYbxN1B">
+                <source>label.order_drag</source>
+                <target>Dragðu til að raða</target>
+            </trans-unit>
+            <trans-unit id="hT45Qr2">
+                <source>label.order_failed</source>
+                <target>Ekki tókst að vista röð svæðanna.</target>
+            </trans-unit>
+            <trans-unit id="XMh7qy2">
+                <source>label.outlook</source>
+                <target>Spjöld sem má flýta til að nýta inneignina</target>
+            </trans-unit>
+            <trans-unit id="Ml6DPsg">
+                <source>label.outlook_awaits</source>
+                <target>Fyrst: %steps%</target>
+            </trans-unit>
+            <trans-unit id="OCsVeNE">
+                <source>label.outlook_short</source>
+                <target>Það vantar %amount% %unit% fyrir %date%</target>
+            </trans-unit>
+            <trans-unit id="fKU3y1e">
+                <source>label.output_elsewhere</source>
+                <target>Ekki á vefnum (of stórt eða eytt), er enn á tölvunni</target>
+            </trans-unit>
+            <trans-unit id="f8icqBu">
+                <source>label.pilot</source>
+                <target>Pilot</target>
+            </trans-unit>
+            <trans-unit id="Tj2fHkm">
+                <source>label.plan_create</source>
+                <target>Búa til áætlunina</target>
+            </trans-unit>
+            <trans-unit id="P3BJJH3">
+                <source>label.plan_new</source>
+                <target>Ný áætlun</target>
+            </trans-unit>
+            <trans-unit id="ADK6G3M">
+                <source>label.plan_next</source>
+                <target>Halda áfram</target>
+            </trans-unit>
+            <trans-unit id="ybu4fs_">
+                <source>label.plan_title</source>
+                <target>Titill áætlunar</target>
+            </trans-unit>
+            <trans-unit id="ysrNeeK">
+                <source>label.print</source>
+                <target>Prenta eða vista sem PDF</target>
+            </trans-unit>
+            <trans-unit id="1QBj5KM">
+                <source>label.project</source>
+                <target>Svæði</target>
+            </trans-unit>
+            <trans-unit id="MK9Jb7Q">
+                <source>label.project_color</source>
+                <target>Litur</target>
+            </trans-unit>
+            <trans-unit id="olE6tUT">
+                <source>label.project_delete_warning</source>
+                <target>Söfnum, spjöldum, uppflettiskjölum og skýrslum svæðisins er eytt með því.</target>
+            </trans-unit>
+            <trans-unit id="y6Vndkw">
+                <source>label.project_name</source>
+                <target>Heiti</target>
+            </trans-unit>
+            <trans-unit id="uQRuAjW">
+                <source>label.project_new</source>
+                <target>Nýtt svæði</target>
+            </trans-unit>
+            <trans-unit id="gD5I_dt">
+                <source>label.project_position</source>
+                <target>Röð</target>
+            </trans-unit>
+            <trans-unit id="Rq4IeoH">
+                <source>label.project_settings</source>
+                <target>Stillingar svæðisins</target>
+            </trans-unit>
+            <trans-unit id="y19Qah8">
+                <source>label.project_sites</source>
+                <target>Vefir</target>
+            </trans-unit>
+            <trans-unit id="MzQFe_D">
+                <source>label.project_slug</source>
+                <target>Auðkenni</target>
+            </trans-unit>
+            <trans-unit id="v68JX1X">
+                <source>label.projects</source>
+                <target>Svæði</target>
+            </trans-unit>
+            <trans-unit id="FbRSeIr">
+                <source>label.provider_d_id</source>
+                <target>D-ID</target>
+            </trans-unit>
+            <trans-unit id="x8oBfR9">
+                <source>label.provider_elevenlabs</source>
+                <target>ElevenLabs</target>
+            </trans-unit>
+            <trans-unit id="DF5IOLN">
+                <source>label.provider_expo_android</source>
+                <target>Expo, Android-smíði</target>
+            </trans-unit>
+            <trans-unit id="D18JlIv">
+                <source>label.provider_expo_ios</source>
+                <target>Expo, iOS-smíði</target>
+            </trans-unit>
+            <trans-unit id="xLyncAl">
+                <source>label.reopen</source>
+                <target>Reyndar ólokið</target>
+            </trans-unit>
+            <trans-unit id="zs.Us5J">
+                <source>label.report_scanned</source>
+                <target>lesið %date%</target>
+            </trans-unit>
+            <trans-unit id="I2YhYio">
+                <source>label.role_contributor</source>
+                <target>Efnishöfundur</target>
+            </trans-unit>
+            <trans-unit id="l5Hbzk3">
+                <source>label.role_editor</source>
+                <target>Ritstjóri</target>
+            </trans-unit>
+            <trans-unit id="khFel94">
+                <source>label.role_guest</source>
+                <target>Gestur</target>
+            </trans-unit>
+            <trans-unit id="eN.5Wi_">
+                <source>label.role_owner</source>
+                <target>Eigandi</target>
+            </trans-unit>
+            <trans-unit id="E0DKyG1">
+                <source>label.run_blocked</source>
+                <target>Vantar upplýsingar</target>
+            </trans-unit>
+            <trans-unit id="L_C7OBF">
+                <source>label.run_cancel</source>
+                <target>Afturkalla beiðnina</target>
+            </trans-unit>
+            <trans-unit id="s52T6iJ">
+                <source>label.run_cancelled</source>
+                <target>Afturkallað</target>
+            </trans-unit>
+            <trans-unit id="n07TsR8">
+                <source>label.run_claimed</source>
+                <target>Í vinnslu</target>
+            </trans-unit>
+            <trans-unit id="ychbcPM">
+                <source>label.run_dismiss</source>
+                <target>Hreinsa þessa niðurstöðu, skrefið verður keyrt síðar</target>
+            </trans-unit>
+            <trans-unit id="wy3NeoC">
+                <source>label.run_done</source>
+                <target>Lokið</target>
+            </trans-unit>
+            <trans-unit id="o8wnYRr">
+                <source>label.run_failed</source>
+                <target>Mistókst</target>
+            </trans-unit>
+            <trans-unit id="9afTgjT">
+                <source>label.run_no_machine</source>
+                <target>engin nettengd tölva fyrir þessa aðgerð</target>
+            </trans-unit>
+            <trans-unit id="6VKEpHg">
+                <source>label.run_queued</source>
+                <target>Í biðröð</target>
+            </trans-unit>
+            <trans-unit id="vGAoP_Z">
+                <source>label.run_stop</source>
+                <target>Stöðva</target>
+            </trans-unit>
+            <trans-unit id="xSMG8Sj">
+                <source>label.runs_active</source>
+                <target>Í vinnslu</target>
+            </trans-unit>
+            <trans-unit id="7cfk9sT">
+                <source>label.runs_finished</source>
+                <target>Skref sem er lokið · síðustu %days% dagar (%count%)</target>
+            </trans-unit>
+            <trans-unit id="wKs_dOO">
+                <source>label.runs_since</source>
+                <target>síðan %date%</target>
+            </trans-unit>
+            <trans-unit id="RJcbCnz">
+                <source>label.schedule</source>
+                <target>Tímasetja</target>
+            </trans-unit>
+            <trans-unit id="iw9qUxb">
+                <source>label.search</source>
+                <target>Leita</target>
+            </trans-unit>
+            <trans-unit id="MeBIjoc">
+                <source>label.search_failed</source>
+                <target>Ekki tókst að lesa leitina, reyndu aftur.</target>
+            </trans-unit>
+            <trans-unit id="wuLVBeQ">
+                <source>label.search_placeholder</source>
+                <target>Leitarorð eða númer spjalds…</target>
+            </trans-unit>
+            <trans-unit id="sKwVoqy">
+                <source>label.settings</source>
+                <target>Stillingar</target>
+            </trans-unit>
+            <trans-unit id="DqK6A0_">
+                <source>label.settings_back</source>
+                <target>Til baka í listann</target>
+            </trans-unit>
+            <trans-unit id="zw_gVIZ">
+                <source>label.settings_delete</source>
+                <target>Eyða</target>
+            </trans-unit>
+            <trans-unit id="iP40pdO">
+                <source>label.settings_delete_confirm</source>
+                <target>Eyða endanlega</target>
+            </trans-unit>
+            <trans-unit id="4Cu_7WA">
+                <source>label.settings_edit</source>
+                <target>Breyta</target>
+            </trans-unit>
+            <trans-unit id="M1TORe5">
+                <source>label.settings_empty</source>
+                <target>Ekkert enn.</target>
+            </trans-unit>
+            <trans-unit id="lV.7mTW">
+                <source>label.settings_save</source>
+                <target>Vista</target>
+            </trans-unit>
+            <trans-unit id="5eiyx0C">
+                <source>label.spend_month</source>
+                <target>Áætluð útgjöld í %month%</target>
+            </trans-unit>
+            <trans-unit id="KW4KTz4">
+                <source>label.status_abandoned</source>
+                <target>Hætt við</target>
+            </trans-unit>
+            <trans-unit id="qWFPyfX">
+                <source>label.status_done</source>
+                <target>Lokið</target>
+            </trans-unit>
+            <trans-unit id="EamjCVx">
+                <source>label.status_failed</source>
+                <target>Mistókst</target>
+            </trans-unit>
+            <trans-unit id="HKYDWXM">
+                <source>label.status_ready</source>
+                <target>Ógert</target>
+            </trans-unit>
+            <trans-unit id="17Ds0dr">
+                <source>label.status_running</source>
+                <target>Í vinnslu</target>
+            </trans-unit>
+            <trans-unit id="YE6bn09">
+                <source>label.status_todo</source>
+                <target>Í bið</target>
+            </trans-unit>
+            <trans-unit id="BA5bwT2">
+                <source>label.status_waiting</source>
+                <target>Vantar upplýsingar</target>
+            </trans-unit>
+            <trans-unit id="zmp1swB">
+                <source>label.step_action</source>
+                <target>Tölvuaðgerð</target>
+            </trans-unit>
+            <trans-unit id="sDr_.vh">
+                <source>label.step_add</source>
+                <target>Bæta við skrefi</target>
+            </trans-unit>
+            <trans-unit id="z5AwEdT">
+                <source>label.step_after</source>
+                <target>Á eftir skrefum</target>
+            </trans-unit>
+            <trans-unit id="FFOJvu8">
+                <source>label.step_cost</source>
+                <target>Kostnaður af þessari inneign</target>
+            </trans-unit>
+            <trans-unit id="dc7jSBS">
+                <source>label.step_delete</source>
+                <target>Eyða línunni</target>
+            </trans-unit>
+            <trans-unit id="XAAV3Ex">
+                <source>label.step_due</source>
+                <target>Dagur skrefsins</target>
+            </trans-unit>
+            <trans-unit id="1CiY47b">
+                <source>label.step_edit</source>
+                <target>Breyta skrefinu</target>
+            </trans-unit>
+            <trans-unit id="ECNtqnc">
+                <source>label.step_group</source>
+                <target>Hópur</target>
+            </trans-unit>
+            <trans-unit id="f7NIKx4">
+                <source>label.step_move</source>
+                <target>Færa skrefið</target>
+            </trans-unit>
+            <trans-unit id="a1cTR30">
+                <source>label.step_new</source>
+                <target>Bæta við skrefi</target>
+            </trans-unit>
+            <trans-unit id="8iW6AgU">
+                <source>label.step_no_action</source>
+                <target>Engin aðgerð</target>
+            </trans-unit>
+            <trans-unit id="CG_YnR.">
+                <source>label.step_params</source>
+                <target>Færibreytur</target>
+            </trans-unit>
+            <trans-unit id="uRyTovd">
+                <source>label.step_remove</source>
+                <target>Fjarlægja þetta skref</target>
+            </trans-unit>
+            <trans-unit id="3I27mmg">
+                <source>label.step_run</source>
+                <target>Keyra þetta skref</target>
+            </trans-unit>
+            <trans-unit id="HDohooC">
+                <source>label.step_stale</source>
+                <target>Þarf að endurtaka</target>
+            </trans-unit>
+            <trans-unit id="uYvwX94">
+                <source>label.step_title</source>
+                <target>Titill</target>
+            </trans-unit>
+            <trans-unit id="sV6Za4c">
+                <source>label.step_waiting</source>
+                <target>Beðið eftir: %steps%</target>
+            </trans-unit>
+            <trans-unit id="TjbkKLY">
+                <source>label.steps_count</source>
+                <target>Skref (%done%/%count%)</target>
+            </trans-unit>
+            <trans-unit id="5UPyb9h">
+                <source>label.steps_done</source>
+                <target>Skref sem er lokið</target>
+            </trans-unit>
+            <trans-unit id="eK00NQH">
+                <source>label.steps_fold_all</source>
+                <target>Leggja allt saman</target>
+            </trans-unit>
+            <trans-unit id="rQqMKKR">
+                <source>label.steps_ticked</source>
+                <target>Lokið (%count%)</target>
+            </trans-unit>
+            <trans-unit id="31pCLFf">
+                <source>label.steps_unfold_all</source>
+                <target>Opna allt</target>
+            </trans-unit>
+            <trans-unit id="e0CR4eI">
+                <source>label.steps_ungrouped</source>
+                <target>Án hóps</target>
+            </trans-unit>
+            <trans-unit id="3C4wOwQ">
+                <source>label.template</source>
+                <target>Áætlunarsniðmát</target>
+            </trans-unit>
+            <trans-unit id="W7kzvfO">
+                <source>label.template_name</source>
+                <target>Heiti</target>
+            </trans-unit>
+            <trans-unit id="Na.SF7b">
+                <source>label.template_steps</source>
+                <target>Skref</target>
+            </trans-unit>
+            <trans-unit id="Gwnseqp">
+                <source>label.templates</source>
+                <target>Áætlunarsniðmát</target>
+            </trans-unit>
+            <trans-unit id="E5XaMa_">
+                <source>label.templates_offered</source>
+                <target>Sniðmát í boði:</target>
+            </trans-unit>
+            <trans-unit id="TCdmg3c">
+                <source>label.waiting</source>
+                <target>Beðið eftir svari</target>
+            </trans-unit>
+            <trans-unit id="b9ybHZB">
+                <source>label.waiting_on</source>
+                <target>beðið eftir: %who%</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

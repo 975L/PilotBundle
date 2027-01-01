@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="cs" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="e70l2zx">
+                <source>description.pilot_horizon_days</source>
+                <target>Kolik dní řídicí panel zobrazuje jednotlivě, než je začne seskupovat po měsících</target>
+            </trans-unit>
+            <trans-unit id="xjH3Gsq">
+                <source>description.pilot_open_scheme</source>
+                <target>Název schématu odkazů, které v počítači otevře soubor nebo složku uvedenou pod krokem; odkaz tvoří tento název, :// a cesta (například pilot-open, obsluhované skriptem runner/pilot-open.py); při hodnotě none zůstanou cesty textem</target>
+            </trans-unit>
+            <trans-unit id="VdOkW5Q">
+                <source>label.pilot_horizon_days</source>
+                <target>Horizont řídicího panelu (dny)</target>
+            </trans-unit>
+            <trans-unit id="NXMykGq">
+                <source>label.pilot_open_scheme</source>
+                <target>Schéma pro otevírání souborů</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

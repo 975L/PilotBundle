@@ -480,7 +480,7 @@
             </trans-unit>
             <trans-unit id="hFdwawk">
                 <source>label.card_doc</source>
-                <target>Artikelnummer</target>
+                <target>Referenz</target>
             </trans-unit>
             <trans-unit id="e.l.EFj">
                 <source>label.card_doc_named</source>

@@ -2097,7 +2097,7 @@
             </trans-unit>
             <trans-unit id="rQqMKKR">
                 <source>label.steps_ticked</source>
-                <target>Completate (%count%)</target>
+                <target>Completati (%count%)</target>
             </trans-unit>
             <trans-unit id="31pCLFf">
                 <source>label.steps_unfold_all</source>

@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="is" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="e70l2zx">
+                <source>description.pilot_horizon_days</source>
+                <target>Fjöldi daga sem stjórnborðið sýnir hvern fyrir sig áður en flokkað er eftir mánuðum</target>
+            </trans-unit>
+            <trans-unit id="xjH3Gsq">
+                <source>description.pilot_open_scheme</source>
+                <target>Heiti tenglasniðsins sem opnar á tölvunni skrá eða möppu sem nefnd er undir skrefi; tengillinn er þetta heiti, :// og síðan slóðin (til dæmis pilot-open, sem runner/pilot-open.py sér um); none: slóðirnar eru áfram venjulegur texti</target>
+            </trans-unit>
+            <trans-unit id="VdOkW5Q">
+                <source>label.pilot_horizon_days</source>
+                <target>Tímabil stjórnborðsins (dagar)</target>
+            </trans-unit>
+            <trans-unit id="NXMykGq">
+                <source>label.pilot_open_scheme</source>
+                <target>Tenglasnið til að opna skrár</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

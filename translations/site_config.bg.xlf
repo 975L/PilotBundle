@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="bg" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="e70l2zx">
+                <source>description.pilot_horizon_days</source>
+                <target>Брой дни, които таблото показва един по един, преди да групира по месеци</target>
+            </trans-unit>
+            <trans-unit id="xjH3Gsq">
+                <source>description.pilot_open_scheme</source>
+                <target>Име на схемата за линкове, която отваря на компютъра файл или папка, посочени под стъпка; линкът се състои от това име, :// и пътя (например pilot-open, обслужвана от runner/pilot-open.py); при none пътищата остават обикновен текст</target>
+            </trans-unit>
+            <trans-unit id="VdOkW5Q">
+                <source>label.pilot_horizon_days</source>
+                <target>Хоризонт на таблото (дни)</target>
+            </trans-unit>
+            <trans-unit id="NXMykGq">
+                <source>label.pilot_open_scheme</source>
+                <target>Схема за отваряне на файловете</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

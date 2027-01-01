@@ -1,0 +1,2140 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="et" datatype="plaintext" original="pilot.en.xlf">
+        <body>
+            <trans-unit id="Sp6PB6o">
+                <source>description.guided_project_pilot_agent</source>
+                <target>Käitusprogramm „runner“ käivitab sammul agendi; see töötab kaardi kallal saidi MCP-aadressi kaudu ja küsib seal, mis tal puudu on.</target>
+            </trans-unit>
+            <trans-unit id="FKn3gOj">
+                <source>description.guided_project_pilot_card</source>
+                <target>Kaart on üks tööruumis tehtav asi: kõigepealt pealkiri, seejärel sammud ja päev.</target>
+            </trans-unit>
+            <trans-unit id="DyncFgU">
+                <source>description.guided_project_pilot_credits</source>
+                <target>Krediit jälgib tasulise teenuse jääki töölaual.</target>
+            </trans-unit>
+            <trans-unit id="cNjx5cn">
+                <source>description.guided_project_pilot_machine</source>
+                <target>Masin täidab toiminguid, mida kaartide sammud nimetavad, nende tööruumide jaoks, mida ta teenindab.</target>
+            </trans-unit>
+            <trans-unit id="CwWFkkf">
+                <source>description.guided_project_pilot_number</source>
+                <target>Kaardi või viitedokumendi number näitab agendile, millest on jutt, ja agent loeb selle numbri järgi.</target>
+            </trans-unit>
+            <trans-unit id="p5i8ubY">
+                <source>description.guided_project_pilot_run</source>
+                <target>Samm, mis nimetab toimingu, käivitatakse masinal; seejärel antakse tagasiside masinale.</target>
+            </trans-unit>
+            <trans-unit id="cO..VFR">
+                <source>description.guided_project_pilot_search</source>
+                <target>Töölaua või tööruumi otsing leiab kaardi sõnade või numbri järgi, ka siis, kui see on tehtud; Donovan vastab küsimusele kaartide ja toimikute põhjal, mida te näete.</target>
+            </trans-unit>
+            <trans-unit id="r_OFpZK">
+                <source>description.guided_project_pilot_search_cards</source>
+                <target>Töölaua või tööruumi otsing leiab kaardi sõnade või numbri järgi, ka siis, kui see on tehtud.</target>
+            </trans-unit>
+            <trans-unit id="SzPLCOQ">
+                <source>description.guided_project_pilot_space</source>
+                <target>Tööruum koondab ühe projekti kaardid, mida jagavad selle liikmed.</target>
+            </trans-unit>
+            <trans-unit id="oh5KOzI">
+                <source>description.guided_project_pilot_steps</source>
+                <target>Sammud märgitakse üksteise järel tehtuks, tagasiside kirjutatakse nende järele.</target>
+            </trans-unit>
+            <trans-unit id="h3w1C7_">
+                <source>description.guided_project_pilot_template</source>
+                <target>Plaanimall annab kaardile kõik sammud korraga tööruumides, mis seda pakuvad.</target>
+            </trans-unit>
+            <trans-unit id="VVwBJhz">
+                <source>description.guided_step_pilot_agent_card</source>
+                <target>Sammud ütlevad, mis töö tuleb teha; mõni neist nimetab toimingu masina jaoks.</target>
+            </trans-unit>
+            <trans-unit id="L9cw6vK">
+                <source>description.guided_step_pilot_agent_feedback</source>
+                <target>Kui agendil on midagi puudu, küsib ta seda kaardil: vastake seal ja andke vastus siis masinale.</target>
+            </trans-unit>
+            <trans-unit id="V9u0XmA">
+                <source>description.guided_step_pilot_agent_open</source>
+                <target>Tööruumid, kaardid ja nende sammud, mida jagavad inimesed ja agendid.</target>
+            </trans-unit>
+            <trans-unit id="E7Sed7G">
+                <source>description.guided_step_pilot_agent_run</source>
+                <target>Tööruumi teenindava masina runner käivitab seal agendi.</target>
+            </trans-unit>
+            <trans-unit id="_Yo8MfV">
+                <source>description.guided_step_pilot_agent_space</source>
+                <target>Projekti tööruum vasakus veerus.</target>
+            </trans-unit>
+            <trans-unit id="G9tvpkI">
+                <source>description.guided_step_pilot_agent_watch</source>
+                <target>Agent märgib iga lõpetatud sammu tehtuks ja kommenteerib, mida ta tegi; kui tal on vaja otsust, faili või sisu, läheb kaart olekusse „Vajab täiendamist“ ja vajadus kirjutatakse sammu alla.</target>
+            </trans-unit>
+            <trans-unit id="8JQiTTn">
+                <source>description.guided_step_pilot_card_close</source>
+                <target>Linnuke märgib kaardi tehtuks, rist katkestab selle ilma kustutamata; mõlemal juhul ahendatakse kaart avatud kaartide alla, kust nool paneb selle uuesti tegemisele.</target>
+            </trans-unit>
+            <trans-unit id="zdD6ooE">
+                <source>description.guided_step_pilot_card_move</source>
+                <target>Avatud kaardil viib „Muu tööruum“ selle teise tööruumi; see on mugav telefonis, kus tööruumide veergu ei kuvata.</target>
+            </trans-unit>
+            <trans-unit id="LDz0SQV">
+                <source>description.guided_step_pilot_card_new</source>
+                <target>Vahekaardi märk + lisab kaardi sellesse kogusse.</target>
+            </trans-unit>
+            <trans-unit id="A03AyHZ">
+                <source>description.guided_step_pilot_card_note</source>
+                <target>Pealkirja all on valikuline kirjeldus markdown-vormingus, mida kuvatakse kaardi pealkirja all.</target>
+            </trans-unit>
+            <trans-unit id="z5wlNJ.">
+                <source>description.guided_step_pilot_card_open</source>
+                <target>Töölaud: kõigepealt hilinenud kaardid, siis lähipäevad.</target>
+            </trans-unit>
+            <trans-unit id="6nVVwTf">
+                <source>description.guided_step_pilot_card_space</source>
+                <target>Klõpsake vasakus veerus tööruumi, kuhu kaart kuulub.</target>
+            </trans-unit>
+            <trans-unit id="J.F6Dq_">
+                <source>description.guided_step_pilot_card_title</source>
+                <target>Kõigepealt pealkiri ühel real; Enter lisab kaardi kohe, enne seda võib selle alla kirjutada kirjelduse.</target>
+            </trans-unit>
+            <trans-unit id="sGtWI89">
+                <source>description.guided_step_pilot_credits_api_key</source>
+                <target>Teie konto võti selles teenuses, mida hoitakse krüpteeritult ja mida enam kunagi ei kuvata; tühjaks jätmisel jääb kehtima salvestatud võti. Expo vajab ka konto nime.</target>
+            </trans-unit>
+            <trans-unit id="G20BlDr">
+                <source>description.guided_step_pilot_credits_dashboard</source>
+                <target>Nimi Pilot üleval vasakul viib sinna tagasi.</target>
+            </trans-unit>
+            <trans-unit id="lGuPaul">
+                <source>description.guided_step_pilot_credits_done</source>
+                <target>Krediit lisandub töölaua algusesse.</target>
+            </trans-unit>
+            <trans-unit id="N85NjXI">
+                <source>description.guided_step_pilot_credits_key</source>
+                <target>Väiketähed, numbrid ja sidekriipsud; just seda võtit nimetab sammu kulu.</target>
+            </trans-unit>
+            <trans-unit id="UmjuWy0">
+                <source>description.guided_step_pilot_credits_label</source>
+                <target>Nimi, mida töölaud näitab: „Majutus“.</target>
+            </trans-unit>
+            <trans-unit id="6ccgsB6">
+                <source>description.guided_step_pilot_credits_open</source>
+                <target>Seadete hulgas olevad krediidid.</target>
+            </trans-unit>
+            <trans-unit id="co8a7N_">
+                <source>description.guided_step_pilot_credits_outlook</source>
+                <target>Krediidi ääris muutub oranžiks, kui uuenemiseni jäänud kuust on üle poole möödas, ja punaseks viimasel nädalal, kui krediiti on veel järel; selle all on hilisemad kaardid, mis võiksid seda kasutada, koos sellega, mida tuleb enne teha.</target>
+            </trans-unit>
+            <trans-unit id="ISH1E0_">
+                <source>description.guided_step_pilot_credits_provider</source>
+                <target>Loetav teenus annab oma jäägi API kaudu teie konto võtmega; kui väli on tühi, sisestatakse jääk käsitsi.</target>
+            </trans-unit>
+            <trans-unit id="lrsQc8u">
+                <source>description.guided_step_pilot_credits_refresh</source>
+                <target>Loeb loetavad teenused kohe uuesti; käsitsi sisestatud jäägid parandatakse oma lahtris.</target>
+            </trans-unit>
+            <trans-unit id="mcIQbDd">
+                <source>description.guided_step_pilot_credits_remaining</source>
+                <target>Mis on järel; loetav teenus asendab selle igal lugemisel.</target>
+            </trans-unit>
+            <trans-unit id="DE9JdQx">
+                <source>description.guided_step_pilot_machine_done</source>
+                <target>Masina pääsutõendit kuvatakse ainult üks kord: kirjutage see faili secrets.yaml masina Piloti kaustas.</target>
+            </trans-unit>
+            <trans-unit id="pdfYjbv">
+                <source>description.guided_step_pilot_machine_name</source>
+                <target>Arvuti või server, kus masin töötab: „arvuti-1“.</target>
+            </trans-unit>
+            <trans-unit id="BO4vLYX">
+                <source>description.guided_step_pilot_machine_open</source>
+                <target>Seadete hulgas olevad masinad.</target>
+            </trans-unit>
+            <trans-unit id="Mg.voMB">
+                <source>description.guided_step_pilot_machine_parallel</source>
+                <target>Mitu käivitust masin korraga teeb, vaikimisi 1.</target>
+            </trans-unit>
+            <trans-unit id="zmGlAvo">
+                <source>description.guided_step_pilot_machine_projects</source>
+                <target>Masin võtab ainult siin märgitud tööruumide kaarte.</target>
+            </trans-unit>
+            <trans-unit id="Rd__R08">
+                <source>description.guided_step_pilot_number_archive</source>
+                <target>Viitedokumendi, mida enam ei vajata, saab arhiivida selle lehel: see kaob tööruumi paanide hulgast ja jääb ahendatuna jaotisesse „Arhiivitud“. Kaardid, mis sellele viitavad, säilitavad viite ja agent saab seda numbri järgi endiselt lugeda.</target>
+            </trans-unit>
+            <trans-unit id="suU7fru">
+                <source>description.guided_step_pilot_number_card</source>
+                <target>Kaardi paanil on näha selle number; klõps paanil avab kaardi lehe kohal.</target>
+            </trans-unit>
+            <trans-unit id="uMRevR5">
+                <source>description.guided_step_pilot_number_collection</source>
+                <target>Märkige viitedokumendi lehel üks või mitu kogu: selle paan ilmub iga märgitud kogu vahekaardile kaartide alla. Kui kogu pole valitud, jääb paan tööruumi lehe lõppu.</target>
+            </trans-unit>
+            <trans-unit id="06e0IzC">
+                <source>description.guided_step_pilot_number_line</source>
+                <target>Igal sammul ja kommentaaril on märkeruudust vasakul oma number, mis ei muutu ka siis, kui rida ümber tõsta; klõps kopeerib selle koos kaardi numbriga.</target>
+            </trans-unit>
+            <trans-unit id="Gu7fqUb">
+                <source>description.guided_step_pilot_number_next</source>
+                <target>Kaardi ülaosas olevad nooled, klahvid ← → või sõrmega libistamine viivad lehe järgmisele või eelmisele kaardile, ilma et kaarti peaks sulgema.</target>
+            </trans-unit>
+            <trans-unit id="vqCn_pw">
+                <source>description.guided_step_pilot_number_number</source>
+                <target>Klõps pealkirja kohal oleval numbril kopeerib selle, et saaksite selle agendile kleepida.</target>
+            </trans-unit>
+            <trans-unit id="QecVcCh">
+                <source>description.guided_step_pilot_number_open</source>
+                <target>Töölaud: kõigepealt hilinenud kaardid, siis lähipäevad.</target>
+            </trans-unit>
+            <trans-unit id="jkelm0i">
+                <source>description.guided_step_pilot_number_reference</source>
+                <target>Ka viitedokumendil on number, mis võetakse kaartidega samast numbrireast. See on näha paanil ja lehe ülaosas, kus klõps selle kopeerib; agent leiab dokumendi nii selle numbri kui ka slug’i järgi.</target>
+            </trans-unit>
+            <trans-unit id="R2_PFTN">
+                <source>description.guided_step_pilot_number_space</source>
+                <target>Klõpsake vasakus veerus tööruumi, kuhu kaart kuulub.</target>
+            </trans-unit>
+            <trans-unit id="sbnSf8Z">
+                <source>description.guided_step_pilot_run_action</source>
+                <target>Klõpsake sammu tekstil: selle real on masina toimingu nimi ja parameetrid kujul nimi=väärtus; nimi=väärtus. Mallist loodud kaardil muudetakse malli sammu mallis, siin saab selle ainult tehtuks märkida.</target>
+            </trans-unit>
+            <trans-unit id="TdWIM_A">
+                <source>description.guided_step_pilot_run_card</source>
+                <target>Kaart, mille mõnes sammus on nimetatud masina toiming.</target>
+            </trans-unit>
+            <trans-unit id="4ls75K7">
+                <source>description.guided_step_pilot_run_feedback</source>
+                <target>Pärast käivitust lähevad avatud kommentaarid tagasi masinale, kas kõik või ainult ühest allikast pärit, sama või mõne muu toiminguga, ja masin märgib tehtuks need, millega ta on tegelenud; külastaja sõnum tuleb enne heaks kiita.</target>
+            </trans-unit>
+            <trans-unit id="c67Awuv">
+                <source>description.guided_step_pilot_run_finished</source>
+                <target>Kui samm on lõppenud, liigub see viimastel päevadel lõppenud sammude hulka, mis on ahendatuna pooleliolevate käivituste all nii töölaual kui ka tööruumi lehel.</target>
+            </trans-unit>
+            <trans-unit id="L1DCfzO">
+                <source>description.guided_step_pilot_run_open</source>
+                <target>Töölaud: kõigepealt pooleliolevad käivitused.</target>
+            </trans-unit>
+            <trans-unit id="N5bCdjQ">
+                <source>description.guided_step_pilot_run_run</source>
+                <target>Nupul ▶ on toimingu nimi; seda saab vajutada siis, kui kõik eeldatavad sammud on tehtuks märgitud. Järjekorras olevat käivitust saab loendis „Töös“ lohistada üles- või allapoole. Ebaõnnestunud või ootel tulemuse eemaldab märgise kõrval olev rist, samm jääb siis käivitamist ootama.</target>
+            </trans-unit>
+            <trans-unit id="h1b53wk">
+                <source>description.guided_step_pilot_run_space</source>
+                <target>Klõpsake vasakus veerus tööruumi, kuhu kaart kuulub.</target>
+            </trans-unit>
+            <trans-unit id="XM7OH2q">
+                <source>description.guided_step_pilot_search_ask</source>
+                <target>Nupp Donovan veeru ülaosas või Ctrl+K igal lehel avab paremal tema paneeli: ta vastab mõne lausega teile nähtavate kaartide ja toimikute põhjal ning lisab nende lingid.</target>
+            </trans-unit>
+            <trans-unit id="XHbWEA5">
+                <source>description.guided_step_pilot_search_open</source>
+                <target>Otsing on töölaua ülaosas, nagu igas tööruumiski.</target>
+            </trans-unit>
+            <trans-unit id="DgZLF4D">
+                <source>description.guided_step_pilot_search_words</source>
+                <target>Sisestage mõni sõna või kaardi number: leitud kaardid, ka tehtud, ilmuvad kohe otsinguvälja alla.</target>
+            </trans-unit>
+            <trans-unit id="oP7XhMF">
+                <source>description.guided_step_pilot_space_color</source>
+                <target>Tööruumi kaardid võtavad selle tooni, et iga tööruumi oleks lihtne esimese pilguga ära tunda.</target>
+            </trans-unit>
+            <trans-unit id="iRbF2W8">
+                <source>description.guided_step_pilot_space_done</source>
+                <target>Tööruum ilmub tööruumide veergu, valmis esimesteks kaartideks ja liikmeteks.</target>
+            </trans-unit>
+            <trans-unit id="MpXvr8p">
+                <source>description.guided_step_pilot_space_name</source>
+                <target>Nimi, mida näidatakse tööruumide veerus: „Kataloog“.</target>
+            </trans-unit>
+            <trans-unit id="wEhQKhE">
+                <source>description.guided_step_pilot_space_open</source>
+                <target>Vorm, millega luuakse uus tööruum; selle avab + tööruumide kõrval.</target>
+            </trans-unit>
+            <trans-unit id="wHq9086">
+                <source>description.guided_step_pilot_space_slug</source>
+                <target>Tööruumi aadressi viimane sõna, väiketähtede, numbrite ja sidekriipsudega: „kataloog“.</target>
+            </trans-unit>
+            <trans-unit id="OVIWmy1">
+                <source>description.guided_step_pilot_steps_card</source>
+                <target>Klõps paanil avab kaardi lehe kohal.</target>
+            </trans-unit>
+            <trans-unit id="KzUXmuv">
+                <source>description.guided_step_pilot_steps_due</source>
+                <target>Sammu kalender annab sellele päeva: kaart ilmub sel päeval töölauale, ilma et kaardil endal oleks kuupäeva.</target>
+            </trans-unit>
+            <trans-unit id="PGIQxDL">
+                <source>description.guided_step_pilot_steps_edit</source>
+                <target>Topeltklõps sammul võimaldab muuta selle teksti, rühma ja masina toimingut. Pikk vajutus sõrmega kopeerib sammu; kui sõrme seejärel libistada, liigub samm teiste hulgas, ka teise rühma, mille ta siis endale saab.</target>
+            </trans-unit>
+            <trans-unit id="rlwMvLX">
+                <source>description.guided_step_pilot_steps_feedback</source>
+                <target>Parandus või mõte sammude järel, vajaduse korral kuni kolme väljale kleebitud ekraanipildiga; loendi alguses olevad tehtuks märgitud kommentaarid ahendatakse ühe pealkirja alla.</target>
+            </trans-unit>
+            <trans-unit id="0QvzaYX">
+                <source>description.guided_step_pilot_steps_fold</source>
+                <target>Kui sammud on mitmes rühmas, ahendab üks klõps täielikult tehtud rühmad ja jätab pooleliolevad avatuks, teine laiendab kõik.</target>
+            </trans-unit>
+            <trans-unit id="1R_YjfF">
+                <source>description.guided_step_pilot_steps_group</source>
+                <target>Rühma nime kõrval on kaks ikooni: üks lõhub rühma, kuid jätab selle sammud alles, prügikast kustutab pärast kinnitust rühma koos sammudega.</target>
+            </trans-unit>
+            <trans-unit id="kXHyi5f">
+                <source>description.guided_step_pilot_steps_open</source>
+                <target>Töölaud: kõigepealt hilinenud kaardid, siis lähipäevad.</target>
+            </trans-unit>
+            <trans-unit id="wK67Y4v">
+                <source>description.guided_step_pilot_steps_relaunch</source>
+                <target>Korduvalt kasutatava kaardi lehel, niipea kui mõni samm on tehtuks märgitud: see nupp eemaldab sammudelt märked, võtab mallist sammud uuesti, jätab kommentaarid alles ja nihutab kuupäeva järgmisse kuusse.</target>
+            </trans-unit>
+            <trans-unit id="ARWAGGA">
+                <source>description.guided_step_pilot_steps_space</source>
+                <target>Klõpsake vasakus veerus tööruumi, kuhu kaart kuulub.</target>
+            </trans-unit>
+            <trans-unit id="_D0Y6Dk">
+                <source>description.guided_step_pilot_steps_step</source>
+                <target>Üks rida sammu kohta. Kõrval olev väli Rühm paigutab sammu kaardi mõnda rühma või uude rühma; kuni kolm ekraanipilti saab lisada pildinupuga või väljale kleepides. Sammu tekstil klõpsates saab sellele määrata masina toimingu, mille käivitab sammu nupp, ja selleks vajalikud väärtused; mujalt ühtegi toimingut käivitada ei saa. Kui kaart järgib malli, tulevad sammud mallist.</target>
+            </trans-unit>
+            <trans-unit id="ko9pEDa">
+                <source>description.guided_step_pilot_steps_tostep</source>
+                <target>Kommentaari saab teiste seas ümber tõsta, lohistades seda pidemest või pika sõrmevajutusega; sammude peale lohistatuna saab sellest viimane samm, ekraanipildid jäävad alles.</target>
+            </trans-unit>
+            <trans-unit id="IIwzwob">
+                <source>description.guided_step_pilot_template_done</source>
+                <target>Märgitud tööruumid pakuvad malli kohe pärast salvestamist.</target>
+            </trans-unit>
+            <trans-unit id="XA3m7pk">
+                <source>description.guided_step_pilot_template_name</source>
+                <target>Nimi, mida näidatakse tööruumide lehel: „Avaldamine“.</target>
+            </trans-unit>
+            <trans-unit id="rxxfXr_">
+                <source>description.guided_step_pilot_template_open</source>
+                <target>Plaanimallid asuvad seadete hulgas.</target>
+            </trans-unit>
+            <trans-unit id="eBCo4zE">
+                <source>description.guided_step_pilot_template_projects</source>
+                <target>Märgitud tööruumide leht pakub seda malli.</target>
+            </trans-unit>
+            <trans-unit id="VGb7YMw">
+                <source>description.guided_step_pilot_template_steps</source>
+                <target>Üks rida sammu kohta, mida saab kohapeal eemaldada või ümber tõsta; krediiti kulutaval sammul on kirjas selle maksumus, mis kandub kaartidele.</target>
+            </trans-unit>
+            <trans-unit id="PJqu.Nl">
+                <source>flash.credit_unread</source>
+                <target>Jääki ei õnnestunud lugeda: kontrollige API-võtit ja kontot, põhjus on logis.</target>
+            </trans-unit>
+            <trans-unit id="gwAgrca">
+                <source>flash.credits_refreshed</source>
+                <target>Krediidijäägid on ajakohased.</target>
+            </trans-unit>
+            <trans-unit id="Eah7mrY">
+                <source>flash.machine_created</source>
+                <target>Masin on lisatud. Selle pääsutõend, mida näidatakse ainult see üks kord: %token%</target>
+            </trans-unit>
+            <trans-unit id="r90BtJm">
+                <source>flow.checklist_full</source>
+                <target>Kaardile mahub sammu ja kommentaari kokku kõige rohkem: %max%.</target>
+            </trans-unit>
+            <trans-unit id="pO0Jasn">
+                <source>flow.feedback_images_full</source>
+                <target>Sammul või kommentaaril võib ekraanipilte olla kõige rohkem: %max%.</target>
+            </trans-unit>
+            <trans-unit id="fTDLbj6">
+                <source>flow.feedback_none</source>
+                <target>Pole ühtegi avatud kommentaari, mida masinale anda.</target>
+            </trans-unit>
+            <trans-unit id="4OwrGBl">
+                <source>flow.feedback_unaccepted</source>
+                <target>Kiitke see külastaja sõnum kõigepealt heaks, alles siis saab sellest samm.</target>
+            </trans-unit>
+            <trans-unit id="Kkrj897">
+                <source>flow.file_refused</source>
+                <target>Faili ei võetud vastu.</target>
+            </trans-unit>
+            <trans-unit id=".jWR1dM">
+                <source>flow.group_running</source>
+                <target>Selle rühma üht sammu täidab praegu masin: peatage see enne.</target>
+            </trans-unit>
+            <trans-unit id="nU4eMAs">
+                <source>flow.not_held</source>
+                <target>See käivitus ei ole enam selle masina käes.</target>
+            </trans-unit>
+            <trans-unit id="xUcdrDB">
+                <source>flow.not_now</source>
+                <target>Seda ei saa selle kaardiga praegu teha.</target>
+            </trans-unit>
+            <trans-unit id="XHUHvDO">
+                <source>flow.not_offered</source>
+                <target>Seda toimingut ei pakuta selle kaardi tööruumile.</target>
+            </trans-unit>
+            <trans-unit id="twd7VSI">
+                <source>flow.template_steps</source>
+                <target>Selle kaardi sammud tulevad mallist: lisage need malli.</target>
+            </trans-unit>
+            <trans-unit id="Kf88JWX">
+                <source>flow.unknown_status</source>
+                <target>Tundmatu lõppolek.</target>
+            </trans-unit>
+            <trans-unit id="RrCJ_J6">
+                <source>label.abandon</source>
+                <target>Katkesta kustutamata</target>
+            </trans-unit>
+            <trans-unit id="96NzN4A">
+                <source>label.abandoned_cards</source>
+                <target>Katkestatud (%count%)</target>
+            </trans-unit>
+            <trans-unit id="di5qwlX">
+                <source>label.abandoned_failed</source>
+                <target>Katkestatud kaarte ei õnnestunud laadida: uuesti proovimiseks sulgege ja avage.</target>
+            </trans-unit>
+            <trans-unit id="5ZMPsA1">
+                <source>label.action</source>
+                <target>Toiming</target>
+            </trans-unit>
+            <trans-unit id="niB3CEw">
+                <source>label.action_key</source>
+                <target>Võti</target>
+            </trans-unit>
+            <trans-unit id="9AC8jW0">
+                <source>label.action_label</source>
+                <target>Silt</target>
+            </trans-unit>
+            <trans-unit id="YDD2CRE">
+                <source>label.action_params</source>
+                <target>Parameetrid</target>
+            </trans-unit>
+            <trans-unit id="n7uNUhj">
+                <source>label.actions</source>
+                <target>Toimingud</target>
+            </trans-unit>
+            <trans-unit id="I2bUVfT">
+                <source>label.ai_share</source>
+                <target>Jaga tehisaruga: kopeerib sammu ja selle kaardi</target>
+            </trans-unit>
+            <trans-unit id="2CZvXot">
+                <source>label.ai_task</source>
+                <target>Siin on üks kaart minu Pilotist, allpool markdown-vormingus. Annan sulle selle: „%step%“. Arutame selle enne teostamist läbi.</target>
+            </trans-unit>
+            <trans-unit id="JHlt3eL">
+                <source>label.ask</source>
+                <target>Küsi: %name%</target>
+            </trans-unit>
+            <trans-unit id="zOnttFU">
+                <source>label.ask_clear</source>
+                <target>Tühjenda</target>
+            </trans-unit>
+            <trans-unit id="AnLN17t">
+                <source>label.ask_failed</source>
+                <target>%name% ei saanud vastata, proovige hiljem uuesti.</target>
+            </trans-unit>
+            <trans-unit id="xcRTUGq">
+                <source>label.ask_not_found</source>
+                <target>Ükski kaart ega toimik ei paista sellest rääkivat.</target>
+            </trans-unit>
+            <trans-unit id="JTLxFmv">
+                <source>label.ask_pending</source>
+                <target>%name% loeb kaarte…</target>
+            </trans-unit>
+            <trans-unit id="sVCvBIf">
+                <source>label.ask_placeholder</source>
+                <target>Teie küsimus, näiteks: mida varukoopia kohta otsustati?</target>
+            </trans-unit>
+            <trans-unit id="_gtUSxr">
+                <source>label.ask_send</source>
+                <target>Küsi</target>
+            </trans-unit>
+            <trans-unit id="owG9XLV">
+                <source>label.assignee_add</source>
+                <target>Anna ülesandeks…</target>
+            </trans-unit>
+            <trans-unit id="g7a95LM">
+                <source>label.assignee_remove</source>
+                <target>Võta tagasi</target>
+            </trans-unit>
+            <trans-unit id="qYmYP6E">
+                <source>label.assignees</source>
+                <target>Kelle ülesanne</target>
+            </trans-unit>
+            <trans-unit id="57xRhuS">
+                <source>label.back_office</source>
+                <target>Halduskeskkond</target>
+            </trans-unit>
+            <trans-unit id="CkGng16">
+                <source>label.card</source>
+                <target>Kaart</target>
+            </trans-unit>
+            <trans-unit id="DKY562D">
+                <source>label.card_add</source>
+                <target>Lisa kaart</target>
+            </trans-unit>
+            <trans-unit id="NTxa_UW">
+                <source>label.card_collection</source>
+                <target>Kogu</target>
+            </trans-unit>
+            <trans-unit id="98VBR90">
+                <source>label.card_copy_suffix</source>
+                <target> (koopia)</target>
+            </trans-unit>
+            <trans-unit id="vLfhOWW">
+                <source>label.card_delete</source>
+                <target>Kustuta jäädavalt</target>
+            </trans-unit>
+            <trans-unit id="hFdwawk">
+                <source>label.card_doc</source>
+                <target>Viitedokument</target>
+            </trans-unit>
+            <trans-unit id="e.l.EFj">
+                <source>label.card_doc_named</source>
+                <target>Viitedokument: %title%</target>
+            </trans-unit>
+            <trans-unit id="DMWSP2p">
+                <source>label.card_doc_new</source>
+                <target>Või uus viitedokument</target>
+            </trans-unit>
+            <trans-unit id="RnONm4c">
+                <source>label.card_doc_none</source>
+                <target>Puudub</target>
+            </trans-unit>
+            <trans-unit id="eheeGW.">
+                <source>label.card_duplicate</source>
+                <target>Loo kaardist koopia</target>
+            </trans-unit>
+            <trans-unit id="lnR41eV">
+                <source>label.card_edit</source>
+                <target>Klõpsake muutmiseks</target>
+            </trans-unit>
+            <trans-unit id="tFRp2eT">
+                <source>label.card_from_template</source>
+                <target>Mallist loodud</target>
+            </trans-unit>
+            <trans-unit id="2XhdAom">
+                <source>label.card_image_download</source>
+                <target>Laadi pilt alla</target>
+            </trans-unit>
+            <trans-unit id="Er0XSd4">
+                <source>label.card_image_refused</source>
+                <target>Pilti ei võetud vastu: lubatud on PNG, JPEG, WebP või GIF, kuni 10 MB</target>
+            </trans-unit>
+            <trans-unit id="n.lwuTA">
+                <source>label.card_image_remove</source>
+                <target>Eemalda pilt</target>
+            </trans-unit>
+            <trans-unit id="Sxn09dr">
+                <source>label.card_image_send</source>
+                <target>Saada pilt</target>
+            </trans-unit>
+            <trans-unit id="rrSViRK">
+                <source>label.card_kept_open</source>
+                <target>Kõik tehtud</target>
+            </trans-unit>
+            <trans-unit id="6x0Kr65">
+                <source>label.card_link_none</source>
+                <target>puudub</target>
+            </trans-unit>
+            <trans-unit id="G4SxRNZ">
+                <source>label.card_move</source>
+                <target>Lohistage kaart siia, et viia see sellesse tööruumi</target>
+            </trans-unit>
+            <trans-unit id="dQc5Dgv">
+                <source>label.card_move_plan</source>
+                <target>Plaani kaart jääb oma plaani tööruumi.</target>
+            </trans-unit>
+            <trans-unit id="khFgztr">
+                <source>label.card_move_space</source>
+                <target>Muu tööruum</target>
+            </trans-unit>
+            <trans-unit id="tHxpxtn">
+                <source>label.card_new</source>
+                <target>Uus kaart</target>
+            </trans-unit>
+            <trans-unit id="i7Lm51k">
+                <source>label.card_next</source>
+                <target>Järgmine kaart</target>
+            </trans-unit>
+            <trans-unit id="k5QpgJF">
+                <source>label.card_no_collection</source>
+                <target>Kogust väljas</target>
+            </trans-unit>
+            <trans-unit id="xkhswWQ">
+                <source>label.card_note</source>
+                <target>Märkus</target>
+            </trans-unit>
+            <trans-unit id="GfsO0sW">
+                <source>label.card_number</source>
+                <target>Kaart nr %id%</target>
+            </trans-unit>
+            <trans-unit id="pVlD.Px">
+                <source>label.card_number_copy</source>
+                <target>Kopeeri kaardi number</target>
+            </trans-unit>
+            <trans-unit id="p23QvIf">
+                <source>label.card_number_short</source>
+                <target>nr %id%</target>
+            </trans-unit>
+            <trans-unit id="_6mVmAQ">
+                <source>label.card_open_failed</source>
+                <target>Kaarti ei õnnestunud avada, proovige uuesti.</target>
+            </trans-unit>
+            <trans-unit id="mRnVWm0">
+                <source>label.card_previous</source>
+                <target>Eelmine kaart</target>
+            </trans-unit>
+            <trans-unit id="sAUBZPH">
+                <source>label.card_relaunch</source>
+                <target>Käivita kaart uueks ringiks</target>
+            </trans-unit>
+            <trans-unit id="vaqVCcB">
+                <source>label.card_result</source>
+                <target>Tulemus</target>
+            </trans-unit>
+            <trans-unit id="p5RuA6w">
+                <source>label.card_save</source>
+                <target>Salvesta</target>
+            </trans-unit>
+            <trans-unit id="maqr1hn">
+                <source>label.card_source</source>
+                <target>Allikas</target>
+            </trans-unit>
+            <trans-unit id="C5rhOEU">
+                <source>label.card_template</source>
+                <target>Mall: %name%</target>
+            </trans-unit>
+            <trans-unit id="iQQCggk">
+                <source>label.card_title</source>
+                <target>Pealkiri</target>
+            </trans-unit>
+            <trans-unit id="F0j36T8">
+                <source>label.card_waiting_on</source>
+                <target>Ootab vastust</target>
+            </trans-unit>
+            <trans-unit id="gTzWFQi">
+                <source>label.cards</source>
+                <target>Kaardid</target>
+            </trans-unit>
+            <trans-unit id="fGzpfhk">
+                <source>label.cards_empty</source>
+                <target>Avatud kaarte pole.</target>
+            </trans-unit>
+            <trans-unit id="tLi5IjH">
+                <source>label.cards_other</source>
+                <target>Muud kaardid</target>
+            </trans-unit>
+            <trans-unit id="CzzpYWY">
+                <source>label.close</source>
+                <target>Sule</target>
+            </trans-unit>
+            <trans-unit id="NSQw_sk">
+                <source>label.collection_add</source>
+                <target>Lisa kogu</target>
+            </trans-unit>
+            <trans-unit id="VAGMuKU">
+                <source>label.collection_delete</source>
+                <target>Kustuta kogu</target>
+            </trans-unit>
+            <trans-unit id="5zdo.WF">
+                <source>label.collection_edit</source>
+                <target>Seadista kogu</target>
+            </trans-unit>
+            <trans-unit id="nFdnL3O">
+                <source>label.collection_item</source>
+                <target>Ühe kaardi nimetus</target>
+            </trans-unit>
+            <trans-unit id="2vnj0cT">
+                <source>label.collection_last</source>
+                <target>Kaarte sisaldava tööruumi viimast kogu ei saa kustutada</target>
+            </trans-unit>
+            <trans-unit id="4MUXFHW">
+                <source>label.collection_name</source>
+                <target>Nimi</target>
+            </trans-unit>
+            <trans-unit id="NpddxIf">
+                <source>label.collection_new</source>
+                <target>Uus kogu</target>
+            </trans-unit>
+            <trans-unit id="WMcLcWS">
+                <source>label.collection_no_template</source>
+                <target>Mall puudub</target>
+            </trans-unit>
+            <trans-unit id="buOuU07">
+                <source>label.collection_rename</source>
+                <target>Topeltklõps ümbernimetamiseks, lohistamine teisaldamiseks</target>
+            </trans-unit>
+            <trans-unit id="S8E1ra0">
+                <source>label.collection_save</source>
+                <target>Salvesta</target>
+            </trans-unit>
+            <trans-unit id="v42xtYM">
+                <source>label.collection_sheets</source>
+                <target>Kaardid pildikaartidena</target>
+            </trans-unit>
+            <trans-unit id="VOWzvE_">
+                <source>label.confirm_cancel</source>
+                <target>Loobu</target>
+            </trans-unit>
+            <trans-unit id="6hLfgx2">
+                <source>label.confirm_delete</source>
+                <target>Kustuta</target>
+            </trans-unit>
+            <trans-unit id="DF8FNIH">
+                <source>label.confirm_title</source>
+                <target>Kas soovite tõesti kustutada?</target>
+            </trans-unit>
+            <trans-unit id="Deu35w3">
+                <source>label.credit</source>
+                <target>Krediit</target>
+            </trans-unit>
+            <trans-unit id="RUFtIep">
+                <source>label.credit_account</source>
+                <target>Konto</target>
+            </trans-unit>
+            <trans-unit id="W6sEXrP">
+                <source>label.credit_api_key</source>
+                <target>API-võti</target>
+            </trans-unit>
+            <trans-unit id="d0bfqTK">
+                <source>label.credit_by_hand</source>
+                <target>Käsitsi sisestatud</target>
+            </trans-unit>
+            <trans-unit id="TIK_l8.">
+                <source>label.credit_key</source>
+                <target>Võti</target>
+            </trans-unit>
+            <trans-unit id="n4wGtiv">
+                <source>label.credit_label</source>
+                <target>Teenus</target>
+            </trans-unit>
+            <trans-unit id="qDNOXCO">
+                <source>label.credit_left</source>
+                <target>alles %left%</target>
+            </trans-unit>
+            <trans-unit id="qXkHHzi">
+                <source>label.credit_monthly</source>
+                <target>Kuueelarve</target>
+            </trans-unit>
+            <trans-unit id="PuOgz_o">
+                <source>label.credit_note</source>
+                <target>Märkus</target>
+            </trans-unit>
+            <trans-unit id="uFY41LC">
+                <source>label.credit_provider</source>
+                <target>Loetav teenus</target>
+            </trans-unit>
+            <trans-unit id="jb3aExt">
+                <source>label.credit_remaining</source>
+                <target>Alles</target>
+            </trans-unit>
+            <trans-unit id="WYxhn8j">
+                <source>label.credit_renews</source>
+                <target>Uuenemine</target>
+            </trans-unit>
+            <trans-unit id="M8WJB8n">
+                <source>label.credit_renews_on</source>
+                <target>Uueneb: %date%</target>
+            </trans-unit>
+            <trans-unit id="50KBNbF">
+                <source>label.credit_save</source>
+                <target>Salvesta jääk</target>
+            </trans-unit>
+            <trans-unit id="DYbDizo">
+                <source>label.credit_total</source>
+                <target>Kokku</target>
+            </trans-unit>
+            <trans-unit id="wpPSoiI">
+                <source>label.credit_type_in</source>
+                <target>Jääk</target>
+            </trans-unit>
+            <trans-unit id="BtktdRf">
+                <source>label.credit_unit</source>
+                <target>Ühik</target>
+            </trans-unit>
+            <trans-unit id="KJcEKeo">
+                <source>label.credit_updated</source>
+                <target>Uuendatud</target>
+            </trans-unit>
+            <trans-unit id="efSspGE">
+                <source>label.credits</source>
+                <target>Krediidid</target>
+            </trans-unit>
+            <trans-unit id="Y8lj63W">
+                <source>label.credits_refresh</source>
+                <target>Värskenda jääke</target>
+            </trans-unit>
+            <trans-unit id="JLzQxa3">
+                <source>label.demo_action_audio</source>
+                <target>Salvesta hääl</target>
+            </trans-unit>
+            <trans-unit id="N86zpT2">
+                <source>label.demo_action_export</source>
+                <target>Ekspordi kirjed</target>
+            </trans-unit>
+            <trans-unit id="csBlcAf">
+                <source>label.demo_action_files</source>
+                <target>Ekspordi failid</target>
+            </trans-unit>
+            <trans-unit id="DPleXq8">
+                <source>label.demo_action_layout</source>
+                <target>Kujunda leheküljed</target>
+            </trans-unit>
+            <trans-unit id="kgz9845">
+                <source>label.demo_action_publish</source>
+                <target>Avalda</target>
+            </trans-unit>
+            <trans-unit id="kUYOwKX">
+                <source>label.demo_action_report</source>
+                <target>Koosta aruanne</target>
+            </trans-unit>
+            <trans-unit id="f01lNDt">
+                <source>label.demo_action_shop</source>
+                <target>Pane müüki</target>
+            </trans-unit>
+            <trans-unit id="w8P9WZl">
+                <source>label.demo_card_contact</source>
+                <target>Avalda kontaktivorm</target>
+            </trans-unit>
+            <trans-unit id="wgRNw9b">
+                <source>label.demo_card_domain</source>
+                <target>Pikenda domeeninime</target>
+            </trans-unit>
+            <trans-unit id="6QJe9Np">
+                <source>label.demo_card_edition</source>
+                <target>Avalda item-1 inglise keeles</target>
+            </trans-unit>
+            <trans-unit id="UZoRPYK">
+                <source>label.demo_card_export</source>
+                <target>Ekspordi kataloog</target>
+            </trans-unit>
+            <trans-unit id="K.EPILm">
+                <source>label.demo_card_home</source>
+                <target>Kirjuta avaleht</target>
+            </trans-unit>
+            <trans-unit id="GWxgQ2q">
+                <source>label.demo_card_item_1</source>
+                <target>Kirjuta kirje item-1</target>
+            </trans-unit>
+            <trans-unit id="6aWWc0a">
+                <source>label.demo_card_item_2</source>
+                <target>Kirjuta kirje item-2</target>
+            </trans-unit>
+            <trans-unit id="HKTSbnB">
+                <source>label.demo_card_launch</source>
+                <target>Teata saidi avaldamisest</target>
+            </trans-unit>
+            <trans-unit id="w8PUE7X">
+                <source>label.demo_card_report</source>
+                <target>Nädala aruanne</target>
+            </trans-unit>
+            <trans-unit id="CMVRo5C">
+                <source>label.demo_card_theme</source>
+                <target>Vali kujunduse värvid</target>
+            </trans-unit>
+            <trans-unit id="S_enGLm">
+                <source>label.demo_collection_items</source>
+                <target>Kirjed</target>
+            </trans-unit>
+            <trans-unit id="nAjtkV4">
+                <source>label.demo_collection_runs</source>
+                <target>Käivitused</target>
+            </trans-unit>
+            <trans-unit id="HW0YDVO">
+                <source>label.demo_collection_tasks</source>
+                <target>Ülesanded</target>
+            </trans-unit>
+            <trans-unit id="e4XInNe">
+                <source>label.demo_credit_voice</source>
+                <target>Tehisaru hääl</target>
+            </trans-unit>
+            <trans-unit id="tzZ1lsO">
+                <source>label.demo_doc_detail</source>
+                <target>## Suletud
+
+- Vali kujunduse värvid
+
+## Hilinenud
+
+- Pikenda domeeninime
+
+## Tulekul
+
+- Kirjuta avaleht
+- Avalda kontaktivorm</target>
+            </trans-unit>
+            <trans-unit id="WALX8BE">
+                <source>label.demo_doc_summary</source>
+                <target>Sel nädalal suletud kaardid, hilinenud kaardid ja lähipäevad.</target>
+            </trans-unit>
+            <trans-unit id="7suMHL2">
+                <source>label.demo_doc_title</source>
+                <target>Nädala aruanne</target>
+            </trans-unit>
+            <trans-unit id="4OICjkr">
+                <source>label.demo_feedback_photo</source>
+                <target>Lisa meeskonna foto</target>
+            </trans-unit>
+            <trans-unit id="EvB6Vrm">
+                <source>label.demo_group_audio</source>
+                <target>Heli</target>
+            </trans-unit>
+            <trans-unit id="O4Gl5AI">
+                <source>label.demo_group_content</source>
+                <target>Sisu</target>
+            </trans-unit>
+            <trans-unit id="qJdVOkR">
+                <source>label.demo_group_publication</source>
+                <target>Avaldamine</target>
+            </trans-unit>
+            <trans-unit id="XB_jqSz">
+                <source>label.demo_group_shops</source>
+                <target>Poed</target>
+            </trans-unit>
+            <trans-unit id="YHr_AnY">
+                <source>label.demo_reference_detail</source>
+                <target>## Toon
+
+- Lühikesed laused
+
+## Värvid
+
+- Sügavroheline, hele taust</target>
+            </trans-unit>
+            <trans-unit id="pFdlBGg">
+                <source>label.demo_reference_summary</source>
+                <target>Toon ja värvid, mida igal lehel järgida.</target>
+            </trans-unit>
+            <trans-unit id="dbg4Lhb">
+                <source>label.demo_reference_title</source>
+                <target>Saidi stiilijuhend</target>
+            </trans-unit>
+            <trans-unit id=".mk86Xh">
+                <source>label.demo_run_done</source>
+                <target>Aruanne on kirjutatud</target>
+            </trans-unit>
+            <trans-unit id="Z47KkPl">
+                <source>label.demo_space_automation</source>
+                <target>Automatiseerimine</target>
+            </trans-unit>
+            <trans-unit id="dN_zcUK">
+                <source>label.demo_space_catalog</source>
+                <target>Kataloog</target>
+            </trans-unit>
+            <trans-unit id="QeDMfOe">
+                <source>label.demo_space_site</source>
+                <target>Tutvustussait</target>
+            </trans-unit>
+            <trans-unit id="B4aAk4l">
+                <source>label.demo_step_check</source>
+                <target>Kontrolli eksporti</target>
+            </trans-unit>
+            <trans-unit id="5aLrj9y">
+                <source>label.demo_step_description</source>
+                <target>Kirjeldus</target>
+            </trans-unit>
+            <trans-unit id="3EcI.qM">
+                <source>label.demo_step_export</source>
+                <target>Ekspordi kirjed</target>
+            </trans-unit>
+            <trans-unit id="q3gGEuQ">
+                <source>label.demo_step_fields</source>
+                <target>Vali väljad</target>
+            </trans-unit>
+            <trans-unit id="1sPBvcl">
+                <source>label.demo_step_files</source>
+                <target>Ekspordi PDF ja EPUB</target>
+            </trans-unit>
+            <trans-unit id="2.VqRZJ">
+                <source>label.demo_step_gather</source>
+                <target>Kogu arvud kokku</target>
+            </trans-unit>
+            <trans-unit id="Ekby9CI">
+                <source>label.demo_step_layout</source>
+                <target>Kujunda leheküljed</target>
+            </trans-unit>
+            <trans-unit id="aV9OupL">
+                <source>label.demo_step_layout_check</source>
+                <target>Loe küljendus üle</target>
+            </trans-unit>
+            <trans-unit id="WVqhQRz">
+                <source>label.demo_step_outline</source>
+                <target>Koosta lehe ülesehitus</target>
+            </trans-unit>
+            <trans-unit id="czNepWK">
+                <source>label.demo_step_palette</source>
+                <target>Paku välja värvipalett</target>
+            </trans-unit>
+            <trans-unit id="wWprWhi">
+                <source>label.demo_step_photos</source>
+                <target>Fotod</target>
+            </trans-unit>
+            <trans-unit id="l8NkfKO">
+                <source>label.demo_step_podcast</source>
+                <target>Ajasta taskuhäälingu osa</target>
+            </trans-unit>
+            <trans-unit id="ORWUYAm">
+                <source>label.demo_step_price</source>
+                <target>Hind</target>
+            </trans-unit>
+            <trans-unit id="GyDCgUy">
+                <source>label.demo_step_print</source>
+                <target>Saada trükki</target>
+            </trans-unit>
+            <trans-unit id="E0sX9Mr">
+                <source>label.demo_step_publish</source>
+                <target>Avalda kirje saidil</target>
+            </trans-unit>
+            <trans-unit id="9jZDCvk">
+                <source>label.demo_step_quiz</source>
+                <target>Loe viktoriin sisse</target>
+            </trans-unit>
+            <trans-unit id="fb5rVTh">
+                <source>label.demo_step_read</source>
+                <target>Loe aruannet</target>
+            </trans-unit>
+            <trans-unit id="jMR3.de">
+                <source>label.demo_step_review</source>
+                <target>Loe üle</target>
+            </trans-unit>
+            <trans-unit id="RJM5D_U">
+                <source>label.demo_step_shop</source>
+                <target>Pane poes müüki</target>
+            </trans-unit>
+            <trans-unit id="KV0bqiF">
+                <source>label.demo_step_test</source>
+                <target>Saada proovisõnum</target>
+            </trans-unit>
+            <trans-unit id="e6XfVjR">
+                <source>label.demo_step_texts</source>
+                <target>Kirjuta tekstid</target>
+            </trans-unit>
+            <trans-unit id="LuksI5R">
+                <source>label.demo_step_translate</source>
+                <target>Tõlgi tekst</target>
+            </trans-unit>
+            <trans-unit id="kjZM5o.">
+                <source>label.demo_step_voice</source>
+                <target>Salvesta hääl</target>
+            </trans-unit>
+            <trans-unit id="8KdIXb_">
+                <source>label.demo_waiting_designer</source>
+                <target>Kujundaja</target>
+            </trans-unit>
+            <trans-unit id="885uE3D">
+                <source>label.doc_archive</source>
+                <target>Arhiivi viitedokument</target>
+            </trans-unit>
+            <trans-unit id="8ZMUEQU">
+                <source>label.doc_collections</source>
+                <target>Kogud</target>
+            </trans-unit>
+            <trans-unit id="11I2KVA">
+                <source>label.doc_delete</source>
+                <target>Kustuta viitedokument</target>
+            </trans-unit>
+            <trans-unit id="yAOLzB4">
+                <source>label.doc_detail</source>
+                <target>Üksikasjad (Claude’ile, markdown-vormingus)</target>
+            </trans-unit>
+            <trans-unit id="1kdh_SS">
+                <source>label.doc_edit</source>
+                <target>Muuda viitedokumenti</target>
+            </trans-unit>
+            <trans-unit id="fcfFouP">
+                <source>label.doc_number</source>
+                <target>Viitedokument nr %id%</target>
+            </trans-unit>
+            <trans-unit id="nsfKY1e">
+                <source>label.doc_number_copy</source>
+                <target>Kopeeri viitedokumendi number</target>
+            </trans-unit>
+            <trans-unit id="PkNfbLn">
+                <source>label.doc_summary</source>
+                <target>Kõige olulisem (teile)</target>
+            </trans-unit>
+            <trans-unit id="YCYsgsr">
+                <source>label.doc_unarchive</source>
+                <target>Too viitedokument arhiivist tagasi</target>
+            </trans-unit>
+            <trans-unit id="x65L0pA">
+                <source>label.docs</source>
+                <target>Viitedokumendid</target>
+            </trans-unit>
+            <trans-unit id="f7raxCc">
+                <source>label.docs_archived</source>
+                <target>Arhiivitud (%count%)</target>
+            </trans-unit>
+            <trans-unit id="Ha6BT7W">
+                <source>label.done</source>
+                <target>Valmis</target>
+            </trans-unit>
+            <trans-unit id="_Sf2WxU">
+                <source>label.done_cards</source>
+                <target>Tehtud (%count%)</target>
+            </trans-unit>
+            <trans-unit id="GTj2i26">
+                <source>label.done_failed</source>
+                <target>Tehtud kaarte ei õnnestunud laadida: uuesti proovimiseks sulgege ja avage.</target>
+            </trans-unit>
+            <trans-unit id="0BbQM_y">
+                <source>label.download_md</source>
+                <target>Laadi alla Markdownina</target>
+            </trans-unit>
+            <trans-unit id="WwsyAGo">
+                <source>label.drag_failed</source>
+                <target>Kaardi uut kuupäeva ei õnnestunud salvestada.</target>
+            </trans-unit>
+            <trans-unit id="iS0d92j">
+                <source>label.due</source>
+                <target>Kuupäev</target>
+            </trans-unit>
+            <trans-unit id="YerstO3">
+                <source>label.feedback</source>
+                <target>Kommentaarid</target>
+            </trans-unit>
+            <trans-unit id="pjWn7cs">
+                <source>label.feedback_accept</source>
+                <target>Nõustu</target>
+            </trans-unit>
+            <trans-unit id="jXt_B5E">
+                <source>label.feedback_action</source>
+                <target>Käivitatav toiming</target>
+            </trans-unit>
+            <trans-unit id="qh.MEKz">
+                <source>label.feedback_add</source>
+                <target>Lisa kommentaar</target>
+            </trans-unit>
+            <trans-unit id="4.ahAWZ">
+                <source>label.feedback_held_over</source>
+                <target>Selle ringi jaoks liiga pikad kommentaarid, mis lähevad järgmisse ringi: %count%</target>
+            </trans-unit>
+            <trans-unit id="ak7s6JW">
+                <source>label.feedback_image</source>
+                <target>Lisa ekraanipilte</target>
+            </trans-unit>
+            <trans-unit id="knyhcYc">
+                <source>label.feedback_image_remove</source>
+                <target>Eemalda see ekraanipilt</target>
+            </trans-unit>
+            <trans-unit id="_7kRkv3">
+                <source>label.feedback_image_view</source>
+                <target>Ekraanipilt</target>
+            </trans-unit>
+            <trans-unit id="EbwJrxB">
+                <source>label.feedback_move</source>
+                <target>Lohistage teisaldamiseks</target>
+            </trans-unit>
+            <trans-unit id="qCaB_2h">
+                <source>label.feedback_origin</source>
+                <target>Masinale antavad kommentaarid</target>
+            </trans-unit>
+            <trans-unit id="Jq5KaAy">
+                <source>label.feedback_origin_all</source>
+                <target>Kõik kommentaarid</target>
+            </trans-unit>
+            <trans-unit id="WfHPIwh">
+                <source>label.feedback_origin_health</source>
+                <target>Seisundikontroll</target>
+            </trans-unit>
+            <trans-unit id="0pltH__">
+                <source>label.feedback_origin_visitor</source>
+                <target>Külastaja</target>
+            </trans-unit>
+            <trans-unit id="xnLpcyM">
+                <source>label.feedback_run</source>
+                <target>Anna masinale</target>
+            </trans-unit>
+            <trans-unit id="ia33Qgi">
+                <source>label.feedback_ticked</source>
+                <target>Tehtud (%count%)</target>
+            </trans-unit>
+            <trans-unit id="335Uih5">
+                <source>label.feedback_to_step</source>
+                <target>Lohistage teisaldamiseks või sammude peale, et teha sellest samm</target>
+            </trans-unit>
+            <trans-unit id="0zR92Bc">
+                <source>label.feedback_unaccepted</source>
+                <target>ootab heakskiitu</target>
+            </trans-unit>
+            <trans-unit id="_J1nX.h">
+                <source>label.gesture_expired</source>
+                <target>Vorm on aegunud, laadige leht uuesti.</target>
+            </trans-unit>
+            <trans-unit id="b0BVUFD">
+                <source>label.gesture_forbidden</source>
+                <target>Teie roll selles tööruumis seda ei võimalda.</target>
+            </trans-unit>
+            <trans-unit id="KB01giw">
+                <source>label.group_delete</source>
+                <target>Kustuta rühm ja selle sammud</target>
+            </trans-unit>
+            <trans-unit id="CxlNe4Z">
+                <source>label.group_ungroup</source>
+                <target>Lõhu rühm, sammud jäävad alles</target>
+            </trans-unit>
+            <trans-unit id="7pQ_3En">
+                <source>label.guided_project_pilot_agent</source>
+                <target>Anna samm tehisaru agendile</target>
+            </trans-unit>
+            <trans-unit id="TfNuaia">
+                <source>label.guided_project_pilot_card</source>
+                <target>Lisa kaart</target>
+            </trans-unit>
+            <trans-unit id="E3O2vY_">
+                <source>label.guided_project_pilot_credits</source>
+                <target>Jälgi krediiti</target>
+            </trans-unit>
+            <trans-unit id="jdyjshO">
+                <source>label.guided_project_pilot_machine</source>
+                <target>Lisa käivitusmasin</target>
+            </trans-unit>
+            <trans-unit id="94xnC4c">
+                <source>label.guided_project_pilot_number</source>
+                <target>Edasta kaardi või viitedokumendi number</target>
+            </trans-unit>
+            <trans-unit id="WxFxGBi">
+                <source>label.guided_project_pilot_run</source>
+                <target>Käivita samm masinas</target>
+            </trans-unit>
+            <trans-unit id="4mDOVSr">
+                <source>label.guided_project_pilot_search</source>
+                <target>Leia kaart või küsi Donovanilt</target>
+            </trans-unit>
+            <trans-unit id="j1oeDIv">
+                <source>label.guided_project_pilot_search_cards</source>
+                <target>Leia kaart</target>
+            </trans-unit>
+            <trans-unit id="dLVFU5P">
+                <source>label.guided_project_pilot_space</source>
+                <target>Loo tööruum</target>
+            </trans-unit>
+            <trans-unit id="9BlQfkH">
+                <source>label.guided_project_pilot_steps</source>
+                <target>Lisa kaardile sammud</target>
+            </trans-unit>
+            <trans-unit id="3jFb7Bs">
+                <source>label.guided_project_pilot_template</source>
+                <target>Loo plaanimall</target>
+            </trans-unit>
+            <trans-unit id="PSzuVz6">
+                <source>label.guided_step_pilot_agent_card</source>
+                <target>Ava kaart</target>
+            </trans-unit>
+            <trans-unit id="JS4Ua8S">
+                <source>label.guided_step_pilot_agent_feedback</source>
+                <target>Vasta agendile</target>
+            </trans-unit>
+            <trans-unit id="7rMx2qh">
+                <source>label.guided_step_pilot_agent_open</source>
+                <target>Ava Pilot</target>
+            </trans-unit>
+            <trans-unit id="8KtbzXd">
+                <source>label.guided_step_pilot_agent_run</source>
+                <target>Anna samm üle</target>
+            </trans-unit>
+            <trans-unit id="pvDIaf_">
+                <source>label.guided_step_pilot_agent_space</source>
+                <target>Vali tööruum</target>
+            </trans-unit>
+            <trans-unit id="LXtjKss">
+                <source>label.guided_step_pilot_agent_watch</source>
+                <target>Jälgi agenti</target>
+            </trans-unit>
+            <trans-unit id="CN5TunY">
+                <source>label.guided_step_pilot_card_close</source>
+                <target>Sulge kaart</target>
+            </trans-unit>
+            <trans-unit id="F1GHvN.">
+                <source>label.guided_step_pilot_card_move</source>
+                <target>Vii kaart teise tööruumi</target>
+            </trans-unit>
+            <trans-unit id="oJy6EmI">
+                <source>label.guided_step_pilot_card_new</source>
+                <target>Klõpsa nuppu +</target>
+            </trans-unit>
+            <trans-unit id="ZkQzZ.x">
+                <source>label.guided_step_pilot_card_note</source>
+                <target>Kirjelda kaarti</target>
+            </trans-unit>
+            <trans-unit id="wSkfhlL">
+                <source>label.guided_step_pilot_card_open</source>
+                <target>Ava Pilot</target>
+            </trans-unit>
+            <trans-unit id="V0FO8RJ">
+                <source>label.guided_step_pilot_card_space</source>
+                <target>Ava tööruum</target>
+            </trans-unit>
+            <trans-unit id="xxuzKPq">
+                <source>label.guided_step_pilot_card_title</source>
+                <target>Sisesta kaardi pealkiri</target>
+            </trans-unit>
+            <trans-unit id="yGuSQOz">
+                <source>label.guided_step_pilot_credits_api_key</source>
+                <target>Lisa teenuse API-võti</target>
+            </trans-unit>
+            <trans-unit id="lI0_eXE">
+                <source>label.guided_step_pilot_credits_dashboard</source>
+                <target>Mine tagasi töölauale</target>
+            </trans-unit>
+            <trans-unit id="bCOMSzQ">
+                <source>label.guided_step_pilot_credits_done</source>
+                <target>Salvesta krediit</target>
+            </trans-unit>
+            <trans-unit id="VOUteJr">
+                <source>label.guided_step_pilot_credits_key</source>
+                <target>Lisa krediidi võti</target>
+            </trans-unit>
+            <trans-unit id="EP_kcve">
+                <source>label.guided_step_pilot_credits_label</source>
+                <target>Anna teenusele nimi</target>
+            </trans-unit>
+            <trans-unit id="DZ2srEb">
+                <source>label.guided_step_pilot_credits_open</source>
+                <target>Ava uue krediidi vorm</target>
+            </trans-unit>
+            <trans-unit id="iH8yMlq">
+                <source>label.guided_step_pilot_credits_outlook</source>
+                <target>Vaata, millised kaardid ettepoole tuua</target>
+            </trans-unit>
+            <trans-unit id="zde.F46">
+                <source>label.guided_step_pilot_credits_provider</source>
+                <target>Loetav või käsitsi sisestatav teenus</target>
+            </trans-unit>
+            <trans-unit id="XjPPeYl">
+                <source>label.guided_step_pilot_credits_refresh</source>
+                <target>Värskenda jääke</target>
+            </trans-unit>
+            <trans-unit id="_iiEkSH">
+                <source>label.guided_step_pilot_credits_remaining</source>
+                <target>Sisesta jääk</target>
+            </trans-unit>
+            <trans-unit id="OPCSxpS">
+                <source>label.guided_step_pilot_machine_done</source>
+                <target>Salvesta ja hoia pääsutõend alles</target>
+            </trans-unit>
+            <trans-unit id="Q5DNGFP">
+                <source>label.guided_step_pilot_machine_name</source>
+                <target>Anna masinale nimi</target>
+            </trans-unit>
+            <trans-unit id="4QNVUGm">
+                <source>label.guided_step_pilot_machine_open</source>
+                <target>Ava uue masina vorm</target>
+            </trans-unit>
+            <trans-unit id="f0xYLAF">
+                <source>label.guided_step_pilot_machine_parallel</source>
+                <target>Samaaegsed käivitused</target>
+            </trans-unit>
+            <trans-unit id="4i09Gyy">
+                <source>label.guided_step_pilot_machine_projects</source>
+                <target>Vali masina tööruumid</target>
+            </trans-unit>
+            <trans-unit id="1iuvsCq">
+                <source>label.guided_step_pilot_number_archive</source>
+                <target>Arhiivi viitedokument</target>
+            </trans-unit>
+            <trans-unit id="rL_.D1.">
+                <source>label.guided_step_pilot_number_card</source>
+                <target>Ava kaart</target>
+            </trans-unit>
+            <trans-unit id="gcG5tSx">
+                <source>label.guided_step_pilot_number_collection</source>
+                <target>Lisa viitedokument kogusse</target>
+            </trans-unit>
+            <trans-unit id="yNycQnd">
+                <source>label.guided_step_pilot_number_line</source>
+                <target>Kopeeri rea number</target>
+            </trans-unit>
+            <trans-unit id="GnhJcaQ">
+                <source>label.guided_step_pilot_number_next</source>
+                <target>Liigu kõrvalkaardile</target>
+            </trans-unit>
+            <trans-unit id="tCTrn.m">
+                <source>label.guided_step_pilot_number_number</source>
+                <target>Kopeeri kaardi number</target>
+            </trans-unit>
+            <trans-unit id="oml_4XK">
+                <source>label.guided_step_pilot_number_open</source>
+                <target>Ava Pilot</target>
+            </trans-unit>
+            <trans-unit id="8DQ0L.H">
+                <source>label.guided_step_pilot_number_reference</source>
+                <target>Leia viitedokumendi number</target>
+            </trans-unit>
+            <trans-unit id="uenJQik">
+                <source>label.guided_step_pilot_number_space</source>
+                <target>Ava tööruum</target>
+            </trans-unit>
+            <trans-unit id="WamXzAM">
+                <source>label.guided_step_pilot_run_action</source>
+                <target>Määra toiming</target>
+            </trans-unit>
+            <trans-unit id="JXtBKoa">
+                <source>label.guided_step_pilot_run_card</source>
+                <target>Ava kaart</target>
+            </trans-unit>
+            <trans-unit id="yY9YpxW">
+                <source>label.guided_step_pilot_run_feedback</source>
+                <target>Anna tagasiside masinale</target>
+            </trans-unit>
+            <trans-unit id="uGfKvtG">
+                <source>label.guided_step_pilot_run_finished</source>
+                <target>Leia lõppenud sammud</target>
+            </trans-unit>
+            <trans-unit id="yFxfbSD">
+                <source>label.guided_step_pilot_run_open</source>
+                <target>Ava Pilot</target>
+            </trans-unit>
+            <trans-unit id="XLafpuG">
+                <source>label.guided_step_pilot_run_run</source>
+                <target>Käivita samm</target>
+            </trans-unit>
+            <trans-unit id="D1QjGMK">
+                <source>label.guided_step_pilot_run_space</source>
+                <target>Ava tööruum</target>
+            </trans-unit>
+            <trans-unit id="XndR8lL">
+                <source>label.guided_step_pilot_search_ask</source>
+                <target>Küsi Donovanilt</target>
+            </trans-unit>
+            <trans-unit id="6baZCAr">
+                <source>label.guided_step_pilot_search_open</source>
+                <target>Ava Pilot</target>
+            </trans-unit>
+            <trans-unit id="awTe5jo">
+                <source>label.guided_step_pilot_search_words</source>
+                <target>Sisesta otsisõnad või number</target>
+            </trans-unit>
+            <trans-unit id="FTS1fZ3">
+                <source>label.guided_step_pilot_space_color</source>
+                <target>Vali tööruumi värv</target>
+            </trans-unit>
+            <trans-unit id="6q_cHX8">
+                <source>label.guided_step_pilot_space_done</source>
+                <target>Salvesta tööruum</target>
+            </trans-unit>
+            <trans-unit id="BaevTq8">
+                <source>label.guided_step_pilot_space_name</source>
+                <target>Anna tööruumile nimi</target>
+            </trans-unit>
+            <trans-unit id="aM8sq9P">
+                <source>label.guided_step_pilot_space_open</source>
+                <target>Ava uue tööruumi vorm</target>
+            </trans-unit>
+            <trans-unit id="VjvBuWp">
+                <source>label.guided_step_pilot_space_slug</source>
+                <target>Vali tööruumi aadress</target>
+            </trans-unit>
+            <trans-unit id="Gu101Sz">
+                <source>label.guided_step_pilot_steps_card</source>
+                <target>Ava kaart</target>
+            </trans-unit>
+            <trans-unit id="UtThURA">
+                <source>label.guided_step_pilot_steps_due</source>
+                <target>Anna sammule päev</target>
+            </trans-unit>
+            <trans-unit id="D81rsAH">
+                <source>label.guided_step_pilot_steps_edit</source>
+                <target>Muuda sammu</target>
+            </trans-unit>
+            <trans-unit id="QtXE0Ao">
+                <source>label.guided_step_pilot_steps_feedback</source>
+                <target>Kirjuta tagasiside</target>
+            </trans-unit>
+            <trans-unit id="_PquOIY">
+                <source>label.guided_step_pilot_steps_fold</source>
+                <target>Ahenda kõik</target>
+            </trans-unit>
+            <trans-unit id="nT9IWvb">
+                <source>label.guided_step_pilot_steps_group</source>
+                <target>Lõhu rühm</target>
+            </trans-unit>
+            <trans-unit id="dYS52x0">
+                <source>label.guided_step_pilot_steps_open</source>
+                <target>Ava Pilot</target>
+            </trans-unit>
+            <trans-unit id="hC4jcNO">
+                <source>label.guided_step_pilot_steps_relaunch</source>
+                <target>Käivita kaart uuesti</target>
+            </trans-unit>
+            <trans-unit id="BP1WJOd">
+                <source>label.guided_step_pilot_steps_space</source>
+                <target>Ava tööruum</target>
+            </trans-unit>
+            <trans-unit id="m9b_wPP">
+                <source>label.guided_step_pilot_steps_step</source>
+                <target>Lisa samm</target>
+            </trans-unit>
+            <trans-unit id="veSSrkh">
+                <source>label.guided_step_pilot_steps_tostep</source>
+                <target>Teisalda kommentaar või tee sellest samm</target>
+            </trans-unit>
+            <trans-unit id="_OHs855">
+                <source>label.guided_step_pilot_template_done</source>
+                <target>Salvesta mall</target>
+            </trans-unit>
+            <trans-unit id="MUBIxFr">
+                <source>label.guided_step_pilot_template_name</source>
+                <target>Anna mallile nimi</target>
+            </trans-unit>
+            <trans-unit id="yqzSOPF">
+                <source>label.guided_step_pilot_template_open</source>
+                <target>Ava uue malli vorm</target>
+            </trans-unit>
+            <trans-unit id="Sug4Zz6">
+                <source>label.guided_step_pilot_template_projects</source>
+                <target>Vali malli tööruumid</target>
+            </trans-unit>
+            <trans-unit id="Goajtt1">
+                <source>label.guided_step_pilot_template_steps</source>
+                <target>Lisa malli sammud</target>
+            </trans-unit>
+            <trans-unit id="Oek4bfM">
+                <source>label.info_action_projects</source>
+                <target>Nende tööruumide kaardid ja leht pakuvad seda toimingut.</target>
+            </trans-unit>
+            <trans-unit id="VRlFpmt">
+                <source>label.info_actions</source>
+                <target>Toimingud, mida masinad oskavad teha ja mille nad on ise teatavaks teinud. Valige, millistes tööruumides iga toimingut pakutakse.</target>
+            </trans-unit>
+            <trans-unit id="SZoFtZH">
+                <source>label.info_ask</source>
+                <target>%name% vastab teile nähtavate kaartide ja toimikute põhjal ning lisab loetute lingid.</target>
+            </trans-unit>
+            <trans-unit id="EvSaV0B">
+                <source>label.info_card_delete</source>
+                <target>Kaart, selle käivitused ja nende salvestatud failid kustutatakse jäädavalt.</target>
+            </trans-unit>
+            <trans-unit id="3pAySP6">
+                <source>label.info_card_doc_new</source>
+                <target>Uue viitedokumendi pealkiri</target>
+            </trans-unit>
+            <trans-unit id="IqO2MqR">
+                <source>label.info_card_kept_open</source>
+                <target>Kõik sammud on tehtud, kaart jääb avatuks kas viiteks või järgmiste tööde jaoks</target>
+            </trans-unit>
+            <trans-unit id="NLKt6iK">
+                <source>label.info_card_move_space</source>
+                <target>Vii kaart teise tööruumi</target>
+            </trans-unit>
+            <trans-unit id="Sp7ejla">
+                <source>label.info_card_new</source>
+                <target>Uue kaardi pealkiri</target>
+            </trans-unit>
+            <trans-unit id="EG_indX">
+                <source>label.info_card_note</source>
+                <target>Kirjeldus markdown-vormingus: pealkirjad, loendid, lingid, märkeruudud</target>
+            </trans-unit>
+            <trans-unit id="OcYukTU">
+                <source>label.info_card_relaunch</source>
+                <target>Kas käivitada see kaart uueks ringiks? Sammudelt eemaldatakse märked, viimase ringi tulemused kaovad ja kuupäev, kui see on määratud, liigub järgmisse kuusse.</target>
+            </trans-unit>
+            <trans-unit id="YUG81Yr">
+                <source>label.info_card_waiting_on</source>
+                <target>Kes peab vastama (tühi: midagi pole oodata)</target>
+            </trans-unit>
+            <trans-unit id="5ZJ5EkM">
+                <source>label.info_collection_delete</source>
+                <target>Kogu kustutatakse, selle kaardid ja viitedokumendid jäävad tööruumi alles.</target>
+            </trans-unit>
+            <trans-unit id="aYuNaN1">
+                <source>label.info_collection_sheets</source>
+                <target>Kogu kaarte näidatakse piltidega paanidena, ilma sammude ja olekuta (tegelased, kohad, rakendused)</target>
+            </trans-unit>
+            <trans-unit id="HhWViaG">
+                <source>label.info_credit_account</source>
+                <target>Loetava konto nimi, kui teenuse võti avab mitu kontot (Expo konto).</target>
+            </trans-unit>
+            <trans-unit id="y_nLiIu">
+                <source>label.info_credit_api_key</source>
+                <target>Teie konto võti selles teenuses (Expo puhul pääsutõend), mida hoitakse krüpteeritult. Salvestatud võtme säilitamiseks jätke väli tühjaks.</target>
+            </trans-unit>
+            <trans-unit id="ZENpb63">
+                <source>label.info_credit_key</source>
+                <target>Väiketähed, numbrid ja sidekriipsud; just seda võtit nimetab sammu kulu.</target>
+            </trans-unit>
+            <trans-unit id="ZIDm2rX">
+                <source>label.info_credit_monthly</source>
+                <target>Kui palju võivad kavandatud sammud kuus kulutada; võrdlust näeb töölaual (tühi: eelarvet pole)</target>
+            </trans-unit>
+            <trans-unit id="1JkEYYU">
+                <source>label.info_credit_provider</source>
+                <target>Teenus, mille API annab jäägi. Jääk loetakse teie konto võtmega uuesti igal hommikul, pärast iga seda kulutanud käivitust ja nupuga „Värskenda jääke“. Kui väli on tühi, sisestatakse jääk töölaual käsitsi ja iga käivitus arvab sellest maha, mis ta kulutas.</target>
+            </trans-unit>
+            <trans-unit id="FiOXjyB">
+                <source>label.info_credits</source>
+                <target>Tasuliste teenuste jäägid, mida näidatakse töölaual: API-ga teenus loetakse teie konto võtmega, ülejäänud sisestatakse töölaual ja neist arvatakse maha käivituste kulu.</target>
+            </trans-unit>
+            <trans-unit id="IkiiqEe">
+                <source>label.info_doc_collections</source>
+                <target>Viitedokumendi paan ilmub iga märgitud kogu vahekaardile; kui ühtegi pole märgitud, siis tööruumi lehe lõppu.</target>
+            </trans-unit>
+            <trans-unit id="4BsAj9K">
+                <source>label.info_doc_delete</source>
+                <target>Viitedokument kustutatakse jäädavalt; kaardid, mis sellele viitavad, jäävad alles, kuid ilma viiteta.</target>
+            </trans-unit>
+            <trans-unit id="uDhjiNw">
+                <source>label.info_feedback_accept</source>
+                <target>Külastaja sõnum: pärast heakskiitmist saab selle anda masinale ja agendid saavad seda lugeda</target>
+            </trans-unit>
+            <trans-unit id="Qjf4vqF">
+                <source>label.info_feedback_add</source>
+                <target>Parandus või mõte; siia saab kleepida kuni kolm ekraanipilti</target>
+            </trans-unit>
+            <trans-unit id="vULSJYl">
+                <source>label.info_feedback_run</source>
+                <target>Masin käivitab valitud toimingu, vaikimisi kaardi viimase, teeb ainult seda, mida avatud kommentaarid paluvad, märgib tehtuks need, millega ta on tegelenud, ja põhjendab, miks ta ülejäänud jätab</target>
+            </trans-unit>
+            <trans-unit id="yWLyDrm">
+                <source>label.info_group_delete</source>
+                <target>Rühm, selle sammud ja nende ekraanipildid kustutatakse jäädavalt.</target>
+            </trans-unit>
+            <trans-unit id="NG4Cqlp">
+                <source>label.info_line_edit</source>
+                <target>Topeltklõps muutmiseks, pikk vajutus kopeerimiseks</target>
+            </trans-unit>
+            <trans-unit id="k5Ah_0s">
+                <source>label.info_machine_parallel</source>
+                <target>Mitu käivitust masin korraga täidab, olenevalt selle võimsusest. Toiming, mis on failis actions.yaml märgitud eksklusiivseks, töötab alati üksi.</target>
+            </trans-unit>
+            <trans-unit id="vUIKvYe">
+                <source>label.info_machine_projects</source>
+                <target>Tööruumid, mille kaarte masin võtab, mille aruandeid täidab ja mille toimikuid kirjutab; kui ühtegi pole valitud, teenindab ta kõiki.</target>
+            </trans-unit>
+            <trans-unit id="tda0gjO">
+                <source>label.info_machines</source>
+                <target>Arvutid, kus töötab runner. Lisatud masin saab pääsutõendi ainult ühe korra; kopeerige see runner’i konfiguratsiooni.</target>
+            </trans-unit>
+            <trans-unit id="7ph7xtu">
+                <source>label.info_members</source>
+                <target>Saidi kontod, mis selles tööruumis töötavad. Külaline näeb ja märgib tehtuks talle antud kaarte, kaastööline töötab kõigi kaartidega, toimetaja käivitab ka masinaid, omanik seadistab tööruumi ja valib selle liikmed.</target>
+            </trans-unit>
+            <trans-unit id="oxNNeWJ">
+                <source>label.info_pilot</source>
+                <target>Pilot kõigi tööruumide jaoks: töölaud, otsing ja iga tööruumi leht.</target>
+            </trans-unit>
+            <trans-unit id="3.31SY1">
+                <source>label.info_project</source>
+                <target>Tööruumi eesmärgid, kaardid (kuupäevaga kaardid eespool), viitedokumendid ja tehtud kaardid.</target>
+            </trans-unit>
+            <trans-unit id="Q7vNsFW">
+                <source>label.info_project_sites</source>
+                <target>Üks domeen rea kohta.</target>
+            </trans-unit>
+            <trans-unit id="3DJqjm2">
+                <source>label.info_project_slug</source>
+                <target>Väiketähed, numbrid ja sidekriipsud; seda kasutatakse tööruumi lehe aadressis.</target>
+            </trans-unit>
+            <trans-unit id="_8BfrVA">
+                <source>label.info_projects</source>
+                <target>Piloti tööruumid: nende nimi, värv, saidid ja koht veerus.</target>
+            </trans-unit>
+            <trans-unit id="JgfAycz">
+                <source>label.info_run_no_machine</source>
+                <target>Ükski ühendatud masin ei paku sellele tööruumile seda toimingut: samm ootab, kuni mõni runner selle teatavaks teeb ja ühendub.</target>
+            </trans-unit>
+            <trans-unit id="LnVyCF1">
+                <source>label.info_search</source>
+                <target>Leidke kaart, ka tehtud kaart, sõnade või numbri järgi või viitedokument numbri järgi.</target>
+            </trans-unit>
+            <trans-unit id="xe6IW.S">
+                <source>label.info_step_after</source>
+                <target>Nende sammude numbrid, mis tuleb enne selle käivitamist tehtuks märkida, komadega eraldatult; tühi: eelmine samm; „-“: mitte ükski.</target>
+            </trans-unit>
+            <trans-unit id="zY3OBwK">
+                <source>label.info_step_cost</source>
+                <target>Kui palju samm valitud krediiti kulutab; see kandub malli kaartidele. Nende käivitus arvab krediidist maha selle, mille ta teatab kulutanud olevat; tühi: kaart jätab alles oma väärtuse.</target>
+            </trans-unit>
+            <trans-unit id="oMrXH3_">
+                <source>label.info_step_delete</source>
+                <target>Rida ja selle ekraanipildid kustutatakse jäädavalt.</target>
+            </trans-unit>
+            <trans-unit id="dUHOSNA">
+                <source>label.info_step_edit</source>
+                <target>Tühi: samm eemaldatakse</target>
+            </trans-unit>
+            <trans-unit id="QhFF29z">
+                <source>label.info_step_group</source>
+                <target>Puudub või rühma nimi</target>
+            </trans-unit>
+            <trans-unit id="nkRHf1s">
+                <source>label.info_step_params</source>
+                <target>Üks „nimi=väärtus“ rea kohta.</target>
+            </trans-unit>
+            <trans-unit id="gQzFV4E">
+                <source>label.info_step_params_line</source>
+                <target>nimi=väärtus; nimi=väärtus</target>
+            </trans-unit>
+            <trans-unit id="bo1fgQe">
+                <source>label.info_step_stale</source>
+                <target>Samm, millest see oleneb, tehti pärast neid faile uuesti; need asendatakse</target>
+            </trans-unit>
+            <trans-unit id="F70vhZc">
+                <source>label.info_step_template</source>
+                <target>Malli samm: seda muudetakse mallis</target>
+            </trans-unit>
+            <trans-unit id="IaYl.9w">
+                <source>label.info_template_projects</source>
+                <target>Nende tööruumide leht pakub seda malli.</target>
+            </trans-unit>
+            <trans-unit id="OCHL2hS">
+                <source>label.info_templates</source>
+                <target>Korduvkasutatav sammude jada: iga sammu teeb inimene või masin. Kui pealkirjas või parameetris on {name}, küsitakse selle väärtust plaani loomisel valitud tööruumide lehel.</target>
+            </trans-unit>
+            <trans-unit id="dTTDxsg">
+                <source>label.info_week</source>
+                <target>Hilinenud kaardid, seejärel tulevad tähtajad: lähipäevad päevade kaupa, edasi kuude kaupa.</target>
+            </trans-unit>
+            <trans-unit id=".c3ER3G">
+                <source>label.late</source>
+                <target>Hilinenud</target>
+            </trans-unit>
+            <trans-unit id=".H7Rraf">
+                <source>label.line_number</source>
+                <target>Kaart nr %card%.%line%</target>
+            </trans-unit>
+            <trans-unit id="kqbXPCV">
+                <source>label.line_number_copy</source>
+                <target>Kopeeri rea number, et sellele viidata</target>
+            </trans-unit>
+            <trans-unit id="VCOHhjm">
+                <source>label.machine</source>
+                <target>Masin</target>
+            </trans-unit>
+            <trans-unit id="ATUEV3C">
+                <source>label.machine_name</source>
+                <target>Nimi</target>
+            </trans-unit>
+            <trans-unit id="_A.dxmP">
+                <source>label.machine_parallel</source>
+                <target>Paralleelsed ülesanded</target>
+            </trans-unit>
+            <trans-unit id="RB30CoG">
+                <source>label.machine_seen</source>
+                <target>Viimane ühendus</target>
+            </trans-unit>
+            <trans-unit id="S_IZlqu">
+                <source>label.machines</source>
+                <target>Masinad</target>
+            </trans-unit>
+            <trans-unit id="i9UsL3b">
+                <source>label.member_add</source>
+                <target>Lisa</target>
+            </trans-unit>
+            <trans-unit id="WU7EX3i">
+                <source>label.member_email</source>
+                <target>Konto e-posti aadress</target>
+            </trans-unit>
+            <trans-unit id="jLV9DMI">
+                <source>label.member_maybe_added</source>
+                <target>Kui mõnel saidi kontol on aadress %email%, on see nüüd tööruumi liige.</target>
+            </trans-unit>
+            <trans-unit id="WLmLAdA">
+                <source>label.member_remove</source>
+                <target>Eemalda tööruumist</target>
+            </trans-unit>
+            <trans-unit id="RV5.mZw">
+                <source>label.member_role</source>
+                <target>Roll</target>
+            </trans-unit>
+            <trans-unit id="Txlcxk0">
+                <source>label.members</source>
+                <target>Liikmed</target>
+            </trans-unit>
+            <trans-unit id="C3_wmt4">
+                <source>label.members_empty</source>
+                <target>Liikmeid veel pole: siin töötab ainult administraator.</target>
+            </trans-unit>
+            <trans-unit id="lvuwXKG">
+                <source>label.menu</source>
+                <target>Menüü</target>
+            </trans-unit>
+            <trans-unit id="C62419s">
+                <source>label.next</source>
+                <target>Edasi:</target>
+            </trans-unit>
+            <trans-unit id="JqAN45.">
+                <source>label.nothing_found</source>
+                <target>Midagi ei leitud.</target>
+            </trans-unit>
+            <trans-unit id=".CLxfze">
+                <source>label.nothing_planned</source>
+                <target>Selleks ajaks pole midagi kavas.</target>
+            </trans-unit>
+            <trans-unit id="H8q95DB">
+                <source>label.notice_title</source>
+                <target>See pole võimalik</target>
+            </trans-unit>
+            <trans-unit id="VYbxN1B">
+                <source>label.order_drag</source>
+                <target>Lohistage järjestamiseks</target>
+            </trans-unit>
+            <trans-unit id="hT45Qr2">
+                <source>label.order_failed</source>
+                <target>Tööruumide järjestust ei õnnestunud salvestada.</target>
+            </trans-unit>
+            <trans-unit id="XMh7qy2">
+                <source>label.outlook</source>
+                <target>Kaardid, mis krediidi kasutamiseks ettepoole tuua</target>
+            </trans-unit>
+            <trans-unit id="Ml6DPsg">
+                <source>label.outlook_awaits</source>
+                <target>Enne: %steps%</target>
+            </trans-unit>
+            <trans-unit id="OCsVeNE">
+                <source>label.outlook_short</source>
+                <target>Puudu on %amount% %unit%, tähtaeg %date%</target>
+            </trans-unit>
+            <trans-unit id="fKU3y1e">
+                <source>label.output_elsewhere</source>
+                <target>Pole saidil (liiga mahukas või kustutatud), jäi masinasse</target>
+            </trans-unit>
+            <trans-unit id="f8icqBu">
+                <source>label.pilot</source>
+                <target>Pilot</target>
+            </trans-unit>
+            <trans-unit id="Tj2fHkm">
+                <source>label.plan_create</source>
+                <target>Loo plaan</target>
+            </trans-unit>
+            <trans-unit id="P3BJJH3">
+                <source>label.plan_new</source>
+                <target>Uus plaan</target>
+            </trans-unit>
+            <trans-unit id="ADK6G3M">
+                <source>label.plan_next</source>
+                <target>Jätka</target>
+            </trans-unit>
+            <trans-unit id="ybu4fs_">
+                <source>label.plan_title</source>
+                <target>Plaani pealkiri</target>
+            </trans-unit>
+            <trans-unit id="ysrNeeK">
+                <source>label.print</source>
+                <target>Prindi või salvesta PDF-ina</target>
+            </trans-unit>
+            <trans-unit id="1QBj5KM">
+                <source>label.project</source>
+                <target>Tööruum</target>
+            </trans-unit>
+            <trans-unit id="MK9Jb7Q">
+                <source>label.project_color</source>
+                <target>Värv</target>
+            </trans-unit>
+            <trans-unit id="olE6tUT">
+                <source>label.project_delete_warning</source>
+                <target>Koos sellega kaovad selle kogud, kaardid, toimikud ja aruanded.</target>
+            </trans-unit>
+            <trans-unit id="y6Vndkw">
+                <source>label.project_name</source>
+                <target>Nimi</target>
+            </trans-unit>
+            <trans-unit id="uQRuAjW">
+                <source>label.project_new</source>
+                <target>Uus tööruum</target>
+            </trans-unit>
+            <trans-unit id="gD5I_dt">
+                <source>label.project_position</source>
+                <target>Järjekord</target>
+            </trans-unit>
+            <trans-unit id="Rq4IeoH">
+                <source>label.project_settings</source>
+                <target>Tööruumi seaded</target>
+            </trans-unit>
+            <trans-unit id="y19Qah8">
+                <source>label.project_sites</source>
+                <target>Saidid</target>
+            </trans-unit>
+            <trans-unit id="MzQFe_D">
+                <source>label.project_slug</source>
+                <target>Identifikaator</target>
+            </trans-unit>
+            <trans-unit id="v68JX1X">
+                <source>label.projects</source>
+                <target>Tööruumid</target>
+            </trans-unit>
+            <trans-unit id="FbRSeIr">
+                <source>label.provider_d_id</source>
+                <target>D-ID</target>
+            </trans-unit>
+            <trans-unit id="x8oBfR9">
+                <source>label.provider_elevenlabs</source>
+                <target>ElevenLabs</target>
+            </trans-unit>
+            <trans-unit id="DF5IOLN">
+                <source>label.provider_expo_android</source>
+                <target>Expo, Androidi koosted</target>
+            </trans-unit>
+            <trans-unit id="D18JlIv">
+                <source>label.provider_expo_ios</source>
+                <target>Expo, iOS-i koosted</target>
+            </trans-unit>
+            <trans-unit id="xLyncAl">
+                <source>label.reopen</source>
+                <target>Tegelikult tegemata</target>
+            </trans-unit>
+            <trans-unit id="zs.Us5J">
+                <source>label.report_scanned</source>
+                <target>loetud: %date%</target>
+            </trans-unit>
+            <trans-unit id="I2YhYio">
+                <source>label.role_contributor</source>
+                <target>Kaastööline</target>
+            </trans-unit>
+            <trans-unit id="l5Hbzk3">
+                <source>label.role_editor</source>
+                <target>Toimetaja</target>
+            </trans-unit>
+            <trans-unit id="khFel94">
+                <source>label.role_guest</source>
+                <target>Külaline</target>
+            </trans-unit>
+            <trans-unit id="eN.5Wi_">
+                <source>label.role_owner</source>
+                <target>Omanik</target>
+            </trans-unit>
+            <trans-unit id="E0DKyG1">
+                <source>label.run_blocked</source>
+                <target>Vajab täiendamist</target>
+            </trans-unit>
+            <trans-unit id="L_C7OBF">
+                <source>label.run_cancel</source>
+                <target>Tühista käsk</target>
+            </trans-unit>
+            <trans-unit id="s52T6iJ">
+                <source>label.run_cancelled</source>
+                <target>Tagasi võetud</target>
+            </trans-unit>
+            <trans-unit id="n07TsR8">
+                <source>label.run_claimed</source>
+                <target>Töös</target>
+            </trans-unit>
+            <trans-unit id="ychbcPM">
+                <source>label.run_dismiss</source>
+                <target>Eemalda see tulemus, samm käivitatakse hiljem</target>
+            </trans-unit>
+            <trans-unit id="wy3NeoC">
+                <source>label.run_done</source>
+                <target>Tehtud</target>
+            </trans-unit>
+            <trans-unit id="o8wnYRr">
+                <source>label.run_failed</source>
+                <target>Ebaõnnestunud</target>
+            </trans-unit>
+            <trans-unit id="9afTgjT">
+                <source>label.run_no_machine</source>
+                <target>selle toimingu jaoks pole ühtegi ühendatud masinat</target>
+            </trans-unit>
+            <trans-unit id="6VKEpHg">
+                <source>label.run_queued</source>
+                <target>Järjekorras</target>
+            </trans-unit>
+            <trans-unit id="vGAoP_Z">
+                <source>label.run_stop</source>
+                <target>Peata</target>
+            </trans-unit>
+            <trans-unit id="xSMG8Sj">
+                <source>label.runs_active</source>
+                <target>Töös</target>
+            </trans-unit>
+            <trans-unit id="7cfk9sT">
+                <source>label.runs_finished</source>
+                <target>Lõppenud sammud · viimased %days% päeva (%count%)</target>
+            </trans-unit>
+            <trans-unit id="wKs_dOO">
+                <source>label.runs_since</source>
+                <target>alates %date%</target>
+            </trans-unit>
+            <trans-unit id="RJcbCnz">
+                <source>label.schedule</source>
+                <target>Ajasta</target>
+            </trans-unit>
+            <trans-unit id="iw9qUxb">
+                <source>label.search</source>
+                <target>Otsi</target>
+            </trans-unit>
+            <trans-unit id="MeBIjoc">
+                <source>label.search_failed</source>
+                <target>Otsingut ei õnnestunud lugeda, proovige uuesti.</target>
+            </trans-unit>
+            <trans-unit id="wuLVBeQ">
+                <source>label.search_placeholder</source>
+                <target>Kaardi sõnad või number…</target>
+            </trans-unit>
+            <trans-unit id="sKwVoqy">
+                <source>label.settings</source>
+                <target>Seaded</target>
+            </trans-unit>
+            <trans-unit id="DqK6A0_">
+                <source>label.settings_back</source>
+                <target>Tagasi loendisse</target>
+            </trans-unit>
+            <trans-unit id="zw_gVIZ">
+                <source>label.settings_delete</source>
+                <target>Kustuta</target>
+            </trans-unit>
+            <trans-unit id="iP40pdO">
+                <source>label.settings_delete_confirm</source>
+                <target>Kustuta jäädavalt</target>
+            </trans-unit>
+            <trans-unit id="4Cu_7WA">
+                <source>label.settings_edit</source>
+                <target>Muuda</target>
+            </trans-unit>
+            <trans-unit id="M1TORe5">
+                <source>label.settings_empty</source>
+                <target>Siin pole veel midagi.</target>
+            </trans-unit>
+            <trans-unit id="lV.7mTW">
+                <source>label.settings_save</source>
+                <target>Salvesta</target>
+            </trans-unit>
+            <trans-unit id="5eiyx0C">
+                <source>label.spend_month</source>
+                <target>Kavandatud kulud: %month%</target>
+            </trans-unit>
+            <trans-unit id="KW4KTz4">
+                <source>label.status_abandoned</source>
+                <target>Katkestatud</target>
+            </trans-unit>
+            <trans-unit id="qWFPyfX">
+                <source>label.status_done</source>
+                <target>Tehtud</target>
+            </trans-unit>
+            <trans-unit id="EamjCVx">
+                <source>label.status_failed</source>
+                <target>Ebaõnnestunud</target>
+            </trans-unit>
+            <trans-unit id="HKYDWXM">
+                <source>label.status_ready</source>
+                <target>Teha</target>
+            </trans-unit>
+            <trans-unit id="17Ds0dr">
+                <source>label.status_running</source>
+                <target>Töös</target>
+            </trans-unit>
+            <trans-unit id="YE6bn09">
+                <source>label.status_todo</source>
+                <target>Ootel</target>
+            </trans-unit>
+            <trans-unit id="BA5bwT2">
+                <source>label.status_waiting</source>
+                <target>Vajab täiendamist</target>
+            </trans-unit>
+            <trans-unit id="zmp1swB">
+                <source>label.step_action</source>
+                <target>Masina toiming</target>
+            </trans-unit>
+            <trans-unit id="sDr_.vh">
+                <source>label.step_add</source>
+                <target>Lisa samm</target>
+            </trans-unit>
+            <trans-unit id="z5AwEdT">
+                <source>label.step_after</source>
+                <target>Pärast samme</target>
+            </trans-unit>
+            <trans-unit id="FFOJvu8">
+                <source>label.step_cost</source>
+                <target>Kulu sellest krediidist</target>
+            </trans-unit>
+            <trans-unit id="dc7jSBS">
+                <source>label.step_delete</source>
+                <target>Kustuta rida</target>
+            </trans-unit>
+            <trans-unit id="XAAV3Ex">
+                <source>label.step_due</source>
+                <target>Sammu päev</target>
+            </trans-unit>
+            <trans-unit id="1CiY47b">
+                <source>label.step_edit</source>
+                <target>Muuda sammu</target>
+            </trans-unit>
+            <trans-unit id="ECNtqnc">
+                <source>label.step_group</source>
+                <target>Rühm</target>
+            </trans-unit>
+            <trans-unit id="f7NIKx4">
+                <source>label.step_move</source>
+                <target>Teisalda samm</target>
+            </trans-unit>
+            <trans-unit id="a1cTR30">
+                <source>label.step_new</source>
+                <target>Lisa samm</target>
+            </trans-unit>
+            <trans-unit id="8iW6AgU">
+                <source>label.step_no_action</source>
+                <target>Toiming puudub</target>
+            </trans-unit>
+            <trans-unit id="CG_YnR.">
+                <source>label.step_params</source>
+                <target>Parameetrid</target>
+            </trans-unit>
+            <trans-unit id="uRyTovd">
+                <source>label.step_remove</source>
+                <target>Eemalda see samm</target>
+            </trans-unit>
+            <trans-unit id="3I27mmg">
+                <source>label.step_run</source>
+                <target>Käivita see samm</target>
+            </trans-unit>
+            <trans-unit id="HDohooC">
+                <source>label.step_stale</source>
+                <target>Teha uuesti</target>
+            </trans-unit>
+            <trans-unit id="uYvwX94">
+                <source>label.step_title</source>
+                <target>Pealkiri</target>
+            </trans-unit>
+            <trans-unit id="sV6Za4c">
+                <source>label.step_waiting</source>
+                <target>Ootab samme: %steps%</target>
+            </trans-unit>
+            <trans-unit id="TjbkKLY">
+                <source>label.steps_count</source>
+                <target>Sammud (%done%/%count%)</target>
+            </trans-unit>
+            <trans-unit id="5UPyb9h">
+                <source>label.steps_done</source>
+                <target>Tehtud sammud</target>
+            </trans-unit>
+            <trans-unit id="eK00NQH">
+                <source>label.steps_fold_all</source>
+                <target>Ahenda kõik</target>
+            </trans-unit>
+            <trans-unit id="rQqMKKR">
+                <source>label.steps_ticked</source>
+                <target>Tehtud (%count%)</target>
+            </trans-unit>
+            <trans-unit id="31pCLFf">
+                <source>label.steps_unfold_all</source>
+                <target>Laienda kõik</target>
+            </trans-unit>
+            <trans-unit id="e0CR4eI">
+                <source>label.steps_ungrouped</source>
+                <target>Ilma rühmata</target>
+            </trans-unit>
+            <trans-unit id="3C4wOwQ">
+                <source>label.template</source>
+                <target>Plaanimall</target>
+            </trans-unit>
+            <trans-unit id="W7kzvfO">
+                <source>label.template_name</source>
+                <target>Nimi</target>
+            </trans-unit>
+            <trans-unit id="Na.SF7b">
+                <source>label.template_steps</source>
+                <target>Sammud</target>
+            </trans-unit>
+            <trans-unit id="Gwnseqp">
+                <source>label.templates</source>
+                <target>Plaanimallid</target>
+            </trans-unit>
+            <trans-unit id="E5XaMa_">
+                <source>label.templates_offered</source>
+                <target>Pakutavad mallid:</target>
+            </trans-unit>
+            <trans-unit id="TCdmg3c">
+                <source>label.waiting</source>
+                <target>Ootab vastust</target>
+            </trans-unit>
+            <trans-unit id="b9ybHZB">
+                <source>label.waiting_on</source>
+                <target>ootel: %who%</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

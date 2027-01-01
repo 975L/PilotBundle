@@ -1,0 +1,2140 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="lv" datatype="plaintext" original="pilot.en.xlf">
+        <body>
+            <trans-unit id="Sp6PB6o">
+                <source>description.guided_project_pilot_agent</source>
+                <target>Runner palaiž aģentu kādam solim; tas strādā ar kartīti, izmantojot vietnes MCP adresi, un tur pajautā to, kā tam trūkst.</target>
+            </trans-unit>
+            <trans-unit id="FKn3gOj">
+                <source>description.guided_project_pilot_card</source>
+                <target>Kartīte ir viens darāmais darbs darbtelpā: vispirms nosaukums, pēc tam soļi un diena.</target>
+            </trans-unit>
+            <trans-unit id="DyncFgU">
+                <source>description.guided_project_pilot_credits</source>
+                <target>Kredīts infopanelī rāda maksas pakalpojuma atlikumu.</target>
+            </trans-unit>
+            <trans-unit id="cNjx5cn">
+                <source>description.guided_project_pilot_machine</source>
+                <target>Dators izpilda darbības, kas norādītas kartīšu soļos, tajās darbtelpās, kuras tas apkalpo.</target>
+            </trans-unit>
+            <trans-unit id="CwWFkkf">
+                <source>description.guided_project_pilot_number</source>
+                <target>Pēc kartītes vai uzziņu materiāla numura aģents zina, kas tam jāizlasa.</target>
+            </trans-unit>
+            <trans-unit id="p5i8ubY">
+                <source>description.guided_project_pilot_run</source>
+                <target>Soli, kurā norādīta darbība, palaiž datorā, un pēc tam tam uztic komentārus.</target>
+            </trans-unit>
+            <trans-unit id="cO..VFR">
+                <source>description.guided_project_pilot_search</source>
+                <target>Infopaneļa vai darbtelpas meklēšana atrod kartīti pēc vārdiem vai numura, pat ja tā ir pabeigta; Donovan atbild uz jautājumu, balstoties uz kartītēm un uzziņu materiāliem, ko jūs redzat.</target>
+            </trans-unit>
+            <trans-unit id="r_OFpZK">
+                <source>description.guided_project_pilot_search_cards</source>
+                <target>Infopaneļa vai darbtelpas meklēšana atrod kartīti pēc vārdiem vai numura, pat ja tā ir pabeigta.</target>
+            </trans-unit>
+            <trans-unit id="SzPLCOQ">
+                <source>description.guided_project_pilot_space</source>
+                <target>Darbtelpa apvieno viena projekta kartītes, kas kopīgas tās dalībniekiem.</target>
+            </trans-unit>
+            <trans-unit id="oh5KOzI">
+                <source>description.guided_project_pilot_steps</source>
+                <target>Soļus atzīmē citu pēc cita, komentārus pieraksta zem tiem.</target>
+            </trans-unit>
+            <trans-unit id="h3w1C7_">
+                <source>description.guided_project_pilot_template</source>
+                <target>Plāna veidne uzreiz piešķir kartītei soļus tajās darbtelpās, kurās tā ir pieejama.</target>
+            </trans-unit>
+            <trans-unit id="VVwBJhz">
+                <source>description.guided_step_pilot_agent_card</source>
+                <target>Tās soļi norāda, kas jādara; dažos ir nosaukta datora darbība.</target>
+            </trans-unit>
+            <trans-unit id="L9cw6vK">
+                <source>description.guided_step_pilot_agent_feedback</source>
+                <target>To, kā trūkst, aģents pajautā kartītē: atbildiet tur un pēc tam uzticiet atbildi datoram.</target>
+            </trans-unit>
+            <trans-unit id="V9u0XmA">
+                <source>description.guided_step_pilot_agent_open</source>
+                <target>Darbtelpas, kartītes un to soļi, kopīgi cilvēkiem un aģentiem.</target>
+            </trans-unit>
+            <trans-unit id="E7Sed7G">
+                <source>description.guided_step_pilot_agent_run</source>
+                <target>Aģentu palaiž tā datora runner, kas apkalpo darbtelpu.</target>
+            </trans-unit>
+            <trans-unit id="_Yo8MfV">
+                <source>description.guided_step_pilot_agent_space</source>
+                <target>Projekta darbtelpa kreisajā kolonnā.</target>
+            </trans-unit>
+            <trans-unit id="G9tvpkI">
+                <source>description.guided_step_pilot_agent_watch</source>
+                <target>Aģents atzīmē katru pabeigto soli un komentē paveikto; ja tam vajag lēmumu, failu vai saturu, kartīte iegūst statusu “Jāpapildina”, un vajadzīgais ir rakstīts zem soļa.</target>
+            </trans-unit>
+            <trans-unit id="8JQiTTn">
+                <source>description.guided_step_pilot_card_close</source>
+                <target>Ar ķeksīti tā tiek atzīmēta kā pabeigta, ar krustiņu – pārtraukta, to neizdzēšot; abos gadījumos tā sakļaujas zem atvērtajām kartītēm, un bultiņa to atkal padara darāmu.</target>
+            </trans-unit>
+            <trans-unit id="zdD6ooE">
+                <source>description.guided_step_pilot_card_move</source>
+                <target>Kad kartīte ir atvērta, ar “Cita darbtelpa” to pārvieto uz citu darbtelpu; tas noder tālrunī, kurā darbtelpu kolonna nav redzama.</target>
+            </trans-unit>
+            <trans-unit id="LDz0SQV">
+                <source>description.guided_step_pilot_card_new</source>
+                <target>Ar cilnes + šai kolekcijai pievieno kartīti.</target>
+            </trans-unit>
+            <trans-unit id="A03AyHZ">
+                <source>description.guided_step_pilot_card_note</source>
+                <target>Zem nosaukuma var pievienot aprakstu markdown formātā; tas redzams zem kartītes nosaukuma.</target>
+            </trans-unit>
+            <trans-unit id="z5wlNJ.">
+                <source>description.guided_step_pilot_card_open</source>
+                <target>Infopanelis: vispirms kavētās kartītes, pēc tam nākamās dienas.</target>
+            </trans-unit>
+            <trans-unit id="6nVVwTf">
+                <source>description.guided_step_pilot_card_space</source>
+                <target>Kreisajā kolonnā noklikšķiniet uz darbtelpas, kurai pieder kartīte.</target>
+            </trans-unit>
+            <trans-unit id="J.F6Dq_">
+                <source>description.guided_step_pilot_card_title</source>
+                <target>Vispirms nosaukums vienā rindā; ar Enter kartīte tiek uzreiz pievienota, bet pirms tam zem nosaukuma var ierakstīt aprakstu.</target>
+            </trans-unit>
+            <trans-unit id="sGtWI89">
+                <source>description.guided_step_pilot_credits_api_key</source>
+                <target>Jūsu konta atslēga šajā pakalpojumā; to glabā šifrētu un vairs nekad nerāda. Ja lauks ir tukšs, paliek saglabātā atslēga. Expo vajag arī konta nosaukumu.</target>
+            </trans-unit>
+            <trans-unit id="G20BlDr">
+                <source>description.guided_step_pilot_credits_dashboard</source>
+                <target>Nosaukums Pilot augšā pa kreisi ved atpakaļ uz to.</target>
+            </trans-unit>
+            <trans-unit id="lGuPaul">
+                <source>description.guided_step_pilot_credits_done</source>
+                <target>Kredīts parādās infopaneļa augšā.</target>
+            </trans-unit>
+            <trans-unit id="N85NjXI">
+                <source>description.guided_step_pilot_credits_key</source>
+                <target>Mazie burti, cipari un defises; tā pati atslēga, kas norādīta soļa izmaksās.</target>
+            </trans-unit>
+            <trans-unit id="UmjuWy0">
+                <source>description.guided_step_pilot_credits_label</source>
+                <target>Nosaukums, ko rāda infopanelis: “Mitināšana”.</target>
+            </trans-unit>
+            <trans-unit id="6ccgsB6">
+                <source>description.guided_step_pilot_credits_open</source>
+                <target>Kredīti atrodas starp iestatījumiem.</target>
+            </trans-unit>
+            <trans-unit id="co8a7N_">
+                <source>description.guided_step_pilot_credits_outlook</source>
+                <target>Kredīta apmale kļūst oranža, kad pagājusi puse mēneša pirms atjaunošanas, un sarkana pēdējā nedēļā, ja kaut kas vēl ir atlicis; zemāk ir vēlākas kartītes, kas varētu to iztērēt, un tas, kas vispirms jādara.</target>
+            </trans-unit>
+            <trans-unit id="ISH1E0_">
+                <source>description.guided_step_pilot_credits_provider</source>
+                <target>Nolasīts pakalpojums atlikumu paziņo ar savu API, izmantojot jūsu konta atslēgu; ja lauks ir tukšs, atlikumu ievada manuāli.</target>
+            </trans-unit>
+            <trans-unit id="lrsQc8u">
+                <source>description.guided_step_pilot_credits_refresh</source>
+                <target>Uzreiz vēlreiz nolasa nolasāmos pakalpojumus; manuāli ievadītos labo to laukā.</target>
+            </trans-unit>
+            <trans-unit id="mcIQbDd">
+                <source>description.guided_step_pilot_credits_remaining</source>
+                <target>Tas, kas atlicis; nolasīts pakalpojums to aizstāj katrā nolasīšanas reizē.</target>
+            </trans-unit>
+            <trans-unit id="DE9JdQx">
+                <source>description.guided_step_pilot_machine_done</source>
+                <target>Datora marķieris tiek parādīts tikai vienreiz: ierakstiet to failā secrets.yaml datora Pilot mapē.</target>
+            </trans-unit>
+            <trans-unit id="pdfYjbv">
+                <source>description.guided_step_pilot_machine_name</source>
+                <target>Dators vai serveris, kurā tas darbojas: “dators-1”.</target>
+            </trans-unit>
+            <trans-unit id="BO4vLYX">
+                <source>description.guided_step_pilot_machine_open</source>
+                <target>Datori atrodas starp iestatījumiem.</target>
+            </trans-unit>
+            <trans-unit id="Mg.voMB">
+                <source>description.guided_step_pilot_machine_parallel</source>
+                <target>Cik izpilžu tas veic vienlaikus; pēc noklusējuma 1.</target>
+            </trans-unit>
+            <trans-unit id="zmGlAvo">
+                <source>description.guided_step_pilot_machine_projects</source>
+                <target>Tas ņem tikai šeit atzīmēto darbtelpu kartītes.</target>
+            </trans-unit>
+            <trans-unit id="Rd__R08">
+                <source>description.guided_step_pilot_number_archive</source>
+                <target>Uzziņu materiālu, kas vairs nav vajadzīgs, arhivē tā lapā: tas pazūd no darbtelpas flīzēm un paliek sakļauts zem “Arhivētie”; kartītes, kas uz to atsaucas, to saglabā, un aģents to joprojām var nolasīt pēc numura.</target>
+            </trans-unit>
+            <trans-unit id="suU7fru">
+                <source>description.guided_step_pilot_number_card</source>
+                <target>Uz tās flīzes redzams numurs; noklikšķinot kartīte atveras virs lapas.</target>
+            </trans-unit>
+            <trans-unit id="uMRevR5">
+                <source>description.guided_step_pilot_number_collection</source>
+                <target>Tā lapā atzīmējiet vienu vai vairākas kolekcijas: flīze parādās katras kolekcijas cilnē zem kartītēm. Ja kolekcija nav izvēlēta, tā paliek darbtelpas lapas apakšā.</target>
+            </trans-unit>
+            <trans-unit id="06e0IzC">
+                <source>description.guided_step_pilot_number_line</source>
+                <target>Katram solim un komentāram pa kreisi no izvēles rūtiņas ir numurs, kas nemainās neatkarīgi no vietas; noklikšķinot tas tiek nokopēts kopā ar kartītes numuru.</target>
+            </trans-unit>
+            <trans-unit id="Gu7fqUb">
+                <source>description.guided_step_pilot_number_next</source>
+                <target>Ar bultiņām kartītes augšā, taustiņiem ← → vai pavelkot ar pirkstu var pāriet uz blakus kartīti lapā, neaizverot logu.</target>
+            </trans-unit>
+            <trans-unit id="vqCn_pw">
+                <source>description.guided_step_pilot_number_number</source>
+                <target>Noklikšķinot uz numura virs nosaukuma, tas tiek nokopēts un ir gatavs ielīmēšanai aģentam.</target>
+            </trans-unit>
+            <trans-unit id="QecVcCh">
+                <source>description.guided_step_pilot_number_open</source>
+                <target>Infopanelis: vispirms kavētās kartītes, pēc tam nākamās dienas.</target>
+            </trans-unit>
+            <trans-unit id="jkelm0i">
+                <source>description.guided_step_pilot_number_reference</source>
+                <target>Arī uzziņu materiālam ir numurs no tās pašas secības kā kartītēm: tas redzams uz flīzes un lapas augšā, kur to var nokopēt ar klikšķi; aģents materiālu atrod gan pēc šī numura, gan pēc tā identifikatora adresē.</target>
+            </trans-unit>
+            <trans-unit id="R2_PFTN">
+                <source>description.guided_step_pilot_number_space</source>
+                <target>Kreisajā kolonnā noklikšķiniet uz kartītes darbtelpas.</target>
+            </trans-unit>
+            <trans-unit id="sbnSf8Z">
+                <source>description.guided_step_pilot_run_action</source>
+                <target>Noklikšķiniet uz soļa teksta: tā rindā norāda datora darbību un tās parametrus formātā nosaukums=vērtība; nosaukums=vērtība; kartītē, kas veidota no veidnes, veidnes soli maina pašā veidnē, bet šeit to var tikai atzīmēt.</target>
+            </trans-unit>
+            <trans-unit id="TdWIM_A">
+                <source>description.guided_step_pilot_run_card</source>
+                <target>Kartīte, kurā kāds solis norāda datora darbību.</target>
+            </trans-unit>
+            <trans-unit id="4ls75K7">
+                <source>description.guided_step_pilot_run_feedback</source>
+                <target>Pēc izpildes atvērtie komentāri atkal nonāk pie datora, visi vai tikai vienas izcelsmes, ar to pašu vai citu darbību, un tas atzīmē apstrādātos; apmeklētāja ziņa vispirms jāpieņem.</target>
+            </trans-unit>
+            <trans-unit id="c67Awuv">
+                <source>description.guided_step_pilot_run_finished</source>
+                <target>Kad solis ir pabeigts, tas pievienojas pēdējās dienās pabeigtajiem soļiem, kas sakļauti zem notiekošajām izpildēm infopanelī un darbtelpas lapā.</target>
+            </trans-unit>
+            <trans-unit id="L1DCfzO">
+                <source>description.guided_step_pilot_run_open</source>
+                <target>Infopanelis: vispirms notiekošās izpildes.</target>
+            </trans-unit>
+            <trans-unit id="N5bCdjQ">
+                <source>description.guided_step_pilot_run_run</source>
+                <target>Uz pogas ▶ ir darbības nosaukums; poga gaida, līdz ir atzīmēti soļi, no kuriem darbība ir atkarīga. Kad izpilde ir rindā, to var pārvilkt augstāk vai zemāk sarakstā “Notiek”. Neizdevušos vai gaidošu rezultātu notīra ar krustiņu blakus tā birkai, un solis paliek palaižams.</target>
+            </trans-unit>
+            <trans-unit id="h1b53wk">
+                <source>description.guided_step_pilot_run_space</source>
+                <target>Kreisajā kolonnā noklikšķiniet uz kartītes darbtelpas.</target>
+            </trans-unit>
+            <trans-unit id="XM7OH2q">
+                <source>description.guided_step_pilot_search_ask</source>
+                <target>Poga Donovan kolonnas augšā vai Ctrl+K jebkurā lapā atver paneli labajā pusē: tas atbild dažos teikumos, balstoties uz jums redzamajām kartītēm un uzziņu materiāliem, un pievieno saites uz tiem.</target>
+            </trans-unit>
+            <trans-unit id="XHbWEA5">
+                <source>description.guided_step_pilot_search_open</source>
+                <target>Infopaneļa augšā, tāpat kā katrā darbtelpā, ir meklēšana.</target>
+            </trans-unit>
+            <trans-unit id="DgZLF4D">
+                <source>description.guided_step_pilot_search_words</source>
+                <target>Daži vārdi vai kartītes numurs: rakstīšanas laikā zemāk parādās atrastās kartītes, arī pabeigtās.</target>
+            </trans-unit>
+            <trans-unit id="oP7XhMF">
+                <source>description.guided_step_pilot_space_color</source>
+                <target>Darbtelpas kartītes iegūst tās toni, lai katru darbtelpu varētu pazīt vienā acu uzmetienā.</target>
+            </trans-unit>
+            <trans-unit id="iRbF2W8">
+                <source>description.guided_step_pilot_space_done</source>
+                <target>Tā parādās darbtelpu kolonnā, gatava pirmajām kartītēm un dalībniekiem.</target>
+            </trans-unit>
+            <trans-unit id="MpXvr8p">
+                <source>description.guided_step_pilot_space_name</source>
+                <target>Nosaukums, kas redzams darbtelpu kolonnā: “Katalogs”.</target>
+            </trans-unit>
+            <trans-unit id="wEhQKhE">
+                <source>description.guided_step_pilot_space_open</source>
+                <target>Veidlapa, ar kuru sākas jauna darbtelpa; to atver ar + blakus darbtelpām.</target>
+            </trans-unit>
+            <trans-unit id="wHq9086">
+                <source>description.guided_step_pilot_space_slug</source>
+                <target>Darbtelpas adreses pēdējais vārds, rakstīts ar mazajiem burtiem, cipariem un defisēm: “katalogs”.</target>
+            </trans-unit>
+            <trans-unit id="OVIWmy1">
+                <source>description.guided_step_pilot_steps_card</source>
+                <target>Noklikšķinot uz flīzes, kartīte atveras virs lapas.</target>
+            </trans-unit>
+            <trans-unit id="KzUXmuv">
+                <source>description.guided_step_pilot_steps_due</source>
+                <target>Ar soļa kalendāru tam piešķir dienu: tajā dienā kartīte parādās infopanelī, lai gan pašai kartītei datuma nav.</target>
+            </trans-unit>
+            <trans-unit id="PGIQxDL">
+                <source>description.guided_step_pilot_steps_edit</source>
+                <target>Veicot dubultklikšķi uz soļa, var rediģēt tā tekstu, grupu un datora darbību; ilgi turot pirkstu, solis tiek nokopēts, bet, pirkstu pavelkot, tas pārvietojas starp soļiem, arī uz citu grupu, kurai tad tiek pievienots.</target>
+            </trans-unit>
+            <trans-unit id="rlwMvLX">
+                <source>description.guided_step_pilot_steps_feedback</source>
+                <target>Labojums vai ideja pēc soļiem, vajadzības gadījumā ar ne vairāk kā trim laukā ielīmētiem ekrānattēliem; saraksta sākumā esošie jau atzīmētie komentāri sakļaujas zem viena virsraksta.</target>
+            </trans-unit>
+            <trans-unit id="0QvzaYX">
+                <source>description.guided_step_pilot_steps_fold</source>
+                <target>Ja soļi veido vairākas grupas, ar vienu klikšķi var sakļaut pilnībā atzīmētās, atstājot atvērtas tās, kurās vēl ir darāmais, un ar nākamo klikšķi izvērst visas.</target>
+            </trans-unit>
+            <trans-unit id="1R_YjfF">
+                <source>description.guided_step_pilot_steps_group</source>
+                <target>Blakus grupas nosaukumam viena ikona atgrupē soļus, tos saglabājot, bet atkritne pēc apstiprinājuma dzēš grupu kopā ar soļiem.</target>
+            </trans-unit>
+            <trans-unit id="kXHyi5f">
+                <source>description.guided_step_pilot_steps_open</source>
+                <target>Infopanelis: vispirms kavētās kartītes, pēc tam nākamās dienas.</target>
+            </trans-unit>
+            <trans-unit id="wK67Y4v">
+                <source>description.guided_step_pilot_steps_relaunch</source>
+                <target>Atkārtoti izmantojamas kartītes lapā, tiklīdz ir atzīmēts kāds solis: šī poga noņem soļu atzīmes, atkal paņem veidnes soļus, saglabā komentārus un pārceļ datumu uz nākamo mēnesi.</target>
+            </trans-unit>
+            <trans-unit id="ARWAGGA">
+                <source>description.guided_step_pilot_steps_space</source>
+                <target>Kreisajā kolonnā noklikšķiniet uz kartītes darbtelpas.</target>
+            </trans-unit>
+            <trans-unit id="_D0Y6Dk">
+                <source>description.guided_step_pilot_steps_step</source>
+                <target>Viena rinda katram solim, ko ar blakus esošo lauku “Grupa” ievieto esošā vai jaunā kartītes grupā; ar attēla pogu vai ielīmējot laukā var pievienot līdz trim ekrānattēliem. Noklikšķinot uz soļa teksta, tam var norādīt datora darbību, ko palaiž ar soļa pogu, un tai vajadzīgās vērtības; no citurienes darbības netiek palaistas. Kartītē, kas seko veidnei, soļi nāk no veidnes.</target>
+            </trans-unit>
+            <trans-unit id="ko9pEDa">
+                <source>description.guided_step_pilot_steps_tostep</source>
+                <target>Komentāru, ko velk aiz tā roktura vai ilgi turot ar pirkstu, var pārvietot starp pārējiem; nomests uz soļiem, tas kļūst par pēdējo no tiem un saglabā savus ekrānattēlus.</target>
+            </trans-unit>
+            <trans-unit id="IIwzwob">
+                <source>description.guided_step_pilot_template_done</source>
+                <target>Atzīmētajās darbtelpās tā ir pieejama uzreiz pēc saglabāšanas.</target>
+            </trans-unit>
+            <trans-unit id="XA3m7pk">
+                <source>description.guided_step_pilot_template_name</source>
+                <target>Nosaukums, kas redzams darbtelpu lapā: “Palaišana tiešsaistē”.</target>
+            </trans-unit>
+            <trans-unit id="rxxfXr_">
+                <source>description.guided_step_pilot_template_open</source>
+                <target>Plāna veidnes atrodas starp iestatījumiem.</target>
+            </trans-unit>
+            <trans-unit id="eBCo4zE">
+                <source>description.guided_step_pilot_template_projects</source>
+                <target>Šī veidne ir pieejama atzīmēto darbtelpu lapā.</target>
+            </trans-unit>
+            <trans-unit id="VGb7YMw">
+                <source>description.guided_step_pilot_template_steps</source>
+                <target>Viena rinda katram solim, ko var noņemt vai pārvietot turpat; solim, kas tērē kredītu, ir norādīta tā cena, un tā tiek pārnesta uz kartītēm.</target>
+            </trans-unit>
+            <trans-unit id="PJqu.Nl">
+                <source>flash.credit_unread</source>
+                <target>Atlikumu neizdevās nolasīt: pārbaudiet API atslēgu un kontu; iemesls ir norādīts žurnālā.</target>
+            </trans-unit>
+            <trans-unit id="gwAgrca">
+                <source>flash.credits_refreshed</source>
+                <target>Kredītu atlikumi ir atjaunināti.</target>
+            </trans-unit>
+            <trans-unit id="Eah7mrY">
+                <source>flash.machine_created</source>
+                <target>Dators pievienots. Tā marķieris, kas tiek parādīts tikai šoreiz: %token%</target>
+            </trans-unit>
+            <trans-unit id="r90BtJm">
+                <source>flow.checklist_full</source>
+                <target>Lielākais soļu un komentāru skaits kartītē: %max%.</target>
+            </trans-unit>
+            <trans-unit id="pO0Jasn">
+                <source>flow.feedback_images_full</source>
+                <target>Lielākais ekrānattēlu skaits solim vai komentāram: %max%.</target>
+            </trans-unit>
+            <trans-unit id="fTDLbj6">
+                <source>flow.feedback_none</source>
+                <target>Nav neviena atvērta komentāra, ko uzticēt datoram.</target>
+            </trans-unit>
+            <trans-unit id="4OwrGBl">
+                <source>flow.feedback_unaccepted</source>
+                <target>Vispirms pieņemiet šo apmeklētāja ziņu; tikai pēc tam tā var kļūt par soli.</target>
+            </trans-unit>
+            <trans-unit id="Kkrj897">
+                <source>flow.file_refused</source>
+                <target>Fails noraidīts.</target>
+            </trans-unit>
+            <trans-unit id=".jWR1dM">
+                <source>flow.group_running</source>
+                <target>Datorā notiek šīs grupas soļa izpilde: vispirms to apturiet.</target>
+            </trans-unit>
+            <trans-unit id="nU4eMAs">
+                <source>flow.not_held</source>
+                <target>Šī darbība vairs nav šī datora ziņā.</target>
+            </trans-unit>
+            <trans-unit id="xUcdrDB">
+                <source>flow.not_now</source>
+                <target>Šī darbība šai kartītei pašlaik nav iespējama.</target>
+            </trans-unit>
+            <trans-unit id="XHUHvDO">
+                <source>flow.not_offered</source>
+                <target>Šī darbība nav pieejama šīs kartītes darbtelpai.</target>
+            </trans-unit>
+            <trans-unit id="twd7VSI">
+                <source>flow.template_steps</source>
+                <target>Šīs kartītes soļi nāk no veidnes: pievienojiet tos veidnei.</target>
+            </trans-unit>
+            <trans-unit id="Kf88JWX">
+                <source>flow.unknown_status</source>
+                <target>Nezināms beigu statuss.</target>
+            </trans-unit>
+            <trans-unit id="RrCJ_J6">
+                <source>label.abandon</source>
+                <target>Pārtraukt, nedzēšot</target>
+            </trans-unit>
+            <trans-unit id="96NzN4A">
+                <source>label.abandoned_cards</source>
+                <target>Pārtrauktās (%count%)</target>
+            </trans-unit>
+            <trans-unit id="di5qwlX">
+                <source>label.abandoned_failed</source>
+                <target>Pārtrauktās kartītes neizdevās ielādēt: aizveriet un atveriet vēlreiz, lai mēģinātu no jauna.</target>
+            </trans-unit>
+            <trans-unit id="5ZMPsA1">
+                <source>label.action</source>
+                <target>Darbība</target>
+            </trans-unit>
+            <trans-unit id="niB3CEw">
+                <source>label.action_key</source>
+                <target>Atslēga</target>
+            </trans-unit>
+            <trans-unit id="9AC8jW0">
+                <source>label.action_label</source>
+                <target>Uzraksts</target>
+            </trans-unit>
+            <trans-unit id="YDD2CRE">
+                <source>label.action_params</source>
+                <target>Parametri</target>
+            </trans-unit>
+            <trans-unit id="n7uNUhj">
+                <source>label.actions</source>
+                <target>Darbības</target>
+            </trans-unit>
+            <trans-unit id="I2bUVfT">
+                <source>label.ai_share</source>
+                <target>Kopīgot ar MI: nokopē soli un tā kartīti</target>
+            </trans-unit>
+            <trans-unit id="2CZvXot">
+                <source>label.ai_task</source>
+                <target>Šeit ir kartīte no mana Pilot, zemāk markdown formātā. Tev uzticu šo: “%step%”. Apspriedīsim to pirms ieviešanas.</target>
+            </trans-unit>
+            <trans-unit id="JHlt3eL">
+                <source>label.ask</source>
+                <target>Jautāt: %name%</target>
+            </trans-unit>
+            <trans-unit id="zOnttFU">
+                <source>label.ask_clear</source>
+                <target>Notīrīt</target>
+            </trans-unit>
+            <trans-unit id="AnLN17t">
+                <source>label.ask_failed</source>
+                <target>%name% nevarēja atbildēt, mēģiniet vēlāk.</target>
+            </trans-unit>
+            <trans-unit id="xcRTUGq">
+                <source>label.ask_not_found</source>
+                <target>Šķiet, ka neviena kartīte vai uzziņu materiāls to nepiemin.</target>
+            </trans-unit>
+            <trans-unit id="JTLxFmv">
+                <source>label.ask_pending</source>
+                <target>%name% lasa kartītes…</target>
+            </trans-unit>
+            <trans-unit id="sVCvBIf">
+                <source>label.ask_placeholder</source>
+                <target>Jūsu jautājums, piemēram: kas tika nolemts par dublējumu?</target>
+            </trans-unit>
+            <trans-unit id="_gtUSxr">
+                <source>label.ask_send</source>
+                <target>Jautāt</target>
+            </trans-unit>
+            <trans-unit id="owG9XLV">
+                <source>label.assignee_add</source>
+                <target>Uzticēt…</target>
+            </trans-unit>
+            <trans-unit id="g7a95LM">
+                <source>label.assignee_remove</source>
+                <target>Atsaukt uzticēšanu</target>
+            </trans-unit>
+            <trans-unit id="qYmYP6E">
+                <source>label.assignees</source>
+                <target>Atbildīgie</target>
+            </trans-unit>
+            <trans-unit id="57xRhuS">
+                <source>label.back_office</source>
+                <target>Administrēšanas vide</target>
+            </trans-unit>
+            <trans-unit id="CkGng16">
+                <source>label.card</source>
+                <target>Kartīte</target>
+            </trans-unit>
+            <trans-unit id="DKY562D">
+                <source>label.card_add</source>
+                <target>Pievienot kartīti</target>
+            </trans-unit>
+            <trans-unit id="NTxa_UW">
+                <source>label.card_collection</source>
+                <target>Kolekcija</target>
+            </trans-unit>
+            <trans-unit id="98VBR90">
+                <source>label.card_copy_suffix</source>
+                <target> (kopija)</target>
+            </trans-unit>
+            <trans-unit id="vLfhOWW">
+                <source>label.card_delete</source>
+                <target>Dzēst neatgriezeniski</target>
+            </trans-unit>
+            <trans-unit id="hFdwawk">
+                <source>label.card_doc</source>
+                <target>Uzziņu materiāls</target>
+            </trans-unit>
+            <trans-unit id="e.l.EFj">
+                <source>label.card_doc_named</source>
+                <target>Uzziņu materiāls: %title%</target>
+            </trans-unit>
+            <trans-unit id="DMWSP2p">
+                <source>label.card_doc_new</source>
+                <target>Vai jauns uzziņu materiāls</target>
+            </trans-unit>
+            <trans-unit id="RnONm4c">
+                <source>label.card_doc_none</source>
+                <target>Nav</target>
+            </trans-unit>
+            <trans-unit id="eheeGW.">
+                <source>label.card_duplicate</source>
+                <target>Dublēt kartīti</target>
+            </trans-unit>
+            <trans-unit id="lnR41eV">
+                <source>label.card_edit</source>
+                <target>Noklikšķiniet, lai rediģētu</target>
+            </trans-unit>
+            <trans-unit id="tFRp2eT">
+                <source>label.card_from_template</source>
+                <target>Izveidota no veidnes</target>
+            </trans-unit>
+            <trans-unit id="2XhdAom">
+                <source>label.card_image_download</source>
+                <target>Lejupielādēt attēlu</target>
+            </trans-unit>
+            <trans-unit id="Er0XSd4">
+                <source>label.card_image_refused</source>
+                <target>Attēls noraidīts: jābūt PNG, JPEG, WebP vai GIF formātā, ne lielākam par 10 MB</target>
+            </trans-unit>
+            <trans-unit id="n.lwuTA">
+                <source>label.card_image_remove</source>
+                <target>Noņemt attēlu</target>
+            </trans-unit>
+            <trans-unit id="Sxn09dr">
+                <source>label.card_image_send</source>
+                <target>Nosūtīt attēlu</target>
+            </trans-unit>
+            <trans-unit id="rrSViRK">
+                <source>label.card_kept_open</source>
+                <target>Viss paveikts</target>
+            </trans-unit>
+            <trans-unit id="6x0Kr65">
+                <source>label.card_link_none</source>
+                <target>nav</target>
+            </trans-unit>
+            <trans-unit id="G4SxRNZ">
+                <source>label.card_move</source>
+                <target>Ievelciet kartīti šeit, lai to pārvietotu uz šo darbtelpu</target>
+            </trans-unit>
+            <trans-unit id="dQc5Dgv">
+                <source>label.card_move_plan</source>
+                <target>Plāna kartīte paliek sava plāna darbtelpā.</target>
+            </trans-unit>
+            <trans-unit id="khFgztr">
+                <source>label.card_move_space</source>
+                <target>Cita darbtelpa</target>
+            </trans-unit>
+            <trans-unit id="tHxpxtn">
+                <source>label.card_new</source>
+                <target>Jauna kartīte</target>
+            </trans-unit>
+            <trans-unit id="i7Lm51k">
+                <source>label.card_next</source>
+                <target>Nākamā kartīte</target>
+            </trans-unit>
+            <trans-unit id="k5QpgJF">
+                <source>label.card_no_collection</source>
+                <target>Ārpus kolekcijām</target>
+            </trans-unit>
+            <trans-unit id="xkhswWQ">
+                <source>label.card_note</source>
+                <target>Piezīme</target>
+            </trans-unit>
+            <trans-unit id="GfsO0sW">
+                <source>label.card_number</source>
+                <target>Kartīte Nr. %id%</target>
+            </trans-unit>
+            <trans-unit id="pVlD.Px">
+                <source>label.card_number_copy</source>
+                <target>Kopēt kartītes numuru</target>
+            </trans-unit>
+            <trans-unit id="p23QvIf">
+                <source>label.card_number_short</source>
+                <target>Nr. %id%</target>
+            </trans-unit>
+            <trans-unit id="_6mVmAQ">
+                <source>label.card_open_failed</source>
+                <target>Kartīti neizdevās atvērt, mēģiniet vēlreiz.</target>
+            </trans-unit>
+            <trans-unit id="mRnVWm0">
+                <source>label.card_previous</source>
+                <target>Iepriekšējā kartīte</target>
+            </trans-unit>
+            <trans-unit id="sAUBZPH">
+                <source>label.card_relaunch</source>
+                <target>Atsākt kartīti jaunai reizei</target>
+            </trans-unit>
+            <trans-unit id="vaqVCcB">
+                <source>label.card_result</source>
+                <target>Rezultāts</target>
+            </trans-unit>
+            <trans-unit id="p5RuA6w">
+                <source>label.card_save</source>
+                <target>Saglabāt</target>
+            </trans-unit>
+            <trans-unit id="maqr1hn">
+                <source>label.card_source</source>
+                <target>Avots</target>
+            </trans-unit>
+            <trans-unit id="C5rhOEU">
+                <source>label.card_template</source>
+                <target>Veidne: %name%</target>
+            </trans-unit>
+            <trans-unit id="iQQCggk">
+                <source>label.card_title</source>
+                <target>Virsraksts</target>
+            </trans-unit>
+            <trans-unit id="F0j36T8">
+                <source>label.card_waiting_on</source>
+                <target>Gaida</target>
+            </trans-unit>
+            <trans-unit id="gTzWFQi">
+                <source>label.cards</source>
+                <target>Kartītes</target>
+            </trans-unit>
+            <trans-unit id="fGzpfhk">
+                <source>label.cards_empty</source>
+                <target>Nav nevienas atvērtas kartītes.</target>
+            </trans-unit>
+            <trans-unit id="tLi5IjH">
+                <source>label.cards_other</source>
+                <target>Citas kartītes</target>
+            </trans-unit>
+            <trans-unit id="CzzpYWY">
+                <source>label.close</source>
+                <target>Aizvērt</target>
+            </trans-unit>
+            <trans-unit id="NSQw_sk">
+                <source>label.collection_add</source>
+                <target>Pievienot kolekciju</target>
+            </trans-unit>
+            <trans-unit id="VAGMuKU">
+                <source>label.collection_delete</source>
+                <target>Dzēst kolekciju</target>
+            </trans-unit>
+            <trans-unit id="5zdo.WF">
+                <source>label.collection_edit</source>
+                <target>Iestatīt kolekciju</target>
+            </trans-unit>
+            <trans-unit id="nFdnL3O">
+                <source>label.collection_item</source>
+                <target>Vārds vienai kartītei</target>
+            </trans-unit>
+            <trans-unit id="2vnj0cT">
+                <source>label.collection_last</source>
+                <target>Pēdējo kolekciju darbtelpā, kurā ir kartītes, nevar dzēst</target>
+            </trans-unit>
+            <trans-unit id="4MUXFHW">
+                <source>label.collection_name</source>
+                <target>Nosaukums</target>
+            </trans-unit>
+            <trans-unit id="NpddxIf">
+                <source>label.collection_new</source>
+                <target>Jauna kolekcija</target>
+            </trans-unit>
+            <trans-unit id="WMcLcWS">
+                <source>label.collection_no_template</source>
+                <target>Bez veidnes</target>
+            </trans-unit>
+            <trans-unit id="buOuU07">
+                <source>label.collection_rename</source>
+                <target>Veiciet dubultklikšķi, lai pārdēvētu, velciet, lai pārvietotu</target>
+            </trans-unit>
+            <trans-unit id="S8E1ra0">
+                <source>label.collection_save</source>
+                <target>Saglabāt</target>
+            </trans-unit>
+            <trans-unit id="v42xtYM">
+                <source>label.collection_sheets</source>
+                <target>Kartītes lapu veidā</target>
+            </trans-unit>
+            <trans-unit id="VOWzvE_">
+                <source>label.confirm_cancel</source>
+                <target>Atcelt</target>
+            </trans-unit>
+            <trans-unit id="6hLfgx2">
+                <source>label.confirm_delete</source>
+                <target>Dzēst</target>
+            </trans-unit>
+            <trans-unit id="DF8FNIH">
+                <source>label.confirm_title</source>
+                <target>Vai tiešām dzēst?</target>
+            </trans-unit>
+            <trans-unit id="Deu35w3">
+                <source>label.credit</source>
+                <target>Kredīts</target>
+            </trans-unit>
+            <trans-unit id="RUFtIep">
+                <source>label.credit_account</source>
+                <target>Konts</target>
+            </trans-unit>
+            <trans-unit id="W6sEXrP">
+                <source>label.credit_api_key</source>
+                <target>API atslēga</target>
+            </trans-unit>
+            <trans-unit id="d0bfqTK">
+                <source>label.credit_by_hand</source>
+                <target>Ievadīts manuāli</target>
+            </trans-unit>
+            <trans-unit id="TIK_l8.">
+                <source>label.credit_key</source>
+                <target>Atslēga</target>
+            </trans-unit>
+            <trans-unit id="n4wGtiv">
+                <source>label.credit_label</source>
+                <target>Pakalpojums</target>
+            </trans-unit>
+            <trans-unit id="qDNOXCO">
+                <source>label.credit_left</source>
+                <target>atlicis %left%</target>
+            </trans-unit>
+            <trans-unit id="qXkHHzi">
+                <source>label.credit_monthly</source>
+                <target>Mēneša budžets</target>
+            </trans-unit>
+            <trans-unit id="PuOgz_o">
+                <source>label.credit_note</source>
+                <target>Piezīme</target>
+            </trans-unit>
+            <trans-unit id="uFY41LC">
+                <source>label.credit_provider</source>
+                <target>Nolasītais pakalpojums</target>
+            </trans-unit>
+            <trans-unit id="jb3aExt">
+                <source>label.credit_remaining</source>
+                <target>Atlikums</target>
+            </trans-unit>
+            <trans-unit id="WYxhn8j">
+                <source>label.credit_renews</source>
+                <target>Atjaunošanās</target>
+            </trans-unit>
+            <trans-unit id="M8WJB8n">
+                <source>label.credit_renews_on</source>
+                <target>Atjaunojas %date%</target>
+            </trans-unit>
+            <trans-unit id="50KBNbF">
+                <source>label.credit_save</source>
+                <target>Saglabāt atlikumu</target>
+            </trans-unit>
+            <trans-unit id="DYbDizo">
+                <source>label.credit_total</source>
+                <target>Kopā</target>
+            </trans-unit>
+            <trans-unit id="wpPSoiI">
+                <source>label.credit_type_in</source>
+                <target>Atlikums</target>
+            </trans-unit>
+            <trans-unit id="BtktdRf">
+                <source>label.credit_unit</source>
+                <target>Mērvienība</target>
+            </trans-unit>
+            <trans-unit id="KJcEKeo">
+                <source>label.credit_updated</source>
+                <target>Atjaunināts</target>
+            </trans-unit>
+            <trans-unit id="efSspGE">
+                <source>label.credits</source>
+                <target>Kredīti</target>
+            </trans-unit>
+            <trans-unit id="Y8lj63W">
+                <source>label.credits_refresh</source>
+                <target>Atjaunināt atlikumus</target>
+            </trans-unit>
+            <trans-unit id="JLzQxa3">
+                <source>label.demo_action_audio</source>
+                <target>Ierakstīt balsi</target>
+            </trans-unit>
+            <trans-unit id="N86zpT2">
+                <source>label.demo_action_export</source>
+                <target>Eksportēt aprakstus</target>
+            </trans-unit>
+            <trans-unit id="csBlcAf">
+                <source>label.demo_action_files</source>
+                <target>Eksportēt failus</target>
+            </trans-unit>
+            <trans-unit id="DPleXq8">
+                <source>label.demo_action_layout</source>
+                <target>Maketēt lappuses</target>
+            </trans-unit>
+            <trans-unit id="kgz9845">
+                <source>label.demo_action_publish</source>
+                <target>Publicēt</target>
+            </trans-unit>
+            <trans-unit id="kUYOwKX">
+                <source>label.demo_action_report</source>
+                <target>Sagatavot atskaiti</target>
+            </trans-unit>
+            <trans-unit id="f01lNDt">
+                <source>label.demo_action_shop</source>
+                <target>Laist pārdošanā</target>
+            </trans-unit>
+            <trans-unit id="w8P9WZl">
+                <source>label.demo_card_contact</source>
+                <target>Publicēt saziņas veidlapu tiešsaistē</target>
+            </trans-unit>
+            <trans-unit id="wgRNw9b">
+                <source>label.demo_card_domain</source>
+                <target>Pagarināt domēna nosaukumu</target>
+            </trans-unit>
+            <trans-unit id="6QJe9Np">
+                <source>label.demo_card_edition</source>
+                <target>Publicēt item-1 angļu valodā</target>
+            </trans-unit>
+            <trans-unit id="UZoRPYK">
+                <source>label.demo_card_export</source>
+                <target>Eksportēt katalogu</target>
+            </trans-unit>
+            <trans-unit id="K.EPILm">
+                <source>label.demo_card_home</source>
+                <target>Uzrakstīt sākumlapu</target>
+            </trans-unit>
+            <trans-unit id="GWxgQ2q">
+                <source>label.demo_card_item_1</source>
+                <target>Uzrakstīt item-1 aprakstu</target>
+            </trans-unit>
+            <trans-unit id="6aWWc0a">
+                <source>label.demo_card_item_2</source>
+                <target>Uzrakstīt item-2 aprakstu</target>
+            </trans-unit>
+            <trans-unit id="HKTSbnB">
+                <source>label.demo_card_launch</source>
+                <target>Paziņot par palaišanu tiešsaistē</target>
+            </trans-unit>
+            <trans-unit id="w8PUE7X">
+                <source>label.demo_card_report</source>
+                <target>Nedēļas atskaite</target>
+            </trans-unit>
+            <trans-unit id="CMVRo5C">
+                <source>label.demo_card_theme</source>
+                <target>Izvēlēties motīva krāsas</target>
+            </trans-unit>
+            <trans-unit id="S_enGLm">
+                <source>label.demo_collection_items</source>
+                <target>Apraksti</target>
+            </trans-unit>
+            <trans-unit id="nAjtkV4">
+                <source>label.demo_collection_runs</source>
+                <target>Izpildes</target>
+            </trans-unit>
+            <trans-unit id="HW0YDVO">
+                <source>label.demo_collection_tasks</source>
+                <target>Uzdevumi</target>
+            </trans-unit>
+            <trans-unit id="e4XInNe">
+                <source>label.demo_credit_voice</source>
+                <target>MI balss</target>
+            </trans-unit>
+            <trans-unit id="tzZ1lsO">
+                <source>label.demo_doc_detail</source>
+                <target>## Aizvērtās
+
+- Izvēlēties motīva krāsas
+
+## Nokavētās
+
+- Pagarināt domēna nosaukumu
+
+## Gaidāmās
+
+- Uzrakstīt sākumlapu
+- Publicēt saziņas veidlapu tiešsaistē</target>
+            </trans-unit>
+            <trans-unit id="WALX8BE">
+                <source>label.demo_doc_summary</source>
+                <target>Šonedēļ aizvērtās kartītes, nokavētās un tuvākās dienas.</target>
+            </trans-unit>
+            <trans-unit id="7suMHL2">
+                <source>label.demo_doc_title</source>
+                <target>Nedēļas atskaite</target>
+            </trans-unit>
+            <trans-unit id="4OICjkr">
+                <source>label.demo_feedback_photo</source>
+                <target>Pievienot komandas fotoattēlu</target>
+            </trans-unit>
+            <trans-unit id="EvB6Vrm">
+                <source>label.demo_group_audio</source>
+                <target>Audio</target>
+            </trans-unit>
+            <trans-unit id="O4Gl5AI">
+                <source>label.demo_group_content</source>
+                <target>Saturs</target>
+            </trans-unit>
+            <trans-unit id="qJdVOkR">
+                <source>label.demo_group_publication</source>
+                <target>Publicēšana</target>
+            </trans-unit>
+            <trans-unit id="XB_jqSz">
+                <source>label.demo_group_shops</source>
+                <target>Veikali</target>
+            </trans-unit>
+            <trans-unit id="YHr_AnY">
+                <source>label.demo_reference_detail</source>
+                <target>## Tonis
+
+- Īsi teikumi
+
+## Krāsas
+
+- Tumši zaļa krāsa, gaišs fons</target>
+            </trans-unit>
+            <trans-unit id="pFdlBGg">
+                <source>label.demo_reference_summary</source>
+                <target>Tonis un krāsas, kas jāievēro katrā lapā.</target>
+            </trans-unit>
+            <trans-unit id="dbg4Lhb">
+                <source>label.demo_reference_title</source>
+                <target>Vietnes stila vadlīnijas</target>
+            </trans-unit>
+            <trans-unit id=".mk86Xh">
+                <source>label.demo_run_done</source>
+                <target>Atskaite uzrakstīta</target>
+            </trans-unit>
+            <trans-unit id="Z47KkPl">
+                <source>label.demo_space_automation</source>
+                <target>Automatizācija</target>
+            </trans-unit>
+            <trans-unit id="dN_zcUK">
+                <source>label.demo_space_catalog</source>
+                <target>Katalogs</target>
+            </trans-unit>
+            <trans-unit id="QeDMfOe">
+                <source>label.demo_space_site</source>
+                <target>Prezentācijas vietne</target>
+            </trans-unit>
+            <trans-unit id="B4aAk4l">
+                <source>label.demo_step_check</source>
+                <target>Pārbaudīt eksportu</target>
+            </trans-unit>
+            <trans-unit id="5aLrj9y">
+                <source>label.demo_step_description</source>
+                <target>Apraksts</target>
+            </trans-unit>
+            <trans-unit id="3EcI.qM">
+                <source>label.demo_step_export</source>
+                <target>Eksportēt aprakstus</target>
+            </trans-unit>
+            <trans-unit id="q3gGEuQ">
+                <source>label.demo_step_fields</source>
+                <target>Izvēlēties laukus</target>
+            </trans-unit>
+            <trans-unit id="1sPBvcl">
+                <source>label.demo_step_files</source>
+                <target>Eksportēt PDF un EPUB</target>
+            </trans-unit>
+            <trans-unit id="2.VqRZJ">
+                <source>label.demo_step_gather</source>
+                <target>Apkopot skaitļus</target>
+            </trans-unit>
+            <trans-unit id="Ekby9CI">
+                <source>label.demo_step_layout</source>
+                <target>Maketēt lappuses</target>
+            </trans-unit>
+            <trans-unit id="aV9OupL">
+                <source>label.demo_step_layout_check</source>
+                <target>Pārlasīt maketu</target>
+            </trans-unit>
+            <trans-unit id="WVqhQRz">
+                <source>label.demo_step_outline</source>
+                <target>Sastādīt lapas plānu</target>
+            </trans-unit>
+            <trans-unit id="czNepWK">
+                <source>label.demo_step_palette</source>
+                <target>Piedāvāt krāsu paleti</target>
+            </trans-unit>
+            <trans-unit id="wWprWhi">
+                <source>label.demo_step_photos</source>
+                <target>Fotoattēli</target>
+            </trans-unit>
+            <trans-unit id="l8NkfKO">
+                <source>label.demo_step_podcast</source>
+                <target>Ieplānot podkāsta epizodi</target>
+            </trans-unit>
+            <trans-unit id="ORWUYAm">
+                <source>label.demo_step_price</source>
+                <target>Cena</target>
+            </trans-unit>
+            <trans-unit id="GyDCgUy">
+                <source>label.demo_step_print</source>
+                <target>Nosūtīt drukāšanai</target>
+            </trans-unit>
+            <trans-unit id="E0sX9Mr">
+                <source>label.demo_step_publish</source>
+                <target>Publicēt aprakstu vietnē</target>
+            </trans-unit>
+            <trans-unit id="9jZDCvk">
+                <source>label.demo_step_quiz</source>
+                <target>Ierunāt viktorīnu</target>
+            </trans-unit>
+            <trans-unit id="fb5rVTh">
+                <source>label.demo_step_read</source>
+                <target>Izlasīt atskaiti</target>
+            </trans-unit>
+            <trans-unit id="jMR3.de">
+                <source>label.demo_step_review</source>
+                <target>Pārlasīt</target>
+            </trans-unit>
+            <trans-unit id="RJM5D_U">
+                <source>label.demo_step_shop</source>
+                <target>Laist pārdošanā veikalā</target>
+            </trans-unit>
+            <trans-unit id="KV0bqiF">
+                <source>label.demo_step_test</source>
+                <target>Nosūtīt izmēģinājuma ziņu</target>
+            </trans-unit>
+            <trans-unit id="e6XfVjR">
+                <source>label.demo_step_texts</source>
+                <target>Uzrakstīt tekstus</target>
+            </trans-unit>
+            <trans-unit id="LuksI5R">
+                <source>label.demo_step_translate</source>
+                <target>Iztulkot tekstu</target>
+            </trans-unit>
+            <trans-unit id="kjZM5o.">
+                <source>label.demo_step_voice</source>
+                <target>Ierakstīt balsi</target>
+            </trans-unit>
+            <trans-unit id="8KdIXb_">
+                <source>label.demo_waiting_designer</source>
+                <target>Grafikas dizaineris</target>
+            </trans-unit>
+            <trans-unit id="885uE3D">
+                <source>label.doc_archive</source>
+                <target>Arhivēt uzziņu materiālu</target>
+            </trans-unit>
+            <trans-unit id="8ZMUEQU">
+                <source>label.doc_collections</source>
+                <target>Kolekcijas</target>
+            </trans-unit>
+            <trans-unit id="11I2KVA">
+                <source>label.doc_delete</source>
+                <target>Dzēst uzziņu materiālu</target>
+            </trans-unit>
+            <trans-unit id="yAOLzB4">
+                <source>label.doc_detail</source>
+                <target>Detalizēti (Claude vajadzībām, markdown formātā)</target>
+            </trans-unit>
+            <trans-unit id="1kdh_SS">
+                <source>label.doc_edit</source>
+                <target>Rediģēt uzziņu materiālu</target>
+            </trans-unit>
+            <trans-unit id="fcfFouP">
+                <source>label.doc_number</source>
+                <target>Uzziņu materiāls Nr. %id%</target>
+            </trans-unit>
+            <trans-unit id="nsfKY1e">
+                <source>label.doc_number_copy</source>
+                <target>Kopēt uzziņu materiāla numuru</target>
+            </trans-unit>
+            <trans-unit id="PkNfbLn">
+                <source>label.doc_summary</source>
+                <target>Būtiskākais (jums)</target>
+            </trans-unit>
+            <trans-unit id="YCYsgsr">
+                <source>label.doc_unarchive</source>
+                <target>Izņemt uzziņu materiālu no arhīva</target>
+            </trans-unit>
+            <trans-unit id="x65L0pA">
+                <source>label.docs</source>
+                <target>Uzziņu materiāli</target>
+            </trans-unit>
+            <trans-unit id="f7raxCc">
+                <source>label.docs_archived</source>
+                <target>Arhivētie (%count%)</target>
+            </trans-unit>
+            <trans-unit id="Ha6BT7W">
+                <source>label.done</source>
+                <target>Gatavs</target>
+            </trans-unit>
+            <trans-unit id="_Sf2WxU">
+                <source>label.done_cards</source>
+                <target>Pabeigtās (%count%)</target>
+            </trans-unit>
+            <trans-unit id="GTj2i26">
+                <source>label.done_failed</source>
+                <target>Pabeigtās kartītes neizdevās ielādēt: aizveriet un atveriet vēlreiz, lai mēģinātu no jauna.</target>
+            </trans-unit>
+            <trans-unit id="0BbQM_y">
+                <source>label.download_md</source>
+                <target>Lejupielādēt Markdown formātā</target>
+            </trans-unit>
+            <trans-unit id="WwsyAGo">
+                <source>label.drag_failed</source>
+                <target>Kartītes jauno datumu neizdevās saglabāt.</target>
+            </trans-unit>
+            <trans-unit id="iS0d92j">
+                <source>label.due</source>
+                <target>Datums</target>
+            </trans-unit>
+            <trans-unit id="YerstO3">
+                <source>label.feedback</source>
+                <target>Komentāri</target>
+            </trans-unit>
+            <trans-unit id="pjWn7cs">
+                <source>label.feedback_accept</source>
+                <target>Piekrist</target>
+            </trans-unit>
+            <trans-unit id="jXt_B5E">
+                <source>label.feedback_action</source>
+                <target>Palaižamā darbība</target>
+            </trans-unit>
+            <trans-unit id="qh.MEKz">
+                <source>label.feedback_add</source>
+                <target>Pievienot komentāru</target>
+            </trans-unit>
+            <trans-unit id="4.ahAWZ">
+                <source>label.feedback_held_over</source>
+                <target>Šai reizei par garu, nākamajā reizē nosūtāmo komentāru skaits: %count%</target>
+            </trans-unit>
+            <trans-unit id="ak7s6JW">
+                <source>label.feedback_image</source>
+                <target>Pievienot ekrānattēlus</target>
+            </trans-unit>
+            <trans-unit id="knyhcYc">
+                <source>label.feedback_image_remove</source>
+                <target>Noņemt šo ekrānattēlu</target>
+            </trans-unit>
+            <trans-unit id="_7kRkv3">
+                <source>label.feedback_image_view</source>
+                <target>Ekrānattēls</target>
+            </trans-unit>
+            <trans-unit id="EbwJrxB">
+                <source>label.feedback_move</source>
+                <target>Velciet, lai pārvietotu</target>
+            </trans-unit>
+            <trans-unit id="qCaB_2h">
+                <source>label.feedback_origin</source>
+                <target>Uzticamie komentāri</target>
+            </trans-unit>
+            <trans-unit id="Jq5KaAy">
+                <source>label.feedback_origin_all</source>
+                <target>Visi komentāri</target>
+            </trans-unit>
+            <trans-unit id="WfHPIwh">
+                <source>label.feedback_origin_health</source>
+                <target>Stāvokļa pārbaude</target>
+            </trans-unit>
+            <trans-unit id="0pltH__">
+                <source>label.feedback_origin_visitor</source>
+                <target>Apmeklētājs</target>
+            </trans-unit>
+            <trans-unit id="xnLpcyM">
+                <source>label.feedback_run</source>
+                <target>Uzticēt datoram</target>
+            </trans-unit>
+            <trans-unit id="ia33Qgi">
+                <source>label.feedback_ticked</source>
+                <target>Apstrādātie (%count%)</target>
+            </trans-unit>
+            <trans-unit id="335Uih5">
+                <source>label.feedback_to_step</source>
+                <target>Velciet, lai pārvietotu, vai nometiet uz soļiem, lai pārvērstu par soli</target>
+            </trans-unit>
+            <trans-unit id="0zR92Bc">
+                <source>label.feedback_unaccepted</source>
+                <target>jāpieņem</target>
+            </trans-unit>
+            <trans-unit id="_J1nX.h">
+                <source>label.gesture_expired</source>
+                <target>Veidlapas derīgums ir beidzies, pārlādējiet lapu.</target>
+            </trans-unit>
+            <trans-unit id="b0BVUFD">
+                <source>label.gesture_forbidden</source>
+                <target>Jūsu loma šajā darbtelpā to neatļauj.</target>
+            </trans-unit>
+            <trans-unit id="KB01giw">
+                <source>label.group_delete</source>
+                <target>Dzēst grupu un tās soļus</target>
+            </trans-unit>
+            <trans-unit id="CxlNe4Z">
+                <source>label.group_ungroup</source>
+                <target>Atgrupēt, saglabājot soļus</target>
+            </trans-unit>
+            <trans-unit id="7pQ_3En">
+                <source>label.guided_project_pilot_agent</source>
+                <target>Uzticēt soli MI aģentam</target>
+            </trans-unit>
+            <trans-unit id="TfNuaia">
+                <source>label.guided_project_pilot_card</source>
+                <target>Pievienot kartīti</target>
+            </trans-unit>
+            <trans-unit id="E3O2vY_">
+                <source>label.guided_project_pilot_credits</source>
+                <target>Sekot līdzi kredītam</target>
+            </trans-unit>
+            <trans-unit id="jdyjshO">
+                <source>label.guided_project_pilot_machine</source>
+                <target>Pievienot izpildes datoru</target>
+            </trans-unit>
+            <trans-unit id="94xnC4c">
+                <source>label.guided_project_pilot_number</source>
+                <target>Norādīt kartītes vai uzziņu materiāla numuru</target>
+            </trans-unit>
+            <trans-unit id="WxFxGBi">
+                <source>label.guided_project_pilot_run</source>
+                <target>Palaist soli datorā</target>
+            </trans-unit>
+            <trans-unit id="4mDOVSr">
+                <source>label.guided_project_pilot_search</source>
+                <target>Atrast kartīti vai pajautāt Donovan</target>
+            </trans-unit>
+            <trans-unit id="j1oeDIv">
+                <source>label.guided_project_pilot_search_cards</source>
+                <target>Atrast kartīti</target>
+            </trans-unit>
+            <trans-unit id="dLVFU5P">
+                <source>label.guided_project_pilot_space</source>
+                <target>Izveidot darbtelpu</target>
+            </trans-unit>
+            <trans-unit id="9BlQfkH">
+                <source>label.guided_project_pilot_steps</source>
+                <target>Pievienot kartītei soļus</target>
+            </trans-unit>
+            <trans-unit id="3jFb7Bs">
+                <source>label.guided_project_pilot_template</source>
+                <target>Izveidot plāna veidni</target>
+            </trans-unit>
+            <trans-unit id="PSzuVz6">
+                <source>label.guided_step_pilot_agent_card</source>
+                <target>Atvērt kartīti</target>
+            </trans-unit>
+            <trans-unit id="JS4Ua8S">
+                <source>label.guided_step_pilot_agent_feedback</source>
+                <target>Atbildēt aģentam</target>
+            </trans-unit>
+            <trans-unit id="7rMx2qh">
+                <source>label.guided_step_pilot_agent_open</source>
+                <target>Atvērt Pilot</target>
+            </trans-unit>
+            <trans-unit id="8KtbzXd">
+                <source>label.guided_step_pilot_agent_run</source>
+                <target>Uzticēt soli</target>
+            </trans-unit>
+            <trans-unit id="pvDIaf_">
+                <source>label.guided_step_pilot_agent_space</source>
+                <target>Izvēlēties darbtelpu</target>
+            </trans-unit>
+            <trans-unit id="LXtjKss">
+                <source>label.guided_step_pilot_agent_watch</source>
+                <target>Sekot aģenta darbam</target>
+            </trans-unit>
+            <trans-unit id="CN5TunY">
+                <source>label.guided_step_pilot_card_close</source>
+                <target>Aizvērt kartīti</target>
+            </trans-unit>
+            <trans-unit id="F1GHvN.">
+                <source>label.guided_step_pilot_card_move</source>
+                <target>Pārvietot uz citu darbtelpu</target>
+            </trans-unit>
+            <trans-unit id="oJy6EmI">
+                <source>label.guided_step_pilot_card_new</source>
+                <target>Noklikšķināt uz +</target>
+            </trans-unit>
+            <trans-unit id="ZkQzZ.x">
+                <source>label.guided_step_pilot_card_note</source>
+                <target>Aprakstīt kartīti</target>
+            </trans-unit>
+            <trans-unit id="wSkfhlL">
+                <source>label.guided_step_pilot_card_open</source>
+                <target>Atvērt Pilot</target>
+            </trans-unit>
+            <trans-unit id="V0FO8RJ">
+                <source>label.guided_step_pilot_card_space</source>
+                <target>Atvērt darbtelpu</target>
+            </trans-unit>
+            <trans-unit id="xxuzKPq">
+                <source>label.guided_step_pilot_card_title</source>
+                <target>Ierakstīt nosaukumu</target>
+            </trans-unit>
+            <trans-unit id="yGuSQOz">
+                <source>label.guided_step_pilot_credits_api_key</source>
+                <target>Norādīt API atslēgu</target>
+            </trans-unit>
+            <trans-unit id="lI0_eXE">
+                <source>label.guided_step_pilot_credits_dashboard</source>
+                <target>Atgriezties infopanelī</target>
+            </trans-unit>
+            <trans-unit id="bCOMSzQ">
+                <source>label.guided_step_pilot_credits_done</source>
+                <target>Saglabāt kredītu</target>
+            </trans-unit>
+            <trans-unit id="VOUteJr">
+                <source>label.guided_step_pilot_credits_key</source>
+                <target>Norādīt atslēgu</target>
+            </trans-unit>
+            <trans-unit id="EP_kcve">
+                <source>label.guided_step_pilot_credits_label</source>
+                <target>Nosaukt pakalpojumu</target>
+            </trans-unit>
+            <trans-unit id="DZ2srEb">
+                <source>label.guided_step_pilot_credits_open</source>
+                <target>Atvērt jauna kredīta veidlapu</target>
+            </trans-unit>
+            <trans-unit id="iH8yMlq">
+                <source>label.guided_step_pilot_credits_outlook</source>
+                <target>Apskatīt kartītes, kuras pārcelt agrāk</target>
+            </trans-unit>
+            <trans-unit id="zde.F46">
+                <source>label.guided_step_pilot_credits_provider</source>
+                <target>Nolasīts pakalpojums vai manuāla ievade</target>
+            </trans-unit>
+            <trans-unit id="XjPPeYl">
+                <source>label.guided_step_pilot_credits_refresh</source>
+                <target>Atjaunināt atlikumus</target>
+            </trans-unit>
+            <trans-unit id="_iiEkSH">
+                <source>label.guided_step_pilot_credits_remaining</source>
+                <target>Norādīt atlikumu</target>
+            </trans-unit>
+            <trans-unit id="OPCSxpS">
+                <source>label.guided_step_pilot_machine_done</source>
+                <target>Saglabāt datoru un tā marķieri</target>
+            </trans-unit>
+            <trans-unit id="Q5DNGFP">
+                <source>label.guided_step_pilot_machine_name</source>
+                <target>Nosaukt datoru</target>
+            </trans-unit>
+            <trans-unit id="4QNVUGm">
+                <source>label.guided_step_pilot_machine_open</source>
+                <target>Atvērt jauna datora veidlapu</target>
+            </trans-unit>
+            <trans-unit id="f0xYLAF">
+                <source>label.guided_step_pilot_machine_parallel</source>
+                <target>Vienlaicīgas izpildes</target>
+            </trans-unit>
+            <trans-unit id="4i09Gyy">
+                <source>label.guided_step_pilot_machine_projects</source>
+                <target>Izvēlēties datora darbtelpas</target>
+            </trans-unit>
+            <trans-unit id="1iuvsCq">
+                <source>label.guided_step_pilot_number_archive</source>
+                <target>Arhivēt uzziņu materiālu</target>
+            </trans-unit>
+            <trans-unit id="rL_.D1.">
+                <source>label.guided_step_pilot_number_card</source>
+                <target>Atvērt kartīti</target>
+            </trans-unit>
+            <trans-unit id="gcG5tSx">
+                <source>label.guided_step_pilot_number_collection</source>
+                <target>Ievietot uzziņu materiālu kolekcijā</target>
+            </trans-unit>
+            <trans-unit id="yNycQnd">
+                <source>label.guided_step_pilot_number_line</source>
+                <target>Nokopēt rindas numuru</target>
+            </trans-unit>
+            <trans-unit id="GnhJcaQ">
+                <source>label.guided_step_pilot_number_next</source>
+                <target>Pāriet uz blakus kartīti</target>
+            </trans-unit>
+            <trans-unit id="tCTrn.m">
+                <source>label.guided_step_pilot_number_number</source>
+                <target>Nokopēt kartītes numuru</target>
+            </trans-unit>
+            <trans-unit id="oml_4XK">
+                <source>label.guided_step_pilot_number_open</source>
+                <target>Atvērt Pilot</target>
+            </trans-unit>
+            <trans-unit id="8DQ0L.H">
+                <source>label.guided_step_pilot_number_reference</source>
+                <target>Atrast uzziņu materiāla numuru</target>
+            </trans-unit>
+            <trans-unit id="uenJQik">
+                <source>label.guided_step_pilot_number_space</source>
+                <target>Atvērt darbtelpu</target>
+            </trans-unit>
+            <trans-unit id="WamXzAM">
+                <source>label.guided_step_pilot_run_action</source>
+                <target>Nosaukt darbību</target>
+            </trans-unit>
+            <trans-unit id="JXtBKoa">
+                <source>label.guided_step_pilot_run_card</source>
+                <target>Atvērt kartīti</target>
+            </trans-unit>
+            <trans-unit id="yY9YpxW">
+                <source>label.guided_step_pilot_run_feedback</source>
+                <target>Uzticēt komentārus datoram</target>
+            </trans-unit>
+            <trans-unit id="uGfKvtG">
+                <source>label.guided_step_pilot_run_finished</source>
+                <target>Atrast pabeigtos soļus</target>
+            </trans-unit>
+            <trans-unit id="yFxfbSD">
+                <source>label.guided_step_pilot_run_open</source>
+                <target>Atvērt Pilot</target>
+            </trans-unit>
+            <trans-unit id="XLafpuG">
+                <source>label.guided_step_pilot_run_run</source>
+                <target>Palaist soli</target>
+            </trans-unit>
+            <trans-unit id="D1QjGMK">
+                <source>label.guided_step_pilot_run_space</source>
+                <target>Atvērt darbtelpu</target>
+            </trans-unit>
+            <trans-unit id="XndR8lL">
+                <source>label.guided_step_pilot_search_ask</source>
+                <target>Pajautāt Donovan</target>
+            </trans-unit>
+            <trans-unit id="6baZCAr">
+                <source>label.guided_step_pilot_search_open</source>
+                <target>Atvērt Pilot</target>
+            </trans-unit>
+            <trans-unit id="awTe5jo">
+                <source>label.guided_step_pilot_search_words</source>
+                <target>Ierakstīt vārdus vai numuru</target>
+            </trans-unit>
+            <trans-unit id="FTS1fZ3">
+                <source>label.guided_step_pilot_space_color</source>
+                <target>Izvēlēties krāsu</target>
+            </trans-unit>
+            <trans-unit id="6q_cHX8">
+                <source>label.guided_step_pilot_space_done</source>
+                <target>Saglabāt darbtelpu</target>
+            </trans-unit>
+            <trans-unit id="BaevTq8">
+                <source>label.guided_step_pilot_space_name</source>
+                <target>Nosaukt darbtelpu</target>
+            </trans-unit>
+            <trans-unit id="aM8sq9P">
+                <source>label.guided_step_pilot_space_open</source>
+                <target>Atvērt jaunas darbtelpas veidlapu</target>
+            </trans-unit>
+            <trans-unit id="VjvBuWp">
+                <source>label.guided_step_pilot_space_slug</source>
+                <target>Izvēlēties adresi</target>
+            </trans-unit>
+            <trans-unit id="Gu101Sz">
+                <source>label.guided_step_pilot_steps_card</source>
+                <target>Atvērt kartīti</target>
+            </trans-unit>
+            <trans-unit id="UtThURA">
+                <source>label.guided_step_pilot_steps_due</source>
+                <target>Piešķirt solim dienu</target>
+            </trans-unit>
+            <trans-unit id="D81rsAH">
+                <source>label.guided_step_pilot_steps_edit</source>
+                <target>Rediģēt soli</target>
+            </trans-unit>
+            <trans-unit id="QtXE0Ao">
+                <source>label.guided_step_pilot_steps_feedback</source>
+                <target>Pierakstīt komentāru</target>
+            </trans-unit>
+            <trans-unit id="_PquOIY">
+                <source>label.guided_step_pilot_steps_fold</source>
+                <target>Sakļaut visu</target>
+            </trans-unit>
+            <trans-unit id="nT9IWvb">
+                <source>label.guided_step_pilot_steps_group</source>
+                <target>Atgrupēt grupu</target>
+            </trans-unit>
+            <trans-unit id="dYS52x0">
+                <source>label.guided_step_pilot_steps_open</source>
+                <target>Atvērt Pilot</target>
+            </trans-unit>
+            <trans-unit id="hC4jcNO">
+                <source>label.guided_step_pilot_steps_relaunch</source>
+                <target>Atsākt kartīti</target>
+            </trans-unit>
+            <trans-unit id="BP1WJOd">
+                <source>label.guided_step_pilot_steps_space</source>
+                <target>Atvērt darbtelpu</target>
+            </trans-unit>
+            <trans-unit id="m9b_wPP">
+                <source>label.guided_step_pilot_steps_step</source>
+                <target>Pievienot soli</target>
+            </trans-unit>
+            <trans-unit id="veSSrkh">
+                <source>label.guided_step_pilot_steps_tostep</source>
+                <target>Pārvietot komentāru vai pārvērst to par soli</target>
+            </trans-unit>
+            <trans-unit id="_OHs855">
+                <source>label.guided_step_pilot_template_done</source>
+                <target>Saglabāt veidni</target>
+            </trans-unit>
+            <trans-unit id="MUBIxFr">
+                <source>label.guided_step_pilot_template_name</source>
+                <target>Nosaukt veidni</target>
+            </trans-unit>
+            <trans-unit id="yqzSOPF">
+                <source>label.guided_step_pilot_template_open</source>
+                <target>Atvērt jaunas veidnes veidlapu</target>
+            </trans-unit>
+            <trans-unit id="Sug4Zz6">
+                <source>label.guided_step_pilot_template_projects</source>
+                <target>Izvēlēties veidnes darbtelpas</target>
+            </trans-unit>
+            <trans-unit id="Goajtt1">
+                <source>label.guided_step_pilot_template_steps</source>
+                <target>Pievienot soļus</target>
+            </trans-unit>
+            <trans-unit id="Oek4bfM">
+                <source>label.info_action_projects</source>
+                <target>Šī darbība ir pieejama šo darbtelpu lapās un kartītēs.</target>
+            </trans-unit>
+            <trans-unit id="VRlFpmt">
+                <source>label.info_actions</source>
+                <target>Darbības, ko datori prot izpildīt un ko tie paši ir pieteikuši. Izvēlieties, kurās darbtelpās katra no tām ir pieejama.</target>
+            </trans-unit>
+            <trans-unit id="SZoFtZH">
+                <source>label.info_ask</source>
+                <target>%name% atbild, balstoties uz jums redzamajām kartītēm un uzziņu materiāliem, un pievieno saites uz izlasītajiem.</target>
+            </trans-unit>
+            <trans-unit id="EvSaV0B">
+                <source>label.info_card_delete</source>
+                <target>Kartīte, tās izpildes un to saglabātie faili tiks neatgriezeniski dzēsti.</target>
+            </trans-unit>
+            <trans-unit id="3pAySP6">
+                <source>label.info_card_doc_new</source>
+                <target>Jaunā uzziņu materiāla nosaukums</target>
+            </trans-unit>
+            <trans-unit id="IqO2MqR">
+                <source>label.info_card_kept_open</source>
+                <target>Visi soļi ir atzīmēti; kartīte paliek atvērta uzziņai vai turpinājumam</target>
+            </trans-unit>
+            <trans-unit id="NLKt6iK">
+                <source>label.info_card_move_space</source>
+                <target>Pārvietot kartīti uz citu darbtelpu</target>
+            </trans-unit>
+            <trans-unit id="Sp7ejla">
+                <source>label.info_card_new</source>
+                <target>Jaunās kartītes nosaukums</target>
+            </trans-unit>
+            <trans-unit id="EG_indX">
+                <source>label.info_card_note</source>
+                <target>Apraksts markdown formātā: virsraksti, saraksti, saites, izvēles rūtiņas</target>
+            </trans-unit>
+            <trans-unit id="OcYukTU">
+                <source>label.info_card_relaunch</source>
+                <target>Vai atsākt šo kartīti jaunai reizei? Soļu atzīmes tiks noņemtas, iepriekšējās reizes rezultāti no tiem pazudīs un kartītes datums, ja tāds ir, tiks pārcelts uz nākamo mēnesi.</target>
+            </trans-unit>
+            <trans-unit id="YUG81Yr">
+                <source>label.info_card_waiting_on</source>
+                <target>Kam jāatbild (tukšs: nekas netiek gaidīts)</target>
+            </trans-unit>
+            <trans-unit id="5ZJ5EkM">
+                <source>label.info_collection_delete</source>
+                <target>Kolekcija tiks dzēsta, bet tās kartītes un uzziņu materiāli paliks darbtelpā.</target>
+            </trans-unit>
+            <trans-unit id="aYuNaN1">
+                <source>label.info_collection_sheets</source>
+                <target>Kartītes tiek rādītas kā sīktēli ar attēlu, bez soļiem un statusa (personāži, vietas, lietotnes)</target>
+            </trans-unit>
+            <trans-unit id="HhWViaG">
+                <source>label.info_credit_account</source>
+                <target>Nolasāmā konta nosaukums, ja pakalpojuma atslēga dod piekļuvi vairākiem kontiem (Expo konts).</target>
+            </trans-unit>
+            <trans-unit id="y_nLiIu">
+                <source>label.info_credit_api_key</source>
+                <target>Jūsu konta atslēga šajā pakalpojumā (Expo gadījumā – piekļuves marķieris), ko glabā šifrētu. Atstājiet tukšu, lai paturētu saglabāto atslēgu.</target>
+            </trans-unit>
+            <trans-unit id="ZENpb63">
+                <source>label.info_credit_key</source>
+                <target>Mazie burti, cipari un defises; tā pati atslēga, kas norādīta soļa izmaksās.</target>
+            </trans-unit>
+            <trans-unit id="ZIDm2rX">
+                <source>label.info_credit_monthly</source>
+                <target>Cik daudz plānotie soļi drīkst iztērēt mēnesī; salīdzinājums redzams infopanelī (tukšs: budžeta nav)</target>
+            </trans-unit>
+            <trans-unit id="1JkEYYU">
+                <source>label.info_credit_provider</source>
+                <target>Pakalpojums, kura API sniedz atlikumu; to ar jūsu konta atslēgu nolasa katru rītu, pēc katras izpildes, kas to tērējusi, un ar “Atjaunināt atlikumus”. Ja lauks ir tukšs, atlikumu ievada infopanelī, un izpilde no tā atskaita iztērēto.</target>
+            </trans-unit>
+            <trans-unit id="FiOXjyB">
+                <source>label.info_credits</source>
+                <target>Maksas pakalpojumu atlikumi, kas redzami infopanelī: pakalpojumiem ar API tos nolasa ar jūsu konta atslēgu, pārējos ievada infopanelī, un pēc tam tos samazina izpilžu tēriņi.</target>
+            </trans-unit>
+            <trans-unit id="IkiiqEe">
+                <source>label.info_doc_collections</source>
+                <target>Flīze parādās katras atzīmētās kolekcijas cilnē, bet, ja neviena nav atzīmēta, darbtelpas lapas apakšā.</target>
+            </trans-unit>
+            <trans-unit id="4BsAj9K">
+                <source>label.info_doc_delete</source>
+                <target>Uzziņu materiāls tiks neatgriezeniski dzēsts; kartītes, kas uz to atsaucas, paliks bez uzziņu materiāla.</target>
+            </trans-unit>
+            <trans-unit id="uDhjiNw">
+                <source>label.info_feedback_accept</source>
+                <target>Apmeklētāja ziņa: kad tā ir pieņemta, to var uzticēt datoram un to var lasīt aģenti</target>
+            </trans-unit>
+            <trans-unit id="Qjf4vqF">
+                <source>label.info_feedback_add</source>
+                <target>Labojums vai ideja; šeit var ielīmēt līdz trim ekrānattēliem</target>
+            </trans-unit>
+            <trans-unit id="vULSJYl">
+                <source>label.info_feedback_run</source>
+                <target>Dators palaiž izvēlēto darbību (pēc noklusējuma kartītes pēdējo), izdara tikai to, kas prasīts atvērtajos komentāros, atzīmē apstrādātos un paskaidro, kāpēc pārējos atstāj</target>
+            </trans-unit>
+            <trans-unit id="yWLyDrm">
+                <source>label.info_group_delete</source>
+                <target>Grupa, tās soļi un to ekrānattēli tiks neatgriezeniski dzēsti.</target>
+            </trans-unit>
+            <trans-unit id="NG4Cqlp">
+                <source>label.info_line_edit</source>
+                <target>Dubultklikšķis, lai rediģētu, ilgs pieskāriens, lai kopētu</target>
+            </trans-unit>
+            <trans-unit id="k5Ah_0s">
+                <source>label.info_machine_parallel</source>
+                <target>Cik izpilžu dators veic vienlaikus atbilstoši savai jaudai. Darbība, kas failā actions.yaml atzīmēta kā ekskluzīva, vienmēr notiek viena pati.</target>
+            </trans-unit>
+            <trans-unit id="vUIKvYe">
+                <source>label.info_machine_projects</source>
+                <target>Darbtelpas, kuru kartītes dators paņem, kuru atskaites aizpilda un kuru uzziņu materiālus raksta; ja neviena nav izvēlēta, tas apkalpo visas.</target>
+            </trans-unit>
+            <trans-unit id="tda0gjO">
+                <source>label.info_machines</source>
+                <target>Datori, kuros darbojas izpildes programma (runner). Pievienotais dators savu marķieri saņem tikai vienu reizi; tas jāiekopē izpildes programmas konfigurācijā.</target>
+            </trans-unit>
+            <trans-unit id="7ph7xtu">
+                <source>label.info_members</source>
+                <target>Vietnes konti, kas strādā šajā darbtelpā. Viesis redz un atzīmē sev uzticētās kartītes, satura autors strādā ar visām kartītēm, redaktors arī palaiž datorus, īpašnieks iestata darbtelpu un izvēlas tās dalībniekus.</target>
+            </trans-unit>
+            <trans-unit id="oxNNeWJ">
+                <source>label.info_pilot</source>
+                <target>Pilot visām darbtelpām: infopanelis, meklēšana un katras darbtelpas lapa.</target>
+            </trans-unit>
+            <trans-unit id="3.31SY1">
+                <source>label.info_project</source>
+                <target>Darbtelpas mērķi, kartītes (vispirms tās, kurām ir datums), uzziņu materiāli un pabeigtās kartītes.</target>
+            </trans-unit>
+            <trans-unit id="Q7vNsFW">
+                <source>label.info_project_sites</source>
+                <target>Viens domēns katrā rindā.</target>
+            </trans-unit>
+            <trans-unit id="3DJqjm2">
+                <source>label.info_project_slug</source>
+                <target>Mazie burti, cipari un defises; to izmanto darbtelpas lapas adresē.</target>
+            </trans-unit>
+            <trans-unit id="_8BfrVA">
+                <source>label.info_projects</source>
+                <target>Pilot darbtelpas: to nosaukums, krāsa, vietnes un vieta kolonnā.</target>
+            </trans-unit>
+            <trans-unit id="JgfAycz">
+                <source>label.info_run_no_machine</source>
+                <target>Neviens tiešsaistē esošs dators neapkalpo šo darbtelpu ar šo darbību: solis gaida, līdz kāda izpildes programma to piesaka un izveido savienojumu.</target>
+            </trans-unit>
+            <trans-unit id="LnVyCF1">
+                <source>label.info_search</source>
+                <target>Atrodiet kartīti, arī pabeigtu, pēc vārdiem vai numura vai uzziņu materiālu pēc numura.</target>
+            </trans-unit>
+            <trans-unit id="xe6IW.S">
+                <source>label.info_step_after</source>
+                <target>Ar komatiem atdalīti to soļu numuri, kas jāatzīmē pirms šī palaišanas; tukšs: iepriekšējais solis; “-”: neviens.</target>
+            </trans-unit>
+            <trans-unit id="zY3OBwK">
+                <source>label.info_step_cost</source>
+                <target>Cik solis iztērē no izvēlētā kredīta; šī vērtība tiek pārnesta uz veidnes kartītēm, un izpilde no kredīta atskaita to, ko norāda kā iztērētu; tukšs: kartīte patur savu vērtību.</target>
+            </trans-unit>
+            <trans-unit id="oMrXH3_">
+                <source>label.info_step_delete</source>
+                <target>Rinda un tās ekrānattēli tiks neatgriezeniski dzēsti.</target>
+            </trans-unit>
+            <trans-unit id="dUHOSNA">
+                <source>label.info_step_edit</source>
+                <target>Tukšs: solis tiek noņemts</target>
+            </trans-unit>
+            <trans-unit id="QhFF29z">
+                <source>label.info_step_group</source>
+                <target>Nav vai grupas nosaukums</target>
+            </trans-unit>
+            <trans-unit id="nkRHf1s">
+                <source>label.info_step_params</source>
+                <target>Viens “nosaukums=vērtība” katrā rindā.</target>
+            </trans-unit>
+            <trans-unit id="gQzFV4E">
+                <source>label.info_step_params_line</source>
+                <target>nosaukums=vērtība; nosaukums=vērtība</target>
+            </trans-unit>
+            <trans-unit id="bo1fgQe">
+                <source>label.info_step_stale</source>
+                <target>Solis, no kura šis ir atkarīgs, pēc šī rezultāta ir izpildīts vēlreiz; rezultāts tiks aizstāts</target>
+            </trans-unit>
+            <trans-unit id="F70vhZc">
+                <source>label.info_step_template</source>
+                <target>Veidnes solis: to maina pašā veidnē</target>
+            </trans-unit>
+            <trans-unit id="IaYl.9w">
+                <source>label.info_template_projects</source>
+                <target>Šī veidne ir pieejama šo darbtelpu lapā.</target>
+            </trans-unit>
+            <trans-unit id="OCHL2hS">
+                <source>label.info_templates</source>
+                <target>Atkārtoti izmantojama soļu virkne: katru soli veic ar roku vai datorā. Nosaukumā vai parametrā ierakstīts {name} tiek pieprasīts, veidojot plānu izvēlēto darbtelpu lapā.</target>
+            </trans-unit>
+            <trans-unit id="dTTDxsg">
+                <source>label.info_week</source>
+                <target>Nokavētās kartītes, pēc tam gaidāmie termiņi: tuvākajās dienās pa dienām, tālāk pa mēnešiem.</target>
+            </trans-unit>
+            <trans-unit id=".c3ER3G">
+                <source>label.late</source>
+                <target>Nokavētās</target>
+            </trans-unit>
+            <trans-unit id=".H7Rraf">
+                <source>label.line_number</source>
+                <target>Kartīte Nr. %card%.%line%</target>
+            </trans-unit>
+            <trans-unit id="kqbXPCV">
+                <source>label.line_number_copy</source>
+                <target>Kopēt rindas numuru, lai uz to atsauktos</target>
+            </trans-unit>
+            <trans-unit id="VCOHhjm">
+                <source>label.machine</source>
+                <target>Dators</target>
+            </trans-unit>
+            <trans-unit id="ATUEV3C">
+                <source>label.machine_name</source>
+                <target>Nosaukums</target>
+            </trans-unit>
+            <trans-unit id="_A.dxmP">
+                <source>label.machine_parallel</source>
+                <target>Paralēlie uzdevumi</target>
+            </trans-unit>
+            <trans-unit id="RB30CoG">
+                <source>label.machine_seen</source>
+                <target>Pēdējā saziņa</target>
+            </trans-unit>
+            <trans-unit id="S_IZlqu">
+                <source>label.machines</source>
+                <target>Datori</target>
+            </trans-unit>
+            <trans-unit id="i9UsL3b">
+                <source>label.member_add</source>
+                <target>Pievienot</target>
+            </trans-unit>
+            <trans-unit id="WU7EX3i">
+                <source>label.member_email</source>
+                <target>Konta e-pasta adrese</target>
+            </trans-unit>
+            <trans-unit id="jLV9DMI">
+                <source>label.member_maybe_added</source>
+                <target>Ja kādam vietnes kontam ir adrese %email%, tas tagad ir darbtelpas dalībnieks.</target>
+            </trans-unit>
+            <trans-unit id="WLmLAdA">
+                <source>label.member_remove</source>
+                <target>Noņemt no darbtelpas</target>
+            </trans-unit>
+            <trans-unit id="RV5.mZw">
+                <source>label.member_role</source>
+                <target>Loma</target>
+            </trans-unit>
+            <trans-unit id="Txlcxk0">
+                <source>label.members</source>
+                <target>Dalībnieki</target>
+            </trans-unit>
+            <trans-unit id="C3_wmt4">
+                <source>label.members_empty</source>
+                <target>Pagaidām nav dalībnieku: šeit strādā tikai administrators.</target>
+            </trans-unit>
+            <trans-unit id="lvuwXKG">
+                <source>label.menu</source>
+                <target>Izvēlne</target>
+            </trans-unit>
+            <trans-unit id="C62419s">
+                <source>label.next</source>
+                <target>Pēc tam:</target>
+            </trans-unit>
+            <trans-unit id="JqAN45.">
+                <source>label.nothing_found</source>
+                <target>Nekas nav atrasts.</target>
+            </trans-unit>
+            <trans-unit id=".CLxfze">
+                <source>label.nothing_planned</source>
+                <target>Šajā laikposmā nekas nav ieplānots.</target>
+            </trans-unit>
+            <trans-unit id="H8q95DB">
+                <source>label.notice_title</source>
+                <target>Darbība nav iespējama</target>
+            </trans-unit>
+            <trans-unit id="VYbxN1B">
+                <source>label.order_drag</source>
+                <target>Velciet, lai sakārtotu</target>
+            </trans-unit>
+            <trans-unit id="hT45Qr2">
+                <source>label.order_failed</source>
+                <target>Darbtelpu secību neizdevās saglabāt.</target>
+            </trans-unit>
+            <trans-unit id="XMh7qy2">
+                <source>label.outlook</source>
+                <target>Kartītes, kuras pārcelt agrāk, lai izmantotu kredītus</target>
+            </trans-unit>
+            <trans-unit id="Ml6DPsg">
+                <source>label.outlook_awaits</source>
+                <target>Vispirms: %steps%</target>
+            </trans-unit>
+            <trans-unit id="OCsVeNE">
+                <source>label.outlook_short</source>
+                <target>Trūkst %amount% %unit% līdz %date%</target>
+            </trans-unit>
+            <trans-unit id="fKU3y1e">
+                <source>label.output_elsewhere</source>
+                <target>Nav vietnē (pārāk liels vai izdzēsts), palicis datorā</target>
+            </trans-unit>
+            <trans-unit id="f8icqBu">
+                <source>label.pilot</source>
+                <target>Pilot</target>
+            </trans-unit>
+            <trans-unit id="Tj2fHkm">
+                <source>label.plan_create</source>
+                <target>Izveidot plānu</target>
+            </trans-unit>
+            <trans-unit id="P3BJJH3">
+                <source>label.plan_new</source>
+                <target>Jauns plāns</target>
+            </trans-unit>
+            <trans-unit id="ADK6G3M">
+                <source>label.plan_next</source>
+                <target>Turpināt</target>
+            </trans-unit>
+            <trans-unit id="ybu4fs_">
+                <source>label.plan_title</source>
+                <target>Plāna nosaukums</target>
+            </trans-unit>
+            <trans-unit id="ysrNeeK">
+                <source>label.print</source>
+                <target>Drukāt vai saglabāt PDF formātā</target>
+            </trans-unit>
+            <trans-unit id="1QBj5KM">
+                <source>label.project</source>
+                <target>Darbtelpa</target>
+            </trans-unit>
+            <trans-unit id="MK9Jb7Q">
+                <source>label.project_color</source>
+                <target>Krāsa</target>
+            </trans-unit>
+            <trans-unit id="olE6tUT">
+                <source>label.project_delete_warning</source>
+                <target>Kopā ar to tiks dzēstas arī tās kolekcijas, kartītes, uzziņu materiāli un atskaites.</target>
+            </trans-unit>
+            <trans-unit id="y6Vndkw">
+                <source>label.project_name</source>
+                <target>Nosaukums</target>
+            </trans-unit>
+            <trans-unit id="uQRuAjW">
+                <source>label.project_new</source>
+                <target>Jauna darbtelpa</target>
+            </trans-unit>
+            <trans-unit id="gD5I_dt">
+                <source>label.project_position</source>
+                <target>Secība</target>
+            </trans-unit>
+            <trans-unit id="Rq4IeoH">
+                <source>label.project_settings</source>
+                <target>Darbtelpas iestatījumi</target>
+            </trans-unit>
+            <trans-unit id="y19Qah8">
+                <source>label.project_sites</source>
+                <target>Vietnes</target>
+            </trans-unit>
+            <trans-unit id="MzQFe_D">
+                <source>label.project_slug</source>
+                <target>Identifikators</target>
+            </trans-unit>
+            <trans-unit id="v68JX1X">
+                <source>label.projects</source>
+                <target>Darbtelpas</target>
+            </trans-unit>
+            <trans-unit id="FbRSeIr">
+                <source>label.provider_d_id</source>
+                <target>D-ID</target>
+            </trans-unit>
+            <trans-unit id="x8oBfR9">
+                <source>label.provider_elevenlabs</source>
+                <target>ElevenLabs</target>
+            </trans-unit>
+            <trans-unit id="DF5IOLN">
+                <source>label.provider_expo_android</source>
+                <target>Expo, Android būvējumi</target>
+            </trans-unit>
+            <trans-unit id="D18JlIv">
+                <source>label.provider_expo_ios</source>
+                <target>Expo, iOS būvējumi</target>
+            </trans-unit>
+            <trans-unit id="xLyncAl">
+                <source>label.reopen</source>
+                <target>Tomēr nav paveikts</target>
+            </trans-unit>
+            <trans-unit id="zs.Us5J">
+                <source>label.report_scanned</source>
+                <target>nolasīts %date%</target>
+            </trans-unit>
+            <trans-unit id="I2YhYio">
+                <source>label.role_contributor</source>
+                <target>Satura autors</target>
+            </trans-unit>
+            <trans-unit id="l5Hbzk3">
+                <source>label.role_editor</source>
+                <target>Redaktors</target>
+            </trans-unit>
+            <trans-unit id="khFel94">
+                <source>label.role_guest</source>
+                <target>Viesis</target>
+            </trans-unit>
+            <trans-unit id="eN.5Wi_">
+                <source>label.role_owner</source>
+                <target>Īpašnieks</target>
+            </trans-unit>
+            <trans-unit id="E0DKyG1">
+                <source>label.run_blocked</source>
+                <target>Jāpapildina</target>
+            </trans-unit>
+            <trans-unit id="L_C7OBF">
+                <source>label.run_cancel</source>
+                <target>Atcelt rīkojumu</target>
+            </trans-unit>
+            <trans-unit id="s52T6iJ">
+                <source>label.run_cancelled</source>
+                <target>Atsaukts</target>
+            </trans-unit>
+            <trans-unit id="n07TsR8">
+                <source>label.run_claimed</source>
+                <target>Notiek</target>
+            </trans-unit>
+            <trans-unit id="ychbcPM">
+                <source>label.run_dismiss</source>
+                <target>Notīrīt šo rezultātu, soli palaižot vēlāk</target>
+            </trans-unit>
+            <trans-unit id="wy3NeoC">
+                <source>label.run_done</source>
+                <target>Pabeigts</target>
+            </trans-unit>
+            <trans-unit id="o8wnYRr">
+                <source>label.run_failed</source>
+                <target>Neizdevās</target>
+            </trans-unit>
+            <trans-unit id="9afTgjT">
+                <source>label.run_no_machine</source>
+                <target>šai darbībai nav neviena tiešsaistē esoša datora</target>
+            </trans-unit>
+            <trans-unit id="6VKEpHg">
+                <source>label.run_queued</source>
+                <target>Rindā</target>
+            </trans-unit>
+            <trans-unit id="vGAoP_Z">
+                <source>label.run_stop</source>
+                <target>Apturēt</target>
+            </trans-unit>
+            <trans-unit id="xSMG8Sj">
+                <source>label.runs_active</source>
+                <target>Notiek</target>
+            </trans-unit>
+            <trans-unit id="7cfk9sT">
+                <source>label.runs_finished</source>
+                <target>Pabeigtie soļi · dienas: %days% (%count%)</target>
+            </trans-unit>
+            <trans-unit id="wKs_dOO">
+                <source>label.runs_since</source>
+                <target>kopš %date%</target>
+            </trans-unit>
+            <trans-unit id="RJcbCnz">
+                <source>label.schedule</source>
+                <target>Ieplānot</target>
+            </trans-unit>
+            <trans-unit id="iw9qUxb">
+                <source>label.search</source>
+                <target>Meklēt</target>
+            </trans-unit>
+            <trans-unit id="MeBIjoc">
+                <source>label.search_failed</source>
+                <target>Meklēšanas rezultātus neizdevās nolasīt, mēģiniet vēlreiz.</target>
+            </trans-unit>
+            <trans-unit id="wuLVBeQ">
+                <source>label.search_placeholder</source>
+                <target>Kartītes vārdi vai numurs…</target>
+            </trans-unit>
+            <trans-unit id="sKwVoqy">
+                <source>label.settings</source>
+                <target>Iestatījumi</target>
+            </trans-unit>
+            <trans-unit id="DqK6A0_">
+                <source>label.settings_back</source>
+                <target>Atpakaļ uz sarakstu</target>
+            </trans-unit>
+            <trans-unit id="zw_gVIZ">
+                <source>label.settings_delete</source>
+                <target>Dzēst</target>
+            </trans-unit>
+            <trans-unit id="iP40pdO">
+                <source>label.settings_delete_confirm</source>
+                <target>Dzēst neatgriezeniski</target>
+            </trans-unit>
+            <trans-unit id="4Cu_7WA">
+                <source>label.settings_edit</source>
+                <target>Rediģēt</target>
+            </trans-unit>
+            <trans-unit id="M1TORe5">
+                <source>label.settings_empty</source>
+                <target>Pagaidām nekā nav.</target>
+            </trans-unit>
+            <trans-unit id="lV.7mTW">
+                <source>label.settings_save</source>
+                <target>Saglabāt</target>
+            </trans-unit>
+            <trans-unit id="5eiyx0C">
+                <source>label.spend_month</source>
+                <target>Plānotie tēriņi: %month%</target>
+            </trans-unit>
+            <trans-unit id="KW4KTz4">
+                <source>label.status_abandoned</source>
+                <target>Pārtraukta</target>
+            </trans-unit>
+            <trans-unit id="qWFPyfX">
+                <source>label.status_done</source>
+                <target>Pabeigta</target>
+            </trans-unit>
+            <trans-unit id="EamjCVx">
+                <source>label.status_failed</source>
+                <target>Neizdevās</target>
+            </trans-unit>
+            <trans-unit id="HKYDWXM">
+                <source>label.status_ready</source>
+                <target>Darāma</target>
+            </trans-unit>
+            <trans-unit id="17Ds0dr">
+                <source>label.status_running</source>
+                <target>Notiek</target>
+            </trans-unit>
+            <trans-unit id="YE6bn09">
+                <source>label.status_todo</source>
+                <target>Gaida</target>
+            </trans-unit>
+            <trans-unit id="BA5bwT2">
+                <source>label.status_waiting</source>
+                <target>Jāpapildina</target>
+            </trans-unit>
+            <trans-unit id="zmp1swB">
+                <source>label.step_action</source>
+                <target>Datora darbība</target>
+            </trans-unit>
+            <trans-unit id="sDr_.vh">
+                <source>label.step_add</source>
+                <target>Pievienot soli</target>
+            </trans-unit>
+            <trans-unit id="z5AwEdT">
+                <source>label.step_after</source>
+                <target>Pēc soļiem</target>
+            </trans-unit>
+            <trans-unit id="FFOJvu8">
+                <source>label.step_cost</source>
+                <target>Šī kredīta izmaksas</target>
+            </trans-unit>
+            <trans-unit id="dc7jSBS">
+                <source>label.step_delete</source>
+                <target>Dzēst rindu</target>
+            </trans-unit>
+            <trans-unit id="XAAV3Ex">
+                <source>label.step_due</source>
+                <target>Soļa diena</target>
+            </trans-unit>
+            <trans-unit id="1CiY47b">
+                <source>label.step_edit</source>
+                <target>Rediģēt soli</target>
+            </trans-unit>
+            <trans-unit id="ECNtqnc">
+                <source>label.step_group</source>
+                <target>Grupa</target>
+            </trans-unit>
+            <trans-unit id="f7NIKx4">
+                <source>label.step_move</source>
+                <target>Pārvietot soli</target>
+            </trans-unit>
+            <trans-unit id="a1cTR30">
+                <source>label.step_new</source>
+                <target>Pievienot soli</target>
+            </trans-unit>
+            <trans-unit id="8iW6AgU">
+                <source>label.step_no_action</source>
+                <target>Nav darbības</target>
+            </trans-unit>
+            <trans-unit id="CG_YnR.">
+                <source>label.step_params</source>
+                <target>Parametri</target>
+            </trans-unit>
+            <trans-unit id="uRyTovd">
+                <source>label.step_remove</source>
+                <target>Noņemt šo soli</target>
+            </trans-unit>
+            <trans-unit id="3I27mmg">
+                <source>label.step_run</source>
+                <target>Palaist šo soli</target>
+            </trans-unit>
+            <trans-unit id="HDohooC">
+                <source>label.step_stale</source>
+                <target>Jāizpilda vēlreiz</target>
+            </trans-unit>
+            <trans-unit id="uYvwX94">
+                <source>label.step_title</source>
+                <target>Virsraksts</target>
+            </trans-unit>
+            <trans-unit id="sV6Za4c">
+                <source>label.step_waiting</source>
+                <target>Gaida: %steps%</target>
+            </trans-unit>
+            <trans-unit id="TjbkKLY">
+                <source>label.steps_count</source>
+                <target>Soļi (%done%/%count%)</target>
+            </trans-unit>
+            <trans-unit id="5UPyb9h">
+                <source>label.steps_done</source>
+                <target>Paveiktie soļi</target>
+            </trans-unit>
+            <trans-unit id="eK00NQH">
+                <source>label.steps_fold_all</source>
+                <target>Sakļaut visu</target>
+            </trans-unit>
+            <trans-unit id="rQqMKKR">
+                <source>label.steps_ticked</source>
+                <target>Pabeigtie (%count%)</target>
+            </trans-unit>
+            <trans-unit id="31pCLFf">
+                <source>label.steps_unfold_all</source>
+                <target>Izvērst visu</target>
+            </trans-unit>
+            <trans-unit id="e0CR4eI">
+                <source>label.steps_ungrouped</source>
+                <target>Bez grupas</target>
+            </trans-unit>
+            <trans-unit id="3C4wOwQ">
+                <source>label.template</source>
+                <target>Plāna veidne</target>
+            </trans-unit>
+            <trans-unit id="W7kzvfO">
+                <source>label.template_name</source>
+                <target>Nosaukums</target>
+            </trans-unit>
+            <trans-unit id="Na.SF7b">
+                <source>label.template_steps</source>
+                <target>Soļi</target>
+            </trans-unit>
+            <trans-unit id="Gwnseqp">
+                <source>label.templates</source>
+                <target>Plānu veidnes</target>
+            </trans-unit>
+            <trans-unit id="E5XaMa_">
+                <source>label.templates_offered</source>
+                <target>Pieejamās veidnes:</target>
+            </trans-unit>
+            <trans-unit id="TCdmg3c">
+                <source>label.waiting</source>
+                <target>Gaida atbildi</target>
+            </trans-unit>
+            <trans-unit id="b9ybHZB">
+                <source>label.waiting_on</source>
+                <target>gaida: %who%</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

@@ -1,0 +1,2140 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="el" datatype="plaintext" original="pilot.en.xlf">
+        <body>
+            <trans-unit id="Sp6PB6o">
+                <source>description.guided_project_pilot_agent</source>
+                <target>Ο runner ξεκινά έναν πράκτορα AI σε ένα βήμα. Εκείνος δουλεύει πάνω στην κάρτα μέσω της διεύθυνσης MCP του ιστότοπου και ζητά εκεί ό,τι του λείπει.</target>
+            </trans-unit>
+            <trans-unit id="FKn3gOj">
+                <source>description.guided_project_pilot_card</source>
+                <target>Μια κάρτα είναι κάτι που πρέπει να γίνει σε έναν χώρο: πρώτα ένας τίτλος, μετά τα βήματά της και η ημέρα της.</target>
+            </trans-unit>
+            <trans-unit id="DyncFgU">
+                <source>description.guided_project_pilot_credits</source>
+                <target>Ένα υπόλοιπο μονάδων παρακολουθεί τι απομένει σε μια επί πληρωμή υπηρεσία, στον πίνακα ελέγχου.</target>
+            </trans-unit>
+            <trans-unit id="cNjx5cn">
+                <source>description.guided_project_pilot_machine</source>
+                <target>Ένας υπολογιστής εκτελεί τις ενέργειες που ορίζουν τα βήματα των καρτών, για τους χώρους που εξυπηρετεί.</target>
+            </trans-unit>
+            <trans-unit id="CwWFkkf">
+                <source>description.guided_project_pilot_number</source>
+                <target>Ο αριθμός μιας κάρτας ή ενός εγγράφου αναφοράς το υποδεικνύει σε έναν πράκτορα AI, που το διαβάζει με αυτόν τον αριθμό.</target>
+            </trans-unit>
+            <trans-unit id="p5i8ubY">
+                <source>description.guided_project_pilot_run</source>
+                <target>Ένα βήμα που ορίζει ενέργεια εκτελείται σε έναν υπολογιστή, στον οποίο ανατίθενται μετά τα σχόλια.</target>
+            </trans-unit>
+            <trans-unit id="cO..VFR">
+                <source>description.guided_project_pilot_search</source>
+                <target>Η αναζήτηση του πίνακα ελέγχου ή ενός χώρου βρίσκει μια κάρτα από τις λέξεις ή τον αριθμό της, ακόμη κι αν έχει ολοκληρωθεί. Ο Donovan απαντά σε μια ερώτηση με βάση τις κάρτες και τους φακέλους που βλέπετε.</target>
+            </trans-unit>
+            <trans-unit id="r_OFpZK">
+                <source>description.guided_project_pilot_search_cards</source>
+                <target>Η αναζήτηση του πίνακα ελέγχου ή ενός χώρου βρίσκει μια κάρτα από τις λέξεις ή τον αριθμό της, ακόμη κι αν έχει ολοκληρωθεί.</target>
+            </trans-unit>
+            <trans-unit id="SzPLCOQ">
+                <source>description.guided_project_pilot_space</source>
+                <target>Ένας χώρος συγκεντρώνει τις κάρτες ενός έργου, κοινές για όλα τα μέλη του.</target>
+            </trans-unit>
+            <trans-unit id="oh5KOzI">
+                <source>description.guided_project_pilot_steps</source>
+                <target>Τα βήματα σημειώνονται ως ολοκληρωμένα το ένα μετά το άλλο, και τα σχόλια γράφονται μετά από αυτά.</target>
+            </trans-unit>
+            <trans-unit id="h3w1C7_">
+                <source>description.guided_project_pilot_template</source>
+                <target>Ένα πρότυπο πλάνου δίνει με μία κίνηση τα βήματά του σε μια κάρτα, στους χώρους που το προσφέρουν.</target>
+            </trans-unit>
+            <trans-unit id="VVwBJhz">
+                <source>description.guided_step_pilot_agent_card</source>
+                <target>Τα βήματά της λένε τι πρέπει να γίνει, και μερικά ορίζουν μια ενέργεια για έναν υπολογιστή.</target>
+            </trans-unit>
+            <trans-unit id="L9cw6vK">
+                <source>description.guided_step_pilot_agent_feedback</source>
+                <target>Ό,τι του λείπει το ζητά στην κάρτα: απαντήστε εκεί και μετά αναθέστε την απάντηση στον υπολογιστή.</target>
+            </trans-unit>
+            <trans-unit id="V9u0XmA">
+                <source>description.guided_step_pilot_agent_open</source>
+                <target>Χώροι, κάρτες και τα βήματά τους, κοινά για τους ανθρώπους και τους πράκτορες AI.</target>
+            </trans-unit>
+            <trans-unit id="E7Sed7G">
+                <source>description.guided_step_pilot_agent_run</source>
+                <target>Ο runner ενός υπολογιστή που εξυπηρετεί τον χώρο ξεκινά εκεί τον πράκτορα AI.</target>
+            </trans-unit>
+            <trans-unit id="_Yo8MfV">
+                <source>description.guided_step_pilot_agent_space</source>
+                <target>Ο χώρος του έργου, στην αριστερή στήλη.</target>
+            </trans-unit>
+            <trans-unit id="G9tvpkI">
+                <source>description.guided_step_pilot_agent_watch</source>
+                <target>Σημειώνει κάθε βήμα που ολοκληρώνει και γράφει σε σχόλιο τι έκανε. Αν χρειάζεται μια απόφαση, ένα αρχείο ή ένα περιεχόμενο, η κάρτα περνά στο «Προς συμπλήρωση», με την ανάγκη γραμμένη κάτω από το βήμα.</target>
+            </trans-unit>
+            <trans-unit id="8JQiTTn">
+                <source>description.guided_step_pilot_card_close</source>
+                <target>Το σημάδι ελέγχου τη δηλώνει ολοκληρωμένη, ο σταυρός την εγκαταλείπει χωρίς να τη διαγράψει. Και στις δύο περιπτώσεις πηγαίνει κάτω από τις ανοιχτές κάρτες, όπου το βέλος της την επαναφέρει στις εκκρεμείς.</target>
+            </trans-unit>
+            <trans-unit id="zdD6ooE">
+                <source>description.guided_step_pilot_card_move</source>
+                <target>Αφού ανοίξει, το «Άλλος χώρος» τη μετακινεί σε άλλον χώρο, χρήσιμο σε ένα τηλέφωνο που δεν δείχνει τη στήλη των χώρων.</target>
+            </trans-unit>
+            <trans-unit id="LDz0SQV">
+                <source>description.guided_step_pilot_card_new</source>
+                <target>Το + μιας καρτέλας προσθέτει μια κάρτα σε αυτή τη συλλογή.</target>
+            </trans-unit>
+            <trans-unit id="A03AyHZ">
+                <source>description.guided_step_pilot_card_note</source>
+                <target>Κάτω από τον τίτλο της, μια προαιρετική περιγραφή σε markdown, που εμφανίζεται κάτω από τον τίτλο της κάρτας.</target>
+            </trans-unit>
+            <trans-unit id="z5wlNJ.">
+                <source>description.guided_step_pilot_card_open</source>
+                <target>Ο πίνακας ελέγχου: οι καθυστερημένες κάρτες και μετά οι επόμενες ημέρες.</target>
+            </trans-unit>
+            <trans-unit id="6nVVwTf">
+                <source>description.guided_step_pilot_card_space</source>
+                <target>Κάντε κλικ στον χώρο όπου ανήκει η κάρτα, στην αριστερή στήλη.</target>
+            </trans-unit>
+            <trans-unit id="J.F6Dq_">
+                <source>description.guided_step_pilot_card_title</source>
+                <target>Πρώτα ο τίτλος της, σε μία γραμμή. Το Enter προσθέτει αμέσως την κάρτα, και πριν από αυτό μπορείτε να γράψετε από κάτω μια περιγραφή.</target>
+            </trans-unit>
+            <trans-unit id="sGtWI89">
+                <source>description.guided_step_pilot_credits_api_key</source>
+                <target>Το κλειδί του λογαριασμού σας σε αυτή την υπηρεσία, που φυλάσσεται κρυπτογραφημένο και δεν εμφανίζεται ποτέ ξανά. Αν μείνει κενό, ισχύει το αποθηκευμένο. Το Expo ζητά και το όνομα του λογαριασμού.</target>
+            </trans-unit>
+            <trans-unit id="G20BlDr">
+                <source>description.guided_step_pilot_credits_dashboard</source>
+                <target>Το όνομα Pilot, πάνω αριστερά, σας επαναφέρει εκεί.</target>
+            </trans-unit>
+            <trans-unit id="lGuPaul">
+                <source>description.guided_step_pilot_credits_done</source>
+                <target>Το υπόλοιπο μονάδων προστίθεται στην αρχή του πίνακα ελέγχου.</target>
+            </trans-unit>
+            <trans-unit id="N85NjXI">
+                <source>description.guided_step_pilot_credits_key</source>
+                <target>Πεζά γράμματα, ψηφία και παύλες. Είναι το κλειδί που αναφέρει το κόστος ενός βήματος.</target>
+            </trans-unit>
+            <trans-unit id="UmjuWy0">
+                <source>description.guided_step_pilot_credits_label</source>
+                <target>Το όνομα που δείχνει ο πίνακας ελέγχου: «Φιλοξενία».</target>
+            </trans-unit>
+            <trans-unit id="6ccgsB6">
+                <source>description.guided_step_pilot_credits_open</source>
+                <target>Στις ρυθμίσεις, τα υπόλοιπα μονάδων.</target>
+            </trans-unit>
+            <trans-unit id="co8a7N_">
+                <source>description.guided_step_pilot_credits_outlook</source>
+                <target>Το περίγραμμα ενός υπολοίπου γίνεται πορτοκαλί αφού περάσει ο μισός μήνας πριν από την ανανέωσή του, και κόκκινο την τελευταία εβδομάδα αν απομένουν μονάδες. Από κάτω, οι μεταγενέστερες κάρτες που θα μπορούσαν να τις ξοδέψουν, με όσα πρέπει να γίνουν πριν.</target>
+            </trans-unit>
+            <trans-unit id="ISH1E0_">
+                <source>description.guided_step_pilot_credits_provider</source>
+                <target>Μια συνδεδεμένη υπηρεσία δίνει το υπόλοιπό της μέσω του API της, με το κλειδί του λογαριασμού σας. Αν μείνει κενό, το υπόλοιπο πληκτρολογείται με το χέρι.</target>
+            </trans-unit>
+            <trans-unit id="lrsQc8u">
+                <source>description.guided_step_pilot_credits_refresh</source>
+                <target>Διαβάζει ξανά αμέσως τις συνδεδεμένες υπηρεσίες. Όσα υπόλοιπα γράφτηκαν με το χέρι διορθώνονται στο πλαίσιό τους.</target>
+            </trans-unit>
+            <trans-unit id="mcIQbDd">
+                <source>description.guided_step_pilot_credits_remaining</source>
+                <target>Ό,τι απομένει. Μια συνδεδεμένη υπηρεσία το αντικαθιστά σε κάθε ανάγνωση.</target>
+            </trans-unit>
+            <trans-unit id="DE9JdQx">
+                <source>description.guided_step_pilot_machine_done</source>
+                <target>Το διακριτικό του εμφανίζεται μία μόνο φορά: γράψτε το στο secrets.yaml, στον φάκελο Pilot του υπολογιστή.</target>
+            </trans-unit>
+            <trans-unit id="pdfYjbv">
+                <source>description.guided_step_pilot_machine_name</source>
+                <target>Ο υπολογιστής ή ο διακομιστής όπου εκτελείται: «workstation-1».</target>
+            </trans-unit>
+            <trans-unit id="BO4vLYX">
+                <source>description.guided_step_pilot_machine_open</source>
+                <target>Στις ρυθμίσεις, οι υπολογιστές.</target>
+            </trans-unit>
+            <trans-unit id="Mg.voMB">
+                <source>description.guided_step_pilot_machine_parallel</source>
+                <target>Πόσες εκτελέσεις αναλαμβάνει ταυτόχρονα, 1 από προεπιλογή.</target>
+            </trans-unit>
+            <trans-unit id="zmGlAvo">
+                <source>description.guided_step_pilot_machine_projects</source>
+                <target>Αναλαμβάνει μόνο τις κάρτες των χώρων που είναι επιλεγμένοι εδώ.</target>
+            </trans-unit>
+            <trans-unit id="Rd__R08">
+                <source>description.guided_step_pilot_number_archive</source>
+                <target>Ένα έγγραφο αναφοράς που δεν χρειάζεται πια αρχειοθετείται από τη σελίδα του: φεύγει από τα πλακίδια του χώρου και συμπτύσσεται κάτω από τα «Αρχειοθετημένα». Οι κάρτες που το αναφέρουν το διατηρούν και ένας πράκτορας AI εξακολουθεί να το διαβάζει με τον αριθμό του.</target>
+            </trans-unit>
+            <trans-unit id="suU7fru">
+                <source>description.guided_step_pilot_number_card</source>
+                <target>Το πλακίδιό της δείχνει τον αριθμό της. Με ένα κλικ, η κάρτα ανοίγει πάνω από τη σελίδα.</target>
+            </trans-unit>
+            <trans-unit id="uMRevR5">
+                <source>description.guided_step_pilot_number_collection</source>
+                <target>Στη σελίδα του, επιλέξτε μία ή περισσότερες συλλογές: το πλακίδιό του εμφανίζεται στην καρτέλα καθεμιάς, κάτω από τις κάρτες. Χωρίς συλλογή, μένει στο κάτω μέρος της σελίδας του χώρου.</target>
+            </trans-unit>
+            <trans-unit id="06e0IzC">
+                <source>description.guided_step_pilot_number_line</source>
+                <target>Κάθε βήμα και κάθε σχόλιο έχει τον αριθμό του αριστερά από το πλαίσιό του και τον διατηρεί όπου κι αν μετακινηθεί. Με ένα κλικ αντιγράφεται, μαζί με τον αριθμό της κάρτας.</target>
+            </trans-unit>
+            <trans-unit id="Gu7fqUb">
+                <source>description.guided_step_pilot_number_next</source>
+                <target>Με τα βέλη στο πάνω μέρος της κάρτας, τα πλήκτρα ← → ή σύροντας το δάχτυλο, περνάτε στη διπλανή κάρτα της σελίδας χωρίς να κλείσετε την τρέχουσα.</target>
+            </trans-unit>
+            <trans-unit id="vqCn_pw">
+                <source>description.guided_step_pilot_number_number</source>
+                <target>Με ένα κλικ στον αριθμό, πάνω από τον τίτλο, τον αντιγράφετε, έτοιμο για επικόλληση σε έναν πράκτορα AI.</target>
+            </trans-unit>
+            <trans-unit id="QecVcCh">
+                <source>description.guided_step_pilot_number_open</source>
+                <target>Ο πίνακας ελέγχου: οι καθυστερημένες κάρτες και μετά οι επόμενες ημέρες.</target>
+            </trans-unit>
+            <trans-unit id="jkelm0i">
+                <source>description.guided_step_pilot_number_reference</source>
+                <target>Και ένα έγγραφο αναφοράς έχει τον αριθμό του, από την ίδια αρίθμηση με τις κάρτες, στο πλακίδιό του και στο πάνω μέρος της σελίδας του, όπου αντιγράφεται με ένα κλικ. Ένας πράκτορας AI το διαβάζει με αυτόν τον αριθμό όπως και με το slug του.</target>
+            </trans-unit>
+            <trans-unit id="R2_PFTN">
+                <source>description.guided_step_pilot_number_space</source>
+                <target>Κάντε κλικ στον χώρο της κάρτας, στην αριστερή στήλη.</target>
+            </trans-unit>
+            <trans-unit id="sbnSf8Z">
+                <source>description.guided_step_pilot_run_action</source>
+                <target>Κάντε κλικ στο κείμενο ενός βήματος: η γραμμή του ορίζει την ενέργεια υπολογιστή και τις παραμέτρους της, με τη μορφή όνομα=τιμή; όνομα=τιμή. Σε κάρτα που προέρχεται από πρότυπο, ένα βήμα του προτύπου αλλάζει στο πρότυπο και εδώ μόνο σημειώνεται ως ολοκληρωμένο.</target>
+            </trans-unit>
+            <trans-unit id="TdWIM_A">
+                <source>description.guided_step_pilot_run_card</source>
+                <target>Μια κάρτα με ένα βήμα που ορίζει ενέργεια υπολογιστή.</target>
+            </trans-unit>
+            <trans-unit id="4ls75K7">
+                <source>description.guided_step_pilot_run_feedback</source>
+                <target>Μετά την εκτέλεση, τα ανοιχτά σχόλια επιστρέφουν στον υπολογιστή, όλα ή μόνο όσα έχουν την ίδια προέλευση, με την ίδια ή με άλλη ενέργεια, και αυτός σημειώνει όσα διεκπεραίωσε. Το μήνυμα ενός επισκέπτη πρέπει πρώτα να γίνει αποδεκτό.</target>
+            </trans-unit>
+            <trans-unit id="c67Awuv">
+                <source>description.guided_step_pilot_run_finished</source>
+                <target>Μόλις τελειώσει, το βήμα περνά στα βήματα που ολοκληρώθηκαν τις τελευταίες ημέρες, συμπτυγμένα κάτω από τις εκτελέσεις σε εξέλιξη, στον πίνακα ελέγχου και στη σελίδα του χώρου του.</target>
+            </trans-unit>
+            <trans-unit id="L1DCfzO">
+                <source>description.guided_step_pilot_run_open</source>
+                <target>Ο πίνακας ελέγχου: πρώτα οι εκτελέσεις σε εξέλιξη.</target>
+            </trans-unit>
+            <trans-unit id="N5bCdjQ">
+                <source>description.guided_step_pilot_run_run</source>
+                <target>Το κουμπί ▶ φέρει το όνομα της ενέργειας και περιμένει να ολοκληρωθούν τα βήματα από τα οποία εξαρτάται. Όταν μπει στην ουρά, η εκτέλεσή του μετακινείται με σύρσιμο πιο πάνω ή πιο κάτω στη λίστα «Σε εξέλιξη». Ένα αποτέλεσμα που απέτυχε ή εκκρεμεί σβήνεται με τον σταυρό δίπλα στην ετικέτα του, και το βήμα μένει προς εκτέλεση.</target>
+            </trans-unit>
+            <trans-unit id="h1b53wk">
+                <source>description.guided_step_pilot_run_space</source>
+                <target>Κάντε κλικ στον χώρο της κάρτας, στην αριστερή στήλη.</target>
+            </trans-unit>
+            <trans-unit id="XM7OH2q">
+                <source>description.guided_step_pilot_search_ask</source>
+                <target>Το κουμπί Donovan στο πάνω μέρος της στήλης, ή Ctrl+K σε κάθε σελίδα, ανοίγει το πλαίσιό του στα δεξιά: απαντά με λίγες προτάσεις, με βάση τις κάρτες και τους φακέλους που βλέπετε, μαζί με τους συνδέσμους τους.</target>
+            </trans-unit>
+            <trans-unit id="XHbWEA5">
+                <source>description.guided_step_pilot_search_open</source>
+                <target>Ο πίνακας ελέγχου έχει την αναζήτηση στο πάνω μέρος της σελίδας, όπως και κάθε χώρος.</target>
+            </trans-unit>
+            <trans-unit id="DgZLF4D">
+                <source>description.guided_step_pilot_search_words</source>
+                <target>Λίγες λέξεις ή ο αριθμός μιας κάρτας: οι κάρτες που βρέθηκαν, ακόμη και οι ολοκληρωμένες, εμφανίζονται από κάτω καθώς πληκτρολογείτε.</target>
+            </trans-unit>
+            <trans-unit id="oP7XhMF">
+                <source>description.guided_step_pilot_space_color</source>
+                <target>Οι κάρτες του παίρνουν την απόχρωσή του, ώστε κάθε χώρος να ξεχωρίζει με μια ματιά.</target>
+            </trans-unit>
+            <trans-unit id="iRbF2W8">
+                <source>description.guided_step_pilot_space_done</source>
+                <target>Εμφανίζεται στη στήλη των χώρων, έτοιμος για τις πρώτες του κάρτες και τα μέλη του.</target>
+            </trans-unit>
+            <trans-unit id="MpXvr8p">
+                <source>description.guided_step_pilot_space_name</source>
+                <target>Το όνομα που εμφανίζεται στη στήλη των χώρων: «Κατάλογος».</target>
+            </trans-unit>
+            <trans-unit id="wEhQKhE">
+                <source>description.guided_step_pilot_space_open</source>
+                <target>Η φόρμα από όπου ξεκινά ένας νέος χώρος. Ανοίγει με το + δίπλα στους χώρους.</target>
+            </trans-unit>
+            <trans-unit id="wHq9086">
+                <source>description.guided_step_pilot_space_slug</source>
+                <target>Η τελευταία λέξη της διεύθυνσης του χώρου, με πεζά λατινικά γράμματα, ψηφία και παύλες: «catalog».</target>
+            </trans-unit>
+            <trans-unit id="OVIWmy1">
+                <source>description.guided_step_pilot_steps_card</source>
+                <target>Με ένα κλικ στο πλακίδιό της, ανοίγει πάνω από τη σελίδα.</target>
+            </trans-unit>
+            <trans-unit id="KzUXmuv">
+                <source>description.guided_step_pilot_steps_due</source>
+                <target>Το ημερολόγιο ενός βήματος του ορίζει μια ημέρα: εκείνη την ημέρα η κάρτα ανεβαίνει στον πίνακα ελέγχου, χωρίς να έχει η ίδια ημερομηνία.</target>
+            </trans-unit>
+            <trans-unit id="PGIQxDL">
+                <source>description.guided_step_pilot_steps_edit</source>
+                <target>Με διπλό κλικ σε ένα βήμα αλλάζετε το κείμενο, την ομάδα και την ενέργεια υπολογιστή του. Με παρατεταμένο πάτημα του δαχτύλου το αντιγράφετε και, αν σύρετε το δάχτυλο, το μετακινείτε ανάμεσα στα βήματα, ακόμη και σε άλλη ομάδα, στην οποία τότε εντάσσεται.</target>
+            </trans-unit>
+            <trans-unit id="rlwMvLX">
+                <source>description.guided_step_pilot_steps_feedback</source>
+                <target>Μια διόρθωση ή μια ιδέα μετά τα βήματα, με έως τρία στιγμιότυπα οθόνης επικολλημένα στο πεδίο, αν χρειάζεται. Όσα είναι ήδη ολοκληρωμένα στην αρχή συμπτύσσονται κάτω από έναν μόνο τίτλο.</target>
+            </trans-unit>
+            <trans-unit id="0QvzaYX">
+                <source>description.guided_step_pilot_steps_fold</source>
+                <target>Όταν τα βήματα σχηματίζουν πολλές ομάδες, ένα κλικ συμπτύσσει όσες έχουν ολοκληρωθεί πλήρως και αφήνει ανοιχτές όσες απομένουν, ενώ ένα δεύτερο τις αναπτύσσει όλες.</target>
+            </trans-unit>
+            <trans-unit id="1R_YjfF">
+                <source>description.guided_step_pilot_steps_group</source>
+                <target>Δίπλα στο όνομα μιας ομάδας, ένα εικονίδιο τη διαλύει κρατώντας τα βήματά της, ενώ ο κάδος τη διαγράφει μαζί με τα βήματά της, μετά από επιβεβαίωση.</target>
+            </trans-unit>
+            <trans-unit id="kXHyi5f">
+                <source>description.guided_step_pilot_steps_open</source>
+                <target>Ο πίνακας ελέγχου: οι καθυστερημένες κάρτες και μετά οι επόμενες ημέρες.</target>
+            </trans-unit>
+            <trans-unit id="wK67Y4v">
+                <source>description.guided_step_pilot_steps_relaunch</source>
+                <target>Στη σελίδα μιας κάρτας που χρησιμοποιείται ξανά και ξανά, μόλις ολοκληρωθεί ένα βήμα: αυτό το κουμπί επαναφέρει τα βήματα ως μη ολοκληρωμένα, ξαναπαίρνει εκείνα του προτύπου, κρατά τα σχόλια και μεταθέτει την ημερομηνία στον επόμενο μήνα.</target>
+            </trans-unit>
+            <trans-unit id="ARWAGGA">
+                <source>description.guided_step_pilot_steps_space</source>
+                <target>Κάντε κλικ στον χώρο της κάρτας, στην αριστερή στήλη.</target>
+            </trans-unit>
+            <trans-unit id="_D0Y6Dk">
+                <source>description.guided_step_pilot_steps_step</source>
+                <target>Μία γραμμή ανά βήμα, σε ομάδα της κάρτας ή σε νέα ομάδα με το διπλανό πεδίο «Ομάδα», με έως τρία στιγμιότυπα οθόνης που επισυνάπτονται με το κουμπί εικόνας ή επικολλώνται στο πεδίο. Κάνοντας κλικ στο κείμενό του, ένα βήμα μπορεί να ορίσει μια ενέργεια υπολογιστή, που ξεκινά με το κουμπί του, και τις τιμές που αυτή ζητά. Καμία ενέργεια δεν ξεκινά από αλλού. Σε κάρτα που ακολουθεί πρότυπο, τα βήματα προέρχονται από το πρότυπο.</target>
+            </trans-unit>
+            <trans-unit id="ko9pEDa">
+                <source>description.guided_step_pilot_steps_tostep</source>
+                <target>Ένα σχόλιο που σύρετε από τη λαβή του, ή με παρατεταμένο πάτημα του δαχτύλου, αλλάζει θέση ανάμεσα στα άλλα. Αν το αφήσετε πάνω στα βήματα, γίνεται το τελευταίο από αυτά και κρατά τα στιγμιότυπά του.</target>
+            </trans-unit>
+            <trans-unit id="IIwzwob">
+                <source>description.guided_step_pilot_template_done</source>
+                <target>Οι επιλεγμένοι χώροι το προτείνουν αμέσως μετά την αποθήκευση.</target>
+            </trans-unit>
+            <trans-unit id="XA3m7pk">
+                <source>description.guided_step_pilot_template_name</source>
+                <target>Το όνομα που δείχνει η σελίδα των χώρων: «Δημοσίευση στο διαδίκτυο».</target>
+            </trans-unit>
+            <trans-unit id="rxxfXr_">
+                <source>description.guided_step_pilot_template_open</source>
+                <target>Ανάμεσα στις ρυθμίσεις, τα πρότυπα πλάνου.</target>
+            </trans-unit>
+            <trans-unit id="eBCo4zE">
+                <source>description.guided_step_pilot_template_projects</source>
+                <target>Η σελίδα των επιλεγμένων χώρων προτείνει αυτό το πρότυπο.</target>
+            </trans-unit>
+            <trans-unit id="VGb7YMw">
+                <source>description.guided_step_pilot_template_steps</source>
+                <target>Μία γραμμή ανά βήμα, που αφαιρείται ή μετακινείται επιτόπου. Ένα βήμα που ξοδεύει μονάδες φέρει το κόστος του, το οποίο περνά στις κάρτες.</target>
+            </trans-unit>
+            <trans-unit id="PJqu.Nl">
+                <source>flash.credit_unread</source>
+                <target>Δεν ήταν δυνατή η ανάγνωση του υπολοίπου: ελέγξτε το κλειδί API και τον λογαριασμό. Η αιτία βρίσκεται στο αρχείο καταγραφής.</target>
+            </trans-unit>
+            <trans-unit id="gwAgrca">
+                <source>flash.credits_refreshed</source>
+                <target>Τα υπόλοιπα μονάδων ενημερώθηκαν.</target>
+            </trans-unit>
+            <trans-unit id="Eah7mrY">
+                <source>flash.machine_created</source>
+                <target>Ο υπολογιστής προστέθηκε. Το διακριτικό του, που εμφανίζεται μόνο αυτή τη φορά: %token%</target>
+            </trans-unit>
+            <trans-unit id="r90BtJm">
+                <source>flow.checklist_full</source>
+                <target>Το ανώτατο όριο βημάτων και σχολίων ανά κάρτα είναι %max%.</target>
+            </trans-unit>
+            <trans-unit id="pO0Jasn">
+                <source>flow.feedback_images_full</source>
+                <target>Το ανώτατο όριο στιγμιοτύπων ανά βήμα ή σχόλιο είναι %max%.</target>
+            </trans-unit>
+            <trans-unit id="fTDLbj6">
+                <source>flow.feedback_none</source>
+                <target>Κανένα ανοιχτό σχόλιο για ανάθεση στον υπολογιστή.</target>
+            </trans-unit>
+            <trans-unit id="4OwrGBl">
+                <source>flow.feedback_unaccepted</source>
+                <target>Αποδεχτείτε πρώτα αυτό το μήνυμα επισκέπτη: μόνο μετά μπορεί να γίνει βήμα.</target>
+            </trans-unit>
+            <trans-unit id="Kkrj897">
+                <source>flow.file_refused</source>
+                <target>Το αρχείο απορρίφθηκε.</target>
+            </trans-unit>
+            <trans-unit id=".jWR1dM">
+                <source>flow.group_running</source>
+                <target>Ένα βήμα αυτής της ομάδας εκτελείται σε υπολογιστή: διακόψτε το πρώτα.</target>
+            </trans-unit>
+            <trans-unit id="nU4eMAs">
+                <source>flow.not_held</source>
+                <target>Ο υπολογιστής αυτός δεν έχει πλέον αναλάβει αυτή την ενέργεια.</target>
+            </trans-unit>
+            <trans-unit id="xUcdrDB">
+                <source>flow.not_now</source>
+                <target>Η κίνηση αυτή δεν ισχύει για αυτή την κάρτα αυτή τη στιγμή.</target>
+            </trans-unit>
+            <trans-unit id="XHUHvDO">
+                <source>flow.not_offered</source>
+                <target>Η ενέργεια αυτή δεν προτείνεται στον χώρο αυτής της κάρτας.</target>
+            </trans-unit>
+            <trans-unit id="twd7VSI">
+                <source>flow.template_steps</source>
+                <target>Τα βήματα αυτής της κάρτας προέρχονται από το πρότυπό της: προσθέστε τα στο πρότυπο.</target>
+            </trans-unit>
+            <trans-unit id="Kf88JWX">
+                <source>flow.unknown_status</source>
+                <target>Άγνωστη κατάσταση λήξης.</target>
+            </trans-unit>
+            <trans-unit id="RrCJ_J6">
+                <source>label.abandon</source>
+                <target>Εγκατάλειψη χωρίς διαγραφή</target>
+            </trans-unit>
+            <trans-unit id="96NzN4A">
+                <source>label.abandoned_cards</source>
+                <target>Εγκαταλειμμένες (%count%)</target>
+            </trans-unit>
+            <trans-unit id="di5qwlX">
+                <source>label.abandoned_failed</source>
+                <target>Δεν ήταν δυνατή η φόρτωση των εγκαταλειμμένων καρτών: κλείστε και ανοίξτε ξανά για νέα προσπάθεια.</target>
+            </trans-unit>
+            <trans-unit id="5ZMPsA1">
+                <source>label.action</source>
+                <target>Ενέργεια</target>
+            </trans-unit>
+            <trans-unit id="niB3CEw">
+                <source>label.action_key</source>
+                <target>Κλειδί</target>
+            </trans-unit>
+            <trans-unit id="9AC8jW0">
+                <source>label.action_label</source>
+                <target>Ετικέτα</target>
+            </trans-unit>
+            <trans-unit id="YDD2CRE">
+                <source>label.action_params</source>
+                <target>Παράμετροι</target>
+            </trans-unit>
+            <trans-unit id="n7uNUhj">
+                <source>label.actions</source>
+                <target>Ενέργειες</target>
+            </trans-unit>
+            <trans-unit id="I2bUVfT">
+                <source>label.ai_share</source>
+                <target>Κοινοποίηση στην AI: αντιγράφει το βήμα και την κάρτα του</target>
+            </trans-unit>
+            <trans-unit id="2CZvXot">
+                <source>label.ai_task</source>
+                <target>Ακολουθεί μια κάρτα από το Pilot μου, σε markdown. Αυτό που σου αναθέτω: «%step%». Ας το συζητήσουμε πριν από την υλοποίηση.</target>
+            </trans-unit>
+            <trans-unit id="JHlt3eL">
+                <source>label.ask</source>
+                <target>Ερώτηση προς: %name%</target>
+            </trans-unit>
+            <trans-unit id="zOnttFU">
+                <source>label.ask_clear</source>
+                <target>Εκκαθάριση</target>
+            </trans-unit>
+            <trans-unit id="AnLN17t">
+                <source>label.ask_failed</source>
+                <target>Δεν υπήρξε απάντηση (%name%). Δοκιμάστε ξανά αργότερα.</target>
+            </trans-unit>
+            <trans-unit id="xcRTUGq">
+                <source>label.ask_not_found</source>
+                <target>Καμία κάρτα και κανένας φάκελος δεν φαίνεται να το αναφέρει.</target>
+            </trans-unit>
+            <trans-unit id="JTLxFmv">
+                <source>label.ask_pending</source>
+                <target>%name%: ανάγνωση των καρτών…</target>
+            </trans-unit>
+            <trans-unit id="sVCvBIf">
+                <source>label.ask_placeholder</source>
+                <target>Η ερώτησή σας, για παράδειγμα: τι αποφασίστηκε για τα αντίγραφα ασφαλείας;</target>
+            </trans-unit>
+            <trans-unit id="_gtUSxr">
+                <source>label.ask_send</source>
+                <target>Υποβολή</target>
+            </trans-unit>
+            <trans-unit id="owG9XLV">
+                <source>label.assignee_add</source>
+                <target>Ανάθεση σε…</target>
+            </trans-unit>
+            <trans-unit id="g7a95LM">
+                <source>label.assignee_remove</source>
+                <target>Ανάκληση ανάθεσης</target>
+            </trans-unit>
+            <trans-unit id="qYmYP6E">
+                <source>label.assignees</source>
+                <target>Ανατέθηκε σε</target>
+            </trans-unit>
+            <trans-unit id="57xRhuS">
+                <source>label.back_office</source>
+                <target>Περιβάλλον διαχείρισης</target>
+            </trans-unit>
+            <trans-unit id="CkGng16">
+                <source>label.card</source>
+                <target>Κάρτα</target>
+            </trans-unit>
+            <trans-unit id="DKY562D">
+                <source>label.card_add</source>
+                <target>Προσθήκη κάρτας</target>
+            </trans-unit>
+            <trans-unit id="NTxa_UW">
+                <source>label.card_collection</source>
+                <target>Συλλογή</target>
+            </trans-unit>
+            <trans-unit id="98VBR90">
+                <source>label.card_copy_suffix</source>
+                <target> (αντίγραφο)</target>
+            </trans-unit>
+            <trans-unit id="vLfhOWW">
+                <source>label.card_delete</source>
+                <target>Οριστική διαγραφή</target>
+            </trans-unit>
+            <trans-unit id="hFdwawk">
+                <source>label.card_doc</source>
+                <target>Έγγραφο αναφοράς</target>
+            </trans-unit>
+            <trans-unit id="e.l.EFj">
+                <source>label.card_doc_named</source>
+                <target>Έγγραφο αναφοράς: %title%</target>
+            </trans-unit>
+            <trans-unit id="DMWSP2p">
+                <source>label.card_doc_new</source>
+                <target>Ή νέο έγγραφο αναφοράς</target>
+            </trans-unit>
+            <trans-unit id="RnONm4c">
+                <source>label.card_doc_none</source>
+                <target>Κανένα</target>
+            </trans-unit>
+            <trans-unit id="eheeGW.">
+                <source>label.card_duplicate</source>
+                <target>Δημιουργία αντιγράφου της κάρτας</target>
+            </trans-unit>
+            <trans-unit id="lnR41eV">
+                <source>label.card_edit</source>
+                <target>Κάντε κλικ για επεξεργασία</target>
+            </trans-unit>
+            <trans-unit id="tFRp2eT">
+                <source>label.card_from_template</source>
+                <target>Από πρότυπο</target>
+            </trans-unit>
+            <trans-unit id="2XhdAom">
+                <source>label.card_image_download</source>
+                <target>Λήψη εικόνας</target>
+            </trans-unit>
+            <trans-unit id="Er0XSd4">
+                <source>label.card_image_refused</source>
+                <target>Η εικόνα απορρίφθηκε: PNG, JPEG, WebP ή GIF έως 10 MB</target>
+            </trans-unit>
+            <trans-unit id="n.lwuTA">
+                <source>label.card_image_remove</source>
+                <target>Αφαίρεση εικόνας</target>
+            </trans-unit>
+            <trans-unit id="Sxn09dr">
+                <source>label.card_image_send</source>
+                <target>Αποστολή εικόνας</target>
+            </trans-unit>
+            <trans-unit id="rrSViRK">
+                <source>label.card_kept_open</source>
+                <target>Όλα έτοιμα</target>
+            </trans-unit>
+            <trans-unit id="6x0Kr65">
+                <source>label.card_link_none</source>
+                <target>κανένας</target>
+            </trans-unit>
+            <trans-unit id="G4SxRNZ">
+                <source>label.card_move</source>
+                <target>Σύρετε εδώ μια κάρτα για να τη μετακινήσετε σε αυτόν τον χώρο</target>
+            </trans-unit>
+            <trans-unit id="dQc5Dgv">
+                <source>label.card_move_plan</source>
+                <target>Μια κάρτα πλάνου μένει στον χώρο του πλάνου της.</target>
+            </trans-unit>
+            <trans-unit id="khFgztr">
+                <source>label.card_move_space</source>
+                <target>Άλλος χώρος</target>
+            </trans-unit>
+            <trans-unit id="tHxpxtn">
+                <source>label.card_new</source>
+                <target>Νέα κάρτα</target>
+            </trans-unit>
+            <trans-unit id="i7Lm51k">
+                <source>label.card_next</source>
+                <target>Επόμενη κάρτα</target>
+            </trans-unit>
+            <trans-unit id="k5QpgJF">
+                <source>label.card_no_collection</source>
+                <target>Εκτός συλλογής</target>
+            </trans-unit>
+            <trans-unit id="xkhswWQ">
+                <source>label.card_note</source>
+                <target>Σημείωση</target>
+            </trans-unit>
+            <trans-unit id="GfsO0sW">
+                <source>label.card_number</source>
+                <target>Κάρτα αρ. %id%</target>
+            </trans-unit>
+            <trans-unit id="pVlD.Px">
+                <source>label.card_number_copy</source>
+                <target>Αντιγραφή του αριθμού της κάρτας</target>
+            </trans-unit>
+            <trans-unit id="p23QvIf">
+                <source>label.card_number_short</source>
+                <target>αρ. %id%</target>
+            </trans-unit>
+            <trans-unit id="_6mVmAQ">
+                <source>label.card_open_failed</source>
+                <target>Δεν ήταν δυνατό το άνοιγμα της κάρτας. Δοκιμάστε ξανά.</target>
+            </trans-unit>
+            <trans-unit id="mRnVWm0">
+                <source>label.card_previous</source>
+                <target>Προηγούμενη κάρτα</target>
+            </trans-unit>
+            <trans-unit id="sAUBZPH">
+                <source>label.card_relaunch</source>
+                <target>Επανεκκίνηση της κάρτας για νέο γύρο</target>
+            </trans-unit>
+            <trans-unit id="vaqVCcB">
+                <source>label.card_result</source>
+                <target>Αποτέλεσμα</target>
+            </trans-unit>
+            <trans-unit id="p5RuA6w">
+                <source>label.card_save</source>
+                <target>Αποθήκευση</target>
+            </trans-unit>
+            <trans-unit id="maqr1hn">
+                <source>label.card_source</source>
+                <target>Πηγή</target>
+            </trans-unit>
+            <trans-unit id="C5rhOEU">
+                <source>label.card_template</source>
+                <target>Πρότυπο: %name%</target>
+            </trans-unit>
+            <trans-unit id="iQQCggk">
+                <source>label.card_title</source>
+                <target>Τίτλος</target>
+            </trans-unit>
+            <trans-unit id="F0j36T8">
+                <source>label.card_waiting_on</source>
+                <target>Σε αναμονή από</target>
+            </trans-unit>
+            <trans-unit id="gTzWFQi">
+                <source>label.cards</source>
+                <target>Κάρτες</target>
+            </trans-unit>
+            <trans-unit id="fGzpfhk">
+                <source>label.cards_empty</source>
+                <target>Καμία ανοιχτή κάρτα.</target>
+            </trans-unit>
+            <trans-unit id="tLi5IjH">
+                <source>label.cards_other</source>
+                <target>Άλλες κάρτες</target>
+            </trans-unit>
+            <trans-unit id="CzzpYWY">
+                <source>label.close</source>
+                <target>Κλείσιμο</target>
+            </trans-unit>
+            <trans-unit id="NSQw_sk">
+                <source>label.collection_add</source>
+                <target>Προσθήκη συλλογής</target>
+            </trans-unit>
+            <trans-unit id="VAGMuKU">
+                <source>label.collection_delete</source>
+                <target>Διαγραφή συλλογής</target>
+            </trans-unit>
+            <trans-unit id="5zdo.WF">
+                <source>label.collection_edit</source>
+                <target>Ρύθμιση συλλογής</target>
+            </trans-unit>
+            <trans-unit id="nFdnL3O">
+                <source>label.collection_item</source>
+                <target>Λέξη για μία κάρτα</target>
+            </trans-unit>
+            <trans-unit id="2vnj0cT">
+                <source>label.collection_last</source>
+                <target>Η τελευταία συλλογή ενός χώρου που έχει κάρτες δεν διαγράφεται</target>
+            </trans-unit>
+            <trans-unit id="4MUXFHW">
+                <source>label.collection_name</source>
+                <target>Όνομα</target>
+            </trans-unit>
+            <trans-unit id="NpddxIf">
+                <source>label.collection_new</source>
+                <target>Νέα συλλογή</target>
+            </trans-unit>
+            <trans-unit id="WMcLcWS">
+                <source>label.collection_no_template</source>
+                <target>Κανένα πρότυπο</target>
+            </trans-unit>
+            <trans-unit id="buOuU07">
+                <source>label.collection_rename</source>
+                <target>Διπλό κλικ για μετονομασία, σύρσιμο για μετακίνηση</target>
+            </trans-unit>
+            <trans-unit id="S8E1ra0">
+                <source>label.collection_save</source>
+                <target>Αποθήκευση</target>
+            </trans-unit>
+            <trans-unit id="v42xtYM">
+                <source>label.collection_sheets</source>
+                <target>Κάρτες ως δελτία</target>
+            </trans-unit>
+            <trans-unit id="VOWzvE_">
+                <source>label.confirm_cancel</source>
+                <target>Ακύρωση</target>
+            </trans-unit>
+            <trans-unit id="6hLfgx2">
+                <source>label.confirm_delete</source>
+                <target>Διαγραφή</target>
+            </trans-unit>
+            <trans-unit id="DF8FNIH">
+                <source>label.confirm_title</source>
+                <target>Θέλετε σίγουρα να γίνει η διαγραφή;</target>
+            </trans-unit>
+            <trans-unit id="Deu35w3">
+                <source>label.credit</source>
+                <target>Υπόλοιπο μονάδων</target>
+            </trans-unit>
+            <trans-unit id="RUFtIep">
+                <source>label.credit_account</source>
+                <target>Λογαριασμός</target>
+            </trans-unit>
+            <trans-unit id="W6sEXrP">
+                <source>label.credit_api_key</source>
+                <target>Κλειδί API</target>
+            </trans-unit>
+            <trans-unit id="d0bfqTK">
+                <source>label.credit_by_hand</source>
+                <target>Χειροκίνητη καταχώριση</target>
+            </trans-unit>
+            <trans-unit id="TIK_l8.">
+                <source>label.credit_key</source>
+                <target>Κλειδί</target>
+            </trans-unit>
+            <trans-unit id="n4wGtiv">
+                <source>label.credit_label</source>
+                <target>Υπηρεσία</target>
+            </trans-unit>
+            <trans-unit id="qDNOXCO">
+                <source>label.credit_left</source>
+                <target>απομένουν %left%</target>
+            </trans-unit>
+            <trans-unit id="qXkHHzi">
+                <source>label.credit_monthly</source>
+                <target>Μηνιαίος προϋπολογισμός</target>
+            </trans-unit>
+            <trans-unit id="PuOgz_o">
+                <source>label.credit_note</source>
+                <target>Σημείωση</target>
+            </trans-unit>
+            <trans-unit id="uFY41LC">
+                <source>label.credit_provider</source>
+                <target>Υπηρεσία ανάγνωσης</target>
+            </trans-unit>
+            <trans-unit id="jb3aExt">
+                <source>label.credit_remaining</source>
+                <target>Υπόλοιπο</target>
+            </trans-unit>
+            <trans-unit id="WYxhn8j">
+                <source>label.credit_renews</source>
+                <target>Ανανέωση</target>
+            </trans-unit>
+            <trans-unit id="M8WJB8n">
+                <source>label.credit_renews_on</source>
+                <target>Ανανέωση στις %date%</target>
+            </trans-unit>
+            <trans-unit id="50KBNbF">
+                <source>label.credit_save</source>
+                <target>Αποθήκευση υπολοίπου</target>
+            </trans-unit>
+            <trans-unit id="DYbDizo">
+                <source>label.credit_total</source>
+                <target>Σύνολο</target>
+            </trans-unit>
+            <trans-unit id="wpPSoiI">
+                <source>label.credit_type_in</source>
+                <target>Υπόλοιπο</target>
+            </trans-unit>
+            <trans-unit id="BtktdRf">
+                <source>label.credit_unit</source>
+                <target>Μονάδα μέτρησης</target>
+            </trans-unit>
+            <trans-unit id="KJcEKeo">
+                <source>label.credit_updated</source>
+                <target>Ενημερώθηκε</target>
+            </trans-unit>
+            <trans-unit id="efSspGE">
+                <source>label.credits</source>
+                <target>Μονάδες</target>
+            </trans-unit>
+            <trans-unit id="Y8lj63W">
+                <source>label.credits_refresh</source>
+                <target>Ενημέρωση υπολοίπων</target>
+            </trans-unit>
+            <trans-unit id="JLzQxa3">
+                <source>label.demo_action_audio</source>
+                <target>Ηχογράφηση της φωνής</target>
+            </trans-unit>
+            <trans-unit id="N86zpT2">
+                <source>label.demo_action_export</source>
+                <target>Εξαγωγή των δελτίων</target>
+            </trans-unit>
+            <trans-unit id="csBlcAf">
+                <source>label.demo_action_files</source>
+                <target>Εξαγωγή των αρχείων</target>
+            </trans-unit>
+            <trans-unit id="DPleXq8">
+                <source>label.demo_action_layout</source>
+                <target>Σελιδοποίηση</target>
+            </trans-unit>
+            <trans-unit id="kgz9845">
+                <source>label.demo_action_publish</source>
+                <target>Δημοσίευση</target>
+            </trans-unit>
+            <trans-unit id="kUYOwKX">
+                <source>label.demo_action_report</source>
+                <target>Σύνταξη της έκθεσης</target>
+            </trans-unit>
+            <trans-unit id="f01lNDt">
+                <source>label.demo_action_shop</source>
+                <target>Διάθεση προς πώληση</target>
+            </trans-unit>
+            <trans-unit id="w8P9WZl">
+                <source>label.demo_card_contact</source>
+                <target>Δημοσίευση της φόρμας επικοινωνίας</target>
+            </trans-unit>
+            <trans-unit id="wgRNw9b">
+                <source>label.demo_card_domain</source>
+                <target>Ανανέωση του ονόματος τομέα</target>
+            </trans-unit>
+            <trans-unit id="6QJe9Np">
+                <source>label.demo_card_edition</source>
+                <target>Δημοσίευση του item-1 στα αγγλικά</target>
+            </trans-unit>
+            <trans-unit id="UZoRPYK">
+                <source>label.demo_card_export</source>
+                <target>Εξαγωγή του καταλόγου</target>
+            </trans-unit>
+            <trans-unit id="K.EPILm">
+                <source>label.demo_card_home</source>
+                <target>Συγγραφή της αρχικής σελίδας</target>
+            </trans-unit>
+            <trans-unit id="GWxgQ2q">
+                <source>label.demo_card_item_1</source>
+                <target>Συγγραφή του δελτίου item-1</target>
+            </trans-unit>
+            <trans-unit id="6aWWc0a">
+                <source>label.demo_card_item_2</source>
+                <target>Συγγραφή του δελτίου item-2</target>
+            </trans-unit>
+            <trans-unit id="HKTSbnB">
+                <source>label.demo_card_launch</source>
+                <target>Ανακοίνωση της έναρξης λειτουργίας</target>
+            </trans-unit>
+            <trans-unit id="w8PUE7X">
+                <source>label.demo_card_report</source>
+                <target>Εβδομαδιαία έκθεση</target>
+            </trans-unit>
+            <trans-unit id="CMVRo5C">
+                <source>label.demo_card_theme</source>
+                <target>Επιλογή των χρωμάτων του θέματος</target>
+            </trans-unit>
+            <trans-unit id="S_enGLm">
+                <source>label.demo_collection_items</source>
+                <target>Δελτία</target>
+            </trans-unit>
+            <trans-unit id="nAjtkV4">
+                <source>label.demo_collection_runs</source>
+                <target>Εκτελέσεις</target>
+            </trans-unit>
+            <trans-unit id="HW0YDVO">
+                <source>label.demo_collection_tasks</source>
+                <target>Εργασίες</target>
+            </trans-unit>
+            <trans-unit id="e4XInNe">
+                <source>label.demo_credit_voice</source>
+                <target>Φωνή AI</target>
+            </trans-unit>
+            <trans-unit id="tzZ1lsO">
+                <source>label.demo_doc_detail</source>
+                <target>## Κλειστές
+
+- Επιλογή των χρωμάτων του θέματος
+
+## Εκπρόθεσμες
+
+- Ανανέωση του ονόματος τομέα
+
+## Προσεχώς
+
+- Συγγραφή της αρχικής σελίδας
+- Δημοσίευση της φόρμας επικοινωνίας</target>
+            </trans-unit>
+            <trans-unit id="WALX8BE">
+                <source>label.demo_doc_summary</source>
+                <target>Οι κάρτες που έκλεισαν αυτή την εβδομάδα, οι εκπρόθεσμες και οι επόμενες ημέρες.</target>
+            </trans-unit>
+            <trans-unit id="7suMHL2">
+                <source>label.demo_doc_title</source>
+                <target>Εβδομαδιαία έκθεση</target>
+            </trans-unit>
+            <trans-unit id="4OICjkr">
+                <source>label.demo_feedback_photo</source>
+                <target>Προσθήκη φωτογραφίας της ομάδας</target>
+            </trans-unit>
+            <trans-unit id="EvB6Vrm">
+                <source>label.demo_group_audio</source>
+                <target>Ήχος</target>
+            </trans-unit>
+            <trans-unit id="O4Gl5AI">
+                <source>label.demo_group_content</source>
+                <target>Περιεχόμενο</target>
+            </trans-unit>
+            <trans-unit id="qJdVOkR">
+                <source>label.demo_group_publication</source>
+                <target>Δημοσίευση</target>
+            </trans-unit>
+            <trans-unit id="XB_jqSz">
+                <source>label.demo_group_shops</source>
+                <target>Καταστήματα</target>
+            </trans-unit>
+            <trans-unit id="YHr_AnY">
+                <source>label.demo_reference_detail</source>
+                <target>## Ύφος
+
+- Σύντομες προτάσεις
+
+## Χρώματα
+
+- Βαθύ πράσινο, ανοιχτόχρωμο φόντο</target>
+            </trans-unit>
+            <trans-unit id="pFdlBGg">
+                <source>label.demo_reference_summary</source>
+                <target>Το ύφος και τα χρώματα που ακολουθεί κάθε σελίδα.</target>
+            </trans-unit>
+            <trans-unit id="dbg4Lhb">
+                <source>label.demo_reference_title</source>
+                <target>Οδηγός ύφους του ιστότοπου</target>
+            </trans-unit>
+            <trans-unit id=".mk86Xh">
+                <source>label.demo_run_done</source>
+                <target>Η έκθεση γράφτηκε</target>
+            </trans-unit>
+            <trans-unit id="Z47KkPl">
+                <source>label.demo_space_automation</source>
+                <target>Αυτοματοποίηση</target>
+            </trans-unit>
+            <trans-unit id="dN_zcUK">
+                <source>label.demo_space_catalog</source>
+                <target>Κατάλογος</target>
+            </trans-unit>
+            <trans-unit id="QeDMfOe">
+                <source>label.demo_space_site</source>
+                <target>Ιστότοπος παρουσίασης</target>
+            </trans-unit>
+            <trans-unit id="B4aAk4l">
+                <source>label.demo_step_check</source>
+                <target>Έλεγχος της εξαγωγής</target>
+            </trans-unit>
+            <trans-unit id="5aLrj9y">
+                <source>label.demo_step_description</source>
+                <target>Περιγραφή</target>
+            </trans-unit>
+            <trans-unit id="3EcI.qM">
+                <source>label.demo_step_export</source>
+                <target>Εξαγωγή των δελτίων</target>
+            </trans-unit>
+            <trans-unit id="q3gGEuQ">
+                <source>label.demo_step_fields</source>
+                <target>Επιλογή των πεδίων</target>
+            </trans-unit>
+            <trans-unit id="1sPBvcl">
+                <source>label.demo_step_files</source>
+                <target>Εξαγωγή σε PDF και EPUB</target>
+            </trans-unit>
+            <trans-unit id="2.VqRZJ">
+                <source>label.demo_step_gather</source>
+                <target>Συγκέντρωση των αριθμητικών στοιχείων</target>
+            </trans-unit>
+            <trans-unit id="Ekby9CI">
+                <source>label.demo_step_layout</source>
+                <target>Σελιδοποίηση</target>
+            </trans-unit>
+            <trans-unit id="aV9OupL">
+                <source>label.demo_step_layout_check</source>
+                <target>Έλεγχος της σελιδοποίησης</target>
+            </trans-unit>
+            <trans-unit id="WVqhQRz">
+                <source>label.demo_step_outline</source>
+                <target>Διάγραμμα της σελίδας</target>
+            </trans-unit>
+            <trans-unit id="czNepWK">
+                <source>label.demo_step_palette</source>
+                <target>Πρόταση χρωματικής παλέτας</target>
+            </trans-unit>
+            <trans-unit id="wWprWhi">
+                <source>label.demo_step_photos</source>
+                <target>Φωτογραφίες</target>
+            </trans-unit>
+            <trans-unit id="l8NkfKO">
+                <source>label.demo_step_podcast</source>
+                <target>Προγραμματισμός του επεισοδίου podcast</target>
+            </trans-unit>
+            <trans-unit id="ORWUYAm">
+                <source>label.demo_step_price</source>
+                <target>Τιμή πώλησης</target>
+            </trans-unit>
+            <trans-unit id="GyDCgUy">
+                <source>label.demo_step_print</source>
+                <target>Αποστολή για εκτύπωση</target>
+            </trans-unit>
+            <trans-unit id="E0sX9Mr">
+                <source>label.demo_step_publish</source>
+                <target>Δημοσίευση του δελτίου στον ιστότοπο</target>
+            </trans-unit>
+            <trans-unit id="9jZDCvk">
+                <source>label.demo_step_quiz</source>
+                <target>Εκφώνηση του κουίζ</target>
+            </trans-unit>
+            <trans-unit id="fb5rVTh">
+                <source>label.demo_step_read</source>
+                <target>Ανάγνωση της έκθεσης</target>
+            </trans-unit>
+            <trans-unit id="jMR3.de">
+                <source>label.demo_step_review</source>
+                <target>Τελικός έλεγχος κειμένου</target>
+            </trans-unit>
+            <trans-unit id="RJM5D_U">
+                <source>label.demo_step_shop</source>
+                <target>Διάθεση προς πώληση στο κατάστημα</target>
+            </trans-unit>
+            <trans-unit id="KV0bqiF">
+                <source>label.demo_step_test</source>
+                <target>Αποστολή δοκιμαστικού μηνύματος</target>
+            </trans-unit>
+            <trans-unit id="e6XfVjR">
+                <source>label.demo_step_texts</source>
+                <target>Συγγραφή των κειμένων</target>
+            </trans-unit>
+            <trans-unit id="LuksI5R">
+                <source>label.demo_step_translate</source>
+                <target>Μετάφραση του κειμένου</target>
+            </trans-unit>
+            <trans-unit id="kjZM5o.">
+                <source>label.demo_step_voice</source>
+                <target>Ηχογράφηση της φωνής</target>
+            </trans-unit>
+            <trans-unit id="8KdIXb_">
+                <source>label.demo_waiting_designer</source>
+                <target>Γραφίστας</target>
+            </trans-unit>
+            <trans-unit id="885uE3D">
+                <source>label.doc_archive</source>
+                <target>Αρχειοθέτηση του εγγράφου αναφοράς</target>
+            </trans-unit>
+            <trans-unit id="8ZMUEQU">
+                <source>label.doc_collections</source>
+                <target>Συλλογές</target>
+            </trans-unit>
+            <trans-unit id="11I2KVA">
+                <source>label.doc_delete</source>
+                <target>Διαγραφή του εγγράφου αναφοράς</target>
+            </trans-unit>
+            <trans-unit id="yAOLzB4">
+                <source>label.doc_detail</source>
+                <target>Οι λεπτομέρειες (για το Claude, σε markdown)</target>
+            </trans-unit>
+            <trans-unit id="1kdh_SS">
+                <source>label.doc_edit</source>
+                <target>Επεξεργασία του εγγράφου αναφοράς</target>
+            </trans-unit>
+            <trans-unit id="fcfFouP">
+                <source>label.doc_number</source>
+                <target>Έγγραφο αναφοράς αρ. %id%</target>
+            </trans-unit>
+            <trans-unit id="nsfKY1e">
+                <source>label.doc_number_copy</source>
+                <target>Αντιγραφή του αριθμού του εγγράφου αναφοράς</target>
+            </trans-unit>
+            <trans-unit id="PkNfbLn">
+                <source>label.doc_summary</source>
+                <target>Τα ουσιώδη (για εσάς)</target>
+            </trans-unit>
+            <trans-unit id="YCYsgsr">
+                <source>label.doc_unarchive</source>
+                <target>Επαναφορά του εγγράφου αναφοράς από το αρχείο</target>
+            </trans-unit>
+            <trans-unit id="x65L0pA">
+                <source>label.docs</source>
+                <target>Έγγραφα αναφοράς</target>
+            </trans-unit>
+            <trans-unit id="f7raxCc">
+                <source>label.docs_archived</source>
+                <target>Αρχειοθετημένα (%count%)</target>
+            </trans-unit>
+            <trans-unit id="Ha6BT7W">
+                <source>label.done</source>
+                <target>Ολοκληρώθηκε</target>
+            </trans-unit>
+            <trans-unit id="_Sf2WxU">
+                <source>label.done_cards</source>
+                <target>Ολοκληρωμένες (%count%)</target>
+            </trans-unit>
+            <trans-unit id="GTj2i26">
+                <source>label.done_failed</source>
+                <target>Δεν ήταν δυνατή η φόρτωση των ολοκληρωμένων καρτών: κλείστε και ανοίξτε ξανά για νέα προσπάθεια.</target>
+            </trans-unit>
+            <trans-unit id="0BbQM_y">
+                <source>label.download_md</source>
+                <target>Λήψη σε Markdown</target>
+            </trans-unit>
+            <trans-unit id="WwsyAGo">
+                <source>label.drag_failed</source>
+                <target>Δεν ήταν δυνατή η αποθήκευση της νέας ημερομηνίας της κάρτας.</target>
+            </trans-unit>
+            <trans-unit id="iS0d92j">
+                <source>label.due</source>
+                <target>Ημερομηνία</target>
+            </trans-unit>
+            <trans-unit id="YerstO3">
+                <source>label.feedback</source>
+                <target>Σχόλια</target>
+            </trans-unit>
+            <trans-unit id="pjWn7cs">
+                <source>label.feedback_accept</source>
+                <target>Αποδοχή</target>
+            </trans-unit>
+            <trans-unit id="jXt_B5E">
+                <source>label.feedback_action</source>
+                <target>Ενέργεια προς εκτέλεση</target>
+            </trans-unit>
+            <trans-unit id="qh.MEKz">
+                <source>label.feedback_add</source>
+                <target>Προσθήκη σχολίου</target>
+            </trans-unit>
+            <trans-unit id="4.ahAWZ">
+                <source>label.feedback_held_over</source>
+                <target>Σχόλια πολύ μεγάλα για αυτόν τον γύρο, που θα σταλούν στον επόμενο: %count%</target>
+            </trans-unit>
+            <trans-unit id="ak7s6JW">
+                <source>label.feedback_image</source>
+                <target>Επισύναψη στιγμιοτύπων οθόνης</target>
+            </trans-unit>
+            <trans-unit id="knyhcYc">
+                <source>label.feedback_image_remove</source>
+                <target>Αφαίρεση αυτού του στιγμιοτύπου</target>
+            </trans-unit>
+            <trans-unit id="_7kRkv3">
+                <source>label.feedback_image_view</source>
+                <target>Στιγμιότυπο οθόνης</target>
+            </trans-unit>
+            <trans-unit id="EbwJrxB">
+                <source>label.feedback_move</source>
+                <target>Σύρετε για μετακίνηση</target>
+            </trans-unit>
+            <trans-unit id="qCaB_2h">
+                <source>label.feedback_origin</source>
+                <target>Σχόλια προς ανάθεση</target>
+            </trans-unit>
+            <trans-unit id="Jq5KaAy">
+                <source>label.feedback_origin_all</source>
+                <target>Όλα τα σχόλια</target>
+            </trans-unit>
+            <trans-unit id="WfHPIwh">
+                <source>label.feedback_origin_health</source>
+                <target>Έλεγχος κατάστασης</target>
+            </trans-unit>
+            <trans-unit id="0pltH__">
+                <source>label.feedback_origin_visitor</source>
+                <target>Επισκέπτης</target>
+            </trans-unit>
+            <trans-unit id="xnLpcyM">
+                <source>label.feedback_run</source>
+                <target>Ανάθεση στον υπολογιστή</target>
+            </trans-unit>
+            <trans-unit id="ia33Qgi">
+                <source>label.feedback_ticked</source>
+                <target>Διεκπεραιωμένα (%count%)</target>
+            </trans-unit>
+            <trans-unit id="335Uih5">
+                <source>label.feedback_to_step</source>
+                <target>Σύρετε για μετακίνηση, ή πάνω στα βήματα για να γίνει βήμα</target>
+            </trans-unit>
+            <trans-unit id="0zR92Bc">
+                <source>label.feedback_unaccepted</source>
+                <target>προς αποδοχή</target>
+            </trans-unit>
+            <trans-unit id="_J1nX.h">
+                <source>label.gesture_expired</source>
+                <target>Η φόρμα έληξε. Φορτώστε ξανά τη σελίδα.</target>
+            </trans-unit>
+            <trans-unit id="b0BVUFD">
+                <source>label.gesture_forbidden</source>
+                <target>Ο ρόλος σας σε αυτόν τον χώρο δεν το επιτρέπει.</target>
+            </trans-unit>
+            <trans-unit id="KB01giw">
+                <source>label.group_delete</source>
+                <target>Διαγραφή της ομάδας και των βημάτων της</target>
+            </trans-unit>
+            <trans-unit id="CxlNe4Z">
+                <source>label.group_ungroup</source>
+                <target>Κατάργηση ομαδοποίησης, τα βήματα μένουν</target>
+            </trans-unit>
+            <trans-unit id="7pQ_3En">
+                <source>label.guided_project_pilot_agent</source>
+                <target>Ανάθεση βήματος σε πράκτορα AI</target>
+            </trans-unit>
+            <trans-unit id="TfNuaia">
+                <source>label.guided_project_pilot_card</source>
+                <target>Προσθήκη κάρτας</target>
+            </trans-unit>
+            <trans-unit id="E3O2vY_">
+                <source>label.guided_project_pilot_credits</source>
+                <target>Παρακολούθηση υπολοίπου μονάδων</target>
+            </trans-unit>
+            <trans-unit id="jdyjshO">
+                <source>label.guided_project_pilot_machine</source>
+                <target>Προσθήκη υπολογιστή εκτέλεσης</target>
+            </trans-unit>
+            <trans-unit id="94xnC4c">
+                <source>label.guided_project_pilot_number</source>
+                <target>Χρήση του αριθμού μιας κάρτας ή ενός εγγράφου αναφοράς</target>
+            </trans-unit>
+            <trans-unit id="WxFxGBi">
+                <source>label.guided_project_pilot_run</source>
+                <target>Εκτέλεση βήματος σε υπολογιστή</target>
+            </trans-unit>
+            <trans-unit id="4mDOVSr">
+                <source>label.guided_project_pilot_search</source>
+                <target>Εύρεση κάρτας ή ερώτηση στον Donovan</target>
+            </trans-unit>
+            <trans-unit id="j1oeDIv">
+                <source>label.guided_project_pilot_search_cards</source>
+                <target>Εύρεση κάρτας</target>
+            </trans-unit>
+            <trans-unit id="dLVFU5P">
+                <source>label.guided_project_pilot_space</source>
+                <target>Δημιουργία χώρου</target>
+            </trans-unit>
+            <trans-unit id="9BlQfkH">
+                <source>label.guided_project_pilot_steps</source>
+                <target>Προσθήκη βημάτων σε κάρτα</target>
+            </trans-unit>
+            <trans-unit id="3jFb7Bs">
+                <source>label.guided_project_pilot_template</source>
+                <target>Δημιουργία προτύπου πλάνου</target>
+            </trans-unit>
+            <trans-unit id="PSzuVz6">
+                <source>label.guided_step_pilot_agent_card</source>
+                <target>Ανοίξτε μια κάρτα</target>
+            </trans-unit>
+            <trans-unit id="JS4Ua8S">
+                <source>label.guided_step_pilot_agent_feedback</source>
+                <target>Απαντήστε στον πράκτορα AI</target>
+            </trans-unit>
+            <trans-unit id="7rMx2qh">
+                <source>label.guided_step_pilot_agent_open</source>
+                <target>Ανοίξτε το Pilot</target>
+            </trans-unit>
+            <trans-unit id="8KtbzXd">
+                <source>label.guided_step_pilot_agent_run</source>
+                <target>Αναθέστε το βήμα</target>
+            </trans-unit>
+            <trans-unit id="pvDIaf_">
+                <source>label.guided_step_pilot_agent_space</source>
+                <target>Επιλέξτε έναν χώρο</target>
+            </trans-unit>
+            <trans-unit id="LXtjKss">
+                <source>label.guided_step_pilot_agent_watch</source>
+                <target>Παρακολουθήστε τον πράκτορα AI</target>
+            </trans-unit>
+            <trans-unit id="CN5TunY">
+                <source>label.guided_step_pilot_card_close</source>
+                <target>Κλείστε την</target>
+            </trans-unit>
+            <trans-unit id="F1GHvN.">
+                <source>label.guided_step_pilot_card_move</source>
+                <target>Αλλάξτε της χώρο</target>
+            </trans-unit>
+            <trans-unit id="oJy6EmI">
+                <source>label.guided_step_pilot_card_new</source>
+                <target>Κάντε κλικ στο +</target>
+            </trans-unit>
+            <trans-unit id="ZkQzZ.x">
+                <source>label.guided_step_pilot_card_note</source>
+                <target>Περιγράψτε την</target>
+            </trans-unit>
+            <trans-unit id="wSkfhlL">
+                <source>label.guided_step_pilot_card_open</source>
+                <target>Ανοίξτε το Pilot</target>
+            </trans-unit>
+            <trans-unit id="V0FO8RJ">
+                <source>label.guided_step_pilot_card_space</source>
+                <target>Ανοίξτε έναν χώρο</target>
+            </trans-unit>
+            <trans-unit id="xxuzKPq">
+                <source>label.guided_step_pilot_card_title</source>
+                <target>Πληκτρολογήστε τον τίτλο της</target>
+            </trans-unit>
+            <trans-unit id="yGuSQOz">
+                <source>label.guided_step_pilot_credits_api_key</source>
+                <target>Δώστε το κλειδί API της</target>
+            </trans-unit>
+            <trans-unit id="lI0_eXE">
+                <source>label.guided_step_pilot_credits_dashboard</source>
+                <target>Επιστρέψτε στον πίνακα ελέγχου</target>
+            </trans-unit>
+            <trans-unit id="bCOMSzQ">
+                <source>label.guided_step_pilot_credits_done</source>
+                <target>Αποθηκεύστε το υπόλοιπο μονάδων</target>
+            </trans-unit>
+            <trans-unit id="VOUteJr">
+                <source>label.guided_step_pilot_credits_key</source>
+                <target>Δώστε το κλειδί του</target>
+            </trans-unit>
+            <trans-unit id="EP_kcve">
+                <source>label.guided_step_pilot_credits_label</source>
+                <target>Ονομάστε την υπηρεσία</target>
+            </trans-unit>
+            <trans-unit id="DZ2srEb">
+                <source>label.guided_step_pilot_credits_open</source>
+                <target>Ανοίξτε τη φόρμα νέου υπολοίπου μονάδων</target>
+            </trans-unit>
+            <trans-unit id="iH8yMlq">
+                <source>label.guided_step_pilot_credits_outlook</source>
+                <target>Δείτε ποιες κάρτες να επισπεύσετε</target>
+            </trans-unit>
+            <trans-unit id="zde.F46">
+                <source>label.guided_step_pilot_credits_provider</source>
+                <target>Υπηρεσία ανάγνωσης ή χειροκίνητη καταχώριση</target>
+            </trans-unit>
+            <trans-unit id="XjPPeYl">
+                <source>label.guided_step_pilot_credits_refresh</source>
+                <target>Ενημερώστε τα υπόλοιπα</target>
+            </trans-unit>
+            <trans-unit id="_iiEkSH">
+                <source>label.guided_step_pilot_credits_remaining</source>
+                <target>Καταχωρίστε το υπόλοιπο</target>
+            </trans-unit>
+            <trans-unit id="OPCSxpS">
+                <source>label.guided_step_pilot_machine_done</source>
+                <target>Αποθηκεύστε και κρατήστε το διακριτικό του</target>
+            </trans-unit>
+            <trans-unit id="Q5DNGFP">
+                <source>label.guided_step_pilot_machine_name</source>
+                <target>Ονομάστε τον υπολογιστή</target>
+            </trans-unit>
+            <trans-unit id="4QNVUGm">
+                <source>label.guided_step_pilot_machine_open</source>
+                <target>Ανοίξτε τη φόρμα νέου υπολογιστή</target>
+            </trans-unit>
+            <trans-unit id="f0xYLAF">
+                <source>label.guided_step_pilot_machine_parallel</source>
+                <target>Ταυτόχρονες εκτελέσεις</target>
+            </trans-unit>
+            <trans-unit id="4i09Gyy">
+                <source>label.guided_step_pilot_machine_projects</source>
+                <target>Επιλέξτε τους χώρους του</target>
+            </trans-unit>
+            <trans-unit id="1iuvsCq">
+                <source>label.guided_step_pilot_number_archive</source>
+                <target>Αρχειοθετήστε ένα έγγραφο αναφοράς</target>
+            </trans-unit>
+            <trans-unit id="rL_.D1.">
+                <source>label.guided_step_pilot_number_card</source>
+                <target>Ανοίξτε μια κάρτα</target>
+            </trans-unit>
+            <trans-unit id="gcG5tSx">
+                <source>label.guided_step_pilot_number_collection</source>
+                <target>Τοποθετήστε ένα έγγραφο αναφοράς σε συλλογή</target>
+            </trans-unit>
+            <trans-unit id="yNycQnd">
+                <source>label.guided_step_pilot_number_line</source>
+                <target>Αντιγράψτε τον αριθμό μιας γραμμής</target>
+            </trans-unit>
+            <trans-unit id="GnhJcaQ">
+                <source>label.guided_step_pilot_number_next</source>
+                <target>Περάστε στη διπλανή κάρτα</target>
+            </trans-unit>
+            <trans-unit id="tCTrn.m">
+                <source>label.guided_step_pilot_number_number</source>
+                <target>Αντιγράψτε τον αριθμό της</target>
+            </trans-unit>
+            <trans-unit id="oml_4XK">
+                <source>label.guided_step_pilot_number_open</source>
+                <target>Ανοίξτε το Pilot</target>
+            </trans-unit>
+            <trans-unit id="8DQ0L.H">
+                <source>label.guided_step_pilot_number_reference</source>
+                <target>Εντοπίστε τον αριθμό ενός εγγράφου αναφοράς</target>
+            </trans-unit>
+            <trans-unit id="uenJQik">
+                <source>label.guided_step_pilot_number_space</source>
+                <target>Ανοίξτε έναν χώρο</target>
+            </trans-unit>
+            <trans-unit id="WamXzAM">
+                <source>label.guided_step_pilot_run_action</source>
+                <target>Ορίστε την ενέργεια</target>
+            </trans-unit>
+            <trans-unit id="JXtBKoa">
+                <source>label.guided_step_pilot_run_card</source>
+                <target>Ανοίξτε μια κάρτα</target>
+            </trans-unit>
+            <trans-unit id="yY9YpxW">
+                <source>label.guided_step_pilot_run_feedback</source>
+                <target>Αναθέστε τα σχόλια στον υπολογιστή</target>
+            </trans-unit>
+            <trans-unit id="uGfKvtG">
+                <source>label.guided_step_pilot_run_finished</source>
+                <target>Βρείτε τα ολοκληρωμένα βήματα</target>
+            </trans-unit>
+            <trans-unit id="yFxfbSD">
+                <source>label.guided_step_pilot_run_open</source>
+                <target>Ανοίξτε το Pilot</target>
+            </trans-unit>
+            <trans-unit id="XLafpuG">
+                <source>label.guided_step_pilot_run_run</source>
+                <target>Εκτελέστε το βήμα</target>
+            </trans-unit>
+            <trans-unit id="D1QjGMK">
+                <source>label.guided_step_pilot_run_space</source>
+                <target>Ανοίξτε έναν χώρο</target>
+            </trans-unit>
+            <trans-unit id="XndR8lL">
+                <source>label.guided_step_pilot_search_ask</source>
+                <target>Ρωτήστε τον Donovan</target>
+            </trans-unit>
+            <trans-unit id="6baZCAr">
+                <source>label.guided_step_pilot_search_open</source>
+                <target>Ανοίξτε το Pilot</target>
+            </trans-unit>
+            <trans-unit id="awTe5jo">
+                <source>label.guided_step_pilot_search_words</source>
+                <target>Πληκτρολογήστε λέξεις ή έναν αριθμό</target>
+            </trans-unit>
+            <trans-unit id="FTS1fZ3">
+                <source>label.guided_step_pilot_space_color</source>
+                <target>Επιλέξτε το χρώμα του</target>
+            </trans-unit>
+            <trans-unit id="6q_cHX8">
+                <source>label.guided_step_pilot_space_done</source>
+                <target>Αποθηκεύστε τον χώρο</target>
+            </trans-unit>
+            <trans-unit id="BaevTq8">
+                <source>label.guided_step_pilot_space_name</source>
+                <target>Ονομάστε τον χώρο</target>
+            </trans-unit>
+            <trans-unit id="aM8sq9P">
+                <source>label.guided_step_pilot_space_open</source>
+                <target>Ανοίξτε τη φόρμα νέου χώρου</target>
+            </trans-unit>
+            <trans-unit id="VjvBuWp">
+                <source>label.guided_step_pilot_space_slug</source>
+                <target>Επιλέξτε τη διεύθυνσή του</target>
+            </trans-unit>
+            <trans-unit id="Gu101Sz">
+                <source>label.guided_step_pilot_steps_card</source>
+                <target>Ανοίξτε μια κάρτα</target>
+            </trans-unit>
+            <trans-unit id="UtThURA">
+                <source>label.guided_step_pilot_steps_due</source>
+                <target>Ορίστε του μια ημέρα</target>
+            </trans-unit>
+            <trans-unit id="D81rsAH">
+                <source>label.guided_step_pilot_steps_edit</source>
+                <target>Επεξεργαστείτε ένα βήμα</target>
+            </trans-unit>
+            <trans-unit id="QtXE0Ao">
+                <source>label.guided_step_pilot_steps_feedback</source>
+                <target>Σημειώστε ένα σχόλιο</target>
+            </trans-unit>
+            <trans-unit id="_PquOIY">
+                <source>label.guided_step_pilot_steps_fold</source>
+                <target>Σύμπτυξη όλων</target>
+            </trans-unit>
+            <trans-unit id="nT9IWvb">
+                <source>label.guided_step_pilot_steps_group</source>
+                <target>Διάλυση ομάδας</target>
+            </trans-unit>
+            <trans-unit id="dYS52x0">
+                <source>label.guided_step_pilot_steps_open</source>
+                <target>Ανοίξτε το Pilot</target>
+            </trans-unit>
+            <trans-unit id="hC4jcNO">
+                <source>label.guided_step_pilot_steps_relaunch</source>
+                <target>Επανεκκινήστε την κάρτα</target>
+            </trans-unit>
+            <trans-unit id="BP1WJOd">
+                <source>label.guided_step_pilot_steps_space</source>
+                <target>Ανοίξτε έναν χώρο</target>
+            </trans-unit>
+            <trans-unit id="m9b_wPP">
+                <source>label.guided_step_pilot_steps_step</source>
+                <target>Προσθέστε ένα βήμα</target>
+            </trans-unit>
+            <trans-unit id="veSSrkh">
+                <source>label.guided_step_pilot_steps_tostep</source>
+                <target>Μετακινήστε ένα σχόλιο ή κάντε το βήμα</target>
+            </trans-unit>
+            <trans-unit id="_OHs855">
+                <source>label.guided_step_pilot_template_done</source>
+                <target>Αποθηκεύστε το πρότυπο</target>
+            </trans-unit>
+            <trans-unit id="MUBIxFr">
+                <source>label.guided_step_pilot_template_name</source>
+                <target>Ονομάστε το πρότυπο</target>
+            </trans-unit>
+            <trans-unit id="yqzSOPF">
+                <source>label.guided_step_pilot_template_open</source>
+                <target>Ανοίξτε τη φόρμα νέου προτύπου</target>
+            </trans-unit>
+            <trans-unit id="Sug4Zz6">
+                <source>label.guided_step_pilot_template_projects</source>
+                <target>Επιλέξτε τους χώρους του</target>
+            </trans-unit>
+            <trans-unit id="Goajtt1">
+                <source>label.guided_step_pilot_template_steps</source>
+                <target>Προσθέστε τα βήματά του</target>
+            </trans-unit>
+            <trans-unit id="Oek4bfM">
+                <source>label.info_action_projects</source>
+                <target>Οι κάρτες και η σελίδα αυτών των χώρων προτείνουν αυτή την ενέργεια.</target>
+            </trans-unit>
+            <trans-unit id="VRlFpmt">
+                <source>label.info_actions</source>
+                <target>Οι ενέργειες που μπορούν να εκτελέσουν οι υπολογιστές, όπως τις δηλώνουν οι ίδιοι. Επιλέξτε σε ποιους χώρους προτείνεται καθεμία.</target>
+            </trans-unit>
+            <trans-unit id="SZoFtZH">
+                <source>label.info_ask</source>
+                <target>%name%: απαντήσεις με βάση τις κάρτες και τους φακέλους που βλέπετε, με συνδέσμους προς όσα διαβάστηκαν.</target>
+            </trans-unit>
+            <trans-unit id="EvSaV0B">
+                <source>label.info_card_delete</source>
+                <target>Η κάρτα, οι εκτελέσεις της και τα αρχεία που αυτές κράτησαν διαγράφονται οριστικά.</target>
+            </trans-unit>
+            <trans-unit id="3pAySP6">
+                <source>label.info_card_doc_new</source>
+                <target>Τίτλος του νέου εγγράφου αναφοράς</target>
+            </trans-unit>
+            <trans-unit id="IqO2MqR">
+                <source>label.info_card_kept_open</source>
+                <target>Όλα τα βήματά της έχουν ολοκληρωθεί. Η κάρτα μένει ανοιχτή ως σημείο αναφοράς ή για τη συνέχεια</target>
+            </trans-unit>
+            <trans-unit id="NLKt6iK">
+                <source>label.info_card_move_space</source>
+                <target>Μετακίνηση της κάρτας σε άλλον χώρο</target>
+            </trans-unit>
+            <trans-unit id="Sp7ejla">
+                <source>label.info_card_new</source>
+                <target>Τίτλος της νέας κάρτας</target>
+            </trans-unit>
+            <trans-unit id="EG_indX">
+                <source>label.info_card_note</source>
+                <target>Περιγραφή σε markdown: τίτλοι, λίστες, σύνδεσμοι, πλαίσια επιλογής</target>
+            </trans-unit>
+            <trans-unit id="OcYukTU">
+                <source>label.info_card_relaunch</source>
+                <target>Να ξεκινήσει αυτή η κάρτα νέο γύρο; Τα βήματά της επανέρχονται ως μη ολοκληρωμένα, τα αποτελέσματα του τελευταίου γύρου αφαιρούνται και η ημερομηνία της, αν έχει, μετατίθεται στον επόμενο μήνα.</target>
+            </trans-unit>
+            <trans-unit id="YUG81Yr">
+                <source>label.info_card_waiting_on</source>
+                <target>Ποιος πρέπει να απαντήσει (κενό: δεν αναμένεται τίποτα)</target>
+            </trans-unit>
+            <trans-unit id="5ZJ5EkM">
+                <source>label.info_collection_delete</source>
+                <target>Η συλλογή διαγράφεται. Οι κάρτες και τα έγγραφα αναφοράς της μένουν στον χώρο.</target>
+            </trans-unit>
+            <trans-unit id="aYuNaN1">
+                <source>label.info_collection_sheets</source>
+                <target>Οι κάρτες της εμφανίζονται ως μικρογραφίες με εικόνα, χωρίς βήματα ή κατάσταση (χαρακτήρες, τόποι, εφαρμογές)</target>
+            </trans-unit>
+            <trans-unit id="HhWViaG">
+                <source>label.info_credit_account</source>
+                <target>Το όνομα του λογαριασμού που διαβάζεται, για υπηρεσία της οποίας το κλειδί ανοίγει πολλούς (ο λογαριασμός Expo).</target>
+            </trans-unit>
+            <trans-unit id="y_nLiIu">
+                <source>label.info_credit_api_key</source>
+                <target>Το κλειδί του λογαριασμού σας σε αυτή την υπηρεσία (για το Expo, ένα διακριτικό πρόσβασης), αποθηκευμένο κρυπτογραφημένο. Αφήστε το κενό για να διατηρηθεί το αποθηκευμένο κλειδί.</target>
+            </trans-unit>
+            <trans-unit id="ZENpb63">
+                <source>label.info_credit_key</source>
+                <target>Πεζά γράμματα, ψηφία και παύλες. Είναι το κλειδί που αναφέρει το κόστος ενός βήματος.</target>
+            </trans-unit>
+            <trans-unit id="ZIDm2rX">
+                <source>label.info_credit_monthly</source>
+                <target>Όσα μπορούν να ξοδέψουν τον μήνα τα προγραμματισμένα βήματα, με σύγκριση στον πίνακα ελέγχου (κενό: χωρίς προϋπολογισμό)</target>
+            </trans-unit>
+            <trans-unit id="1JkEYYU">
+                <source>label.info_credit_provider</source>
+                <target>Η υπηρεσία της οποίας το API δίνει το υπόλοιπο. Διαβάζεται ξανά κάθε πρωί, μετά από μια εκτέλεση που το ξόδεψε και με την «Ενημέρωση υπολοίπων», με το κλειδί του λογαριασμού σας. Αν μείνει κενό, το υπόλοιπο καταχωρίζεται στον πίνακα ελέγχου και κάθε εκτέλεση αφαιρεί όσα ξόδεψε.</target>
+            </trans-unit>
+            <trans-unit id="FiOXjyB">
+                <source>label.info_credits</source>
+                <target>Τα υπόλοιπα των υπηρεσιών επί πληρωμή, στον πίνακα ελέγχου: μια υπηρεσία με API διαβάζεται με το κλειδί του λογαριασμού σας, ενώ οι άλλες καταχωρίζονται στον πίνακα ελέγχου και μειώνονται κατά όσα ξοδεύουν οι εκτελέσεις.</target>
+            </trans-unit>
+            <trans-unit id="IkiiqEe">
+                <source>label.info_doc_collections</source>
+                <target>Το πλακίδιό του εμφανίζεται στην καρτέλα κάθε επιλεγμένης συλλογής, ή στο κάτω μέρος της σελίδας του χώρου αν δεν έχει επιλεγεί καμία.</target>
+            </trans-unit>
+            <trans-unit id="4BsAj9K">
+                <source>label.info_doc_delete</source>
+                <target>Το έγγραφο αναφοράς διαγράφεται οριστικά. Οι κάρτες που το αναφέρουν μένουν, χωρίς έγγραφο αναφοράς.</target>
+            </trans-unit>
+            <trans-unit id="uDhjiNw">
+                <source>label.info_feedback_accept</source>
+                <target>Μήνυμα από επισκέπτη: αφού γίνει αποδεκτό, μπορεί να ανατεθεί σε υπολογιστή και να διαβαστεί από τους πράκτορες AI</target>
+            </trans-unit>
+            <trans-unit id="Qjf4vqF">
+                <source>label.info_feedback_add</source>
+                <target>Μια διόρθωση ή μια ιδέα. Εδώ επικολλώνται έως τρία στιγμιότυπα οθόνης</target>
+            </trans-unit>
+            <trans-unit id="vULSJYl">
+                <source>label.info_feedback_run</source>
+                <target>Ο υπολογιστής εκτελεί την επιλεγμένη ενέργεια, από προεπιλογή την τελευταία της κάρτας, κάνοντας μόνο όσα ζητούν τα ανοιχτά σχόλια, σημειώνει όσα διεκπεραίωσε και εξηγεί γιατί αφήνει τα υπόλοιπα</target>
+            </trans-unit>
+            <trans-unit id="yWLyDrm">
+                <source>label.info_group_delete</source>
+                <target>Η ομάδα, τα βήματά της και τα στιγμιότυπά τους διαγράφονται οριστικά.</target>
+            </trans-unit>
+            <trans-unit id="NG4Cqlp">
+                <source>label.info_line_edit</source>
+                <target>Διπλό κλικ για επεξεργασία, παρατεταμένο πάτημα για αντιγραφή</target>
+            </trans-unit>
+            <trans-unit id="k5Ah_0s">
+                <source>label.info_machine_parallel</source>
+                <target>Πόσες εκτελέσεις πραγματοποιεί ταυτόχρονα ο υπολογιστής, ανάλογα με τις δυνατότητές του. Μια ενέργεια που ορίζεται ως αποκλειστική στο actions.yaml του εκτελείται πάντα μόνη της.</target>
+            </trans-unit>
+            <trans-unit id="vUIKvYe">
+                <source>label.info_machine_projects</source>
+                <target>Οι χώροι των οποίων παίρνει τις κάρτες, συμπληρώνει τις εκθέσεις και γράφει τους φακέλους. Αν δεν επιλεγεί κανένας, εξυπηρετεί όλους τους χώρους.</target>
+            </trans-unit>
+            <trans-unit id="tda0gjO">
+                <source>label.info_machines</source>
+                <target>Οι υπολογιστές όπου τρέχει ο runner. Ένας υπολογιστής που προστίθεται λαμβάνει το διακριτικό του μία μόνο φορά, για αντιγραφή στη διαμόρφωση του runner.</target>
+            </trans-unit>
+            <trans-unit id="7ph7xtu">
+                <source>label.info_members</source>
+                <target>Οι λογαριασμοί του ιστότοπου που εργάζονται σε αυτόν τον χώρο. Ένας προσκεκλημένος βλέπει και ολοκληρώνει τις κάρτες που του έχουν ανατεθεί, ένας συνεργάτης εργάζεται σε όλες τις κάρτες, ένας συντάκτης ξεκινά επίσης εκτελέσεις στους υπολογιστές, ένας κάτοχος ρυθμίζει τον χώρο και επιλέγει τα μέλη του.</target>
+            </trans-unit>
+            <trans-unit id="oxNNeWJ">
+                <source>label.info_pilot</source>
+                <target>Το Pilot για όλους τους χώρους: ο πίνακας ελέγχου, η αναζήτηση και η σελίδα κάθε χώρου.</target>
+            </trans-unit>
+            <trans-unit id="3.31SY1">
+                <source>label.info_project</source>
+                <target>Οι στόχοι του, οι κάρτες του (πρώτα όσες έχουν ημερομηνία), τα έγγραφα αναφοράς του και οι ολοκληρωμένες κάρτες του.</target>
+            </trans-unit>
+            <trans-unit id="Q7vNsFW">
+                <source>label.info_project_sites</source>
+                <target>Ένας τομέας ανά γραμμή.</target>
+            </trans-unit>
+            <trans-unit id="3DJqjm2">
+                <source>label.info_project_slug</source>
+                <target>Πεζά λατινικά γράμματα, ψηφία και παύλες. Χρησιμοποιείται στη διεύθυνση της σελίδας του χώρου.</target>
+            </trans-unit>
+            <trans-unit id="_8BfrVA">
+                <source>label.info_projects</source>
+                <target>Οι χώροι του Pilot: το όνομα, το χρώμα, οι ιστότοποι και η θέση τους στη στήλη.</target>
+            </trans-unit>
+            <trans-unit id="JgfAycz">
+                <source>label.info_run_no_machine</source>
+                <target>Κανένας συνδεδεμένος υπολογιστής δεν εξυπηρετεί αυτόν τον χώρο με αυτή την ενέργεια: το βήμα περιμένει έναν runner που θα τη δηλώσει και θα συνδεθεί.</target>
+            </trans-unit>
+            <trans-unit id="LnVyCF1">
+                <source>label.info_search</source>
+                <target>Εύρεση μιας κάρτας με λέξεις ή με τον αριθμό της, ακόμη και ολοκληρωμένης, ή ενός εγγράφου αναφοράς με τον αριθμό του.</target>
+            </trans-unit>
+            <trans-unit id="xe6IW.S">
+                <source>label.info_step_after</source>
+                <target>Αριθμοί των βημάτων που πρέπει να ολοκληρωθούν πριν από την εκτέλεση αυτού, χωρισμένοι με κόμμα. Κενό: το προηγούμενο βήμα. «-»: κανένα.</target>
+            </trans-unit>
+            <trans-unit id="zY3OBwK">
+                <source>label.info_step_cost</source>
+                <target>Όσα ξοδεύει το βήμα από το επιλεγμένο υπόλοιπο μονάδων, όπως περνούν στις κάρτες του προτύπου: η εκτέλεσή τους αφαιρεί από αυτό το υπόλοιπο όσα δηλώνει ότι ξόδεψε. Κενό: η κάρτα διατηρεί το δικό της.</target>
+            </trans-unit>
+            <trans-unit id="oMrXH3_">
+                <source>label.info_step_delete</source>
+                <target>Η γραμμή και τα στιγμιότυπά της διαγράφονται οριστικά.</target>
+            </trans-unit>
+            <trans-unit id="dUHOSNA">
+                <source>label.info_step_edit</source>
+                <target>Κενό: το βήμα αφαιρείται</target>
+            </trans-unit>
+            <trans-unit id="QhFF29z">
+                <source>label.info_step_group</source>
+                <target>Καμία, ή το όνομα μιας ομάδας</target>
+            </trans-unit>
+            <trans-unit id="nkRHf1s">
+                <source>label.info_step_params</source>
+                <target>Ένα «όνομα=τιμή» ανά γραμμή.</target>
+            </trans-unit>
+            <trans-unit id="gQzFV4E">
+                <source>label.info_step_params_line</source>
+                <target>όνομα=τιμή; όνομα=τιμή</target>
+            </trans-unit>
+            <trans-unit id="bo1fgQe">
+                <source>label.info_step_stale</source>
+                <target>Ένα βήμα από το οποίο εξαρτάται έγινε ξανά μετά από αυτό το αποτέλεσμα, που θα αντικατασταθεί</target>
+            </trans-unit>
+            <trans-unit id="F70vhZc">
+                <source>label.info_step_template</source>
+                <target>Βήμα του προτύπου: αλλάζει στο πρότυπο</target>
+            </trans-unit>
+            <trans-unit id="IaYl.9w">
+                <source>label.info_template_projects</source>
+                <target>Η σελίδα αυτών των χώρων προτείνει αυτό το πρότυπο.</target>
+            </trans-unit>
+            <trans-unit id="OCHL2hS">
+                <source>label.info_templates</source>
+                <target>Μια σειρά βημάτων που χρησιμοποιείται ξανά: καθένα γίνεται με το χέρι ή από υπολογιστή. Ένα {name} σε τίτλο ή παράμετρο ζητείται κατά τη δημιουργία του πλάνου, στη σελίδα των επιλεγμένων χώρων.</target>
+            </trans-unit>
+            <trans-unit id="dTTDxsg">
+                <source>label.info_week</source>
+                <target>Οι εκπρόθεσμες κάρτες και έπειτα οι προσεχείς προθεσμίες: ημέρα προς ημέρα για τις επόμενες ημέρες, μετά μήνα προς μήνα.</target>
+            </trans-unit>
+            <trans-unit id=".c3ER3G">
+                <source>label.late</source>
+                <target>Εκπρόθεσμες</target>
+            </trans-unit>
+            <trans-unit id=".H7Rraf">
+                <source>label.line_number</source>
+                <target>Κάρτα αρ. %card%.%line%</target>
+            </trans-unit>
+            <trans-unit id="kqbXPCV">
+                <source>label.line_number_copy</source>
+                <target>Αντιγραφή του αριθμού της γραμμής, για παραπομπή</target>
+            </trans-unit>
+            <trans-unit id="VCOHhjm">
+                <source>label.machine</source>
+                <target>Υπολογιστής</target>
+            </trans-unit>
+            <trans-unit id="ATUEV3C">
+                <source>label.machine_name</source>
+                <target>Όνομα</target>
+            </trans-unit>
+            <trans-unit id="_A.dxmP">
+                <source>label.machine_parallel</source>
+                <target>Παράλληλες εργασίες</target>
+            </trans-unit>
+            <trans-unit id="RB30CoG">
+                <source>label.machine_seen</source>
+                <target>Τελευταία επικοινωνία</target>
+            </trans-unit>
+            <trans-unit id="S_IZlqu">
+                <source>label.machines</source>
+                <target>Υπολογιστές</target>
+            </trans-unit>
+            <trans-unit id="i9UsL3b">
+                <source>label.member_add</source>
+                <target>Προσθήκη</target>
+            </trans-unit>
+            <trans-unit id="WU7EX3i">
+                <source>label.member_email</source>
+                <target>Διεύθυνση email του λογαριασμού</target>
+            </trans-unit>
+            <trans-unit id="jLV9DMI">
+                <source>label.member_maybe_added</source>
+                <target>Αν κάποιος λογαριασμός του ιστότοπου έχει τη διεύθυνση %email%, είναι πλέον μέλος του χώρου.</target>
+            </trans-unit>
+            <trans-unit id="WLmLAdA">
+                <source>label.member_remove</source>
+                <target>Αφαίρεση από τον χώρο</target>
+            </trans-unit>
+            <trans-unit id="RV5.mZw">
+                <source>label.member_role</source>
+                <target>Ρόλος</target>
+            </trans-unit>
+            <trans-unit id="Txlcxk0">
+                <source>label.members</source>
+                <target>Μέλη</target>
+            </trans-unit>
+            <trans-unit id="C3_wmt4">
+                <source>label.members_empty</source>
+                <target>Κανένα μέλος προς το παρόν: εδώ εργάζεται μόνο ο διαχειριστής.</target>
+            </trans-unit>
+            <trans-unit id="lvuwXKG">
+                <source>label.menu</source>
+                <target>Μενού</target>
+            </trans-unit>
+            <trans-unit id="C62419s">
+                <source>label.next</source>
+                <target>Στη συνέχεια:</target>
+            </trans-unit>
+            <trans-unit id="JqAN45.">
+                <source>label.nothing_found</source>
+                <target>Δεν βρέθηκε τίποτα.</target>
+            </trans-unit>
+            <trans-unit id=".CLxfze">
+                <source>label.nothing_planned</source>
+                <target>Τίποτα προγραμματισμένο σε αυτή την περίοδο.</target>
+            </trans-unit>
+            <trans-unit id="H8q95DB">
+                <source>label.notice_title</source>
+                <target>Η κίνηση δεν είναι δυνατή</target>
+            </trans-unit>
+            <trans-unit id="VYbxN1B">
+                <source>label.order_drag</source>
+                <target>Σύρετε για αλλαγή σειράς</target>
+            </trans-unit>
+            <trans-unit id="hT45Qr2">
+                <source>label.order_failed</source>
+                <target>Δεν ήταν δυνατή η αποθήκευση της σειράς των χώρων.</target>
+            </trans-unit>
+            <trans-unit id="XMh7qy2">
+                <source>label.outlook</source>
+                <target>Κάρτες προς επίσπευση για να αξιοποιηθούν οι μονάδες</target>
+            </trans-unit>
+            <trans-unit id="Ml6DPsg">
+                <source>label.outlook_awaits</source>
+                <target>Πρώτα: %steps%</target>
+            </trans-unit>
+            <trans-unit id="OCsVeNE">
+                <source>label.outlook_short</source>
+                <target>Λείπουν %amount% %unit% πριν από τις %date%</target>
+            </trans-unit>
+            <trans-unit id="fKU3y1e">
+                <source>label.output_elsewhere</source>
+                <target>Όχι στον ιστότοπο (πολύ μεγάλο ή διαγραμμένο), έμεινε στον υπολογιστή</target>
+            </trans-unit>
+            <trans-unit id="f8icqBu">
+                <source>label.pilot</source>
+                <target>Pilot</target>
+            </trans-unit>
+            <trans-unit id="Tj2fHkm">
+                <source>label.plan_create</source>
+                <target>Δημιουργία πλάνου</target>
+            </trans-unit>
+            <trans-unit id="P3BJJH3">
+                <source>label.plan_new</source>
+                <target>Νέο πλάνο</target>
+            </trans-unit>
+            <trans-unit id="ADK6G3M">
+                <source>label.plan_next</source>
+                <target>Συνέχεια</target>
+            </trans-unit>
+            <trans-unit id="ybu4fs_">
+                <source>label.plan_title</source>
+                <target>Τίτλος του πλάνου</target>
+            </trans-unit>
+            <trans-unit id="ysrNeeK">
+                <source>label.print</source>
+                <target>Εκτύπωση ή αποθήκευση σε PDF</target>
+            </trans-unit>
+            <trans-unit id="1QBj5KM">
+                <source>label.project</source>
+                <target>Χώρος</target>
+            </trans-unit>
+            <trans-unit id="MK9Jb7Q">
+                <source>label.project_color</source>
+                <target>Χρώμα</target>
+            </trans-unit>
+            <trans-unit id="olE6tUT">
+                <source>label.project_delete_warning</source>
+                <target>Μαζί του διαγράφονται οι συλλογές, οι κάρτες, οι φάκελοι και οι εκθέσεις του.</target>
+            </trans-unit>
+            <trans-unit id="y6Vndkw">
+                <source>label.project_name</source>
+                <target>Όνομα</target>
+            </trans-unit>
+            <trans-unit id="uQRuAjW">
+                <source>label.project_new</source>
+                <target>Νέος χώρος</target>
+            </trans-unit>
+            <trans-unit id="gD5I_dt">
+                <source>label.project_position</source>
+                <target>Σειρά</target>
+            </trans-unit>
+            <trans-unit id="Rq4IeoH">
+                <source>label.project_settings</source>
+                <target>Ρυθμίσεις του χώρου</target>
+            </trans-unit>
+            <trans-unit id="y19Qah8">
+                <source>label.project_sites</source>
+                <target>Ιστότοποι</target>
+            </trans-unit>
+            <trans-unit id="MzQFe_D">
+                <source>label.project_slug</source>
+                <target>Αναγνωριστικό</target>
+            </trans-unit>
+            <trans-unit id="v68JX1X">
+                <source>label.projects</source>
+                <target>Χώροι</target>
+            </trans-unit>
+            <trans-unit id="FbRSeIr">
+                <source>label.provider_d_id</source>
+                <target>D-ID</target>
+            </trans-unit>
+            <trans-unit id="x8oBfR9">
+                <source>label.provider_elevenlabs</source>
+                <target>ElevenLabs</target>
+            </trans-unit>
+            <trans-unit id="DF5IOLN">
+                <source>label.provider_expo_android</source>
+                <target>Expo, builds Android</target>
+            </trans-unit>
+            <trans-unit id="D18JlIv">
+                <source>label.provider_expo_ios</source>
+                <target>Expo, builds iOS</target>
+            </trans-unit>
+            <trans-unit id="xLyncAl">
+                <source>label.reopen</source>
+                <target>Τελικά δεν έγινε</target>
+            </trans-unit>
+            <trans-unit id="zs.Us5J">
+                <source>label.report_scanned</source>
+                <target>ανάγνωση στις %date%</target>
+            </trans-unit>
+            <trans-unit id="I2YhYio">
+                <source>label.role_contributor</source>
+                <target>Συνεργάτης</target>
+            </trans-unit>
+            <trans-unit id="l5Hbzk3">
+                <source>label.role_editor</source>
+                <target>Συντάκτης</target>
+            </trans-unit>
+            <trans-unit id="khFel94">
+                <source>label.role_guest</source>
+                <target>Προσκεκλημένος</target>
+            </trans-unit>
+            <trans-unit id="eN.5Wi_">
+                <source>label.role_owner</source>
+                <target>Κάτοχος</target>
+            </trans-unit>
+            <trans-unit id="E0DKyG1">
+                <source>label.run_blocked</source>
+                <target>Προς συμπλήρωση</target>
+            </trans-unit>
+            <trans-unit id="L_C7OBF">
+                <source>label.run_cancel</source>
+                <target>Ακύρωση της εντολής</target>
+            </trans-unit>
+            <trans-unit id="s52T6iJ">
+                <source>label.run_cancelled</source>
+                <target>Αποσύρθηκε</target>
+            </trans-unit>
+            <trans-unit id="n07TsR8">
+                <source>label.run_claimed</source>
+                <target>Σε εξέλιξη</target>
+            </trans-unit>
+            <trans-unit id="ychbcPM">
+                <source>label.run_dismiss</source>
+                <target>Εκκαθάριση αυτού του αποτελέσματος, το βήμα θα εκτελεστεί αργότερα</target>
+            </trans-unit>
+            <trans-unit id="wy3NeoC">
+                <source>label.run_done</source>
+                <target>Ολοκληρώθηκε</target>
+            </trans-unit>
+            <trans-unit id="o8wnYRr">
+                <source>label.run_failed</source>
+                <target>Απέτυχε</target>
+            </trans-unit>
+            <trans-unit id="9afTgjT">
+                <source>label.run_no_machine</source>
+                <target>κανένας συνδεδεμένος υπολογιστής για αυτή την ενέργεια</target>
+            </trans-unit>
+            <trans-unit id="6VKEpHg">
+                <source>label.run_queued</source>
+                <target>Στην ουρά</target>
+            </trans-unit>
+            <trans-unit id="vGAoP_Z">
+                <source>label.run_stop</source>
+                <target>Διακοπή</target>
+            </trans-unit>
+            <trans-unit id="xSMG8Sj">
+                <source>label.runs_active</source>
+                <target>Σε εξέλιξη</target>
+            </trans-unit>
+            <trans-unit id="7cfk9sT">
+                <source>label.runs_finished</source>
+                <target>Ολοκληρωμένα βήματα · τελευταίες ημέρες: %days% (%count%)</target>
+            </trans-unit>
+            <trans-unit id="wKs_dOO">
+                <source>label.runs_since</source>
+                <target>από τις %date%</target>
+            </trans-unit>
+            <trans-unit id="RJcbCnz">
+                <source>label.schedule</source>
+                <target>Προγραμματισμός</target>
+            </trans-unit>
+            <trans-unit id="iw9qUxb">
+                <source>label.search</source>
+                <target>Αναζήτηση</target>
+            </trans-unit>
+            <trans-unit id="MeBIjoc">
+                <source>label.search_failed</source>
+                <target>Δεν ήταν δυνατή η ανάγνωση της αναζήτησης. Δοκιμάστε ξανά.</target>
+            </trans-unit>
+            <trans-unit id="wuLVBeQ">
+                <source>label.search_placeholder</source>
+                <target>Λέξεις ή αριθμός μιας κάρτας…</target>
+            </trans-unit>
+            <trans-unit id="sKwVoqy">
+                <source>label.settings</source>
+                <target>Ρυθμίσεις</target>
+            </trans-unit>
+            <trans-unit id="DqK6A0_">
+                <source>label.settings_back</source>
+                <target>Επιστροφή στη λίστα</target>
+            </trans-unit>
+            <trans-unit id="zw_gVIZ">
+                <source>label.settings_delete</source>
+                <target>Διαγραφή</target>
+            </trans-unit>
+            <trans-unit id="iP40pdO">
+                <source>label.settings_delete_confirm</source>
+                <target>Οριστική διαγραφή</target>
+            </trans-unit>
+            <trans-unit id="4Cu_7WA">
+                <source>label.settings_edit</source>
+                <target>Επεξεργασία</target>
+            </trans-unit>
+            <trans-unit id="M1TORe5">
+                <source>label.settings_empty</source>
+                <target>Τίποτα προς το παρόν.</target>
+            </trans-unit>
+            <trans-unit id="lV.7mTW">
+                <source>label.settings_save</source>
+                <target>Αποθήκευση</target>
+            </trans-unit>
+            <trans-unit id="5eiyx0C">
+                <source>label.spend_month</source>
+                <target>Προβλεπόμενες δαπάνες (%month%)</target>
+            </trans-unit>
+            <trans-unit id="KW4KTz4">
+                <source>label.status_abandoned</source>
+                <target>Εγκαταλειμμένη</target>
+            </trans-unit>
+            <trans-unit id="qWFPyfX">
+                <source>label.status_done</source>
+                <target>Ολοκληρωμένη</target>
+            </trans-unit>
+            <trans-unit id="EamjCVx">
+                <source>label.status_failed</source>
+                <target>Απέτυχε</target>
+            </trans-unit>
+            <trans-unit id="HKYDWXM">
+                <source>label.status_ready</source>
+                <target>Προς εκτέλεση</target>
+            </trans-unit>
+            <trans-unit id="17Ds0dr">
+                <source>label.status_running</source>
+                <target>Σε εξέλιξη</target>
+            </trans-unit>
+            <trans-unit id="YE6bn09">
+                <source>label.status_todo</source>
+                <target>Σε αναμονή</target>
+            </trans-unit>
+            <trans-unit id="BA5bwT2">
+                <source>label.status_waiting</source>
+                <target>Προς συμπλήρωση</target>
+            </trans-unit>
+            <trans-unit id="zmp1swB">
+                <source>label.step_action</source>
+                <target>Ενέργεια του υπολογιστή</target>
+            </trans-unit>
+            <trans-unit id="sDr_.vh">
+                <source>label.step_add</source>
+                <target>Προσθήκη βήματος</target>
+            </trans-unit>
+            <trans-unit id="z5AwEdT">
+                <source>label.step_after</source>
+                <target>Μετά τα βήματα</target>
+            </trans-unit>
+            <trans-unit id="FFOJvu8">
+                <source>label.step_cost</source>
+                <target>Κόστος σε αυτό το υπόλοιπο μονάδων</target>
+            </trans-unit>
+            <trans-unit id="dc7jSBS">
+                <source>label.step_delete</source>
+                <target>Διαγραφή της γραμμής</target>
+            </trans-unit>
+            <trans-unit id="XAAV3Ex">
+                <source>label.step_due</source>
+                <target>Ημέρα του βήματος</target>
+            </trans-unit>
+            <trans-unit id="1CiY47b">
+                <source>label.step_edit</source>
+                <target>Επεξεργασία του βήματος</target>
+            </trans-unit>
+            <trans-unit id="ECNtqnc">
+                <source>label.step_group</source>
+                <target>Ομάδα</target>
+            </trans-unit>
+            <trans-unit id="f7NIKx4">
+                <source>label.step_move</source>
+                <target>Μετακίνηση του βήματος</target>
+            </trans-unit>
+            <trans-unit id="a1cTR30">
+                <source>label.step_new</source>
+                <target>Προσθήκη βήματος</target>
+            </trans-unit>
+            <trans-unit id="8iW6AgU">
+                <source>label.step_no_action</source>
+                <target>Καμία ενέργεια</target>
+            </trans-unit>
+            <trans-unit id="CG_YnR.">
+                <source>label.step_params</source>
+                <target>Παράμετροι</target>
+            </trans-unit>
+            <trans-unit id="uRyTovd">
+                <source>label.step_remove</source>
+                <target>Αφαίρεση αυτού του βήματος</target>
+            </trans-unit>
+            <trans-unit id="3I27mmg">
+                <source>label.step_run</source>
+                <target>Εκτέλεση αυτού του βήματος</target>
+            </trans-unit>
+            <trans-unit id="HDohooC">
+                <source>label.step_stale</source>
+                <target>Χρειάζεται επανάληψη</target>
+            </trans-unit>
+            <trans-unit id="uYvwX94">
+                <source>label.step_title</source>
+                <target>Τίτλος</target>
+            </trans-unit>
+            <trans-unit id="sV6Za4c">
+                <source>label.step_waiting</source>
+                <target>Σε αναμονή για: %steps%</target>
+            </trans-unit>
+            <trans-unit id="TjbkKLY">
+                <source>label.steps_count</source>
+                <target>Βήματα (%done%/%count%)</target>
+            </trans-unit>
+            <trans-unit id="5UPyb9h">
+                <source>label.steps_done</source>
+                <target>Ολοκληρωμένα βήματα</target>
+            </trans-unit>
+            <trans-unit id="eK00NQH">
+                <source>label.steps_fold_all</source>
+                <target>Σύμπτυξη όλων</target>
+            </trans-unit>
+            <trans-unit id="rQqMKKR">
+                <source>label.steps_ticked</source>
+                <target>Ολοκληρωμένα (%count%)</target>
+            </trans-unit>
+            <trans-unit id="31pCLFf">
+                <source>label.steps_unfold_all</source>
+                <target>Ανάπτυξη όλων</target>
+            </trans-unit>
+            <trans-unit id="e0CR4eI">
+                <source>label.steps_ungrouped</source>
+                <target>Χωρίς ομάδα</target>
+            </trans-unit>
+            <trans-unit id="3C4wOwQ">
+                <source>label.template</source>
+                <target>Πρότυπο πλάνου</target>
+            </trans-unit>
+            <trans-unit id="W7kzvfO">
+                <source>label.template_name</source>
+                <target>Όνομα</target>
+            </trans-unit>
+            <trans-unit id="Na.SF7b">
+                <source>label.template_steps</source>
+                <target>Βήματα</target>
+            </trans-unit>
+            <trans-unit id="Gwnseqp">
+                <source>label.templates</source>
+                <target>Πρότυπα πλάνου</target>
+            </trans-unit>
+            <trans-unit id="E5XaMa_">
+                <source>label.templates_offered</source>
+                <target>Προτεινόμενα πρότυπα:</target>
+            </trans-unit>
+            <trans-unit id="TCdmg3c">
+                <source>label.waiting</source>
+                <target>Σε αναμονή απάντησης</target>
+            </trans-unit>
+            <trans-unit id="b9ybHZB">
+                <source>label.waiting_on</source>
+                <target>σε αναμονή από: %who%</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

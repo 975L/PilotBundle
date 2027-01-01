@@ -1,5 +1,15 @@
 [
     {
+        "date": "2027-01-01",
+        "description": [
+            {
+                "en": "Pilot: its pages and settings can now be read in twelve more languages: Greek, Romanian, Czech, Slovak, Hungarian, Bulgarian, Croatian, Slovenian, Estonian, Latvian, Lithuanian and Icelandic.",
+                "fr": "Pilot : ses pages et ses réglages se lisent désormais en douze langues de plus : grec, roumain, tchèque, slovaque, hongrois, bulgare, croate, slovène, estonien, letton, lituanien et islandais.",
+                "es": "Pilot: sus páginas y sus ajustes ya se pueden leer en doce idiomas más: griego, rumano, checo, eslovaco, húngaro, búlgaro, croata, esloveno, estonio, letón, lituano e islandés."
+            }
+        ]
+    },
+    {
         "date": "2026-12-31",
         "description": [
             {

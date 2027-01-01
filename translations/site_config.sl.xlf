@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="sl" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="e70l2zx">
+                <source>description.pilot_horizon_days</source>
+                <target>Število dni, ki jih nadzorna plošča prikaže posamično, preden jih združi po mesecih</target>
+            </trans-unit>
+            <trans-unit id="xjH3Gsq">
+                <source>description.pilot_open_scheme</source>
+                <target>Ime sheme povezav, ki na računalniku odpre datoteko ali mapo, navedeno pod korakom; povezava je to ime, :// in nato pot (na primer pilot-open, za katero skrbi runner/pilot-open.py); none: poti ostanejo besedilo</target>
+            </trans-unit>
+            <trans-unit id="VdOkW5Q">
+                <source>label.pilot_horizon_days</source>
+                <target>Obzorje nadzorne plošče (v dnevih)</target>
+            </trans-unit>
+            <trans-unit id="NXMykGq">
+                <source>label.pilot_open_scheme</source>
+                <target>Shema za odpiranje datotek</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

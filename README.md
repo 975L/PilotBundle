@@ -291,7 +291,7 @@ A click on a folder then opens it in the file manager, on a file in its usual ap
 
 ## Translations
 
-Everything the piloting pages and the settings show is in the `pilot` domain and the config keys' labels in `site_config`, both in twelve languages, the guided projects' spoken narrations in `pilot_narration`, in English, French and Spanish.
+Everything the piloting pages and the settings show is in the `pilot` domain and the config keys' labels in `site_config`, both in twenty-four languages, the guided projects' spoken narrations in `pilot_narration`, in English, French and Spanish.
 
 ---
 

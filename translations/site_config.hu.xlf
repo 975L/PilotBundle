@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="hu" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="e70l2zx">
+                <source>description.pilot_horizon_days</source>
+                <target>Ennyi napot mutat a vezérlőpult egyenként, mielőtt hónapok szerint csoportosítana</target>
+            </trans-unit>
+            <trans-unit id="xjH3Gsq">
+                <source>description.pilot_open_scheme</source>
+                <target>Annak a linksémának a neve, amely a számítógépen megnyitja a lépés alatt megnevezett fájlt vagy mappát; a link ebből a névből, a :// jelből és az elérési útból áll (például pilot-open, amelyet a runner/pilot-open.py szolgál ki); none esetén az elérési utak egyszerű szövegként maradnak</target>
+            </trans-unit>
+            <trans-unit id="VdOkW5Q">
+                <source>label.pilot_horizon_days</source>
+                <target>A vezérlőpult időhorizontja (nap)</target>
+            </trans-unit>
+            <trans-unit id="NXMykGq">
+                <source>label.pilot_open_scheme</source>
+                <target>Fájlmegnyitási séma</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

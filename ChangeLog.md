@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.31.0
+
+Interface in twelve more languages
+
+- Interface in Greek, Romanian, Czech, Slovak, Hungarian, Bulgarian, Croatian, Slovenian, Estonian, Latvian, Lithuanian and Icelandic, the spoken narrations staying in English, French and Spanish (01/01/2027)
+- English screens and guided projects: quotation marks as English writes them (01/01/2027)
+- German, Swedish and Finnish: a card's reference named as such, no longer as an article number (01/01/2027)
+- Italian and Portuguese: count of the done steps agreed with its noun (01/01/2027)
+
 ## v1.30.2
 
 CI actions up to date

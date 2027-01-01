@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="el" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="e70l2zx">
+                <source>description.pilot_horizon_days</source>
+                <target>Ημέρες που ο πίνακας ελέγχου δείχνει μία προς μία, πριν από την ομαδοποίηση ανά μήνα</target>
+            </trans-unit>
+            <trans-unit id="xjH3Gsq">
+                <source>description.pilot_open_scheme</source>
+                <target>Όνομα του σχήματος συνδέσμων που ανοίγει στον υπολογιστή ένα αρχείο ή έναν φάκελο που αναφέρεται κάτω από ένα βήμα. Ο σύνδεσμος αποτελείται από αυτό το όνομα, :// και έπειτα τη διαδρομή (για παράδειγμα pilot-open, που εξυπηρετείται από το runner/pilot-open.py). Με none, οι διαδρομές μένουν απλό κείμενο</target>
+            </trans-unit>
+            <trans-unit id="VdOkW5Q">
+                <source>label.pilot_horizon_days</source>
+                <target>Ορίζοντας του πίνακα ελέγχου (ημέρες)</target>
+            </trans-unit>
+            <trans-unit id="NXMykGq">
+                <source>label.pilot_open_scheme</source>
+                <target>Σχήμα ανοίγματος αρχείων</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

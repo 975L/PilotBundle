@@ -68,7 +68,7 @@
             </trans-unit>
             <trans-unit id="G9tvpkI">
                 <source>description.guided_step_pilot_agent_watch</source>
-                <target>It ticks each step it finishes and comments what it did; when it needs a decision, a file or a content, the card turns « To complete », the need written under the step.</target>
+                <target>It ticks each step it finishes and comments what it did; when it needs a decision, a file or a content, the card turns "To complete", the need written under the step.</target>
             </trans-unit>
             <trans-unit id="8JQiTTn">
                 <source>description.guided_step_pilot_card_close</source>
@@ -76,7 +76,7 @@
             </trans-unit>
             <trans-unit id="zdD6ooE">
                 <source>description.guided_step_pilot_card_move</source>
-                <target>Once open, « Other space » moves it to another space, handy on a phone that shows no column of spaces.</target>
+                <target>Once open, "Other space" moves it to another space, handy on a phone that shows no column of spaces.</target>
             </trans-unit>
             <trans-unit id="LDz0SQV">
                 <source>description.guided_step_pilot_card_new</source>
@@ -116,7 +116,7 @@
             </trans-unit>
             <trans-unit id="UmjuWy0">
                 <source>description.guided_step_pilot_credits_label</source>
-                <target>The name the dashboard shows: « Hosting ».</target>
+                <target>The name the dashboard shows: "Hosting".</target>
             </trans-unit>
             <trans-unit id="6ccgsB6">
                 <source>description.guided_step_pilot_credits_open</source>
@@ -144,7 +144,7 @@
             </trans-unit>
             <trans-unit id="pdfYjbv">
                 <source>description.guided_step_pilot_machine_name</source>
-                <target>The computer or the server it runs on: « workstation-1 ».</target>
+                <target>The computer or the server it runs on: "workstation-1".</target>
             </trans-unit>
             <trans-unit id="BO4vLYX">
                 <source>description.guided_step_pilot_machine_open</source>
@@ -160,7 +160,7 @@
             </trans-unit>
             <trans-unit id="Rd__R08">
                 <source>description.guided_step_pilot_number_archive</source>
-                <target>A reference that serves no more is archived from its page: it leaves the space's tiles, folded under « Archived », the cards citing it keeping it and its number still read by an agent.</target>
+                <target>A reference that serves no more is archived from its page: it leaves the space's tiles, folded under "Archived", the cards citing it keeping it and its number still read by an agent.</target>
             </trans-unit>
             <trans-unit id="suU7fru">
                 <source>description.guided_step_pilot_number_card</source>
@@ -244,7 +244,7 @@
             </trans-unit>
             <trans-unit id="MpXvr8p">
                 <source>description.guided_step_pilot_space_name</source>
-                <target>The name shown in the column of the spaces: « Catalog ».</target>
+                <target>The name shown in the column of the spaces: "Catalog".</target>
             </trans-unit>
             <trans-unit id="wEhQKhE">
                 <source>description.guided_step_pilot_space_open</source>
@@ -252,7 +252,7 @@
             </trans-unit>
             <trans-unit id="wHq9086">
                 <source>description.guided_step_pilot_space_slug</source>
-                <target>The last word of the space's address, in lowercase letters, figures and dashes: « catalog ».</target>
+                <target>The last word of the space's address, in lowercase letters, figures and dashes: "catalog".</target>
             </trans-unit>
             <trans-unit id="OVIWmy1">
                 <source>description.guided_step_pilot_steps_card</source>
@@ -304,7 +304,7 @@
             </trans-unit>
             <trans-unit id="XA3m7pk">
                 <source>description.guided_step_pilot_template_name</source>
-                <target>The name the spaces' page shows: « Release ».</target>
+                <target>The name the spaces' page shows: "Release".</target>
             </trans-unit>
             <trans-unit id="rxxfXr_">
                 <source>description.guided_step_pilot_template_open</source>
@@ -1553,7 +1553,7 @@
             </trans-unit>
             <trans-unit id="1JkEYYU">
                 <source>label.info_credit_provider</source>
-                <target>The service whose API gives the balance, read again every morning, after a run spent on it and by « Refresh the balances », with your account's key; empty, the balance is typed in on the dashboard and a run takes off what it spent.</target>
+                <target>The service whose API gives the balance, read again every morning, after a run spent on it and by "Refresh the balances", with your account's key; empty, the balance is typed in on the dashboard and a run takes off what it spent.</target>
             </trans-unit>
             <trans-unit id="FiOXjyB">
                 <source>label.info_credits</source>
@@ -1633,7 +1633,7 @@
             </trans-unit>
             <trans-unit id="xe6IW.S">
                 <source>label.info_step_after</source>
-                <target>Numbers of the steps to tick before this one can be launched, separated by commas; empty: the previous step; « - »: none.</target>
+                <target>Numbers of the steps to tick before this one can be launched, separated by commas; empty: the previous step; "-": none.</target>
             </trans-unit>
             <trans-unit id="zY3OBwK">
                 <source>label.info_step_cost</source>

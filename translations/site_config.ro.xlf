@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="ro" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="e70l2zx">
+                <source>description.pilot_horizon_days</source>
+                <target>Zilele pe care panoul de control le arată una câte una, înainte de gruparea pe luni</target>
+            </trans-unit>
+            <trans-unit id="xjH3Gsq">
+                <source>description.pilot_open_scheme</source>
+                <target>Numele schemei de linkuri care deschide pe calculator un fișier sau un dosar numit sub un pas, linkul fiind acest nume, :// și apoi calea (de exemplu pilot-open, deservit de runner/pilot-open.py); cu none, căile rămân text</target>
+            </trans-unit>
+            <trans-unit id="VdOkW5Q">
+                <source>label.pilot_horizon_days</source>
+                <target>Orizontul panoului de control (zile)</target>
+            </trans-unit>
+            <trans-unit id="NXMykGq">
+                <source>label.pilot_open_scheme</source>
+                <target>Schema de deschidere a fișierelor</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

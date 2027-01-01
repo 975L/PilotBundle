@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="lt" datatype="plaintext" original="site_config.en.xlf">
+        <body>
+            <trans-unit id="e70l2zx">
+                <source>description.pilot_horizon_days</source>
+                <target>Kiek dienų valdymo skydelyje rodoma po vieną, prieš sugrupuojant pagal mėnesius</target>
+            </trans-unit>
+            <trans-unit id="xjH3Gsq">
+                <source>description.pilot_open_scheme</source>
+                <target>Nuorodų schemos, kuria kompiuteryje atveriamas po žingsniu nurodytas failas ar aplankas, pavadinimas; nuorodą sudaro šis pavadinimas, :// ir kelias (pvz., pilot-open, kurią aptarnauja runner/pilot-open.py). Nurodžius none, keliai lieka paprastu tekstu</target>
+            </trans-unit>
+            <trans-unit id="VdOkW5Q">
+                <source>label.pilot_horizon_days</source>
+                <target>Valdymo skydelio laikotarpis (dienomis)</target>
+            </trans-unit>
+            <trans-unit id="NXMykGq">
+                <source>label.pilot_open_scheme</source>
+                <target>Failų atvėrimo schema</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>
