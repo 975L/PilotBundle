@@ -1,5 +1,15 @@
 [
     {
+        "date": "2027-01-02",
+        "description": [
+            {
+                "en": "Pilot: an AI agent can now read and fill in the source and result links of a card, for instance to open the text it works from.",
+                "fr": "Pilot : un agent IA peut désormais lire et remplir les liens source et résultat d'une carte, par exemple pour ouvrir le texte sur lequel elle travaille.",
+                "es": "Pilot: un agente de IA ya puede leer y rellenar los enlaces de origen y de resultado de una tarjeta, por ejemplo para abrir el texto en el que trabaja."
+            }
+        ]
+    },
+    {
         "date": "2027-01-01",
         "description": [
             {

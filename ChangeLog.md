@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.31.1
+
+Links of a card through the MCP
+
+- `pilot_edit_card` writes the source and result links of a card, `pilot_card` gives them (02/01/2027)
+
 ## v1.31.0
 
 Interface in twelve more languages

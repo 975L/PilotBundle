@@ -232,11 +232,11 @@ The piloting brings its tools to the site's MCP endpoint, `/api/mcp`, which c975
 | --- | --- |
 | `pilot_spaces` | The spaces the account sees, with their open cards counted and their collections |
 | `pilot_cards` | The cards holding the `search` words or of that number, else the open cards of a `space`, else every open card due today or late |
-| `pilot_card` | A card as markdown, with its address and the index and `number` of each step and comment, the `origin` of a comment the application left (a visitor's words withheld until accepted), a step's `group` and `due` day, the action a step names and where its last run stands |
+| `pilot_card` | A card as markdown, with its address, its links (`sourceUrl`, `resultUrl`) and the index and `number` of each step and comment, the `origin` of a comment the application left (a visitor's words withheld until accepted), a step's `group` and `due` day, the action a step names and where its last run stands |
 | `pilot_add_card` | A card added to a `space`, with a `title`, an optional `note`, `due` day (`YYYY-MM-DD`) and `collection`, its checklist template laying the card's steps |
 | `pilot_tick_step` | A step or a comment of a `card` ticked by its index or its number (`line`), or unticked with `done` false, a call repeated changing nothing |
 | `pilot_comment` | A comment left at the end of a `card` |
-| `pilot_edit_card` | Only the fields given: `title`, `note` (empty clears it), `due` (empty for the backlog), `space` (slug), `collection` (name) and `doc` (slug or number of a file of its space, empty to detach it) |
+| `pilot_edit_card` | Only the fields given: `title`, `note` (empty clears it), `due` (empty for the backlog), `space` (slug), `collection` (name), `doc` (slug or number of a file of its space, empty to detach it), `sourceUrl` and `resultUrl` (the http(s) links of the card, empty clears them) |
 | `pilot_add_steps` | `steps` added after the card's last one, in the `group` named if any, refused on a card following a template |
 | `pilot_edit_step` | Only what is given of a `step` (or the `line` numbered so) changes, a comment made a step first with `toStep`: its `text`, its `group`, its `due` day (`YYYY-MM-DD`, empty for none), the machine `action` it names (empty for none, an undeclared one refused, a step laid by the card's checklist template refused, changed on the template) and that action's `params`, replacing the step's |
 | `pilot_move_line` | A `step` or comment (or the `line` numbered so) placed `before` the one of its kind numbered so, last without it, a step taking the group of the one it goes beside; on a card following a checklist template only the comments move |

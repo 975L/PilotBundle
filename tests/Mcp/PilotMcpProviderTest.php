@@ -319,6 +319,23 @@ class PilotMcpProviderTest extends TestCase
         $this->assertSame('Stories', $card->getCardSet()?->getName());
     }
 
+    // The links of a card written, read back then cleared, an address that is none or too long refused with the card left as it was
+    public function testEditCardLinks(): void
+    {
+        $id = $this->card->getId();
+        $this->tool('pilot_edit_card', ['card' => $id, 'sourceUrl' => ' https://example.com/item-1 ', 'resultUrl' => 'https://example.com/result']);
+        foreach (['javascript:alert(1)', 'https://example.com/' . str_repeat('a', 500)] as $refused) {
+            $this->assertStringContainsString('is not an http(s) address', $this->toolError('pilot_edit_card', ['card' => $id, 'sourceUrl' => $refused]));
+        }
+        $this->entityManager->clear();
+        $read = $this->tool('pilot_card', ['card' => $id]);
+        $this->assertSame(['https://example.com/item-1', 'https://example.com/result'], [$read['sourceUrl'], $read['resultUrl']]);
+
+        $this->tool('pilot_edit_card', ['card' => $id, 'sourceUrl' => '']);
+        $read = $this->tool('pilot_card', ['card' => $id]);
+        $this->assertSame([null, 'https://example.com/result'], [$read['sourceUrl'], $read['resultUrl']]);
+    }
+
     // Steps added after the others, the card closed then opened again, abandoned then opened again
     public function testAddStepsAndClose(): void
     {

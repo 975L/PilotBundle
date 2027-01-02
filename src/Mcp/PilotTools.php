@@ -105,7 +105,7 @@ class PilotTools
     /**
      * @param int $card number of the card, or of a reference, both sharing one sequence
      *
-     * @return array{kind: 'reference', number: ?int, url: string, markdown: string}|array{kind: 'card', url: string, markdown: string, steps: list<array{index: int, text: string, done: bool, number?: int, group?: string, due?: string, action?: string, run?: string, message?: string}>, comments: list<array{index: int, text: string, done: bool, number?: int, origin?: string}>}
+     * @return array{kind: 'reference', number: ?int, url: string, markdown: string}|array{kind: 'card', url: string, sourceUrl: ?string, resultUrl: ?string, markdown: string, steps: list<array{index: int, text: string, done: bool, number?: int, group?: string, due?: string, action?: string, run?: string, message?: string}>, comments: list<array{index: int, text: string, done: bool, number?: int, origin?: string}>}
      */
     public function card(int $card): array
     {
@@ -118,6 +118,8 @@ class PilotTools
         return [
             'kind' => 'card',
             'url' => $this->url($found),
+            'sourceUrl' => $found->getSourceUrl(),
+            'resultUrl' => $found->getResultUrl(),
             'markdown' => $this->cardMarkdown->write($found),
             'steps' => $this->withRuns($found, $this->indexed($found->getSteps())),
             'comments' => $this->indexed($found->getFeedback()),
@@ -201,10 +203,12 @@ class PilotTools
      * @param ?string $space      slug of the space to move it to
      * @param ?string $collection name of a collection of its space, as pilot_spaces lists them
      * @param ?string $doc        slug or number of a file of its space to attach, empty to detach it
+     * @param ?string $sourceUrl  http(s) address of what the card works from, empty to clear it
+     * @param ?string $resultUrl  http(s) address of what the card produced, empty to clear it
      *
      * @return array{url: string}
      */
-    public function editCard(int $card, ?string $title = null, ?string $note = null, ?string $due = null, ?string $space = null, ?string $collection = null, ?string $doc = null): array
+    public function editCard(int $card, ?string $title = null, ?string $note = null, ?string $due = null, ?string $space = null, ?string $collection = null, ?string $doc = null, ?string $sourceUrl = null, ?string $resultUrl = null): array
     {
         $found = $this->served($card, PilotAccess::EDIT);
         if (null !== $this->text($title)) {
@@ -222,12 +226,32 @@ class PilotTools
         if (null !== $this->text($collection)) {
             $found->setCardSet($this->collection($this->cardSetRepository->findOfProject($found->getProject()), (string) $collection));
         }
-        if (null !== $doc) {
-            $found->setDoc($this->file($found, $doc));
-        }
+        $this->attach($found, $doc, $sourceUrl, $resultUrl);
         $this->entityManager->flush();
 
         return ['url' => $this->url($found)];
+    }
+
+    // The file and the links of a card, only those given, an empty one cleared
+    private function attach(Card $card, ?string $doc, ?string $sourceUrl, ?string $resultUrl): void
+    {
+        if (null !== $doc) {
+            $card->setDoc($this->file($card, $doc));
+        }
+        if (null !== $sourceUrl) {
+            $this->kept($sourceUrl, $card->setSourceUrl($sourceUrl)->getSourceUrl());
+        }
+        if (null !== $resultUrl) {
+            $this->kept($resultUrl, $card->setResultUrl($resultUrl)->getResultUrl());
+        }
+    }
+
+    // Refuses an address the card did not keep whole, rather than clearing or cutting it in silence
+    private function kept(string $given, ?string $kept): void
+    {
+        if ($this->text($given) !== $kept) {
+            throw new ToolCallException(\sprintf('"%s" is not an http(s) address of 500 characters at most.', $given));
+        }
     }
 
     // Adds steps before feedback in the named group, reopening closed cards, refused on templated ones
